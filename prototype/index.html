@@ -662,6 +662,7 @@
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   #themeChips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   #themeChips::-webkit-scrollbar { display: none; }
+  #themeChips .chip { flex: none; }
   .chip {
     height: 32px;
     padding: 0 12px;
@@ -1114,6 +1115,7 @@
           <div class="suggestions" id="suggestions"></div>
           <div class="selected-row" id="selectedRow"></div>
 
+          <div class="field-label">从我的产品里选 · 可多选</div>
           <div id="sheetGroups"></div>
         </div>
         <div class="sheet-foot">
@@ -1212,8 +1214,8 @@
           <div class="chips" id="pCats"></div>
 
           <div class="lookup-row">
-            <button class="secondary" id="lookupBtn">按名称找图</button>
-            <span class="lookup-note">公开图片库<br>只发送名称，不发送记录</span>
+            <button class="secondary" id="lookupBtn">搜索产品库</button>
+            <span class="lookup-note">公开产品库 · 可带图<br>只发送名称，不发送记录</span>
           </div>
           <div id="lookupResults"></div>
           <p class="photo-attribution hidden" id="photoAttribution">图片来源：Open Beauty Facts · CC-BY-SA</p>
@@ -1260,7 +1262,7 @@
     { id:'yunluo', name:'云罗蓝', brand:'晶硕', shade:'月抛', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', replacement:'月抛', aliases:['云罗蓝','云罗'] }
   ];
 
-  const THEMES = ['粉棕','蓝','橘','绿','紫','烟熏','淡妆','cos'];
+  const THEMES = ['粉棕','蓝','橘','绿','紫','烟熏','淡妆'];
 
   const state = {
     tab: 'today',
@@ -1279,6 +1281,7 @@
     pendingPhotoSource: null,
     pendingCategory: '口红',
     lookupResults: [],
+    pendingCatalog: null,
     wears: [
       { date:'11.29', weekday:'周日', title:'植村秀678 · 毛戈平 · 半熟蜜桃R02', ids:['shu678','maogp','r02'], type:'makeup' },
       { date:'11.26', weekday:'周四', title:'bm16 半熟蜜桃 · NYX16', ids:['bm','nyx','r02'], type:'makeup' },
@@ -1624,6 +1627,7 @@
     state.pendingPhotoSource = null;
     state.pendingCategory = '口红';
     state.lookupResults = [];
+    state.pendingCatalog = null;
     $('#photoPreview').src = '';
     $('#photoPreview').classList.add('hidden');
     $('#photoPlaceholder').classList.remove('hidden');
@@ -1679,8 +1683,8 @@
     if (!query) { toast('先输入产品名称'); return; }
     const btn = $('#lookupBtn');
     btn.disabled = true;
-    btn.textContent = '查找中…';
-    $('#lookupResults').innerHTML = '<div class="lookup-empty">正在公开图片库里查找…</div>';
+    btn.textContent = '搜索中…';
+    $('#lookupResults').innerHTML = '<div class="lookup-empty">正在公开产品库里搜索…</div>';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
@@ -1703,7 +1707,7 @@
         .slice(0, 4);
       state.lookupResults = items;
       if (!items.length) {
-        $('#lookupResults').innerHTML = '<div class="lookup-empty">公开图片库里没有找到。中文品牌和新色号覆盖很低，建议直接拍一张。</div>';
+        $('#lookupResults').innerHTML = '<div class="lookup-empty">公开产品库里没有找到。可以拍一张，或手动填写；中文品牌和新色号覆盖很低。</div>';
         return;
       }
       $('#lookupResults').innerHTML = `<div class="lookup-empty" style="margin-top:8px">公开图片库结果可能不准确，请确认品牌和色号。图片来自 Open Beauty Facts · CC-BY-SA。</div>` + items.map((p, i) => `
@@ -1713,14 +1717,14 @@
             <div class="lookup-name">${escapeHtml(p.product_name)}</div>
             <div class="lookup-brand">${escapeHtml(p.brands || '未标品牌')}</div>
           </div>
-          <button class="lookup-use" data-lookup-index="${i}" type="button">使用</button>
+          <button class="lookup-use" data-lookup-index="${i}" type="button">选择</button>
         </div>`).join('');
     } catch (err) {
-      $('#lookupResults').innerHTML = '<div class="lookup-empty">网络不可用，或图片库暂时没响应。先拍一张更快。</div>';
+      $('#lookupResults').innerHTML = '<div class="lookup-empty">网络不可用，或产品库暂时没响应。先拍一张，或手动填写。</div>';
     } finally {
       clearTimeout(timer);
       btn.disabled = false;
-      btn.textContent = '按名称找图';
+      btn.textContent = '搜索产品库';
     }
   }
   $('#lookupBtn').addEventListener('click', lookupImages);
@@ -1740,9 +1744,15 @@
     } catch (err) {
       setPendingPhoto(p.image_front_small_url, 'openbeautyfacts');
     }
-    if (!$('#pName').value.trim()) $('#pName').value = p.product_name || '';
-    if (!$('#pBrand').value.trim()) $('#pBrand').value = p.brands || '';
-    toast('已使用这张候选图');
+    $('#pName').value = p.product_name || $('#pName').value;
+    $('#pBrand').value = p.brands || $('#pBrand').value;
+    state.pendingCatalog = {
+      source: 'openbeautyfacts',
+      code: p.code || '',
+      name: p.product_name || '',
+      brand: p.brands || ''
+    };
+    toast('已选择这个产品，可继续补充信息');
   });
 
   $('#saveProduct').addEventListener('click', () => {
@@ -1761,7 +1771,11 @@
       status: 'active',
       aliases: [name.toLowerCase()],
       photo: state.pendingPhoto || null,
-      photoSource: state.pendingPhotoSource || null
+      photoSource: state.pendingPhotoSource || null,
+      catalogSource: state.pendingCatalog?.source || null,
+      catalogCode: state.pendingCatalog?.code || null,
+      catalogName: state.pendingCatalog?.name || null,
+      catalogBrand: state.pendingCatalog?.brand || null
     });
     state.inventoryCount += 1;
     closeSheets();
@@ -1823,6 +1837,7 @@
         <div class="detail-row"><span>${p.replacement ? '抛期' : '保质期'}</span><b>${life}</b></div>
         <div class="detail-row"><span>状态</span><b>${p.status === 'empty' ? '空瓶' : '在用'}</b></div>
         <div class="detail-row"><span>价格</span><b>${p.price ? '¥' + p.price : '未记录'}</b></div>
+        ${p.catalogSource === 'openbeautyfacts' ? '<div class="detail-row"><span>资料来源</span><b>Open Beauty Facts · ODbL / CC-BY-SA</b></div>' : ''}
       </div>`;
     const emptyBtn = $('#detailEmpty');
     if (p.status === 'empty') {
