@@ -1,0 +1,1560 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF8F4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>妆匣 · 化妆品消耗记录</title>
+<style>
+  :root {
+    --bg: #FBF8F4;
+    --card: #FFFFFF;
+    --ink: #2A2420;
+    --ink-2: #5D534B;
+    --muted: #948A80;
+    --line: #EDE6DE;
+    --soft: #F4EEE7;
+    --rose: #B76E79;
+    --rose-soft: #F6E7E7;
+    --mauve: #8B7B96;
+    --blue: #7E93B8;
+    --sand: #D9B99B;
+    --shadow: 0 10px 30px rgba(42, 36, 32, .06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: #E8E2DA;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { border: 0; background: none; padding: 0; cursor: pointer; }
+  h1, h2, h3, p { margin: 0; }
+  svg { display: block; }
+
+  .stage {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+  }
+  .phone {
+    width: 390px;
+    height: 844px;
+    background: var(--bg);
+    border: 8px solid #1E1B19;
+    border-radius: 48px;
+    box-shadow: 0 30px 80px rgba(30, 25, 22, .35), 0 2px 0 rgba(255,255,255,.4) inset;
+    overflow: hidden;
+    position: relative;
+  }
+  .app {
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  /* screens */
+  .screens { flex: 1; position: relative; overflow: hidden; }
+  .screen {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 20px 120px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity .26s ease, transform .26s ease;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .screen.active { opacity: 1; pointer-events: auto; transform: none; }
+
+  .top {
+    padding: calc(22px + env(safe-area-inset-top)) 0 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  h1 { font-size: 27px; line-height: 1.15; letter-spacing: -.02em; font-weight: 700; }
+  h1 .weekday { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; letter-spacing: 0; }
+  h2 { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+  .icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+    color: var(--ink-2);
+    flex: none;
+  }
+  .round-add {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    display: grid; place-items: center;
+    flex: none;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  /* hero */
+  .hero {
+    position: relative;
+    border-radius: 26px;
+    padding: 20px;
+    color: #fff;
+    background:
+      radial-gradient(120% 100% at 92% 0%, rgba(183,110,121,.55) 0%, rgba(183,110,121,0) 55%),
+      linear-gradient(145deg, #33272A 0%, #2A2420 58%, #3E2F31 100%);
+    overflow: hidden;
+    box-shadow: 0 18px 36px rgba(42, 36, 32, .22);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.12);
+    right: -70px; top: -80px;
+  }
+  .hero-row { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }
+  .hero-kicker { font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.55); font-weight: 700; margin-bottom: 8px; }
+  .hero-title { font-size: 21px; font-weight: 650; letter-spacing: -.01em; }
+  .hero-sub { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 6px; }
+  .hero-badge {
+    font-size: 12px;
+    font-weight: 650;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.14);
+    color: rgba(255,255,255,.85);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .primary {
+    margin-top: 18px;
+    width: 100%;
+    background: #F7EDE8;
+    color: #2A2420;
+    box-shadow: none;
+    position: relative;
+    z-index: 1;
+  }
+  .hero .primary:active { transform: scale(.985); }
+  .hero-foot {
+    margin-top: 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,.45);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .primary {
+    height: 50px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .primary:active { transform: scale(.985); }
+  .primary:disabled { opacity: .38; }
+  .secondary {
+    height: 44px;
+    border-radius: 14px;
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .text-btn { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 26px 0 12px;
+  }
+  .section-head span { font-size: 11px; color: var(--muted); }
+
+  /* combos */
+  .combo-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 2px 2px 6px;
+    margin: 0 -2px;
+    scrollbar-width: none;
+  }
+  .combo-row::-webkit-scrollbar { display: none; }
+  .combo {
+    flex: 0 0 auto;
+    min-width: 158px;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 13px 14px;
+    box-shadow: 0 4px 14px rgba(42,36,32,.035);
+  }
+  .combo:active { transform: scale(.98); }
+  .combo-dots { display: flex; margin-bottom: 9px; }
+  .combo-dots i {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    margin-right: -6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.12);
+  }
+  .combo-name { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+  .combo-meta { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+  /* month */
+  .month-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 16px 14px;
+  }
+  .month-left { flex: 1; }
+  .month-num { font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .month-num small { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+  .month-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  .mini-cal { display: grid; grid-template-columns: repeat(7, 20px); gap: 2px; flex: none; }
+  .mini-cal .dow { font-size: 8px; color: var(--muted); text-align: center; height: 13px; line-height: 13px; }
+  .mini-cal .day {
+    width: 20px; height: 20px;
+    border-radius: 7px;
+    display: grid; place-items: center;
+    font-size: 9px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .mini-cal .day.today { box-shadow: inset 0 0 0 1.5px var(--rose); color: var(--rose); font-weight: 700; }
+  .mini-cal .day.logged { background: var(--rose); color: #fff; font-weight: 700; box-shadow: none; }
+
+  /* timeline */
+  .timeline { display: flex; flex-direction: column; }
+  .log-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .log-item:last-child { border-bottom: 0; }
+  .log-date { width: 42px; flex: none; padding-top: 1px; }
+  .log-date b { display: block; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .log-date span { display: block; font-size: 9px; color: var(--muted); margin-top: 3px; }
+  .log-body { min-width: 0; flex: 1; }
+  .log-title { font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500; }
+  .log-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 10px; color: var(--muted); }
+  .log-meta .new { color: var(--rose); font-weight: 700; }
+  .dot-row { display: flex; }
+  .dot-row i { width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; opacity: .8; }
+  .empty-timeline { font-size: 12px; color: var(--muted); padding: 16px 0; }
+
+  /* products */
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 46px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 0 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .search input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 13px; color: var(--ink); min-width: 0; }
+  .search input::placeholder { color: #B4AAA0; }
+  .filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip-filter {
+    flex: none;
+    height: 31px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .chip-filter.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .inventory-summary {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 16px 2px 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .inventory-summary b { color: var(--ink); font-weight: 650; }
+  .product-list { display: flex; flex-direction: column; }
+  .product-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 2px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    width: 100%;
+  }
+  .product-card:last-child { border-bottom: 0; }
+  .product-card:active { opacity: .65; }
+  .swatch {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    flex: none;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.06), 0 2px 6px rgba(0,0,0,.06);
+  }
+  .p-main { flex: 1; min-width: 0; }
+  .p-name { display: block; font-size: 13.5px; font-weight: 620; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-sub { display: block; font-size: 10.5px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag {
+    display: inline-block;
+    font-style: normal;
+    font-size: 8.5px;
+    color: var(--rose);
+    background: var(--rose-soft);
+    border-radius: 5px;
+    padding: 1px 5px;
+    margin-left: 4px;
+    vertical-align: 1px;
+    font-weight: 600;
+  }
+  .tag.idle { color: #8A7458; background: #F5EDE2; }
+  .p-stats { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+  .p-uses { display: flex; align-items: baseline; gap: 1px; }
+  .p-stats b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .p-stats small { font-size: 8px; color: var(--muted); font-weight: 500; }
+  .p-last { font-size: 8.5px; color: var(--muted); margin-top: 2px; }
+
+  /* stats */
+  .year-pill {
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: flex; align-items: center;
+    font-size: 12px; font-weight: 650;
+    color: var(--ink-2);
+  }
+  .stat-hero { padding: 20px 18px 16px; }
+  .stat-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .big { font-size: 54px; line-height: .95; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .stat-sub b { color: var(--rose); font-weight: 650; }
+  .bars { display: flex; align-items: flex-end; gap: 5px; height: 84px; margin-top: 22px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 5px; }
+  .bar {
+    width: 100%;
+    max-width: 18px;
+    border-radius: 5px 5px 2px 2px;
+    background: #E7DED4;
+    transition: height .4s cubic-bezier(.2,.8,.2,1), background .2s;
+  }
+  .bar.current { background: var(--rose); }
+  .bar-label { font-size: 8px; color: var(--muted); line-height: 1; }
+  .card-block { padding: 18px; margin-top: 12px; }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .card-head span { font-size: 10px; color: var(--muted); }
+  .rank-list { display: flex; flex-direction: column; gap: 11px; }
+  .rank { display: flex; align-items: center; gap: 9px; }
+  .rank-name { width: 86px; flex: none; font-size: 11px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank-track { flex: 1; height: 7px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
+  .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #D9A6AB, var(--rose)); }
+  .rank-num { width: 20px; flex: none; text-align: right; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; margin-top: 12px; }
+  .mini-card { padding: 16px; }
+  .mini-label { font-size: 10px; color: var(--muted); font-weight: 550; }
+  .mini-num { font-size: 28px; font-weight: 700; letter-spacing: -.04em; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .mini-num small { font-size: 10px; color: var(--muted); font-weight: 500; margin-left: 3px; letter-spacing: 0; }
+  .mini-note { font-size: 9.5px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
+  .donut-wrap { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .donut { width: 66px; height: 66px; border-radius: 50%; flex: none; position: relative; }
+  .donut::after { content: ""; position: absolute; inset: 14px; background: var(--card); border-radius: 50%; }
+  .legend { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .legend-item { display: flex; align-items: center; gap: 4px; font-size: 8.5px; color: var(--ink-2); white-space: nowrap; }
+  .legend-item i { width: 5px; height: 5px; border-radius: 50%; flex: none; }
+  .insight {
+    margin-top: 12px;
+    padding: 15px 16px;
+    border-radius: 18px;
+    background: #F5EDE8;
+    border: 1px solid #EEDFD8;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #6D5A50;
+  }
+  .insight b { color: var(--ink); }
+
+  /* me */
+  .profile { padding: 18px; display: flex; align-items: center; gap: 14px; }
+  .app-icon {
+    width: 52px; height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #33272A, #5A3E42);
+    color: #F7EDE8;
+    display: grid; place-items: center;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: .02em;
+    box-shadow: 0 6px 16px rgba(42,36,32,.2);
+    flex: none;
+  }
+  .profile h2 { font-size: 16px; }
+  .profile p { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+  .me-stats { display: flex; margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 19px; padding: 14px 0; }
+  .me-stat { flex: 1; text-align: center; border-right: 1px solid var(--line); }
+  .me-stat:last-child { border-right: 0; }
+  .me-stat b { display: block; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .me-stat span { display: block; font-size: 9px; color: var(--muted); margin-top: 4px; }
+  .menu { margin-top: 12px; overflow: hidden; }
+  .menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .menu-item:last-child { border-bottom: 0; }
+  .menu-item:active { background: #FCFAF7; }
+  .menu-ic {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: var(--soft);
+    display: grid; place-items: center;
+    color: var(--ink-2);
+    flex: none;
+  }
+  .menu-body { flex: 1; min-width: 0; }
+  .menu-body b { display: block; font-size: 12.5px; font-weight: 600; }
+  .menu-body span { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
+  .chev { color: #C4B9AE; flex: none; }
+  .fine { font-size: 9.5px; color: #A99E93; line-height: 1.7; margin: 16px 4px 0; text-align: center; }
+
+  /* tab bar */
+  .tabbar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: calc(72px + env(safe-area-inset-bottom));
+    padding: 6px 8px env(safe-area-inset-bottom);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: start;
+    background: rgba(251,248,244,.92);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(237,230,222,.9);
+    z-index: 20;
+  }
+  .tab {
+    height: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #A69B90;
+    font-size: 9px;
+    font-weight: 550;
+  }
+  .tab.active { color: var(--ink); }
+  .tab svg { width: 21px; height: 21px; }
+  .fab {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    display: grid; place-items: center;
+    margin: -14px auto 0;
+    box-shadow: 0 10px 22px rgba(42,36,32,.28), 0 2px 0 rgba(255,255,255,.1) inset;
+    transition: transform .15s ease;
+  }
+  .fab:active { transform: scale(.94); }
+
+  /* sheets */
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(30,25,22,.38);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+    z-index: 35;
+  }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    max-height: 91%;
+    background: var(--bg);
+    border-radius: 28px 28px 0 0;
+    transform: translateY(103%);
+    transition: transform .32s cubic-bezier(.22,.9,.25,1);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -16px 50px rgba(30,25,22,.18);
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet-grab { width: 36px; height: 4px; border-radius: 99px; background: #D8CEC4; margin: 8px auto 0; flex: none; }
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px 20px 14px;
+    flex: none;
+  }
+  .sheet-head h2 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .sheet-head .eyebrow { margin-bottom: 4px; }
+  .close {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--muted);
+    display: grid; place-items: center;
+    flex: none;
+  }
+  .sheet-body { overflow-y: auto; padding: 0 20px 16px; flex: 1; scrollbar-width: none; }
+  .sheet-body::-webkit-scrollbar { display: none; }
+  .field-label { font-size: 10px; color: var(--muted); font-weight: 650; letter-spacing: .04em; margin: 18px 0 9px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  #themeChips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  #themeChips::-webkit-scrollbar { display: none; }
+  .chip {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .quick-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 50px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 0 6px 0 14px;
+    box-shadow: var(--shadow);
+  }
+  .quick-input input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; min-width: 0; letter-spacing: .01em; }
+  .quick-input input::placeholder { color: #C0B5AA; font-size: 13px; }
+  .quick-add {
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    background: var(--soft);
+    color: var(--ink-2);
+    display: grid; place-items: center;
+    flex: none;
+  }
+  .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .suggestion {
+    height: 29px;
+    padding: 0 10px;
+    border-radius: 9px;
+    background: #F1EAE2;
+    font-size: 10.5px;
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .selected-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .selected-chip {
+    height: 30px;
+    padding: 0 9px 0 10px;
+    border-radius: 9px;
+    background: var(--rose-soft);
+    color: #7D444C;
+    font-size: 10.5px;
+    font-weight: 550;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .selected-chip button { color: #B78A90; font-size: 14px; line-height: 1; padding: 2px; }
+  .selected-empty { font-size: 10.5px; color: #B4AAA0; margin-top: 10px; }
+  .group { margin-top: 16px; }
+  .group-label { font-size: 9.5px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
+  .group .chips { gap: 6px; }
+  .group .chip { height: 30px; padding: 0 10px; font-size: 10.5px; }
+  .sheet-foot {
+    padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+    background: rgba(251,248,244,.96);
+    border-top: 1px solid var(--line);
+    flex: none;
+  }
+
+  /* detail */
+  .detail-hero { display: flex; align-items: center; gap: 15px; padding: 2px 0 2px; }
+  .detail-swatch { width: 64px; height: 64px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .detail-name { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .detail-meta { font-size: 11px; color: var(--muted); margin-top: 5px; }
+  .detail-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
+  .dstat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 10px; }
+  .dstat b { display: block; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .dstat span { display: block; font-size: 8.5px; color: var(--muted); margin-top: 3px; }
+  .detail-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; }
+  .detail-row:last-child { border-bottom: 0; }
+  .detail-row span { color: var(--muted); }
+  .detail-row b { font-weight: 550; text-align: right; }
+  .detail-actions { display: flex; gap: 8px; margin-top: 18px; }
+  .detail-actions .primary { flex: 1; height: 44px; font-size: 13px; }
+  .detail-actions .secondary { flex: 1; }
+  .danger-ghost {
+    height: 44px; border-radius: 14px; background: var(--rose-soft); color: #8E4B54;
+    font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* import */
+  .import-area {
+    width: 100%;
+    min-height: 132px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--card);
+    padding: 13px;
+    font-size: 12px;
+    line-height: 1.8;
+    resize: vertical;
+    outline: 0;
+    color: var(--ink);
+  }
+  .hint { font-size: 10.5px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+  .import-result { margin-top: 14px; }
+  .import-banner {
+    background: #EDF3EC;
+    border: 1px solid #DCE8DA;
+    color: #4F6B4C;
+    border-radius: 13px;
+    padding: 11px 12px;
+    font-size: 10.5px;
+    line-height: 1.6;
+  }
+  .import-banner b { font-weight: 700; }
+  .preview-row {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 10.5px;
+  }
+  .preview-row:last-child { border-bottom: 0; }
+  .preview-date { width: 40px; flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .preview-text { flex: 1; color: var(--ink-2); line-height: 1.5; }
+  .preview-state { color: #5F7D5B; flex: none; font-size: 9px; }
+  .hidden { display: none !important; }
+
+  /* toast */
+  .toast {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    transform: translate(-50%, 14px);
+    background: rgba(42,36,32,.94);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 60;
+    white-space: nowrap;
+    max-width: 86%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 10px 24px rgba(30,25,22,.25);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 520px) {
+    body { background: var(--bg); }
+    .stage { padding: 0; display: block; }
+    .phone { width: 100%; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="app">
+
+      <main class="screens">
+        <!-- ================= TODAY ================= -->
+        <section class="screen active" data-screen="today">
+          <header class="top">
+            <div>
+              <div class="eyebrow">2026 年 · 第 <span id="yearCountTop">70</span> 次</div>
+              <h1>12 月 2 日 <span class="weekday">周三</span></h1>
+            </div>
+            <button class="icon-btn" aria-label="日历">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/></svg>
+            </button>
+          </header>
+
+          <div class="hero">
+            <div class="hero-row">
+              <div>
+                <div class="hero-kicker">TODAY</div>
+                <div class="hero-title" id="heroTitle">今天还没记录</div>
+                <div class="hero-sub" id="heroSub">上次记录是 11.29</div>
+              </div>
+              <div class="hero-badge">12.02</div>
+            </div>
+            <button class="primary" id="heroLog">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span id="heroBtnText">记录今天的妆容</span>
+            </button>
+            <div class="hero-foot">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              目标 15 秒 · 自动累计次数
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>最近组合</h2>
+            <span>点一下直接带入</span>
+          </div>
+          <div class="combo-row" id="comboRow"></div>
+
+          <div class="section-head">
+            <h2>本月</h2>
+            <span>11 月化了 18 次</span>
+          </div>
+          <div class="month-card card">
+            <div class="month-left">
+              <div class="month-num"><span id="monthCount">0</span><small>次</small></div>
+              <div class="month-note">2026 年累计<br><b id="yearCountBottom">70</b> 次</div>
+            </div>
+            <div class="mini-cal" id="miniCal"></div>
+          </div>
+
+          <div class="section-head">
+            <h2>时间线</h2>
+            <button class="text-btn" id="toggleAll">全部</button>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+        <!-- ================= PRODUCTS ================= -->
+        <section class="screen" data-screen="products">
+          <header class="top">
+            <div>
+              <div class="eyebrow">我的收藏</div>
+              <h1>产品</h1>
+            </div>
+            <button class="round-add" id="newProduct" aria-label="新建产品">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </header>
+
+          <div class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <input id="productSearch" placeholder="搜索品牌、色号或简写" autocomplete="off">
+          </div>
+          <div class="filters" id="productFilters"></div>
+          <div class="inventory-summary">
+            <b>80</b> 件在册 · <b>9</b> 件空瓶 · <b id="idleCount">3</b> 件吃灰
+          </div>
+          <div class="product-list" id="productList"></div>
+        </section>
+
+        <!-- ================= STATS ================= -->
+        <section class="screen" data-screen="stats">
+          <header class="top">
+            <div>
+              <div class="eyebrow">回顾</div>
+              <h1>统计</h1>
+            </div>
+            <div class="year-pill">2026</div>
+          </header>
+
+          <div class="card stat-hero">
+            <div class="stat-top">
+              <div class="big"><span id="statYear">70</span><small>次化妆</small></div>
+              <div class="stat-sub">11 月 <b>18 次</b><br>今年最高</div>
+            </div>
+            <div class="bars" id="bars"></div>
+          </div>
+
+          <div class="card card-block">
+            <div class="card-head"><h2>今年爱用</h2><span>按使用次数</span></div>
+            <div class="rank-list" id="rankList"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card mini-card">
+              <div class="mini-label">类别占比</div>
+              <div class="donut-wrap">
+                <div class="donut" id="donut"></div>
+                <div class="legend" id="legend"></div>
+              </div>
+            </div>
+            <div class="card mini-card">
+              <div class="mini-label">空瓶</div>
+              <div class="mini-num">9<small>件</small></div>
+              <div class="mini-note">2023 年至今<br>平均 11.4 天 / 次使用</div>
+            </div>
+          </div>
+
+          <div class="insight" id="insight">
+            今年你化了 <b>70</b> 次妆，比 2025 年全年多 <b>8</b> 次。<br>
+            最常出现的是 <b>彩棠</b> 和 <b>bm</b>，眼影盘 <b>W04</b> 从 2025 年的 40 次降到了 6 次。
+          </div>
+          <div class="insight" id="costInsight">
+            单次使用成本最高：<b>MAC 508</b> ¥190 ÷ 7 次 = <b>¥27.1 / 次</b>。<br>
+            最划算：<b>诗佩妮 M02</b> ¥39 ÷ 9 次 = <b>¥4.3 / 次</b>。
+          </div>
+        </section>
+
+        <!-- ================= ME ================= -->
+        <section class="screen" data-screen="me">
+          <header class="top">
+            <div>
+              <div class="eyebrow">设置</div>
+              <h1>我的</h1>
+            </div>
+          </header>
+
+          <div class="profile card">
+            <div class="app-icon">妆</div>
+            <div>
+              <h2>妆匣</h2>
+              <p>本地优先 · 数据默认只在这台设备</p>
+            </div>
+          </div>
+
+          <div class="me-stats">
+            <div class="me-stat"><b>255</b><span>累计记录</span></div>
+            <div class="me-stat"><b>80</b><span>件产品</span></div>
+            <div class="me-stat"><b>9</b><span>件空瓶</span></div>
+          </div>
+
+          <div class="menu card">
+            <button class="menu-item" id="importBtn">
+              <span class="menu-ic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+              </span>
+              <span class="menu-body"><b>从备忘录导入</b><span>粘贴旧记录，自动识别 221 条历史</span></span>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="menu-item" id="backupBtn">
+              <span class="menu-ic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+              </span>
+              <span class="menu-body"><b>备份与恢复</b><span>上次备份：还没备份过</span></span>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="menu-item" id="remindBtn">
+              <span class="menu-ic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
+              </span>
+              <span class="menu-body"><b>提醒</b><span>美瞳到期 · 粉扑更换 · 保质期</span></span>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="menu-item" id="installBtn">
+              <span class="menu-ic">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+              </span>
+              <span class="menu-body"><b>安装到主屏幕</b><span>iOS：分享 → 添加到主屏幕</span></span>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="fine">原型演示 · 产品与记录来自 2023–2026 备忘录<br>价格与部分次数为示意数据</p>
+        </section>
+      </main>
+
+      <nav class="tabbar">
+        <button class="tab active" data-target="today">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20l3.5-.8L19 7.7a2.2 2.2 0 0 0-3.1-3.1L4.4 16.1 4 20z"/><path d="M13.5 6.5l4 4"/></svg>
+          <span>记录</span>
+        </button>
+        <button class="tab" data-target="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+          <span>产品</span>
+        </button>
+        <button class="fab" id="fab" aria-label="记录">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="tab" data-target="stats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+          <span>统计</span>
+        </button>
+        <button class="tab" data-target="me">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+          <span>我的</span>
+        </button>
+      </nav>
+
+      <div class="scrim" id="scrim"></div>
+
+      <!-- ============ LOG SHEET ============ -->
+      <div class="sheet" id="logSheet" role="dialog" aria-modal="true" aria-label="记录妆容">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow">快速记录</div>
+            <h2 id="sheetDate">12 月 2 日 · 周三</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <div class="field-label">妆容主题</div>
+          <div class="chips" id="themeChips"></div>
+
+          <div class="field-label">像备忘录一样输入</div>
+          <div class="quick-input">
+            <input id="quickInput" placeholder="粉棕 w04 em08 海昌黄" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button class="quick-add" id="quickAdd" aria-label="添加">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="suggestions" id="suggestions"></div>
+          <div class="selected-row" id="selectedRow"></div>
+
+          <div id="sheetGroups"></div>
+        </div>
+        <div class="sheet-foot">
+          <button class="primary" id="saveLog">保存 · 自动累计</button>
+        </div>
+      </div>
+
+      <!-- ============ DETAIL SHEET ============ -->
+      <div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-label="产品详情">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow">产品详情</div>
+            <h2>使用记录</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="detailBody"></div>
+        <div class="sheet-foot">
+          <div class="detail-actions">
+            <button class="secondary" id="detailEmpty">标记空瓶</button>
+            <button class="primary" id="detailLog">记录一次</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ IMPORT SHEET ============ -->
+      <div class="sheet" id="importSheet" role="dialog" aria-modal="true" aria-label="从备忘录导入">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow">迁移历史</div>
+            <h2>从备忘录导入</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <p class="hint">粘贴任意一段旧备忘录。日期、产品简写、括号次数和美瞳会被自动识别，导入前可以逐条确认。</p>
+          <textarea class="import-area" id="importText">9.15 橘朵杏 pl em08
+11.26 bm16半熟蜜桃nyx16(11)
+11.21 银蓝 毛戈平 mac508 (14) 贝壳(1)
+11.23 遮瑕
+6.12 换粉扑</textarea>
+          <div style="height:10px"></div>
+          <button class="secondary" id="parseImport">解析文本</button>
+          <div class="import-result hidden" id="importResult">
+            <div class="import-banner" id="importBanner"></div>
+            <div id="importPreview"></div>
+          </div>
+        </div>
+        <div class="sheet-foot">
+          <button class="primary" id="confirmImport" disabled>导入记录</button>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------------- data ----------------
+  const PRODUCTS = [
+    { id:'caitang', name:'彩棠', brand:'彩棠', shade:'持妆粉底', cat:'底妆', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09', status:'active', aliases:['ct','彩棠'] },
+    { id:'pl', name:'PL', brand:'Passional Lover', shade:'蹭不掉', cat:'底妆', color:'#E3C6B0', uses:5, total:112, last:'10.01', price:169, opened:'2025.02', status:'active', aliases:['pl','粉底'] },
+    { id:'maybelline', name:'美宝莲', brand:'Maybelline', shade:'Fit Me', cat:'底妆', color:'#D8B79B', uses:1, total:9, last:'07.17', price:99, status:'active', aliases:['mbl','美宝莲'] },
+    { id:'maogp', name:'毛戈平', brand:'毛戈平', shade:'水奶油', cat:'底妆', color:'#E8CDB8', uses:3, total:3, last:'11.29', price:390, status:'active', aliases:['mgp','毛戈平'] },
+    { id:'clinique', name:'倩碧', brand:'Clinique', shade:'裸杏', cat:'腮红', color:'#D89A86', uses:6, total:6, last:'11.21', price:215, status:'active', aliases:['clinique','倩碧'] },
+    { id:'m02', name:'诗佩妮 M02', brand:'诗佩妮', shade:'M02 灰粉', cat:'腮红', color:'#C98F96', uses:9, total:9, last:'11.29', price:39, status:'active', aliases:['m02','诗佩妮'] },
+    { id:'qianyan', name:'千妍 S07', brand:'千妍', shade:'S07 杏色', cat:'腮红', color:'#E0A98F', uses:5, total:5, last:'08.04', price:59, status:'active', aliases:['qy','千妍'] },
+    { id:'w04', name:'W04', brand:'INTO YOU', shade:'粉棕', cat:'眼影', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, status:'active', aliases:['w04','粉棕'] },
+    { id:'nyx', name:'NYX 牛仔', brand:'NYX', shade:'16 色', cat:'眼影', color:'#6E7A8A', uses:4, total:8, last:'11.26', price:129, status:'active', aliases:['nyx','牛仔'] },
+    { id:'judydoll15', name:'橘朵 15', brand:'橘朵', shade:'星光盘', cat:'眼影', color:'#C98A62', uses:4, total:10, last:'11.09', price:49, status:'active', aliases:['jd15','橘朵15','橘朵'] },
+    { id:'s03', name:'花知晓 S03', brand:'花知晓', shade:'S03', cat:'口红', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, status:'active', aliases:['s03','花知晓s03','花知晓'] },
+    { id:'mac508', name:'MAC 508', brand:'MAC', shade:'508', cat:'口红', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, status:'active', aliases:['mac508','mac','508'] },
+    { id:'shu678', name:'植村秀 678', brand:'植村秀', shade:'678', cat:'口红', color:'#A34A4E', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀'] },
+    { id:'bm', name:'bm Y1', brand:'bm', shade:'Y1', cat:'口红', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','bmy1','bm16'] },
+    { id:'r02', name:'半熟蜜桃 R02', brand:'花知晓', shade:'R02', cat:'口红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃'] },
+    { id:'haichang', name:'海昌 黄', brand:'海昌', shade:'日抛', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', aliases:['海昌黄','海昌','美瞳'] },
+    { id:'yunluo', name:'云罗蓝', brand:'晶硕', shade:'月抛', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', aliases:['云罗蓝','云罗'] }
+  ];
+
+  const THEMES = ['粉棕','蓝','橘','绿','紫','烟熏','淡妆','cos'];
+
+  const state = {
+    tab: 'today',
+    todayLogged: false,
+    monthCount: 0,
+    yearCount: 70,
+    selected: new Set(),
+    theme: null,
+    filter: '全部',
+    query: '',
+    showAll: false,
+    detailId: null,
+    parsed: false,
+    wears: [
+      { date:'11.29', weekday:'周日', title:'植村秀678 · 毛戈平 · 半熟蜜桃R02', ids:['shu678','maogp','r02'], type:'makeup' },
+      { date:'11.26', weekday:'周四', title:'bm16 半熟蜜桃 · NYX16', ids:['bm','nyx','r02'], type:'makeup' },
+      { date:'11.24', weekday:'周二', title:'遮瑕', ids:[], type:'conceal' },
+      { date:'11.21', weekday:'周六', title:'银蓝 · 毛戈平 · MAC508 · 贝壳', ids:['maogp','mac508','haichang'], type:'makeup' },
+      { date:'11.19', weekday:'周四', title:'毛戈平 · 花知晓 JE03', ids:['maogp'], type:'makeup' },
+      { date:'11.17', weekday:'周二', title:'植村秀678', ids:['shu678'], type:'makeup' }
+    ]
+  };
+
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  const byId = id => PRODUCTS.find(p => p.id === id);
+  const catColor = { '底妆':'#D9B99B', '腮红':'#D89A86', '眼影':'#8B7B96', '口红':'#B76E79', '美瞳':'#7E93B8', '其他':'#C9BEB2' };
+
+  // ---------------- toast ----------------
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // ---------------- tabs ----------------
+  function switchTab(name) {
+    state.tab = name;
+    $$('.screen').forEach(s => s.classList.toggle('active', s.dataset.screen === name));
+    $$('.tab[data-target]').forEach(t => t.classList.toggle('active', t.dataset.target === name));
+    const screen = $(`.screen[data-screen="${name}"]`);
+    if (screen) screen.scrollTop = 0;
+  }
+  $$('.tab[data-target]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.target)));
+  $('#fab').addEventListener('click', () => openLog());
+  $('#heroLog').addEventListener('click', () => openLog());
+
+  // ---------------- sheets ----------------
+  function openSheet(id) {
+    closeSheets();
+    $(id).classList.add('open');
+    $('#scrim').classList.add('open');
+    if (id === '#logSheet') {
+      renderSheetGroups();
+      updateSelected();
+      // 触屏不自动聚焦，避免键盘一上来就遮住产品列表
+      if (window.matchMedia('(pointer: fine)').matches) {
+        setTimeout(() => $('#quickInput').focus(), 280);
+      }
+    }
+  }
+  function closeSheets() {
+    $$('.sheet').forEach(s => s.classList.remove('open'));
+    $('#scrim').classList.remove('open');
+  }
+  $('#scrim').addEventListener('click', closeSheets);
+  $$('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
+
+  // ---------------- today ----------------
+  function openLog(preselect = []) {
+    state.selected = new Set(preselect);
+    state.theme = null;
+    $('#quickInput').value = '';
+    $('#suggestions').innerHTML = '';
+    renderThemeChips();
+    openSheet('#logSheet');
+  }
+
+  function renderThemeChips() {
+    $('#themeChips').innerHTML = THEMES.map(t =>
+      `<button class="chip ${state.theme === t ? 'active' : ''}" data-theme="${t}">${t}</button>`
+    ).join('');
+    $$('#themeChips [data-theme]').forEach(b => b.addEventListener('click', () => {
+      state.theme = state.theme === b.dataset.theme ? null : b.dataset.theme;
+      renderThemeChips();
+    }));
+  }
+
+  function renderSheetGroups() {
+    const groups = ['底妆','腮红','眼影','口红','美瞳'];
+    $('#sheetGroups').innerHTML = groups.map(cat => {
+      const items = PRODUCTS.filter(p => p.cat === cat);
+      return `<div class="group">
+        <div class="group-label">${cat}</div>
+        <div class="chips">${items.map(p => `
+          <button class="chip ${state.selected.has(p.id) ? 'active' : ''}" data-pick="${p.id}">
+            <span class="dot" style="background:${p.color}"></span>${p.name}
+          </button>`).join('')}</div>
+      </div>`;
+    }).join('');
+  }
+
+  document.addEventListener('click', e => {
+    const pick = e.target.closest('[data-pick]');
+    if (pick) {
+      const id = pick.dataset.pick;
+      if (state.selected.has(id)) state.selected.delete(id);
+      else state.selected.add(id);
+      renderSheetGroups();
+      updateSelected();
+      return;
+    }
+    const combo = e.target.closest('[data-combo]');
+    if (combo) {
+      openLog(combo.dataset.combo.split(',').filter(Boolean));
+    }
+  });
+
+  function updateSelected() {
+    const ids = [...state.selected];
+    const row = $('#selectedRow');
+    if (!ids.length) {
+      row.innerHTML = '<div class="selected-empty">还没选产品 · 可以直接输入简写，或点下方分类</div>';
+    } else {
+      row.innerHTML = ids.map(id => {
+        const p = byId(id);
+        return `<span class="selected-chip"><span class="dot" style="background:${p.color};width:6px;height:6px;border-radius:50%;display:inline-block"></span>${p.name}<button data-remove="${id}" aria-label="移除">×</button></span>`;
+      }).join('');
+      $$('#selectedRow [data-remove]').forEach(b => b.addEventListener('click', () => {
+        state.selected.delete(b.dataset.remove);
+        renderSheetGroups();
+        updateSelected();
+      }));
+    }
+    $('#saveLog').textContent = ids.length ? `保存 ${ids.length} 件 · 自动累计` : '保存 · 自动累计';
+  }
+
+  // quick input
+  function productText(p) {
+    return [p.name, p.brand, p.shade, ...(p.aliases || [])].join(' ').toLowerCase();
+  }
+  function findProduct(token) {
+    const t = token.toLowerCase();
+    return PRODUCTS.find(p => productText(p).split(/\s+/).includes(t))
+        || PRODUCTS.find(p => productText(p).includes(t));
+  }
+  function commitQuickInput() {
+    const input = $('#quickInput');
+    const tokens = input.value.trim().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return;
+    const unknown = [];
+    let matched = 0;
+    tokens.forEach(tok => {
+      const p = findProduct(tok);
+      if (p) { state.selected.add(p.id); matched++; }
+      else unknown.push(tok);
+    });
+    input.value = '';
+    $('#suggestions').innerHTML = '';
+    renderSheetGroups();
+    updateSelected();
+    if (unknown.length) toast(`已添加 ${matched} 件，未识别：${unknown.join('、')}`);
+    else if (matched) toast(`已添加 ${matched} 件`);
+  }
+  $('#quickAdd').addEventListener('click', commitQuickInput);
+  $('#quickInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); commitQuickInput(); }
+  });
+  $('#quickInput').addEventListener('input', () => {
+    const val = $('#quickInput').value.trim();
+    const token = val.split(/\s+/).filter(Boolean).pop() || '';
+    const box = $('#suggestions');
+    if (!token) { box.innerHTML = ''; return; }
+    const matches = PRODUCTS.filter(p => productText(p).includes(token.toLowerCase())).slice(0, 4);
+    box.innerHTML = matches.map(p => `
+      <button class="suggestion" data-suggest="${p.id}">
+        <span class="dot" style="background:${p.color};width:6px;height:6px;border-radius:50%;display:inline-block"></span>${p.name}
+      </button>`).join('');
+    $$('#suggestions [data-suggest]').forEach(b => b.addEventListener('click', () => {
+      state.selected.add(b.dataset.suggest);
+      $('#quickInput').value = '';
+      $('#suggestions').innerHTML = '';
+      renderSheetGroups();
+      updateSelected();
+    }));
+  });
+
+  function saveLog() {
+    if (!state.selected.size) { toast('先选至少一件产品'); return; }
+    const ids = [...state.selected];
+    const names = ids.map(id => byId(id).name);
+    state.wears.unshift({
+      date: '12.2', weekday: '周三',
+      title: names.join(' · '),
+      ids,
+      type: 'makeup',
+      isNew: true
+    });
+    ids.forEach(id => {
+      const p = byId(id);
+      p.uses += 1;
+      p.total += 1;
+      p.last = '12.2';
+    });
+    state.monthCount += 1;
+    state.yearCount += 1;
+    state.todayLogged = true;
+    closeSheets();
+    renderToday();
+    renderTimeline();
+    renderProducts();
+    renderStats();
+    switchTab('today');
+    toast(`已记录 · 本月第 ${state.monthCount} 次`);
+  }
+  $('#saveLog').addEventListener('click', saveLog);
+
+  // hero / month / calendar
+  function renderToday() {
+    $('#yearCountTop').textContent = state.yearCount;
+    $('#yearCountBottom').textContent = state.yearCount;
+    $('#monthCount').textContent = state.monthCount;
+    if (state.todayLogged) {
+      $('#heroTitle').textContent = '今天已记录';
+      $('#heroSub').textContent = `本月第 ${state.monthCount} 次 · 继续保持`;
+      $('#heroBtnText').textContent = '再记一条';
+    } else {
+      $('#heroTitle').textContent = '今天还没记录';
+      $('#heroSub').textContent = '上次记录是 11.29';
+      $('#heroBtnText').textContent = '记录今天的妆容';
+    }
+    renderCalendar();
+  }
+
+  function renderCalendar() {
+    const dow = ['一','二','三','四','五','六','日'];
+    let html = dow.map(d => `<span class="dow">${d}</span>`).join('');
+    const first = new Date(2026, 11, 1).getDay(); // 0 Sun
+    const blanks = (first + 6) % 7;
+    for (let i = 0; i < blanks; i++) html += '<span></span>';
+    for (let d = 1; d <= 31; d++) {
+      const logged = d === 2 && state.todayLogged;
+      html += `<span class="day ${d === 2 ? 'today' : ''} ${logged ? 'logged' : ''}">${d}</span>`;
+    }
+    $('#miniCal').innerHTML = html;
+  }
+
+  // combos
+  function renderCombos() {
+    const combos = [
+      { ids:['shu678','maogp'], name:'植村秀678 + 毛戈平', meta:'最近 3 天用了 2 次' },
+      { ids:['bm','mac508'], name:'bm Y1 + MAC508', meta:'11 月最常一起用' },
+      { ids:['caitang','clinique'], name:'彩棠 + 倩碧', meta:'通勤底妆组合' },
+      { ids:['w04','haichang'], name:'W04 + 海昌黄', meta:'粉棕日常' }
+    ];
+    $('#comboRow').innerHTML = combos.map(c => `
+      <button class="combo" data-combo="${c.ids.join(',')}">
+        <span class="combo-dots">${c.ids.map(id => `<i style="background:${byId(id).color}"></i>`).join('')}</span>
+        <span class="combo-name">${c.name}</span>
+        <span class="combo-meta">${c.meta}</span>
+      </button>`).join('');
+  }
+
+  // timeline
+  function renderTimeline() {
+    const list = state.showAll ? state.wears : state.wears.slice(0, 4);
+    $('#timeline').innerHTML = list.map(w => {
+      const dots = (w.ids || []).slice(0, 4).map(id => `<i style="background:${byId(id).color}"></i>`).join('');
+      const meta = w.type === 'conceal' ? '局部妆容 · 不计入次数' : `${w.ids.length} 件产品`;
+      return `<div class="log-item">
+        <div class="log-date"><b>${w.date}</b><span>${w.weekday}</span></div>
+        <div class="log-body">
+          <div class="log-title">${w.title}</div>
+          <div class="log-meta">${w.isNew ? '<span class="new">今天</span>' : ''}${dots ? `<span class="dot-row">${dots}</span>` : ''}<span>${meta}</span></div>
+        </div>
+      </div>`;
+    }).join('');
+    $('#toggleAll').textContent = state.showAll ? '收起' : '全部';
+  }
+  $('#toggleAll').addEventListener('click', () => { state.showAll = !state.showAll; renderTimeline(); });
+
+  // ---------------- products ----------------
+  function isIdle(p) {
+    if (p.status !== 'active' || !p.last) return false;
+    const [m, d] = p.last.split('.').map(Number);
+    const last = new Date(2026, m - 1, d);
+    const days = (new Date(2026, 11, 2) - last) / 86400000;
+    return days >= 90;
+  }
+
+  function renderFilters() {
+    const cats = ['全部','底妆','腮红','眼影','口红','美瞳','吃灰'];
+    $('#productFilters').innerHTML = cats.map(c =>
+      `<button class="chip-filter ${state.filter === c ? 'active' : ''}" data-filter="${c}">${c}</button>`
+    ).join('');
+    $$('#productFilters [data-filter]').forEach(b => b.addEventListener('click', () => {
+      state.filter = b.dataset.filter;
+      renderFilters();
+      renderProducts();
+    }));
+  }
+
+  function renderProducts() {
+    let items = PRODUCTS.slice();
+    if (state.filter === '吃灰') items = items.filter(isIdle);
+    else if (state.filter !== '全部') items = items.filter(p => p.cat === state.filter);
+    if (state.query) {
+      const q = state.query.toLowerCase();
+      items = items.filter(p => productText(p).includes(q));
+    }
+    items.sort((a, b) => b.uses - a.uses);
+    $('#idleCount').textContent = PRODUCTS.filter(isIdle).length;
+    if (!items.length) {
+      $('#productList').innerHTML = '<div class="empty-timeline">没有找到产品</div>';
+      return;
+    }
+    $('#productList').innerHTML = items.map(p => {
+      const idle = isIdle(p);
+      const badge = p.status === 'empty'
+        ? '<em class="tag">空瓶</em>'
+        : (idle ? '<em class="tag idle">90 天未用</em>' : '');
+      return `<button class="product-card" data-id="${p.id}">
+        <span class="swatch" style="background:${p.color}"></span>
+        <span class="p-main">
+          <span class="p-name">${p.name}${badge}</span>
+          <span class="p-sub">${p.cat} · ${p.shade || ''}</span>
+        </span>
+        <span class="p-stats"><span class="p-uses"><b>${p.uses}</b><small>次</small></span><span class="p-last">${p.last || '—'}</span></span>
+      </button>`;
+    }).join('');
+    $$('#productList .product-card').forEach(c => c.addEventListener('click', () => openDetail(c.dataset.id)));
+  }
+  $('#productSearch').addEventListener('input', e => {
+    state.query = e.target.value.trim();
+    renderProducts();
+  });
+  $('#newProduct').addEventListener('click', () => toast('新建产品 · 原型未开放'));
+
+  // ---------------- detail ----------------
+  function openDetail(id) {
+    state.detailId = id;
+    const p = byId(id);
+    const co = {};
+    state.wears.forEach(w => {
+      if ((w.ids || []).includes(id)) {
+        w.ids.filter(x => x !== id).forEach(x => { co[x] = (co[x] || 0) + 1; });
+      }
+    });
+    const together = Object.entries(co).sort((a, b) => b[1] - a[1]).slice(0, 3)
+      .map(([pid]) => byId(pid)?.name).filter(Boolean);
+    const perUse = p.price && p.total ? (p.price / p.total).toFixed(1) : '—';
+    $('#detailBody').innerHTML = `
+      <div class="detail-hero">
+        <span class="detail-swatch" style="background:${p.color}"></span>
+        <div>
+          <div class="detail-name">${p.name}</div>
+          <div class="detail-meta">${p.brand} · ${p.cat}${p.shade ? ' · ' + p.shade : ''}</div>
+          <div class="detail-meta" style="margin-top:3px">${p.status === 'empty' ? '已空瓶' : '在用'}${p.opened ? ' · ' + p.opened + ' 开封' : ''}</div>
+        </div>
+      </div>
+      <div class="detail-stats">
+        <div class="dstat"><b>${p.uses}</b><span>今年使用</span></div>
+        <div class="dstat"><b>${p.total}</b><span>累计使用</span></div>
+        <div class="dstat"><b>¥${perUse}</b><span>单次成本</span></div>
+      </div>
+      <div style="margin-top:18px">
+        <div class="detail-row"><span>最近使用</span><b>${p.last || '—'}</b></div>
+        <div class="detail-row"><span>最常一起用</span><b>${together.length ? together.join(' · ') : '还没有搭配记录'}</b></div>
+        <div class="detail-row"><span>状态</span><b>${p.status === 'empty' ? '空瓶' : '在用'}</b></div>
+        <div class="detail-row"><span>价格</span><b>${p.price ? '¥' + p.price : '未记录'}</b></div>
+      </div>`;
+    const emptyBtn = $('#detailEmpty');
+    if (p.status === 'empty') {
+      emptyBtn.textContent = '已空瓶';
+      emptyBtn.disabled = true;
+      emptyBtn.style.opacity = '.5';
+    } else {
+      emptyBtn.textContent = '标记空瓶';
+      emptyBtn.disabled = false;
+      emptyBtn.style.opacity = '1';
+    }
+    openSheet('#detailSheet');
+  }
+
+  $('#detailLog').addEventListener('click', () => {
+    const id = state.detailId;
+    closeSheets();
+    setTimeout(() => openLog([id]), 200);
+  });
+  $('#detailEmpty').addEventListener('click', () => {
+    const p = byId(state.detailId);
+    if (!p || p.status === 'empty') return;
+    p.status = 'empty';
+    p.emptyAt = '12.2';
+    closeSheets();
+    renderProducts();
+    toast(`${p.name} 已加入空瓶墙`);
+  });
+
+  // ---------------- stats ----------------
+  function renderStats() {
+    $('#statYear').textContent = state.yearCount;
+    const values = [7, 5, 3, 3, 4, 6, 4, 5, 6, 10, 18, state.monthCount];
+    const max = Math.max(...values, 1);
+    $('#bars').innerHTML = values.map((v, i) => `
+      <div class="bar-wrap">
+        <div class="bar ${i === 11 ? 'current' : ''}" style="height:${v ? Math.max(6, v / max * 84) : 3}px;${i === 11 ? 'background:#B76E79' : ''}"></div>
+        <span class="bar-label">${i + 1}</span>
+      </div>`).join('');
+
+    const top = PRODUCTS.slice().sort((a, b) => b.uses - a.uses).slice(0, 6);
+    const topMax = top[0]?.uses || 1;
+    $('#rankList').innerHTML = top.map(p => `
+      <div class="rank">
+        <span class="rank-name">${p.name}</span>
+        <span class="rank-track"><span class="rank-fill" style="width:${p.uses / topMax * 100}%"></span></span>
+        <span class="rank-num">${p.uses}</span>
+      </div>`).join('');
+
+    const cats = ['口红','底妆','腮红','美瞳','眼影'];
+    const sums = cats.map(c => PRODUCTS.filter(p => p.cat === c).reduce((s, p) => s + p.uses, 0));
+    const total = sums.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0;
+    const segs = cats.map((c, i) => {
+      const start = acc / total * 100;
+      acc += sums[i];
+      const end = acc / total * 100;
+      return `${catColor[c]} ${start}% ${end}%`;
+    });
+    $('#donut').style.background = `conic-gradient(${segs.join(',')})`;
+    $('#legend').innerHTML = cats.map((c, i) => `
+      <div class="legend-item"><i style="background:${catColor[c]}"></i>${c} ${Math.round(sums[i] / total * 100)}%</div>`).join('');
+  }
+
+  // ---------------- import ----------------
+  $('#importBtn').addEventListener('click', () => {
+    state.parsed = false;
+    $('#importResult').classList.add('hidden');
+    $('#confirmImport').disabled = true;
+    openSheet('#importSheet');
+  });
+  $('#parseImport').addEventListener('click', () => {
+    const lines = $('#importText').value.split('\n').map(s => s.trim()).filter(Boolean);
+    const rows = [];
+    let unknown = 0;
+    lines.forEach(line => {
+      const m = line.match(/^(\d{1,2})\s*[.．]\s*(\d{1,2})\s*(.*)$/);
+      if (!m) return;
+      const rest = m[3];
+      const known = PRODUCTS.filter(p => productText(p).split(/\s+/).some(t => t && rest.toLowerCase().includes(t))).length;
+      if (!known && !/换粉扑|遮瑕/.test(rest)) unknown++;
+      rows.push({ date: `${m[1]}.${m[2]}`, text: rest, known, special: /换粉扑/.test(rest) });
+    });
+    if (!rows.length) { toast('没识别到日期行'); return; }
+    $('#importBanner').innerHTML = `识别到 <b>${rows.length}</b> 条记录 · <b>${rows.length - unknown}</b> 条可直接导入 · <b>${unknown}</b> 条待确认`;
+    $('#importPreview').innerHTML = rows.slice(0, 4).map(r => `
+      <div class="preview-row">
+        <span class="preview-date">${r.date}</span>
+        <span class="preview-text">${r.text || '—'}</span>
+        <span class="preview-state">${r.special ? '跳过' : (r.known ? '可导入' : '待确认')}</span>
+      </div>`).join('');
+    $('#importResult').classList.remove('hidden');
+    $('#confirmImport').disabled = false;
+    state.parsed = true;
+  });
+  $('#confirmImport').addEventListener('click', () => {
+    if (!state.parsed) return;
+    closeSheets();
+    toast('演示原型：导入器将在 MVP 中实现');
+  });
+
+  // ---------------- me ----------------
+  $('#backupBtn').addEventListener('click', () => toast('备份与恢复 · 原型未开放'));
+  $('#remindBtn').addEventListener('click', () => toast('美瞳 3 天后到期 · 粉扑该换了（示意）'));
+  $('#installBtn').addEventListener('click', () => toast('iOS：分享 → 添加到主屏幕'));
+
+  // ---------------- init ----------------
+  renderThemeChips();
+  renderCombos();
+  renderToday();
+  renderTimeline();
+  renderFilters();
+  renderProducts();
+  renderStats();
+
+  // 方便预览与分享：?tab=products / ?tab=stats / ?sheet=log
+  const params = new URLSearchParams(location.search);
+  const startTab = params.get('tab');
+  if (['today', 'products', 'stats', 'me'].includes(startTab)) switchTab(startTab);
+  if (params.get('sheet') === 'log') setTimeout(() => openLog(), 300);
+</script>
+</body>
+</html>

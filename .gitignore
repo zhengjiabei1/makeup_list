@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 原始个人备忘录，不入库
+原始备忘录/
+*.docx
