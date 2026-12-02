@@ -55,14 +55,13 @@
     --stage-bg: #EDE6E7;
     --placeholder: #BEB0B3;
     --chev: #CDBEC1;
+    --bar-pink: #FFE3E6;
     --bar-bg: #F2EAEB;
     --tag-idle-bg: #F5EEEF;
     --tag-idle-ink: #7D6E71;
     --toast-bg: rgba(35, 28, 30, .94);
     --toast-ink: #FFF8F7;
     --scrim: rgba(28, 20, 22, .39);
-    --tabbar-bg: rgba(255, 250, 250, .92);
-    --appbar-bg: rgba(255, 250, 250, .90);
     --sheet-foot-bg: rgba(255, 250, 250, .96);
     --shadow: 0 8px 26px rgba(48, 30, 35, .045);
     --accent: #FFA3A8;
@@ -90,14 +89,13 @@
     --stage-bg: #0D090A;
     --placeholder: #806B70;
     --chev: #7F6A6F;
+    --bar-pink: #3D272C;
     --bar-bg: #2B2124;
     --tag-idle-bg: #2B2124;
     --tag-idle-ink: #C4AEB3;
     --toast-bg: rgba(250, 242, 243, .96);
     --toast-ink: #241A1D;
     --scrim: rgba(0, 0, 0, .58);
-    --tabbar-bg: rgba(23, 17, 19, .93);
-    --appbar-bg: rgba(23, 17, 19, .91);
     --sheet-foot-bg: rgba(23, 17, 19, .96);
     --shadow: 0 12px 34px rgba(0, 0, 0, .32);
     --accent: #F29DA9;
@@ -158,19 +156,17 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    height: calc(52px + env(safe-area-inset-top));
+    height: calc(62px + env(safe-area-inset-top));
     padding: env(safe-area-inset-top) 20px 0;
-    background: var(--appbar-bg);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(0,0,0,.035);
+    background: var(--bar-pink);
+    border-bottom: 1px solid var(--accent-border);
     position: relative;
     z-index: 30;
   }
   .brand-lockup { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .appbar .appbar-logo {
-    width: 30px; height: 30px;
-    border-radius: 9px;
+    width: 32px; height: 32px;
+    border-radius: 10px;
     box-shadow: 0 3px 8px rgba(42,36,32,.16);
     flex: none;
   }
@@ -178,17 +174,17 @@
   .brand-lockup-text { display: flex; flex-direction: column; gap: 3px; line-height: 1; min-width: 0; }
   .brand-lockup-text b {
     font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-    font-size: 16px; font-weight: 600; letter-spacing: .09em;
+    font-size: 17px; font-weight: 600; letter-spacing: .09em;
     white-space: nowrap;
   }
   .brand-lockup-text span {
-    font-size: 6.5px; font-weight: 600; letter-spacing: .22em;
+    font-size: 7px; font-weight: 600; letter-spacing: .22em;
     color: var(--muted); white-space: nowrap;
   }
   .appbar-tagline {
     display: flex; align-items: center; gap: 6px;
-    font-size: 9px; font-weight: 500; letter-spacing: .1em;
-    color: var(--muted); white-space: nowrap;
+    font-size: 9.5px; font-weight: 500; letter-spacing: .1em;
+    color: var(--accent-ink); opacity: .68; white-space: nowrap;
   }
   .appbar-tagline::before {
     content: ""; width: 5px; height: 5px; border-radius: 50%;
@@ -233,7 +229,7 @@
   [data-mode="dark"] .appbar { border-bottom-color: rgba(255,255,255,.05); }
   html.preview-ios .ios-status { display: flex; }
   html.preview-ios .app { padding-top: 0; }
-  html.preview-ios .appbar { height: calc(52px + 44px); padding-top: 44px; }
+  html.preview-ios .appbar { height: calc(62px + 44px); padding-top: 44px; }
   html.preview-ios .home-indicator { display: block; }
   html.preview-ios .tabbar { height: calc(72px + 12px); padding-bottom: 12px; }
 
@@ -298,6 +294,7 @@
     position: relative;
     border-radius: 28px;
     padding: 19px;
+    margin-top: 12px;
     color: #fff;
     background:
       radial-gradient(120% 100% at 92% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 55%),
@@ -363,23 +360,23 @@
   .text-btn { font-size: 12px; color: var(--muted); font-weight: 500; }
 
   /* calendar */
-  .calendar-card { padding: 12px; margin-top: 14px; }
-  .calendar-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-  .calendar-title { flex: 1; text-align: center; font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: .02em; }
-  .cal-nav { width: 30px; height: 30px; border-radius: 9px; background: var(--soft); color: var(--ink-2); display: grid; place-items: center; flex: none; }
-  .cal-today { height: 30px; padding: 0 9px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; font-weight: 600; flex: none; }
+  .calendar-card { padding: 8px; margin-top: 12px; }
+  .calendar-head { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
+  .calendar-title { flex: 1; text-align: center; font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: .02em; }
+  .cal-nav { width: 26px; height: 26px; border-radius: 9px; background: var(--soft); color: var(--ink-2); display: grid; place-items: center; flex: none; }
+  .cal-today { height: 26px; padding: 0 8px; border-radius: 8px; background: var(--card); color: var(--accent-ink); font-size: 11px; font-weight: 600; flex: none; }
   .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 2px; }
-  .cal-weekdays span { text-align: center; font-size: 9px; color: var(--muted); font-weight: 500; }
-  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-weekdays span { text-align: center; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
   .cal-day {
-    width: 33px; height: 33px;
+    width: 28px; height: 28px;
     margin: 0 auto;
     border-radius: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--ink-2);
     background: transparent;
     font-variant-numeric: tabular-nums;
@@ -387,8 +384,8 @@
   }
   .cal-day.has-log { background: transparent; color: var(--accent-ink); font-weight: 600; }
   .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent-deep); }
-  .cal-day.has-log::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-deep); margin-top: 2px; }
-  .calendar-hint { width: fit-content; margin: 9px 0 0 auto; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 9.5px; font-weight: 500; }
+  .cal-day.has-log::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-deep); margin-top: 1px; }
+  .calendar-hint { width: fit-content; margin: 6px 0 0 auto; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; font-weight: 500; }
 
   /* recent */
   .recent-card { padding: 14px 16px 4px; margin-top: 12px; }
@@ -537,9 +534,9 @@
     font-size: 12px; font-weight: 600;
     color: var(--ink-2);
   }
-  .stat-hero { padding: 20px 18px 16px; }
+  .stat-hero { padding: 16px 16px 14px; }
   .stat-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
-  .big { font-family: var(--font-display); font-size: 58px; line-height: .95; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big { font-family: var(--font-display); font-size: 54px; line-height: .95; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .big small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
   .stat-sub { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
   .stat-sub b { color: var(--accent-deep); font-weight: 600; }
@@ -554,17 +551,17 @@
   }
   .bar.current { background: var(--accent); }
   .bar-label { font-size: 8px; color: var(--muted); line-height: 1; }
-  .card-block { padding: 18px; margin-top: 12px; }
+  .card-block { padding: 16px; margin-top: 10px; }
   .card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
   .card-head span { font-size: 10px; color: var(--muted); }
-  .rank-list { display: flex; flex-direction: column; gap: 11px; }
+  .rank-list { display: flex; flex-direction: column; gap: 9px; }
   .rank { display: flex; align-items: center; gap: 9px; }
   .rank-name { width: 86px; flex: none; font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rank-track { flex: 1; height: 7px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
   .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rank-a), var(--rank-b)); }
   .rank-num { width: 20px; flex: none; text-align: right; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; margin-top: 12px; }
-  .mini-card { padding: 16px; }
+  .mini-card { padding: 14px; }
   .mini-label { font-size: 10px; color: var(--muted); font-weight: 500; }
   .mini-num { font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -.02em; margin-top: 8px; font-variant-numeric: tabular-nums; }
   .mini-num small { font-size: 10px; color: var(--muted); font-weight: 500; margin-left: 3px; letter-spacing: 0; }
@@ -670,6 +667,7 @@
   .fine { font-size: 9.5px; color: var(--muted); line-height: 1.7; margin: 16px 4px 0; text-align: center; }
   .local-note { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 9.5px; color: var(--muted); margin: 14px 4px 0; }
   .local-note svg { flex: none; }
+  .page-sign { margin: 38px 0 0; text-align: center; font-family: var(--font-display); font-size: 12px; letter-spacing: .14em; color: var(--muted); }
 
   /* tab bar */
   .tabbar {
@@ -680,10 +678,8 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-items: start;
-    background: var(--tabbar-bg);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
-    border-top: 1px solid var(--line);
+    background: var(--bar-pink);
+    border-top: 1px solid var(--accent-border);
     z-index: 20;
   }
   .tab {
@@ -693,11 +689,12 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    color: var(--muted);
+    color: var(--accent-ink);
+    opacity: .55;
     font-size: 9px;
     font-weight: 500;
   }
-  .tab.active { color: var(--ink); }
+  .tab.active { color: var(--accent-ink); opacity: 1; }
   .tab svg { width: 21px; height: 21px; }
   /* sheets */
   .scrim {
@@ -736,6 +733,7 @@
   }
   .sheet-head h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: .02em; }
   .sheet-head .eyebrow { margin-bottom: 4px; }
+  .sheet-head-actions { display: flex; align-items: center; gap: 6px; flex: none; }
   .close {
     width: 32px; height: 32px;
     border-radius: 50%;
@@ -1244,6 +1242,7 @@
             数据只在这台设备上，不会上传。
           </p>
           <p class="fine">原型演示 · 产品与记录来自 2023–2026 备忘录<br>价格与部分次数为示意数据</p>
+          <div class="page-sign">一妆一页 · PAGE</div>
         </section>
       </main>
 
@@ -1310,9 +1309,14 @@
             <div class="eyebrow">产品详情</div>
             <h2>使用记录</h2>
           </div>
-          <button class="close" data-close aria-label="关闭">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
+          <div class="sheet-head-actions">
+            <button class="close" id="detailEdit" aria-label="编辑">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20l3.5-.8L19 7.7a2.2 2.2 0 0 0-3.1-3.1L4.4 16.1 4 20z"/><path d="M13.5 6.5l4 4"/></svg>
+            </button>
+            <button class="close" data-close aria-label="关闭">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
         </div>
         <div class="sheet-body" id="detailBody"></div>
         <div class="sheet-foot">
@@ -1346,8 +1350,8 @@
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
-            <div class="eyebrow">新产品</div>
-            <h2>添加产品</h2>
+            <div class="eyebrow" id="productSheetEyebrow">新产品</div>
+            <h2 id="productSheetTitle">添加产品</h2>
           </div>
           <button class="close" data-close aria-label="关闭">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1507,6 +1511,7 @@
     calendarMonth: 11,
     wearISO: null,
     detailId: null,
+    editingProductId: null,
     inventoryCount: 80,
     pendingPhoto: null,
     pendingPhotoSource: null,
@@ -1587,7 +1592,7 @@
       'log.toast.pick': '先选至少一件产品',
       'log.toast.added': '已添加 {count} 件',
       'log.toast.unknown': '已添加 {count} 件，未识别：{list}',
-      'detail.eyebrow': '产品详情', 'detail.title': '使用记录',
+      'detail.eyebrow': '产品详情', 'detail.title': '使用记录', 'detail.edit': '编辑',
       'detail.thisYear': '今年使用', 'detail.total': '累计使用', 'detail.cost': '单次成本',
       'detail.last': '最近使用', 'detail.together': '最常一起用', 'detail.none': '还没有搭配记录',
       'detail.life': '保质期', 'detail.replacement': '抛期', 'detail.status': '状态',
@@ -1597,7 +1602,7 @@
       'detail.toast.empty': '{name} 空瓶 +1 · 累计 {count} 次',
       'detail.opened': '{date} 开封', 'detail.expires': '{date} 到期',
       'detail.noBrand': '未标品牌', 'detail.noLife': '未记录',
-      'add.eyebrow': '新产品', 'add.title': '添加产品',
+      'add.eyebrow': '新产品', 'add.title': '添加产品', 'add.editEyebrow': '产品信息', 'add.editTitle': '编辑产品', 'add.saveEdit': '保存修改',
       'add.photoTitle': '产品图片（可选）',
       'add.photoHint': '正面包装、色号标签或试色都可以。图片只存在本机。',
       'add.photoAction': '拍照 / 相册',
@@ -1621,7 +1626,7 @@
       'add.toast.name': '先填产品名称', 'add.toast.barcode': '先输入条码',
       'add.toast.image': '这张图片格式暂不支持，换一张 JPG / PNG',
       'add.toast.selected': '已选择这个产品，可继续补充信息',
-      'add.toast.saved': '已添加 {name}',
+      'add.toast.saved': '已添加 {name}', 'add.toast.updated': '已更新 {name}',
       'add.network': '网络不可用，或产品库暂时没响应。先拍一张，或手动填写。',
       'toast.remind': '美瞳 3 天后到期 · 粉扑该换了（示意）',
       'toast.install': 'iOS：分享 → 添加到主屏幕',
@@ -1676,7 +1681,7 @@
       'log.toast.pick': 'Pick at least one product',
       'log.toast.added': 'Added {count}',
       'log.toast.unknown': 'Added {count}; not found: {list}',
-      'detail.eyebrow': 'Product detail', 'detail.title': 'Usage',
+      'detail.eyebrow': 'Product detail', 'detail.title': 'Usage', 'detail.edit': 'Edit',
       'detail.thisYear': 'This year', 'detail.total': 'All time', 'detail.cost': 'Cost / use',
       'detail.last': 'Last used', 'detail.together': 'Used with', 'detail.none': 'No pairings yet',
       'detail.life': 'Shelf life', 'detail.replacement': 'Replacement', 'detail.status': 'Status',
@@ -1686,7 +1691,7 @@
       'detail.toast.empty': '{name} is empty · {count} uses',
       'detail.opened': 'Opened {date}', 'detail.expires': 'Expires {date}',
       'detail.noBrand': 'No brand', 'detail.noLife': 'Not set',
-      'add.eyebrow': 'New product', 'add.title': 'Add product',
+      'add.eyebrow': 'New product', 'add.title': 'Add product', 'add.editEyebrow': 'Product info', 'add.editTitle': 'Edit product', 'add.saveEdit': 'Save changes',
       'add.photoTitle': 'Product photo (optional)',
       'add.photoHint': 'Front pack, shade label, or swatch. Stored on this device.',
       'add.photoAction': 'Camera / Gallery',
@@ -1710,7 +1715,7 @@
       'add.toast.name': 'Enter a product name', 'add.toast.barcode': 'Enter a barcode',
       'add.toast.image': "This image format isn't supported; try JPG/PNG",
       'add.toast.selected': 'Selected. Add more details.',
-      'add.toast.saved': 'Added {name}',
+      'add.toast.saved': 'Added {name}', 'add.toast.updated': 'Updated {name}',
       'add.network': 'Network unavailable or catalog not responding. Take a photo or enter manually.',
       'toast.remind': 'Lenses expire in 3 days · time to swap the puff (demo)',
       'toast.install': 'iOS: Share → Add to Home Screen',
@@ -1765,7 +1770,7 @@
       'log.toast.pick': '製品を1つ以上選択',
       'log.toast.added': '{count}点を追加',
       'log.toast.unknown': '{count}点追加、未認識：{list}',
-      'detail.eyebrow': 'アイテム詳細', 'detail.title': '使用記録',
+      'detail.eyebrow': 'アイテム詳細', 'detail.title': '使用記録', 'detail.edit': '編集',
       'detail.thisYear': '今年', 'detail.total': '累計', 'detail.cost': '1回あたりのコスト',
       'detail.last': '最近使用', 'detail.together': 'よく一緒に使う', 'detail.none': '組み合わせ記録なし',
       'detail.life': '使用期限', 'detail.replacement': '装用期間', 'detail.status': '状態',
@@ -1775,7 +1780,7 @@
       'detail.toast.empty': '{name} 完使い · 累計{count}回',
       'detail.opened': '{date} 開封', 'detail.expires': '{date} 期限',
       'detail.noBrand': 'ブランドなし', 'detail.noLife': '未記録',
-      'add.eyebrow': '新しいアイテム', 'add.title': 'アイテムを追加',
+      'add.eyebrow': '新しいアイテム', 'add.title': 'アイテムを追加', 'add.editEyebrow': 'アイテム情報', 'add.editTitle': 'アイテムを編集', 'add.saveEdit': '変更を保存',
       'add.photoTitle': 'アイテム写真（任意）',
       'add.photoHint': '正面パッケージ・色番ラベル・スウォッチ可。端末内のみ保存。',
       'add.photoAction': '撮影 / アルバム',
@@ -1854,7 +1859,7 @@
       'log.toast.pick': '제품을 하나 이상 선택',
       'log.toast.added': '{count}개 추가',
       'log.toast.unknown': '{count}개 추가, 인식 안 됨: {list}',
-      'detail.eyebrow': '제품 상세', 'detail.title': '사용 기록',
+      'detail.eyebrow': '제품 상세', 'detail.title': '사용 기록', 'detail.edit': '수정',
       'detail.thisYear': '올해', 'detail.total': '누적', 'detail.cost': '1회 비용',
       'detail.last': '최근 사용', 'detail.together': '함께 많이 쓴 제품', 'detail.none': '조합 기록 없음',
       'detail.life': '유통기한', 'detail.replacement': '교체 주기', 'detail.status': '상태',
@@ -1864,7 +1869,7 @@
       'detail.toast.empty': '{name} 공병 · 총 {count}회',
       'detail.opened': '{date} 개봉', 'detail.expires': '{date} 만료',
       'detail.noBrand': '브랜드 없음', 'detail.noLife': '미기록',
-      'add.eyebrow': '새 제품', 'add.title': '제품 추가',
+      'add.eyebrow': '새 제품', 'add.title': '제품 추가', 'add.editEyebrow': '제품 정보', 'add.editTitle': '제품 수정', 'add.saveEdit': '수정 저장',
       'add.photoTitle': '제품 사진 (선택)',
       'add.photoHint': '정면 패키지, 색상 라벨, 스와치 가능. 기기에만 저장.',
       'add.photoAction': '촬영 / 앨범',
@@ -1956,8 +1961,6 @@
     '已空瓶': 'detail.emptyDone',
     '记录一次': 'detail.logUse',
     '未标品牌': 'detail.noBrand',
-    '新产品': 'add.eyebrow',
-    '添加产品': 'add.title',
     '产品图片（可选）': 'add.photoTitle',
     '正面包装、色号标签或试色都可以。图片只存在本机。': 'add.photoHint',
     '拍照 / 相册': 'add.photoAction',
@@ -1970,7 +1973,6 @@
     '只发送名称或条码，不发送使用记录。图片来自 Open Beauty Facts · CC-BY-SA。': 'add.privacy',
     '图片来源：Open Beauty Facts · CC-BY-SA': 'add.attribution',
     '拍一张产品图': 'add.photoCta',
-    '保存产品': 'add.save',
   };
 
   const textNodes = [];
@@ -2047,6 +2049,8 @@
     $('#appbarTagline').textContent = t('brand.tagline');
     $('#appearanceLabel').textContent = t('me.appearance');
     $('#localNote').lastChild.textContent = ' ' + t('me.localOnly');
+    $('#detailEdit').setAttribute('aria-label', t('detail.edit'));
+    setProductSheetMode(state.editingProductId ? 'edit' : 'add');
     $('.brand-tag').textContent = t('brand.tagline');
     $('#addProductLabel').textContent = t('products.add');
     $('#newProduct').setAttribute('aria-label', t('products.add'));
@@ -2815,7 +2819,16 @@
     $('#photoAttribution').classList.toggle('hidden', source !== 'openbeautyfacts');
   }
 
+  function setProductSheetMode(mode) {
+    const editing = mode === 'edit';
+    $('#productSheetEyebrow').textContent = t(editing ? 'add.editEyebrow' : 'add.eyebrow');
+    $('#productSheetTitle').textContent = t(editing ? 'add.editTitle' : 'add.title');
+    $('#productSheet').setAttribute('aria-label', t(editing ? 'add.editTitle' : 'add.title'));
+    $('#saveProduct').textContent = t(editing ? 'add.saveEdit' : 'add.save');
+  }
+
   function resetProductForm() {
+    state.editingProductId = null;
     state.pendingPhoto = null;
     state.pendingPhotoSource = null;
     state.pendingCategory = '口红';
@@ -2845,6 +2858,7 @@
     renderShadeOptions();
     setShadeValue('');
     updateProductPreview();
+    setProductSheetMode('add');
   }
 
   function openProductSheet(presetCategory) {
@@ -2854,6 +2868,21 @@
       renderProductCats();
       renderShadeOptions();
     }
+    openSheet('#productSheet');
+  }
+
+  function openEditProduct(id) {
+    const p = byId(id);
+    if (!p) return;
+    resetProductForm();
+    state.editingProductId = id;
+    setProductSheetMode('edit');
+    state.pendingCategory = p.cat;
+    renderProductCats();
+    renderShadeOptions();
+    setBrandValue(p.brand || '');
+    setShadeValue(p.shade || '');
+    if (p.photo) setPendingPhoto(p.photo, p.photoSource || 'user');
     openSheet('#productSheet');
   }
 
@@ -3070,8 +3099,35 @@
       renderProductCats();
       renderShadeOptions();
     }
+    state.pendingCategory = cat;
     const shade = getShadeValue();
     const name = [brand, shade].filter(Boolean).join(' ');
+    const editing = state.editingProductId ? byId(state.editingProductId) : null;
+    if (editing) {
+      const oldAliases = editing.aliases || [];
+      Object.assign(editing, {
+        name, brand, shade, cat,
+        photo: state.pendingPhoto || null,
+        photoSource: state.pendingPhotoSource || null,
+        catalogSource: state.pendingCatalog ? state.pendingCatalog.source : (editing.catalogSource || null),
+        catalogCode: state.pendingCatalog ? state.pendingCatalog.code : (editing.catalogCode || null),
+        catalogName: state.pendingCatalog ? state.pendingCatalog.name : (editing.catalogName || null),
+        catalogBrand: state.pendingCatalog ? state.pendingCatalog.brand : (editing.catalogBrand || null)
+      });
+      editing.aliases = [...new Set([...oldAliases, name, brand, shade].filter(Boolean).map(value => value.toLowerCase()))];
+      closeSheets();
+      if (state.filter !== '全部' && state.filter !== cat) state.filter = '全部';
+      state.query = '';
+      $('#productSearch').value = '';
+      renderFilters();
+      renderProducts();
+      renderStats();
+      switchTab('products');
+      toast(t('add.toast.updated', { name }));
+      state.detailId = editing.id;
+      setTimeout(() => openDetail(editing.id), 260);
+      return;
+    }
     const id = 'custom-' + Date.now();
     PRODUCTS.push({
       id,
@@ -3165,6 +3221,13 @@
     }
     openSheet('#detailSheet');
   }
+
+  $('#detailEdit').addEventListener('click', () => {
+    const id = state.detailId;
+    if (!id) return;
+    closeSheets();
+    setTimeout(() => openEditProduct(id), 220);
+  });
 
   $('#detailLog').addEventListener('click', () => {
     const id = state.detailId;
