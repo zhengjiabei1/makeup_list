@@ -540,7 +540,8 @@
     box-shadow: 0 6px 16px rgba(42,36,32,.2);
     flex: none;
   }
-  .app-icon svg { width: 30px; height: 30px; display: block; }
+  .app-icon img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 9px; }
+  .app-icon-mono { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 22px; font-weight: 600; line-height: 1; color: #fff; }
   .profile h2 { font-size: 16px; }
   .profile p { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
   .brand-cn { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 18px; font-weight: 600; letter-spacing: .06em; }
@@ -1094,9 +1095,7 @@
           </header>
 
           <div class="profile card">
-            <div class="app-icon">
-              <svg id="appIcon" viewBox="0 0 64 64" aria-hidden="true"></svg>
-            </div>
+            <div class="app-icon" id="appIconSlot"></div>
             <div>
               <h2><span class="brand-cn">四时</span> <span class="brand-en">ALMANAC</span></h2>
               <p class="brand-tag">四时有记</p>
@@ -2749,45 +2748,21 @@
     { id: 'winter', name: '冬' }
   ];
 
-  // 四季图标槽位：以后换图形只需要替换这里
-  const SEASON_ICONS = {
-    spring: `<g fill="currentColor">
-      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z"/>
-      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z" transform="rotate(72 32 32)"/>
-      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z" transform="rotate(144 32 32)"/>
-      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z" transform="rotate(216 32 32)"/>
-      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z" transform="rotate(288 32 32)"/>
-    </g>`,
-    summer: `<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M32 56V23"/></g>
-    <g fill="currentColor">
-      <path d="M32 37C23 37 16 30 14 19C24 19 31 26 32 37Z"/>
-      <path d="M32 45C41 45 48 38 50 27C40 27 33 34 32 45Z"/>
-    </g>`,
-    autumn: `<defs><mask id="leafCut">
-      <rect width="64" height="64" fill="#fff"/>
-      <path d="M32 54V25M32 33L20 24M32 41L44 32M32 49L23 41" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/>
-    </mask></defs>
-    <g transform="rotate(-15 32 32)">
-      <path d="M32 7C19 7 11 17 11 30C11 43 21 52 32 57C43 52 53 43 53 30C53 17 45 7 32 7Z" fill="currentColor" mask="url(#leafCut)"/>
-      <path d="M32 57C32 60 34 62 38 63" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
-    </g>`,
-    winter: `<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M32 7V57"/>
-      <path d="M10 19L54 45"/>
-      <path d="M54 19L10 45"/>
-      <path d="M32 16L26 10M32 16L38 10"/>
-      <path d="M32 48L26 54M32 48L38 54"/>
-      <path d="M17 25L10 24M17 25L16 18"/>
-      <path d="M47 39L54 40M47 39L48 46"/>
-      <path d="M47 25L54 24M47 25L48 18"/>
-      <path d="M17 39L10 40M17 39L16 46"/>
-    </g>`
+  // 四季图标槽位：用户后续提供素材；当前显示品牌字「四」占位
+  const SEASON_ICON_ASSETS = {
+    spring: null,
+    summer: null,
+    autumn: null,
+    winter: null
   };
 
-  function renderSeasonIcons() {
-    const marks = SEASON_ICONS[currentTheme()] || SEASON_ICONS.spring;
-    const app = document.getElementById('appIcon');
-    if (app) app.innerHTML = marks.replaceAll('leafCut', 'leafCutApp');
+  function renderSeasonIconSlot() {
+    const slot = document.getElementById('appIconSlot');
+    if (!slot) return;
+    const asset = SEASON_ICON_ASSETS[currentTheme()];
+    slot.innerHTML = asset
+      ? `<img src="${asset}" alt="">`
+      : `<span class="app-icon-mono">四</span>`;
   }
 
   function currentTheme() {
@@ -2805,7 +2780,7 @@
     const cur = currentTheme();
     const seasonEl = $('#seasonName');
     if (seasonEl) seasonEl.textContent = t('season.' + cur);
-    renderSeasonIcons();
+    renderSeasonIconSlot();
     $('#themeGrid').innerHTML = THEMES_META.map(item => `
       <button class="theme-option ${item.id === cur ? 'active' : ''}" data-theme-option="${item.id}" aria-pressed="${item.id === cur}">${t('season.' + item.id)}</button>`).join('');
     $$('#themeGrid [data-theme-option]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeOption)));
