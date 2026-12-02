@@ -44,7 +44,8 @@
   /* ---------- one pink palette, light / dark ---------- */
   :root {
     color-scheme: light;
-    --font-display: "Songti SC", "STSong", "Noto Serif SC", "Yu Mincho", "Hiragino Mincho ProN", "Nanum Myeongjo", "AppleMyungjo", serif;
+    --font-ui: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Segoe UI", sans-serif;
+    --font-display: var(--font-ui);
     --bg: #FFF8F7;
     --card: #FFFFFF;
     --ink: #3A3033;
@@ -114,7 +115,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-family: var(--font-ui);
     background: var(--stage-bg);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
@@ -173,7 +174,7 @@
   .appbar .appbar-logo img { padding: 5px; }
   .brand-lockup-text { display: flex; flex-direction: column; gap: 3px; line-height: 1; min-width: 0; }
   .brand-lockup-text b {
-    font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    font-family: var(--font-ui);
     font-size: 17px; font-weight: 600; letter-spacing: .09em;
     white-space: nowrap;
   }
@@ -292,8 +293,11 @@
   /* hero */
   .hero {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     border-radius: 28px;
-    padding: 19px;
+    padding: 20px;
     margin-top: 12px;
     color: #fff;
     background:
@@ -310,15 +314,11 @@
     border: 1px solid rgba(255,255,255,.12);
     right: -70px; top: -80px;
   }
-  .hero-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; position: relative; z-index: 1; }
-  .hero-copy { min-width: 0; }
-  .hero-title { font-family: var(--font-display); font-size: 23px; font-weight: 600; letter-spacing: .02em; text-shadow: 0 1px 2px rgba(80,25,35,.14); }
-  .hero-sub { font-size: 12px; color: rgba(255,255,255,.78); margin-top: 4px; text-shadow: 0 1px 2px rgba(80,25,35,.12); }
-  .hero-date { flex: none; text-align: right; padding-top: 1px; color: rgba(255,255,255,.9); }
-  .hero-date b { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .hero-date span { display: block; font-size: 9px; color: rgba(255,255,255,.72); margin-top: 4px; letter-spacing: .08em; }
+  .hero-date { display: flex; align-items: baseline; gap: 8px; color: rgba(255,255,255,.9); position: relative; z-index: 1; }
+  .hero-date b { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hero-date span { font-size: 10px; color: rgba(255,255,255,.72); letter-spacing: .1em; }
   .hero .primary {
-    margin-top: 14px;
+    margin-top: 0;
     height: 48px;
     width: 100%;
     background: #FFFFFF;
@@ -1064,15 +1064,9 @@
         <!-- ================= TODAY ================= -->
         <section class="screen active" data-screen="today">
           <div class="hero">
-            <div class="hero-row">
-              <div class="hero-copy">
-                <div class="hero-title" id="heroTitle">今天还没记录</div>
-                <div class="hero-sub" id="heroSub">上次记录是 11.29</div>
-              </div>
-              <div class="hero-date">
-                <b id="heroDate">2026.12.02</b>
-                <span id="heroWeekday">周三</span>
-              </div>
+            <div class="hero-date">
+              <b id="heroDate">2026.12.02</b>
+              <span id="heroWeekday">周三</span>
             </div>
             <button class="primary" id="heroLog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1549,9 +1543,6 @@
       'tab.today': '记录', 'tab.products': '产品', 'tab.stats': '统计', 'tab.me': '我的',
       'common.all': '全部', 'common.empty': '空瓶', 'common.today': '今天', 'common.remove': '移除',
       'unit.times': '次', 'unit.items': '件',
-      'today.heroNew': '今天还没记录', 'today.heroDone': '今天已记录',
-      'today.last': '上次记录是 {date}',
-      'today.monthCount': '本月第 {count} 次 · 继续保持',
       'today.btnLog': '记录今天的妆容', 'today.btnAgain': '再记一条',
       'today.productsCount': '{count} 件产品',
       'today.concealMeta': '局部妆容 · 不计入次数',
@@ -1638,9 +1629,6 @@
       'tab.today': 'Log', 'tab.products': 'Products', 'tab.stats': 'Stats', 'tab.me': 'Me',
       'common.all': 'All', 'common.empty': 'Empty', 'common.today': 'Today', 'common.remove': 'Remove',
       'unit.times': ' uses', 'unit.items': 'items',
-      'today.heroNew': 'Not logged today', 'today.heroDone': 'Logged today',
-      'today.last': 'Last logged on {date}',
-      'today.monthCount': '#{count} this month · keep going',
       'today.btnLog': "Log today's look", 'today.btnAgain': 'Log another',
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
@@ -1727,9 +1715,6 @@
       'tab.today': '記録', 'tab.products': 'アイテム', 'tab.stats': '統計', 'tab.me': 'マイ',
       'common.all': 'すべて', 'common.empty': '完使い', 'common.today': '今日', 'common.remove': '削除',
       'unit.times': '回', 'unit.items': '点',
-      'today.heroNew': '今日はまだ記録なし', 'today.heroDone': '今日は記録済み',
-      'today.last': '前回の記録は {date}',
-      'today.monthCount': '今月{count}回目 · その調子',
       'today.btnLog': '今日のメイクを記録', 'today.btnAgain': 'もう1件記録',
       'today.productsCount': '{count}アイテム',
       'today.concealMeta': '部分メイク · 回数対象外',
@@ -1816,9 +1801,6 @@
       'tab.today': '기록', 'tab.products': '제품', 'tab.stats': '통계', 'tab.me': '내 정보',
       'common.all': '전체', 'common.empty': '공병', 'common.today': '오늘', 'common.remove': '삭제',
       'unit.times': '회', 'unit.items': '개',
-      'today.heroNew': '오늘은 아직 기록이 없어요', 'today.heroDone': '오늘 기록을 완료했어요',
-      'today.last': '마지막 기록은 {date}',
-      'today.monthCount': '이번 달 {count}번째 · 계속',
       'today.btnLog': '오늘 메이크업 기록하기', 'today.btnAgain': '하나 더 기록하기',
       'today.productsCount': '{count}개 제품',
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
@@ -2311,16 +2293,7 @@
     const day = new Date(2026, 11, 2);
     $('#heroDate').textContent = dateStampText(day);
     $('#heroWeekday').textContent = weekdayText(day);
-    if (state.todayLogged) {
-      $('#heroTitle').textContent = t('today.heroDone');
-      $('#heroSub').textContent = t('today.monthCount', { count: state.monthCount });
-      $('#heroBtnText').textContent = t('today.btnAgain');
-    } else {
-      const last = state.wears[0];
-      $('#heroTitle').textContent = t('today.heroNew');
-      $('#heroSub').textContent = t('today.last', { date: last ? dateText(parseISO(last.iso)) : '—' });
-      $('#heroBtnText').textContent = t('today.btnLog');
-    }
+    $('#heroBtnText').textContent = state.todayLogged ? t('today.btnAgain') : t('today.btnLog');
   }
 
   // ---------------- calendar ----------------
