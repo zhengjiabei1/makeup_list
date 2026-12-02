@@ -332,55 +332,44 @@
   }
   .section-head span { font-size: 11px; color: var(--muted); }
 
-  /* combos */
-  .combo-row {
+  /* calendar */
+  .calendar-card { padding: 14px; }
+  .calendar-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .calendar-title { flex: 1; text-align: center; font-size: 13.5px; font-weight: 650; letter-spacing: -.01em; }
+  .cal-nav { width: 30px; height: 30px; border-radius: 9px; background: var(--soft); color: var(--ink-2); display: grid; place-items: center; flex: none; }
+  .cal-today { height: 30px; padding: 0 9px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; font-weight: 600; flex: none; }
+  .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 2px; }
+  .cal-weekdays span { text-align: center; font-size: 9px; color: var(--muted); font-weight: 500; }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-day {
+    height: 36px;
+    border-radius: 10px;
     display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    padding: 2px 2px 6px;
-    margin: 0 -2px;
-    scrollbar-width: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--ink-2);
+    background: transparent;
+    font-variant-numeric: tabular-nums;
+    position: relative;
   }
-  .combo-row::-webkit-scrollbar { display: none; }
-  .combo {
-    flex: 0 0 auto;
-    min-width: 158px;
-    text-align: left;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 13px 14px;
-    box-shadow: 0 4px 14px rgba(42,36,32,.035);
-  }
-  .combo:active { transform: scale(.98); }
-  .combo-dots { display: flex; margin-bottom: 9px; }
-  .combo-dots i {
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    margin-right: -6px;
-    box-shadow: 0 1px 3px rgba(0,0,0,.12);
-  }
-  .combo-name { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: var(--ink); }
-  .combo-meta { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
+  .cal-day.has-log { background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; }
+  .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent-deep); }
+  .cal-day.has-log::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-deep); margin-top: 2px; }
 
-  /* timeline */
-  .timeline { display: flex; flex-direction: column; }
-  .log-item {
-    display: flex;
-    gap: 14px;
-    padding: 14px 2px;
-    border-bottom: 1px solid var(--line);
-  }
-  .log-item:last-child { border-bottom: 0; }
-  .log-date { width: 42px; flex: none; padding-top: 1px; }
-  .log-date b { display: block; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-  .log-date span { display: block; font-size: 9px; color: var(--muted); margin-top: 3px; }
-  .log-body { min-width: 0; flex: 1; }
-  .log-title { font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500; }
-  .log-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 10px; color: var(--muted); }
-  .log-meta .new { color: var(--accent-deep); font-weight: 700; }
-  .empty-timeline { font-size: 12px; color: var(--muted); padding: 16px 0; }
+  /* recent */
+  .recent-list { padding: 4px 16px; }
+  .recent-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); text-align: left; }
+  .recent-item:last-child { border-bottom: 0; }
+  .recent-date { width: 58px; flex: none; }
+  .recent-date b { display: block; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.35; }
+  .recent-date small { display: block; font-size: 9px; color: var(--muted); margin-top: 3px; }
+  .recent-main { flex: 1; min-width: 0; }
+  .recent-main b { display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .recent-main small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
+  .recent-chev { color: var(--chev); flex: none; }
+  .empty-note { font-size: 12px; color: var(--muted); padding: 16px 0; }
 
   /* products */
   .search {
@@ -903,6 +892,20 @@
   .swatch-photo { object-fit: cover; background: var(--soft); border-radius: 12px; }
   .detail-swatch.swatch-photo { border-radius: 18px; }
 
+  /* wear detail */
+  .wear-card { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .wear-card:last-child { border-bottom: 0; }
+  .wear-theme { display: inline-block; font-size: 9.5px; font-weight: 650; letter-spacing: .06em; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 3px 8px; margin-bottom: 7px; }
+  .wear-card-title { font-size: 13.5px; line-height: 1.55; font-weight: 600; }
+  .wear-card-meta { font-size: 10px; color: var(--muted); margin-top: 4px; }
+  .wear-note { font-size: 11px; color: var(--ink-2); line-height: 1.65; margin-top: 8px; }
+  .wear-products { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .wear-product { display: flex; align-items: center; gap: 10px; }
+  .wear-product .swatch { width: 32px; height: 32px; font-size: 11px; }
+  .wear-product b { display: block; font-size: 12px; font-weight: 600; }
+  .wear-product small { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+  .wear-empty { font-size: 10px; color: var(--muted); margin-top: 8px; }
+
   /* import */
   .import-area {
     width: 100%;
@@ -1008,16 +1011,29 @@
           </div>
 
           <div class="section-head">
-            <h2>最近组合</h2>
-            <span>点一下直接带入</span>
+            <h2>日历</h2>
+            <span>点有记录的日子查看</span>
           </div>
-          <div class="combo-row" id="comboRow"></div>
+          <div class="card calendar-card">
+            <div class="calendar-head">
+              <button class="cal-nav" id="calPrev" aria-label="上个月">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+              </button>
+              <div class="calendar-title" id="calendarLabel"></div>
+              <button class="cal-today" id="calToday">今天</button>
+              <button class="cal-nav" id="calNext" aria-label="下个月">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+            <div class="cal-weekdays" id="calWeekdays"></div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
 
           <div class="section-head">
-            <h2>时间线</h2>
-            <button class="text-btn" id="toggleAll">全部</button>
+            <h2>最近三次</h2>
+            <span>点开看明细</span>
           </div>
-          <div class="timeline" id="timeline"></div>
+          <div class="card recent-list" id="recentList"></div>
         </section>
 
         <!-- ================= PRODUCTS ================= -->
@@ -1255,6 +1271,24 @@
         </div>
       </div>
 
+      <!-- ============ WEAR DETAIL SHEET ============ -->
+      <div class="sheet" id="wearSheet" role="dialog" aria-modal="true" aria-label="妆容记录">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow">妆容记录</div>
+            <h2 id="wearTitle"></h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="wearBody"></div>
+        <div class="sheet-foot">
+          <button class="primary" id="wearAgain">用这次的产品再记</button>
+        </div>
+      </div>
+
       <!-- ============ ADD PRODUCT SHEET ============ -->
       <div class="sheet" id="productSheet" role="dialog" aria-modal="true" aria-label="添加产品">
         <div class="sheet-grab"></div>
@@ -1365,7 +1399,9 @@
     theme: null,
     filter: '全部',
     query: '',
-    showAll: false,
+    calendarYear: 2026,
+    calendarMonth: 11,
+    wearISO: null,
     detailId: null,
     parsed: false,
     inventoryCount: 80,
@@ -1376,12 +1412,13 @@
     lookupMode: 'name',
     pendingCatalog: null,
     wears: [
-      { date:'11.29', weekday:'周日', title:'植村秀678 · 毛戈平 · 半熟蜜桃R02', ids:['shu678','maogp','r02'], type:'makeup' },
-      { date:'11.26', weekday:'周四', title:'bm16 半熟蜜桃 · NYX16', ids:['bm','nyx','r02'], type:'makeup' },
-      { date:'11.24', weekday:'周二', title:'遮瑕', ids:[], type:'conceal' },
-      { date:'11.21', weekday:'周六', title:'银蓝 · 毛戈平 · MAC508 · 贝壳', ids:['maogp','mac508','haichang'], type:'makeup' },
-      { date:'11.19', weekday:'周四', title:'毛戈平 · 花知晓 JE03', ids:['maogp'], type:'makeup' },
-      { date:'11.17', weekday:'周二', title:'植村秀678', ids:['shu678'], type:'makeup' }
+      { iso:'2026-12-01', date:'12.1', weekday:'周二', title:'彩棠 · 倩碧 · bm Y1', ids:['caitang','clinique','bm'], type:'makeup', theme:'通勤', note:'底妆薄一点，腮红只扫了颧骨。' },
+      { iso:'2026-11-29', date:'11.29', weekday:'周日', title:'植村秀678 · 毛戈平 · 半熟蜜桃R02', ids:['shu678','maogp','r02'], type:'makeup', theme:'半熟蜜桃', note:'想试试 678 和 R02 搭在一起。' },
+      { iso:'2026-11-26', date:'11.26', weekday:'周四', title:'bm16 半熟蜜桃 · NYX16', ids:['bm','nyx','r02'], type:'makeup', theme:'日常' },
+      { iso:'2026-11-24', date:'11.24', weekday:'周二', title:'遮瑕', ids:[], type:'conceal', note:'只遮了痘印和黑眼圈。' },
+      { iso:'2026-11-21', date:'11.21', weekday:'周六', title:'银蓝 · 毛戈平 · MAC508 · 贝壳', ids:['maogp','mac508','haichang'], type:'makeup', theme:'银蓝' },
+      { iso:'2026-11-19', date:'11.19', weekday:'周四', title:'毛戈平 · 花知晓 JE03', ids:['maogp'], type:'makeup' },
+      { iso:'2026-11-17', date:'11.17', weekday:'周二', title:'植村秀678', ids:['shu678'], type:'makeup' }
     ]
   };
 
@@ -1402,18 +1439,17 @@
       'app.title': '四时 · 妆容消耗记录',
       'brand.tagline': '四时有记',
       'tab.today': '记录', 'tab.products': '产品', 'tab.stats': '统计', 'tab.me': '我的',
-      'common.all': '全部', 'common.less': '收起', 'common.empty': '空瓶', 'common.today': '今天', 'common.remove': '移除',
+      'common.all': '全部', 'common.empty': '空瓶', 'common.today': '今天', 'common.remove': '移除',
       'unit.times': '次', 'unit.items': '件',
       'today.eyebrow': '{year} 年 · 第 {count} 次',
       'today.heroNew': '今天还没记录', 'today.heroDone': '今天已记录',
-      'today.last': '上次记录是 11.29',
+      'today.last': '上次记录是 {date}',
       'today.monthCount': '本月第 {count} 次 · 继续保持',
       'today.btnLog': '记录今天的妆容', 'today.btnAgain': '再记一条',
       'today.productsCount': '{count} 件产品',
       'today.concealMeta': '局部妆容 · 不计入次数',
-      'today.combos': '最近组合', 'today.combosHint': '点一下直接带入', 'today.timeline': '时间线',
-      'combo.recent': '最近 3 天用了 2 次', 'combo.nov': '11 月最常一起用',
-      'combo.work': '通勤底妆组合', 'combo.daily': '粉棕日常',
+      'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'recent.title': '最近三次', 'recent.hint': '点开看明细', 'recent.empty': '还没有记录',
+      'wear.eyebrow': '妆容记录', 'wear.noProducts': '没有产品明细', 'wear.again': '用这次的产品再记',
       'products.eyebrow': '我的收藏', 'products.title': '产品',
       'products.search': '买之前先搜：品牌、色号或简写',
       'products.summary': '<b>{inventory}</b> 件在册 · <b>{empty}</b> 件空瓶 · <b>{idle}</b> 件吃灰', 'products.none': '没有找到产品',
@@ -1492,18 +1528,17 @@
       'app.title': '四时 · Makeup Journal',
       'brand.tagline': 'A record of seasons',
       'tab.today': 'Log', 'tab.products': 'Products', 'tab.stats': 'Stats', 'tab.me': 'Me',
-      'common.all': 'All', 'common.less': 'Less', 'common.empty': 'Empty', 'common.today': 'Today', 'common.remove': 'Remove',
+      'common.all': 'All', 'common.empty': 'Empty', 'common.today': 'Today', 'common.remove': 'Remove',
       'unit.times': ' uses', 'unit.items': 'items',
       'today.eyebrow': '{year} · Look {count}',
       'today.heroNew': 'Not logged today', 'today.heroDone': 'Logged today',
-      'today.last': 'Last logged on 11.29',
+      'today.last': 'Last logged on {date}',
       'today.monthCount': '#{count} this month · keep going',
       'today.btnLog': "Log today's look", 'today.btnAgain': 'Log another',
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
-      'today.combos': 'Recent combos', 'today.combosHint': 'Tap to prefill', 'today.timeline': 'Timeline',
-      'combo.recent': 'Used twice in 3 days', 'combo.nov': 'Most used together in November',
-      'combo.work': 'Workday base combo', 'combo.daily': 'Everyday pink-brown',
+      'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'recent.title': 'Recent 3', 'recent.hint': 'Tap for details', 'recent.empty': 'No looks yet',
+      'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again',
       'products.eyebrow': 'My collection', 'products.title': 'Products',
       'products.search': 'Search before buying: brand, shade, or nickname',
       'products.summary': '<b>{inventory}</b> owned · <b>{empty}</b> empties · <b>{idle}</b> unused', 'products.none': 'No products found',
@@ -1582,18 +1617,17 @@
       'app.title': '四时 · メイク記録',
       'brand.tagline': '四季の記録',
       'tab.today': '記録', 'tab.products': 'アイテム', 'tab.stats': '統計', 'tab.me': 'マイ',
-      'common.all': 'すべて', 'common.less': '閉じる', 'common.empty': '完使い', 'common.today': '今日', 'common.remove': '削除',
+      'common.all': 'すべて', 'common.empty': '完使い', 'common.today': '今日', 'common.remove': '削除',
       'unit.times': '回', 'unit.items': '点',
       'today.eyebrow': '{year}年 · {count}回目',
       'today.heroNew': '今日はまだ記録なし', 'today.heroDone': '今日は記録済み',
-      'today.last': '前回の記録は 11.29',
+      'today.last': '前回の記録は {date}',
       'today.monthCount': '今月{count}回目 · その調子',
       'today.btnLog': '今日のメイクを記録', 'today.btnAgain': 'もう1件記録',
       'today.productsCount': '{count}アイテム',
       'today.concealMeta': '部分メイク · 回数対象外',
-      'today.combos': '最近の組み合わせ', 'today.combosHint': 'タップして入力', 'today.timeline': 'タイムライン',
-      'combo.recent': '3日で2回使用', 'combo.nov': '11月によく一緒に使った組み合わせ',
-      'combo.work': '通勤ベースの組み合わせ', 'combo.daily': 'ピンクブラウンの普段使い',
+      'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'recent.title': '最近の3回', 'recent.hint': 'タップで詳細', 'recent.empty': 'まだ記録がありません',
+      'wear.eyebrow': 'メイク記録', 'wear.noProducts': 'アイテム情報なし', 'wear.again': 'このメイクをもう一度',
       'products.eyebrow': 'マイコレクション', 'products.title': 'アイテム',
       'products.search': '買う前に検索：ブランド・色番・略称',
       'products.summary': '<b>{inventory}</b>点 · <b>{empty}</b>完使い · <b>{idle}</b>放置', 'products.none': 'アイテムが見つかりません',
@@ -1672,18 +1706,17 @@
       'app.title': '四时 · 메이크업 기록',
       'brand.tagline': '사계의 기록',
       'tab.today': '기록', 'tab.products': '제품', 'tab.stats': '통계', 'tab.me': '내 정보',
-      'common.all': '전체', 'common.less': '접기', 'common.empty': '공병', 'common.today': '오늘', 'common.remove': '삭제',
+      'common.all': '전체', 'common.empty': '공병', 'common.today': '오늘', 'common.remove': '삭제',
       'unit.times': '회', 'unit.items': '개',
       'today.eyebrow': '{year}년 · {count}회',
       'today.heroNew': '오늘은 아직 기록이 없어요', 'today.heroDone': '오늘 기록을 완료했어요',
-      'today.last': '마지막 기록은 11.29',
+      'today.last': '마지막 기록은 {date}',
       'today.monthCount': '이번 달 {count}번째 · 계속',
       'today.btnLog': '오늘 메이크업 기록하기', 'today.btnAgain': '하나 더 기록하기',
       'today.productsCount': '{count}개 제품',
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
-      'today.combos': '최근 조합', 'today.combosHint': '탭해서 불러오기', 'today.timeline': '타임라인',
-      'combo.recent': '최근 3일간 2회', 'combo.nov': '11월에 가장 많이 함께 쓴 조합',
-      'combo.work': '출근 베이스 조합', 'combo.daily': '핑크브라운 데일리',
+      'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'recent.title': '최근 3회', 'recent.hint': '탭하여 상세 보기', 'recent.empty': '아직 기록이 없어요',
+      'wear.eyebrow': '메이크업 기록', 'wear.noProducts': '제품 정보 없음', 'wear.again': '이 메이크업 다시 기록',
       'products.eyebrow': '내 컬렉션', 'products.title': '제품',
       'products.search': '사기 전 검색: 브랜드, 색상, 별칭',
       'products.summary': '<b>{inventory}</b>개 보유 · <b>{empty}</b>개 공병 · <b>{idle}</b>개 미사용', 'products.none': '제품을 찾지 못했어요',
@@ -1766,11 +1799,14 @@
     '产品': 'products.title',
     '统计': 'stats.title',
     '我的': 'me.title',
-    '最近组合': 'today.combos',
-    '点一下直接带入': 'today.combosHint',
-    '时间线': 'today.timeline',
     '全部': 'common.all',
-    '收起': 'common.less',
+    '今天': 'common.today',
+    '日历': 'calendar.title',
+    '点有记录的日子查看': 'calendar.hint',
+    '最近三次': 'recent.title',
+    '点开看明细': 'recent.hint',
+    '妆容记录': 'wear.eyebrow',
+    '用这次的产品再记': 'wear.again',
     '我的收藏': 'products.eyebrow',
     '底妆': 'cat.底妆', '腮红': 'cat.腮红', '眼影': 'cat.眼影',
     '口红': 'cat.口红', '美瞳': 'cat.美瞳', '其他': 'cat.其他',
@@ -1872,12 +1908,6 @@
     return new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(date);
   }
 
-  const WEEKDAY_INDEX = { '周日': 0, '周一': 1, '周二': 2, '周三': 3, '周四': 4, '周五': 5, '周六': 6 };
-  function weekdayFromZh(zh) {
-    const idx = WEEKDAY_INDEX[zh] ?? 0;
-    return weekdayText(new Date(2026, 0, 4 + idx));
-  }
-
   function dateHeaderText(date) {
     const d = dateText(date);
     const w = weekdayText(date);
@@ -1927,8 +1957,9 @@
     document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
     document.title = t('app.title');
     renderToday();
-    renderTimeline();
-    renderCombos();
+    renderCalendar();
+    renderRecent();
+    if (state.wearISO && $('#wearSheet').classList.contains('open')) renderWear(state.wearISO);
     renderFilters();
     renderProducts();
     renderStats();
@@ -2058,10 +2089,6 @@
       updateSelected();
       return;
     }
-    const combo = e.target.closest('[data-combo]');
-    if (combo) {
-      openLog(combo.dataset.combo.split(',').filter(Boolean));
-    }
   });
 
   function updateSelected() {
@@ -2137,10 +2164,11 @@
     const ids = [...state.selected];
     const names = ids.map(id => byId(id).name);
     state.wears.unshift({
-      date: '12.2', weekday: '周三',
+      iso: '2026-12-02', date: '12.2', weekday: '周三',
       title: names.join(' · '),
       ids,
       type: 'makeup',
+      theme: state.theme || null,
       isNew: true
     });
     ids.forEach(id => {
@@ -2152,9 +2180,12 @@
     state.monthCount += 1;
     state.yearCount += 1;
     state.todayLogged = true;
+    state.calendarYear = 2026;
+    state.calendarMonth = 11;
     closeSheets();
     renderToday();
-    renderTimeline();
+    renderCalendar();
+    renderRecent();
     renderProducts();
     renderStats();
     switchTab('today');
@@ -2172,44 +2203,148 @@
       $('#heroSub').textContent = t('today.monthCount', { count: state.monthCount });
       $('#heroBtnText').textContent = t('today.btnAgain');
     } else {
+      const last = state.wears[0];
       $('#heroTitle').textContent = t('today.heroNew');
-      $('#heroSub').textContent = t('today.last');
+      $('#heroSub').textContent = t('today.last', { date: last ? dateText(parseISO(last.iso)) : '—' });
       $('#heroBtnText').textContent = t('today.btnLog');
     }
   }
 
-  // combos
-  function renderCombos() {
-    const combos = [
-      { ids:['shu678','maogp'], name:'植村秀678 + 毛戈平', meta: t('combo.recent') },
-      { ids:['bm','mac508'], name:'bm Y1 + MAC508', meta: t('combo.nov') },
-      { ids:['caitang','clinique'], name:'彩棠 + 倩碧', meta: t('combo.work') },
-      { ids:['w04','haichang'], name:'W04 + 海昌黄', meta: t('combo.daily') }
-    ];
-    $('#comboRow').innerHTML = combos.map(c => `
-      <button class="combo" data-combo="${c.ids.join(',')}">
-        <span class="combo-dots">${c.ids.map((id, i) => `<i style="background:var(--accent);opacity:${1 - i * .35}"></i>`).join('')}</span>
-        <span class="combo-name">${c.name}</span>
-        <span class="combo-meta">${c.meta}</span>
-      </button>`).join('');
+  // ---------------- calendar ----------------
+  function parseISO(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d);
   }
 
-  // timeline
-  function renderTimeline() {
-    const list = state.showAll ? state.wears : state.wears.slice(0, 4);
-    $('#timeline').innerHTML = list.map(w => {
-      const meta = w.type === 'conceal' ? t('today.concealMeta') : t('today.productsCount', { count: w.ids.length });
-      return `<div class="log-item">
-        <div class="log-date"><b>${w.date}</b><span>${weekdayFromZh(w.weekday)}</span></div>
-        <div class="log-body">
-          <div class="log-title">${w.title}</div>
-          <div class="log-meta">${w.isNew ? `<span class="new">${t('common.today')}</span>` : ''}<span>${meta}</span></div>
-        </div>
+  function isoOf(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  }
+
+  function monthLabel(date) {
+    return new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'long' }).format(date);
+  }
+
+  function renderCalendar() {
+    const y = state.calendarYear, m = state.calendarMonth;
+    $('#calendarLabel').textContent = monthLabel(new Date(y, m, 1));
+
+    // 周一开始
+    $('#calWeekdays').innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(2026, 2, 2 + i);
+      return `<span>${new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(d)}</span>`;
+    }).join('');
+
+    const first = new Date(y, m, 1);
+    const offset = (first.getDay() + 6) % 7;
+    const total = new Date(y, m + 1, 0).getDate();
+    const logged = new Set(state.wears.map(w => w.iso));
+    let html = '';
+    for (let i = 0; i < offset; i++) html += '<span class="cal-day is-blank" aria-hidden="true"></span>';
+    for (let d = 1; d <= total; d++) {
+      const date = new Date(y, m, d);
+      const iso = isoOf(date);
+      const has = logged.has(iso);
+      const isToday = iso === '2026-12-02';
+      const label = dateHeaderText(date);
+      html += `<button class="cal-day${has ? ' has-log' : ''}${isToday ? ' today' : ''}" data-cal-iso="${iso}"${has ? '' : ' disabled'} aria-label="${escapeHtml(label)}"${has ? '' : ' tabindex="-1"'}>${d}</button>`;
+    }
+    const trailing = (7 - ((offset + total) % 7)) % 7;
+    for (let i = 0; i < trailing; i++) html += '<span class="cal-day is-blank" aria-hidden="true"></span>';
+    $('#calendarGrid').innerHTML = html;
+  }
+
+  function shiftCalendar(delta) {
+    const d = new Date(state.calendarYear, state.calendarMonth + delta, 1);
+    state.calendarYear = d.getFullYear();
+    state.calendarMonth = d.getMonth();
+    renderCalendar();
+  }
+
+  $('#calPrev').addEventListener('click', () => shiftCalendar(-1));
+  $('#calNext').addEventListener('click', () => shiftCalendar(1));
+  $('#calToday').addEventListener('click', () => {
+    state.calendarYear = 2026;
+    state.calendarMonth = 11;
+    renderCalendar();
+  });
+  $('#calendarGrid').addEventListener('click', e => {
+    const btn = e.target.closest('[data-cal-iso]');
+    if (!btn || btn.disabled) return;
+    openWear(btn.dataset.calIso);
+  });
+
+  // ---------------- recent ----------------
+  function wearMeta(wear) {
+    return wear.type === 'conceal'
+      ? t('today.concealMeta')
+      : t('today.productsCount', { count: wear.ids.length });
+  }
+
+  function renderRecent() {
+    const list = state.wears.slice(0, 3);
+    const box = $('#recentList');
+    if (!list.length) {
+      box.innerHTML = `<div class="empty-note">${escapeHtml(t('recent.empty'))}</div>`;
+      return;
+    }
+    box.innerHTML = list.map(w => {
+      const d = parseISO(w.iso);
+      return `<button class="recent-item" data-wear-iso="${w.iso}">
+        <span class="recent-date"><b>${escapeHtml(dateText(d))}</b><small>${escapeHtml(weekdayText(d))}</small></span>
+        <span class="recent-main"><b>${escapeHtml(w.title)}</b><small>${escapeHtml(wearMeta(w))}${w.theme ? ' · ' + escapeHtml(w.theme) : ''}</small></span>
+        <svg class="recent-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>`;
+    }).join('');
+  }
+
+  $('#recentList').addEventListener('click', e => {
+    const btn = e.target.closest('[data-wear-iso]');
+    if (btn) openWear(btn.dataset.wearIso);
+  });
+
+  // ---------------- wear detail ----------------
+  function renderWear(iso) {
+    const wears = state.wears.filter(w => w.iso === iso);
+    if (!wears.length) return;
+    state.wearISO = iso;
+    $('#wearTitle').textContent = dateHeaderText(parseISO(iso));
+
+    $('#wearBody').innerHTML = wears.map(w => {
+      const products = w.ids.map(byId).filter(Boolean);
+      const rows = products.map(p => {
+        const mark = p.photo
+          ? `<img class="swatch swatch-photo" src="${escapeHtml(p.photo)}" alt="">`
+          : `<span class="swatch">${escapeHtml(p.name.slice(0, 1))}</span>`;
+        return `<div class="wear-product">${mark}
+          <div><b>${escapeHtml(p.name)}${p.shade ? ' · ' + escapeHtml(p.shade) : ''}</b><small>${escapeHtml(p.brand || '')}${p.brand ? ' · ' : ''}${escapeHtml(catLabel(p.cat))}</small></div>
+        </div>`;
+      }).join('');
+      return `<div class="wear-card">
+        ${w.theme ? `<span class="wear-theme">${escapeHtml(w.theme)}</span>` : ''}
+        <div class="wear-card-title">${escapeHtml(w.title)}</div>
+        <div class="wear-card-meta">${escapeHtml(wearMeta(w))}</div>
+        ${w.note ? `<div class="wear-note">${escapeHtml(w.note)}</div>` : ''}
+        ${rows ? `<div class="wear-products">${rows}</div>` : `<div class="wear-empty">${escapeHtml(t('wear.noProducts'))}</div>`}
       </div>`;
     }).join('');
-    $('#toggleAll').textContent = state.showAll ? t('common.less') : t('common.all');
+
+    const allIds = [...new Set(wears.flatMap(w => w.ids))];
+    const again = $('#wearAgain');
+    again.dataset.ids = allIds.join(',');
+    again.style.display = allIds.length ? '' : 'none';
   }
-  $('#toggleAll').addEventListener('click', () => { state.showAll = !state.showAll; renderTimeline(); });
+
+  function openWear(iso) {
+    renderWear(iso);
+    openSheet('#wearSheet');
+  }
+
+  $('#wearAgain').addEventListener('click', () => {
+    const ids = ($('#wearAgain').dataset.ids || '').split(',').filter(Boolean);
+    if (!ids.length) return;
+    closeSheets();
+    setTimeout(() => openLog(ids), 200);
+  });
 
   // ---------------- products ----------------
   function isIdle(p) {
@@ -2255,7 +2390,7 @@
       idle: PRODUCTS.filter(isIdle).length
     });
     if (!items.length) {
-      $('#productList').innerHTML = `<div class="empty-timeline">${t('products.none')}</div>`;
+      $('#productList').innerHTML = `<div class="empty-note">${t('products.none')}</div>`;
       return;
     }
     $('#productList').innerHTML = items.map(p => {
