@@ -258,11 +258,13 @@ open prototype/index.html
 手机上预览：
 
 ```bash
-cd ~/Desktop/化妆品app/prototype
+cd ~/Desktop/化妆品app
 python3 -m http.server 4173
 ```
 
-然后访问 `http://你的Mac局域网IP:4173`。
+然后访问 `http://你的Mac局域网IP:4173/prototype/`。
+
+> 不要只把 `prototype/` 目录单独起服务。猫咪、头像、App 图标都在 `../brand/`，只 serve `prototype/` 时这些图片会 404，欢迎页和「我的」头像就会空白。桌面直接双击 `prototype/index.html` 没问题；手机预览请从仓库根目录起服务。
 
 预览参数：
 
