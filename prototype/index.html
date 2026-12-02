@@ -526,20 +526,19 @@
   .p-stats small { font-size: 9px; color: var(--muted); font-weight: 500; }
 
   /* stats */
-  .stats-section-head { display: flex; align-items: baseline; gap: 7px; margin: 20px 4px 9px; }
+  .stats-section-head { display: flex; align-items: center; gap: 8px; margin: 28px 4px 11px; }
   .stats-section-head:first-of-type { margin-top: 14px; }
-  .stats-section-no { flex: none; font-size: 9px; font-weight: 600; letter-spacing: .08em; color: var(--accent-ink); }
-  .stats-section-name { flex: none; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--ink-2); white-space: nowrap; }
-  .stats-rule { flex: 1; height: 1px; background: var(--line); margin-left: 4px; transform: translateY(-3px); }
+  .stats-section-head::before { content: ""; width: 3px; height: 13px; border-radius: 999px; background: var(--accent-deep); flex: none; }
+  .stats-section-name { flex: none; font-size: 16px; font-weight: 600; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
   .year-inline-field { position: relative; display: inline-flex; align-items: center; flex: none; }
   .year-inline {
     appearance: none;
     -webkit-appearance: none;
-    height: 20px;
-    padding: 0 13px 0 0;
+    height: 22px;
+    padding: 0 15px 0 0;
     border: 0;
     background: transparent;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     letter-spacing: 0;
     color: var(--accent-ink);
@@ -547,21 +546,22 @@
   }
   .year-inline:focus { color: var(--accent-deep); }
   .year-inline-chev { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--accent-ink); pointer-events: none; }
+  .rank-head-title { font-size: 11px !important; font-weight: 600 !important; color: var(--ink-2) !important; }
   .stat-hero { padding: 14px; }
-  .stat-pair { display: grid; grid-template-columns: 1.2fr .8fr; gap: 10px; }
+  .stat-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+  .stat-pair { display: flex; align-items: stretch; justify-content: flex-end; gap: 8px; margin-left: auto; }
   .stat-float {
-    padding: 12px 14px;
-    border-radius: 16px;
+    padding: 8px 10px;
+    border-radius: 12px;
     background: var(--accent-soft);
-    box-shadow: 0 10px 24px -14px rgba(90, 35, 45, .38);
+    box-shadow: 0 8px 20px -14px rgba(90, 35, 45, .34);
   }
-  [data-mode="dark"] .stat-float { box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .65); }
+  [data-mode="dark"] .stat-float { box-shadow: 0 8px 20px -14px rgba(0, 0, 0, .6); }
   .stat-count { display: flex; align-items: center; }
-  .stat-peak-card { padding: 10px 12px; }
-  .big { font-family: var(--font-display); font-size: 34px; line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .big small { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 3px; letter-spacing: 0; }
-  .stat-sub { font-size: 11px; color: var(--ink-2); line-height: 1.4; text-align: right; }
-  .stat-sub b { display: block; color: var(--accent-deep); font-size: 14px; font-weight: 600; margin-top: 4px; white-space: nowrap; }
+  .big { font-family: var(--font-display); font-size: 30px; line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: 10px; color: var(--muted); font-weight: 500; margin-left: 2px; letter-spacing: 0; }
+  .stat-sub { font-size: 10px; color: var(--ink-2); line-height: 1.35; text-align: right; }
+  .stat-sub b { display: block; color: var(--accent-deep); font-size: 12.5px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
   [data-mode="dark"] .stat-sub b { color: var(--accent-ink); }
   .bars { display: flex; align-items: flex-end; gap: 5px; height: 84px; margin-top: 22px; }
   .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 5px; }
@@ -843,6 +843,10 @@
   #logSheet .sheet-body > .field-label:first-child { margin-top: 2px; }
   .theme-custom { margin-top: 9px; }
   .log-groups { display: flex; flex-direction: column; gap: 11px; }
+  .log-selected { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 2px; }
+  .log-selected:empty { display: none; }
+  .selected-chip { height: 28px; padding: 0 8px 0 9px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; }
+  .selected-chip button { width: 14px; height: 14px; color: var(--accent-ink); display: grid; place-items: center; }
   .log-group { display: flex; flex-direction: column; gap: 6px; }
   .log-group-label { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
   .sheet-foot {
@@ -1027,6 +1031,7 @@
   .wear-product .swatch { width: 32px; height: 32px; font-size: 11px; }
   .wear-product b { display: block; font-size: 12px; font-weight: 600; }
   .wear-product small { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+  .wear-product.is-deleted { opacity: .55; }
   .wear-empty { font-size: 10px; color: var(--muted); margin-top: 8px; }
 
   .hidden { display: none !important; }
@@ -1173,46 +1178,42 @@
         <section class="screen" data-screen="stats">
           <h1 class="sr-only">统计</h1>
           <div class="stats-section-head">
-            <span class="stats-section-no">01</span>
-            <span class="year-inline-field">
-              <select class="year-inline" id="statsYear" aria-label="年份">
-                <option value="2026" data-year selected>2026年</option>
-                <option value="2025" data-year>2025年</option>
-                <option value="2024" data-year>2024年</option>
-                <option value="2023" data-year>2023年</option>
-                <option value="all">所有年份</option>
-              </select>
-              <svg class="year-inline-chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-            </span>
             <span class="stats-section-name" id="statsLooksLabel">化妆次数统计</span>
-            <span class="stats-rule"></span>
           </div>
           <div class="card stat-hero">
-            <div class="stat-pair">
-              <div class="stat-float stat-count">
-                <div class="big"><span id="statYear">70</span><small id="statUnit">次</small></div>
-              </div>
-              <div class="stat-float stat-peak-card">
-                <div class="stat-sub" id="statPeak"></div>
+            <div class="stat-card-head">
+              <span class="year-inline-field">
+                <select class="year-inline" id="statsYear" aria-label="年份">
+                  <option value="2026" data-year selected>2026年</option>
+                  <option value="2025" data-year>2025年</option>
+                  <option value="2024" data-year>2024年</option>
+                  <option value="2023" data-year>2023年</option>
+                  <option value="all">所有年份</option>
+                </select>
+                <svg class="year-inline-chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+              <div class="stat-pair">
+                <div class="stat-float stat-count">
+                  <div class="big"><span id="statYear">70</span><small id="statUnit">次</small></div>
+                </div>
+                <div class="stat-float stat-peak-card">
+                  <div class="stat-sub" id="statPeak"></div>
+                </div>
               </div>
             </div>
             <div class="bars" id="bars"></div>
           </div>
 
           <div class="stats-section-head">
-            <span class="stats-section-no">02</span>
             <span class="stats-section-name" id="statsProductsTitle">产品使用次数统计</span>
-            <span class="stats-rule"></span>
           </div>
           <div class="card card-block">
-            <div class="card-head"><h2 id="statsProductsCard">产品</h2><span id="statsUsageLabel">使用次数</span></div>
+            <div class="card-head"><span class="rank-head-title" id="statsProductsCard">产品</span><span id="statsUsageLabel">使用次数</span></div>
             <div class="rank-list" id="rankList"></div>
           </div>
 
           <div class="stats-section-head">
-            <span class="stats-section-no">03</span>
             <span class="stats-section-name" id="statsInfoTitle">产品信息统计</span>
-            <span class="stats-rule"></span>
           </div>
           <div class="grid-2">
             <div class="card mini-card">
@@ -1230,9 +1231,7 @@
           </div>
 
           <div class="stats-section-head">
-            <span class="stats-section-no">04</span>
             <span class="stats-section-name" id="statsSummaryTitle">信息小结</span>
-            <span class="stats-rule"></span>
           </div>
           <div class="insight" id="insight"></div>
         </section>
@@ -1321,6 +1320,7 @@
           </div>
 
           <div class="field-label" id="logProductsLabel">选择产品</div>
+          <div class="log-selected" id="logSelected"></div>
           <div id="sheetGroups" class="log-groups"></div>
         </div>
         <div class="sheet-foot">
@@ -1640,7 +1640,7 @@
       'today.productsCount': '{count} 件产品',
       'today.concealMeta': '局部妆容 · 不计入次数',
       'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'calendar.count': '本月记录 {count} 天', 'recent.title': '最近', 'recent.empty': '还没有记录',
-      'wear.eyebrow': '妆容记录', 'wear.noProducts': '没有产品明细', 'wear.again': '用这次的产品再记', 'wear.edit': '编辑记录',
+      'wear.eyebrow': '妆容记录', 'wear.noProducts': '没有产品明细', 'wear.again': '用这次的产品再记', 'wear.edit': '编辑记录', 'wear.deleted': '已删除',
       'products.eyebrow': '我的收藏', 'products.title': '产品', 'products.add': '添加产品',
       'products.search': '搜索品牌、类型、型号或简写', 'products.searchAria': '搜索产品', 'products.searchBtn': '搜索',
 'products.none': '没有找到产品', 'products.emptyCat': '「{cat}」里还没有产品',
@@ -1738,7 +1738,7 @@
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
       'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'calendar.count': '{count} days logged', 'recent.title': 'Recent', 'recent.empty': 'No looks yet',
-      'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again', 'wear.edit': 'Edit record',
+      'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again', 'wear.edit': 'Edit record', 'wear.deleted': 'Deleted',
       'products.eyebrow': 'My collection', 'products.title': 'Products', 'products.add': 'Add product',
       'products.search': 'Search brand, type, shade or alias', 'products.searchAria': 'Search products', 'products.searchBtn': 'Search',
 'products.none': 'No products found', 'products.emptyCat': 'No products in {cat} yet',
@@ -1836,7 +1836,7 @@
       'today.productsCount': '{count}アイテム',
       'today.concealMeta': '部分メイク · 回数対象外',
       'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'calendar.count': '今月{count}日記録', 'recent.title': '最近', 'recent.empty': 'まだ記録がありません',
-      'wear.eyebrow': 'メイク記録', 'wear.noProducts': 'アイテム情報なし', 'wear.again': 'このメイクをもう一度', 'wear.edit': '記録を編集',
+      'wear.eyebrow': 'メイク記録', 'wear.noProducts': 'アイテム情報なし', 'wear.again': 'このメイクをもう一度', 'wear.edit': '記録を編集', 'wear.deleted': '削除済み',
       'products.eyebrow': 'マイコレクション', 'products.title': 'アイテム', 'products.add': 'アイテム追加',
       'products.search': 'ブランド・タイプ・色番・略称を検索', 'products.searchAria': '製品を検索', 'products.searchBtn': '検索',
 'products.none': 'アイテムが見つかりません', 'products.emptyCat': '「{cat}」にはまだアイテムがありません',
@@ -1934,7 +1934,7 @@
       'today.productsCount': '{count}개 제품',
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
       'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'calendar.count': '이번 달 {count}일 기록', 'recent.title': '최근', 'recent.empty': '아직 기록이 없어요',
-      'wear.eyebrow': '메이크업 기록', 'wear.noProducts': '제품 정보 없음', 'wear.again': '이 메이크업 다시 기록', 'wear.edit': '기록 수정',
+      'wear.eyebrow': '메이크업 기록', 'wear.noProducts': '제품 정보 없음', 'wear.again': '이 메이크업 다시 기록', 'wear.edit': '기록 수정', 'wear.deleted': '삭제됨',
       'products.eyebrow': '내 컬렉션', 'products.title': '제품', 'products.add': '제품 추가',
       'products.search': '브랜드, 유형, 색상, 별칭 검색', 'products.searchAria': '제품 검색', 'products.searchBtn': '검색',
 'products.none': '제품을 찾지 못했어요', 'products.emptyCat': '{cat}에 아직 제품이 없어요',
@@ -2414,6 +2414,20 @@
     }));
   }
 
+  function renderLogSelected() {
+    const box = $('#logSelected');
+    if (!box) return;
+    const ids = [...state.selected].map(byId).filter(Boolean);
+    box.innerHTML = ids.map(p => {
+      const xIcon = `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+      return `<span class="selected-chip">${escapeHtml(p.name)}<button data-remove-log="${escapeHtml(p.id)}" aria-label="${escapeHtml(t('common.remove'))}" type="button">${xIcon}</button></span>`;
+    }).join('');
+    $$('#logSelected [data-remove-log]').forEach(btn => btn.addEventListener('click', () => {
+      state.selected.delete(btn.dataset.removeLog);
+      renderSheetGroups();
+    }));
+  }
+
   function renderSheetGroups() {
     const cats = allCats().filter(cat => PRODUCTS.some(p => p.cat === cat));
     $('#sheetGroups').innerHTML = cats.map((cat, i) => {
@@ -2435,7 +2449,9 @@
       PRODUCTS.filter(p => p.cat === cat && state.selected.has(p.id)).forEach(p => state.selected.delete(p.id));
       if (select.value) state.selected.add(select.value);
       select.classList.toggle('is-empty', !select.value);
+      renderLogSelected();
     }));
+    renderLogSelected();
   }
 
   function productText(p) {
@@ -2466,10 +2482,13 @@
         if (!p) return;
         p.uses += 1;
         p.total += 1;
-        p.last = editingWear.date || p.last;
+        if (editingWear.date && (!p.last || monthDayKey(editingWear.date) > monthDayKey(p.last))) {
+          p.last = editingWear.date;
+        }
       });
       editingWear.ids = ids;
-      editingWear.title = ids.length ? names.join(' · ') : t('recent.conceal');
+      const deletedNames = (editingWear.deletedProducts || []).map(d => d.name);
+      editingWear.title = [...names, ...deletedNames].join(' · ') || t('recent.conceal');
       editingWear.theme = selectedTheme;
       editingWear.type = ids.length ? 'makeup' : 'conceal';
       state.editingWearIndex = null;
@@ -2591,10 +2610,19 @@
   });
 
   // ---------------- recent ----------------
+  function wearProductCount(wear) {
+    return (wear.ids?.length || 0) + (wear.deletedProducts?.length || 0);
+  }
+
+  function monthDayKey(value) {
+    const [m, d] = String(value || '').split('.').map(Number);
+    return m && d ? m * 100 + d : 0;
+  }
+
   function wearMeta(wear) {
     return wear.type === 'conceal'
       ? t('today.concealMeta')
-      : t('today.productsCount', { count: wear.ids.length });
+      : t('today.productsCount', { count: wearProductCount(wear) });
   }
 
   function renderRecent() {
@@ -2607,7 +2635,8 @@
     box.innerHTML = list.map((w, i) => {
       const d = parseISO(w.iso);
       const theme = themeLabel(w.theme) || (w.type === 'conceal' ? t('recent.conceal') : t('recent.noTheme'));
-      const count = w.ids.length ? t('today.productsCount', { count: w.ids.length }) : t('recent.noProducts');
+      const countValue = wearProductCount(w);
+      const count = countValue ? t('today.productsCount', { count: countValue }) : t('recent.noProducts');
       return `<button class="recent-item" data-wear-iso="${w.iso}">
         <span class="recent-date"><b>${escapeHtml(dateText(d))}</b><small>${escapeHtml(weekdayText(d))}</small></span>
         <span class="recent-main">
@@ -2633,7 +2662,7 @@
 
     $('#wearBody').innerHTML = wears.map(w => {
       const products = w.ids.map(byId).filter(Boolean);
-      const rows = products.map(p => {
+      const liveRows = products.map(p => {
         const mark = p.photo
           ? `<img class="swatch swatch-photo" src="${escapeHtml(p.photo)}" alt="">`
           : `<span class="swatch">${escapeHtml(p.name.slice(0, 1))}</span>`;
@@ -2641,6 +2670,12 @@
           <div><b>${escapeHtml(p.name)}${p.shade ? ' · ' + escapeHtml(p.shade) : ''}</b><small>${escapeHtml(p.brand || '')}${p.brand ? ' · ' : ''}${escapeHtml(catLabel(p.cat))}</small></div>
         </div>`;
       }).join('');
+      const deletedRows = (w.deletedProducts || []).map(d => `
+        <div class="wear-product is-deleted">
+          <span class="swatch">${escapeHtml((d.name || '·').slice(0, 1))}</span>
+          <div><b>${escapeHtml(d.name)} <em class="tag">${escapeHtml(t('wear.deleted'))}</em></b><small>${escapeHtml(d.brand || '')}${d.brand ? ' · ' : ''}${escapeHtml(catLabel(d.cat))}</small></div>
+        </div>`).join('');
+      const rows = liveRows + deletedRows;
       return `<div class="wear-card">
         <div class="wear-card-head">
           <span>${w.theme ? `<span class="wear-theme">${escapeHtml(themeLabel(w.theme))}</span>` : ''}</span>
@@ -3154,7 +3189,18 @@
     const p = state.detailId ? byId(state.detailId) : null;
     if (!p) return;
     const name = p.name;
+    const snapshot = { id: p.id, name: p.name, brand: p.brand, shade: p.shade, cat: p.cat };
     PRODUCTS.splice(PRODUCTS.indexOf(p), 1);
+    state.wears.forEach(w => {
+      if (!Array.isArray(w.ids) || !w.ids.includes(p.id)) return;
+      w.ids = w.ids.filter(id => id !== p.id);
+      w.deletedProducts = w.deletedProducts || [];
+      if (!w.deletedProducts.some(d => d.id === p.id)) w.deletedProducts.push(snapshot);
+      w.title = [
+        ...w.ids.map(byId).filter(Boolean).map(x => x.name),
+        ...w.deletedProducts.map(d => d.name)
+      ].join(' · ') || t('recent.conceal');
+    });
     state.selected.delete(p.id);
     if (state.editingProductId === p.id) state.editingProductId = null;
     state.detailId = null;
@@ -3162,6 +3208,7 @@
     if (state.filter !== '全部' && state.filter !== '吃灰' && !PRODUCTS.some(x => x.cat === state.filter)) state.filter = '全部';
     renderFilters();
     renderProducts();
+    renderRecent();
     renderStats();
     toast(t('detail.toast.deleted', { name }));
   });
