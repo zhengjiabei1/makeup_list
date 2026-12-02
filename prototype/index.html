@@ -50,7 +50,7 @@
     --card: #FFFFFF;
     --ink: #3A3033;
     --ink-2: #6A5B5F;
-    --muted: #9B888C;
+    --muted: #7E6F73;
     --line: #EEE5E6;
     --soft: #F8F1F2;
     --stage-bg: #EDE6E7;
@@ -122,6 +122,7 @@
   }
   button, input, textarea { font: inherit; color: inherit; }
   button { border: 0; background: none; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
   h1, h2, h3, p { margin: 0; }
   svg { display: block; }
 
@@ -185,7 +186,7 @@
   .appbar-tagline {
     display: flex; align-items: center; gap: 6px;
     font-size: 9.5px; font-weight: 500; letter-spacing: .1em;
-    color: var(--accent-ink); opacity: .68; white-space: nowrap;
+    color: var(--accent-ink); opacity: .9; white-space: nowrap;
   }
   .appbar-tagline::before {
     content: ""; width: 5px; height: 5px; border-radius: 50%;
@@ -227,6 +228,7 @@
     pointer-events: none;
   }
   [data-mode="dark"] .home-indicator { background: rgba(255,255,255,.3); }
+  [data-mode="dark"] .hero { box-shadow: 0 4px 14px -8px rgba(0, 0, 0, .45); }
   [data-mode="dark"] .appbar { border-bottom-color: rgba(255,255,255,.05); }
   html.preview-ios .ios-status { display: flex; }
   html.preview-ios .app { padding-top: 0; }
@@ -304,7 +306,7 @@
       radial-gradient(120% 100% at 92% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 55%),
       linear-gradient(145deg, var(--hero-start) 0%, var(--hero-end) 100%);
     overflow: hidden;
-    box-shadow: 0 18px 36px rgba(0, 0, 0, .16);
+    box-shadow: 0 4px 14px -8px rgba(90, 35, 45, .22);
   }
   .hero::after {
     content: "";
@@ -360,7 +362,7 @@
   .text-btn { font-size: 12px; color: var(--muted); font-weight: 500; }
 
   /* calendar */
-  .calendar-card { padding: 8px; margin-top: 12px; }
+  .calendar-card { padding: 8px; margin-top: 16px; }
   .calendar-head { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
   .calendar-title { flex: 1; text-align: center; font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: .02em; }
   .cal-nav { width: 26px; height: 26px; border-radius: 9px; background: var(--soft); color: var(--ink-2); display: grid; place-items: center; flex: none; }
@@ -400,10 +402,10 @@
   .recent-item.is-first .recent-main b { font-size: 13px; }
   .recent-date { width: 58px; flex: none; }
   .recent-date b { display: block; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.35; }
-  .recent-date small { display: block; font-size: 9px; color: var(--muted); margin-top: 3px; }
+  .recent-date small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
   .recent-main { flex: 1; min-width: 0; }
   .recent-main b { display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .recent-main small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
+  .recent-main small { display: block; font-size: 10px; color: var(--muted); margin-top: 3px; }
   .recent-chev { color: var(--chev); flex: none; }
   .empty-note { font-size: 12px; color: var(--muted); padding: 16px 0; }
   .empty-state { text-align: center; padding: 28px 16px 20px; }
@@ -520,8 +522,8 @@
   .p-stats { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
   .p-uses { display: flex; align-items: baseline; gap: 1px; }
   .p-stats b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-  .p-stats small { font-size: 8px; color: var(--muted); font-weight: 500; }
-  .p-last { font-size: 8.5px; color: var(--muted); margin-top: 2px; }
+  .p-stats small { font-size: 9px; color: var(--muted); font-weight: 500; }
+  .p-last { font-size: 9px; color: var(--muted); margin-top: 2px; }
 
   /* stats */
   .year-pill {
@@ -689,12 +691,11 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    color: var(--accent-ink);
-    opacity: .55;
-    font-size: 9px;
+    color: var(--ink-2);
+    font-size: 10px;
     font-weight: 500;
   }
-  .tab.active { color: var(--accent-ink); opacity: 1; }
+  .tab.active { color: var(--accent-ink); }
   .tab svg { width: 21px; height: 21px; }
   /* sheets */
   .scrim {
