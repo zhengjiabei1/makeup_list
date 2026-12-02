@@ -6,15 +6,16 @@
 <meta name="theme-color" content="#FFF9F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="四时">
+<meta name="apple-mobile-web-app-title" content="一妆一页">
 <link rel="icon" type="image/svg+xml" href="../brand/icon-base.svg">
 <link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>四时 · 妆容消耗记录</title>
+<title>一妆一页 · 妆容消耗记录</title>
 <script>
   (function () {
     var valid = ['spring', 'summer', 'autumn', 'winter'];
     var theme = 'spring';
+    // 保留 sishi-* 旧键，避免改名后丢失已保存的主题、语言和自定义分类
     try {
       var qp = new URLSearchParams(location.search);
       var q = qp.get('theme');
@@ -324,6 +325,7 @@
   }
   .hero-row { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }
   .hero-kicker { font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.55); font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; }
+  .hero-kicker::before { content: ""; width: 14px; height: 1px; background: rgba(255,255,255,.5); margin-right: 7px; }
   .hero-title { font-size: 21px; font-weight: 650; letter-spacing: -.01em; }
   .hero-sub { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 4px; }
   .hero-badge {
@@ -1049,6 +1051,15 @@
     .stage { padding: 0; display: block; }
     .phone { width: 100%; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
   }
+  @media (max-width: 360px) {
+    .appbar-tagline { display: none; }
+    .head-btn { padding: 0 8px; font-size: 10px; }
+    .head-actions { gap: 4px; }
+  }
+  @media (max-width: 340px) {
+    .screen[data-screen="products"] .top { flex-wrap: wrap; }
+    .screen[data-screen="products"] .head-actions { margin-left: auto; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
@@ -1063,11 +1074,11 @@
         <div class="brand-lockup">
           <div class="app-icon appbar-logo" data-app-icon-slot aria-hidden="true"></div>
           <div class="brand-lockup-text">
-            <b>四时</b>
-            <span>ALMANAC</span>
+            <b>一妆一页</b>
+            <span>PAGE</span>
           </div>
         </div>
-        <div class="appbar-tagline" id="appbarTagline">四时有记</div>
+        <div class="appbar-tagline" id="appbarTagline">一妆一页，页页有记。</div>
       </header>
 
       <main class="screens">
@@ -1083,7 +1094,7 @@
           <div class="hero">
             <div class="hero-row">
               <div>
-                <div class="hero-kicker">四时 · <span id="seasonName">冬</span></div>
+                <div class="hero-kicker"><span id="seasonName">冬</span></div>
                 <div class="hero-title" id="heroTitle">今天还没记录</div>
                 <div class="hero-sub" id="heroSub">上次记录是 11.29</div>
               </div>
@@ -1222,8 +1233,8 @@
           <div class="profile card">
             <div class="app-icon" id="appIconSlot" data-app-icon-slot></div>
             <div>
-              <h2><span class="brand-cn">四时</span> <span class="brand-en">ALMANAC</span></h2>
-              <p class="brand-tag">四时有记</p>
+              <h2><span class="brand-cn">一妆一页</span> <span class="brand-en">PAGE</span></h2>
+              <p class="brand-tag">一妆一页，页页有记。</p>
               <p class="profile-stats" id="profileStats"></p>
             </div>
           </div>
@@ -1500,6 +1511,7 @@
 
   const THEMES = ['粉棕','蓝','橘','绿','紫','烟熏','淡妆'];
   const BASE_CATS = ['底妆', '腮红', '眼影', '口红', '美瞳', '其他'];
+  // 沿用旧存储键，保证改名后本地数据不丢
   const CUSTOM_CATS_KEY = 'sishi-custom-cats';
 
   function loadCustomCats() {
@@ -1567,8 +1579,8 @@
 
   const T = {
     zh: {
-      'app.title': '四时 · 妆容消耗记录',
-      'brand.tagline': '四时有记',
+      'app.title': '一妆一页 · 妆容消耗记录',
+      'brand.tagline': '一妆一页，页页有记。',
       'tab.today': '记录', 'tab.products': '产品', 'tab.stats': '统计', 'tab.me': '我的',
       'common.all': '全部', 'common.empty': '空瓶', 'common.today': '今天', 'common.remove': '移除',
       'unit.times': '次', 'unit.items': '件',
@@ -1660,8 +1672,8 @@
       'lang.toast': '已切换到 {language}'
     },
     en: {
-      'app.title': '四时 · Makeup Journal',
-      'brand.tagline': 'A record of seasons',
+      'app.title': '一妆一页 · Makeup Journal',
+      'brand.tagline': 'Every look, a page.',
       'tab.today': 'Log', 'tab.products': 'Products', 'tab.stats': 'Stats', 'tab.me': 'Me',
       'common.all': 'All', 'common.empty': 'Empty', 'common.today': 'Today', 'common.remove': 'Remove',
       'unit.times': ' uses', 'unit.items': 'items',
@@ -1753,8 +1765,8 @@
       'lang.toast': 'Language: {language}'
     },
     ja: {
-      'app.title': '四时 · メイク記録',
-      'brand.tagline': '四季の記録',
+      'app.title': '一妆一页 · メイク記録',
+      'brand.tagline': 'メイク一頁、記録一頁。',
       'tab.today': '記録', 'tab.products': 'アイテム', 'tab.stats': '統計', 'tab.me': 'マイ',
       'common.all': 'すべて', 'common.empty': '完使い', 'common.today': '今日', 'common.remove': '削除',
       'unit.times': '回', 'unit.items': '点',
@@ -1846,8 +1858,8 @@
       'lang.toast': '{language}に切り替えました'
     },
     ko: {
-      'app.title': '四时 · 메이크업 기록',
-      'brand.tagline': '사계의 기록',
+      'app.title': '一妆一页 · 메이크업 기록',
+      'brand.tagline': '메이크업 한 페이지, 기록 한 페이지.',
       'tab.today': '기록', 'tab.products': '제품', 'tab.stats': '통계', 'tab.me': '내 정보',
       'common.all': '전체', 'common.empty': '공병', 'common.today': '오늘', 'common.remove': '삭제',
       'unit.times': '회', 'unit.items': '개',
@@ -1941,7 +1953,6 @@
   };
 
   const STATIC_MAP = {
-    '四时有记': 'brand.tagline',
     '记录': 'tab.today',
     '产品': 'products.title',
     '统计': 'stats.title',
@@ -2106,6 +2117,7 @@
     document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
     document.title = t('app.title');
     $('#appbarTagline').textContent = t('brand.tagline');
+    $('.brand-tag').textContent = t('brand.tagline');
     $('#addProductLabel').textContent = t('products.add');
     $('#newProduct').setAttribute('aria-label', t('products.add'));
     $('#catsBtnLabel').textContent = t('cats.short');
@@ -3161,7 +3173,7 @@
     document.querySelectorAll('[data-app-icon-slot]').forEach(slot => {
       slot.innerHTML = asset
         ? `<img src="${asset}" alt="">`
-        : `<span class="app-icon-mono">四</span>`;
+        : `<span class="app-icon-mono">页</span>`;
     });
   }
 

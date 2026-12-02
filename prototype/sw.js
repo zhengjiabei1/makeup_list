@@ -1,6 +1,7 @@
-/* 妆匣设计原型的最小 Service Worker：让预览可离线、可安装。
+/* 一妆一页设计原型的最小 Service Worker：让预览可离线、可安装。
    正式 MVP 会用 vite-plugin-pwa / Workbox 生成。 */
-const CACHE = 'sishi-preview-v10';
+const CACHE_PREFIX = 'yizhuangyiye-preview-';
+const CACHE = CACHE_PREFIX + 'v11';
 const ASSETS = [
   './index.html',
   './manifest.webmanifest',
@@ -15,7 +16,13 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key !== CACHE && (key.startsWith(CACHE_PREFIX) || key.startsWith('sishi-preview-')))
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {
