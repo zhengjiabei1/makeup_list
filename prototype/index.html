@@ -59,6 +59,7 @@
     --toast-bg: rgba(30, 30, 30, .94);
     --scrim: rgba(20, 20, 20, .38);
     --tabbar-bg: rgba(255, 255, 255, .92);
+    --appbar-bg: rgba(255, 255, 255, .90);
     --sheet-foot-bg: rgba(255, 255, 255, .96);
     --shadow: 0 10px 30px rgba(30, 30, 30, .06);
   }
@@ -160,6 +161,51 @@
     overflow: hidden;
   }
 
+  /* persistent brand bar */
+  .appbar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: calc(52px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 20px 0;
+    background: var(--appbar-bg);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 30;
+  }
+  .brand-lockup { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .appbar .appbar-logo {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    box-shadow: 0 3px 8px rgba(42,36,32,.16);
+    flex: none;
+  }
+  .appbar .appbar-logo .app-icon-mono { font-size: 14px; }
+  .appbar .appbar-logo img { padding: 5px; }
+  .brand-lockup-text { display: flex; flex-direction: column; gap: 3px; line-height: 1; min-width: 0; }
+  .brand-lockup-text b {
+    font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    font-size: 16px; font-weight: 600; letter-spacing: .09em;
+    white-space: nowrap;
+  }
+  .brand-lockup-text span {
+    font-size: 6.5px; font-weight: 650; letter-spacing: .22em;
+    color: var(--muted); white-space: nowrap;
+  }
+  .appbar-tagline {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 8.5px; font-weight: 550; letter-spacing: .14em;
+    color: var(--muted); white-space: nowrap;
+  }
+  .appbar-tagline::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
   /* iOS preview chrome (only with ?preview=ios) */
   .ios-status {
     display: none;
@@ -195,7 +241,8 @@
     pointer-events: none;
   }
   html.preview-ios .ios-status { display: flex; }
-  html.preview-ios .app { padding-top: 44px; }
+  html.preview-ios .app { padding-top: 0; }
+  html.preview-ios .appbar { height: calc(52px + 44px); padding-top: 44px; }
   html.preview-ios .home-indicator { display: block; }
   html.preview-ios .tabbar { height: calc(72px + 12px); padding-bottom: 12px; }
 
@@ -217,7 +264,7 @@
   .screen.active { opacity: 1; pointer-events: auto; transform: none; }
 
   .top {
-    padding: calc(22px + env(safe-area-inset-top)) 0 18px;
+    padding: 14px 0 14px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -253,7 +300,7 @@
   .hero {
     position: relative;
     border-radius: 26px;
-    padding: 20px;
+    padding: 18px;
     color: #fff;
     background:
       radial-gradient(120% 100% at 92% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 55%),
@@ -270,9 +317,9 @@
     right: -70px; top: -80px;
   }
   .hero-row { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }
-  .hero-kicker { font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.55); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; }
+  .hero-kicker { font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.55); font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; }
   .hero-title { font-size: 21px; font-weight: 650; letter-spacing: -.01em; }
-  .hero-sub { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 6px; }
+  .hero-sub { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 4px; }
   .hero-badge {
     font-size: 12px;
     font-weight: 650;
@@ -284,7 +331,8 @@
     font-variant-numeric: tabular-nums;
   }
   .hero .primary {
-    margin-top: 18px;
+    margin-top: 14px;
+    height: 48px;
     width: 100%;
     background: #FFFFFF;
     color: var(--accent-deep);
@@ -328,12 +376,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 26px 0 12px;
+    margin: 20px 0 10px;
   }
   .section-head span { font-size: 11px; color: var(--muted); }
 
   /* calendar */
-  .calendar-card { padding: 14px; }
+  .calendar-card { padding: 12px; }
   .calendar-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
   .calendar-title { flex: 1; text-align: center; font-size: 13.5px; font-weight: 650; letter-spacing: -.01em; }
   .cal-nav { width: 30px; height: 30px; border-radius: 9px; background: var(--soft); color: var(--ink-2); display: grid; place-items: center; flex: none; }
@@ -342,7 +390,7 @@
   .cal-weekdays span { text-align: center; font-size: 9px; color: var(--muted); font-weight: 500; }
   .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
   .cal-day {
-    height: 36px;
+    height: 33px;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
@@ -360,7 +408,7 @@
 
   /* recent */
   .recent-list { padding: 4px 16px; }
-  .recent-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); text-align: left; }
+  .recent-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); text-align: left; }
   .recent-item:last-child { border-bottom: 0; }
   .recent-date { width: 58px; flex: none; }
   .recent-date b { display: block; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.35; }
@@ -758,6 +806,7 @@
     border-top: 1px solid var(--line);
     flex: none;
   }
+  .sheet-foot > .primary { width: 100%; }
 
   /* detail */
   .detail-hero { display: flex; align-items: center; gap: 15px; padding: 2px 0 2px; }
@@ -984,6 +1033,17 @@
   <div class="phone">
     <div class="app">
 
+      <header class="appbar">
+        <div class="brand-lockup">
+          <div class="app-icon appbar-logo" data-app-icon-slot aria-hidden="true"></div>
+          <div class="brand-lockup-text">
+            <b>四时</b>
+            <span>ALMANAC</span>
+          </div>
+        </div>
+        <div class="appbar-tagline" id="appbarTagline">四时有记</div>
+      </header>
+
       <main class="screens">
         <!-- ================= TODAY ================= -->
         <section class="screen active" data-screen="today">
@@ -1111,7 +1171,7 @@
           </header>
 
           <div class="profile card">
-            <div class="app-icon" id="appIconSlot"></div>
+            <div class="app-icon" id="appIconSlot" data-app-icon-slot></div>
             <div>
               <h2><span class="brand-cn">四时</span> <span class="brand-en">ALMANAC</span></h2>
               <p class="brand-tag">四时有记</p>
@@ -1956,6 +2016,7 @@
     document.documentElement.dataset.lang = LANG;
     document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
     document.title = t('app.title');
+    $('#appbarTagline').textContent = t('brand.tagline');
     renderToday();
     renderCalendar();
     renderRecent();
@@ -2892,12 +2953,12 @@
   };
 
   function renderSeasonIconSlot() {
-    const slot = document.getElementById('appIconSlot');
-    if (!slot) return;
     const asset = SEASON_ICON_ASSETS[currentTheme()];
-    slot.innerHTML = asset
-      ? `<img src="${asset}" alt="">`
-      : `<span class="app-icon-mono">四</span>`;
+    document.querySelectorAll('[data-app-icon-slot]').forEach(slot => {
+      slot.innerHTML = asset
+        ? `<img src="${asset}" alt="">`
+        : `<span class="app-icon-mono">四</span>`;
+    });
   }
 
   function currentTheme() {
