@@ -526,36 +526,42 @@
   .p-stats small { font-size: 9px; color: var(--muted); font-weight: 500; }
 
   /* stats */
-  .stats-year-row { display: flex; justify-content: flex-end; padding: 14px 0 2px; }
-  .year-field { position: relative; }
-  .year-pill {
-    height: 34px;
-    padding: 0 30px 0 13px;
-    border-radius: 999px;
-    background: var(--card);
-    border: 1px solid var(--line);
+  .stats-section-head { display: flex; align-items: baseline; gap: 7px; margin: 20px 4px 9px; }
+  .stats-section-head:first-of-type { margin-top: 14px; }
+  .stats-section-no { flex: none; font-size: 9px; font-weight: 600; letter-spacing: .08em; color: var(--accent-ink); }
+  .stats-section-name { flex: none; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--ink-2); white-space: nowrap; }
+  .stats-rule { flex: 1; height: 1px; background: var(--line); margin-left: 4px; transform: translateY(-3px); }
+  .year-inline-field { position: relative; display: inline-flex; align-items: center; flex: none; }
+  .year-inline {
     appearance: none;
     -webkit-appearance: none;
-    font-size: 16px; font-weight: 600;
-    color: var(--ink-2);
+    height: 20px;
+    padding: 0 13px 0 0;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--accent-ink);
     outline: 0;
   }
-  .year-pill:focus { border-color: var(--accent); }
-  .year-chev { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-  .stats-section-title { font-size: 10px; font-weight: 600; letter-spacing: .1em; color: var(--muted); margin: 16px 4px 8px; }
+  .year-inline:focus { color: var(--accent-deep); }
+  .year-inline-chev { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--accent-ink); pointer-events: none; }
   .stat-hero { padding: 14px; }
+  .stat-pair { display: grid; grid-template-columns: 1.2fr .8fr; gap: 10px; }
   .stat-float {
-    padding: 14px;
-    border-radius: 18px;
+    padding: 12px 14px;
+    border-radius: 16px;
     background: var(--accent-soft);
     box-shadow: 0 10px 24px -14px rgba(90, 35, 45, .38);
   }
   [data-mode="dark"] .stat-float { box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .65); }
-  .stat-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .big { font-family: var(--font-display); font-size: 42px; line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .big small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
-  .stat-sub { flex: none; max-width: 140px; text-align: right; font-size: 9.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.5; }
-  .stat-sub b { display: block; color: var(--accent-deep); font-size: 12.5px; font-weight: 600; margin-top: 3px; white-space: nowrap; }
+  .stat-count { display: flex; align-items: center; }
+  .stat-peak-card { padding: 10px 12px; }
+  .big { font-family: var(--font-display); font-size: 34px; line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 3px; letter-spacing: 0; }
+  .stat-sub { font-size: 11px; color: var(--ink-2); line-height: 1.4; text-align: right; }
+  .stat-sub b { display: block; color: var(--accent-deep); font-size: 14px; font-weight: 600; margin-top: 4px; white-space: nowrap; }
   [data-mode="dark"] .stat-sub b { color: var(--accent-ink); }
   .bars { display: flex; align-items: flex-end; gap: 5px; height: 84px; margin-top: 22px; }
   .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 5px; }
@@ -582,7 +588,7 @@
   .mini-label { font-size: 10px; color: var(--muted); font-weight: 500; }
   .mini-num { font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -.02em; margin-top: 8px; font-variant-numeric: tabular-nums; }
   .mini-num small { font-size: 10px; color: var(--muted); font-weight: 500; margin-left: 3px; letter-spacing: 0; }
-  .mini-note { font-size: 9.5px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
+  .mini-note { font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 7px; font-weight: 500; }
   .donut-wrap { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
   .donut { width: 66px; height: 66px; border-radius: 50%; flex: none; position: relative; }
   .donut::after { content: ""; position: absolute; inset: 14px; background: var(--card); border-radius: 50%; }
@@ -1166,39 +1172,48 @@
         <!-- ================= STATS ================= -->
         <section class="screen" data-screen="stats">
           <h1 class="sr-only">统计</h1>
-          <div class="stats-year-row">
-            <div class="select-field year-field">
-              <select class="year-pill" id="statsYear" aria-label="年份">
-                <option value="2026" selected>2026</option>
-                <option value="2025">2025</option>
-                <option value="2024">2024</option>
-                <option value="2023">2023</option>
+          <div class="stats-section-head">
+            <span class="stats-section-no">01</span>
+            <span class="year-inline-field">
+              <select class="year-inline" id="statsYear" aria-label="年份">
+                <option value="2026" data-year selected>2026年</option>
+                <option value="2025" data-year>2025年</option>
+                <option value="2024" data-year>2024年</option>
+                <option value="2023" data-year>2023年</option>
+                <option value="all">所有年份</option>
               </select>
-              <svg class="year-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-            </div>
+              <svg class="year-inline-chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+            <span class="stats-section-name" id="statsLooksLabel">化妆次数统计</span>
+            <span class="stats-rule"></span>
           </div>
-
-          <div class="stats-section-title" id="statsLooksTitle">化妆次数统计</div>
           <div class="card stat-hero">
-            <div class="stat-float">
-              <div class="stat-top">
+            <div class="stat-pair">
+              <div class="stat-float stat-count">
                 <div class="big"><span id="statYear">70</span><small id="statUnit">次</small></div>
+              </div>
+              <div class="stat-float stat-peak-card">
                 <div class="stat-sub" id="statPeak"></div>
               </div>
             </div>
             <div class="bars" id="bars"></div>
           </div>
 
-          <div class="stats-section-title" id="statsProductsTitle">产品使用次数统计</div>
+          <div class="stats-section-head">
+            <span class="stats-section-no">02</span>
+            <span class="stats-section-name" id="statsProductsTitle">产品使用次数统计</span>
+            <span class="stats-rule"></span>
+          </div>
           <div class="card card-block">
             <div class="card-head"><h2 id="statsProductsCard">产品</h2><span id="statsUsageLabel">使用次数</span></div>
             <div class="rank-list" id="rankList"></div>
           </div>
 
-          <div class="stats-section-title" id="statsSummaryTitle">信息小结</div>
-          <div class="insight" id="insight"></div>
-
-          <div class="stats-section-title" id="statsInfoTitle">产品信息统计</div>
+          <div class="stats-section-head">
+            <span class="stats-section-no">03</span>
+            <span class="stats-section-name" id="statsInfoTitle">产品信息统计</span>
+            <span class="stats-rule"></span>
+          </div>
           <div class="grid-2">
             <div class="card mini-card">
               <div class="mini-label" id="statsCategoriesLabel">类别占比</div>
@@ -1213,6 +1228,13 @@
               <div class="mini-note" id="statsEmptySince">2023 年至今</div>
             </div>
           </div>
+
+          <div class="stats-section-head">
+            <span class="stats-section-no">04</span>
+            <span class="stats-section-name" id="statsSummaryTitle">信息小结</span>
+            <span class="stats-rule"></span>
+          </div>
+          <div class="insight" id="insight"></div>
         </section>
 
         <!-- ================= ME ================= -->
@@ -1630,18 +1652,20 @@
       'cat.底妆': '底妆', 'cat.腮红': '腮红', 'cat.眼影': '眼影', 'cat.口红': '口红', 'cat.美瞳': '美瞳', 'cat.其他': '其他',
       'product.empty': '空瓶', 'product.idle90': '90 天未用', 'product.missingBrand': '品牌', 'product.missingType': '类型', 'product.missingShade': '色号', 'product.opened': '拆封', 'product.expires': '到期',
       'stats.eyebrow': '回顾', 'stats.title': '统计',
-      'stats.year': '年份',
+      'stats.year': '年份', 'stats.allYears': '所有年份',
       'stats.looksTitle': '化妆次数统计', 'stats.productsTitle': '产品使用次数统计',
       'stats.productsCard': '产品', 'stats.usage': '使用次数',
       'stats.summaryTitle': '信息小结', 'stats.infoTitle': '产品信息统计',
-      'stats.peak': '当前次数最多月份<br><b>{month}（{count}次）</b>', 'stats.looks': '次',
-      'stats.categories': '类别占比', 'stats.empty': '空瓶', 'stats.emptySince': '2023 年至今',
+      'stats.peak': '化妆次数最多月份<br><b>{month}（{count}次）</b>', 'stats.peakAll': '化妆次数最多月份<br><b>{month}（{count}次）</b>', 'stats.looks': '次',
+      'stats.categories': '分类占比', 'stats.empty': '空瓶', 'stats.emptySince': '2023 年至今',
       'stats.insight.k.count': '次数', 'stats.insight.k.peak': '节奏', 'stats.insight.k.top': '爱用', 'stats.insight.k.cat': '类别', 'stats.insight.k.cost': '成本',
       'stats.insight.count': '今年目前 <b>{count}</b> 次',
-      'stats.insight.countYear': '{year} 年 <b>{count}</b> 次',
-      'stats.insight.peak': '<b>{month}</b> 最活跃，<b>{count}</b> 次',
+      'stats.insight.countAll': '所有年份 <b>{count}</b> 次',
+      'stats.insight.countYear': '{year}年 <b>{count}</b> 次',
+      'stats.insight.peak': '{year}年在{month}最活跃，<b>{count}</b>次',
+      'stats.insight.peakAll': '所有年份在{month}最活跃，<b>{count}</b>次',
       'stats.insight.top': '最常拿起 <b>{name}</b>，<b>{count}</b> 次',
-      'stats.insight.cat': '<b>{cat}</b> 占使用次数 <b>{pct}%</b>',
+      'stats.insight.cat': '<b>{cat}</b> 占拥有产品 <b>{pct}%</b>',
       'stats.insight.costHigh': '单次最高 <b>{name}</b> ¥{cost}',
       'stats.insight.costLow': '单次最低 <b>{name}</b> ¥{cost}',
       'stats.insight.note': '（仅统计用过 5 次以上的产品）',
@@ -1726,18 +1750,20 @@
       'cat.底妆': 'Base', 'cat.腮红': 'Blush', 'cat.眼影': 'Eyeshadow', 'cat.口红': 'Lip', 'cat.美瞳': 'Lenses', 'cat.其他': 'Other',
       'product.empty': 'Empty', 'product.idle90': 'Unused 90d', 'product.missingBrand': 'Brand', 'product.missingType': 'Type', 'product.missingShade': 'Shade', 'product.opened': 'Opened', 'product.expires': 'Use by',
       'stats.eyebrow': 'Review', 'stats.title': 'Stats',
-      'stats.year': 'Year',
+      'stats.year': 'Year', 'stats.allYears': 'All years',
       'stats.looksTitle': 'Makeup count', 'stats.productsTitle': 'Product usage',
       'stats.productsCard': 'Products', 'stats.usage': 'Uses',
       'stats.summaryTitle': 'Summary', 'stats.infoTitle': 'Product info',
-      'stats.peak': 'Busiest month<br><b>{month} ({count} looks)</b>', 'stats.looks': 'looks',
+      'stats.peak': 'Busiest month<br><b>{month} ({count} looks)</b>', 'stats.peakAll': 'Busiest month<br><b>{month} ({count} looks)</b>', 'stats.looks': 'looks',
       'stats.categories': 'Category mix', 'stats.empty': 'Empties', 'stats.emptySince': 'Since 2023',
       'stats.insight.k.count': 'Logged', 'stats.insight.k.peak': 'Rhythm', 'stats.insight.k.top': 'Favorite', 'stats.insight.k.cat': 'Mix', 'stats.insight.k.cost': 'Cost',
       'stats.insight.count': '<b>{count}</b> looks so far this year',
-      'stats.insight.countYear': '<b>{count}</b> looks in {year}',
-      'stats.insight.peak': '<b>{month}</b> was busiest with <b>{count}</b> looks',
+      'stats.insight.countAll': 'All years · <b>{count}</b> looks',
+      'stats.insight.countYear': '{year} · <b>{count}</b> looks',
+      'stats.insight.peak': '{year} was busiest in {month}, with <b>{count}</b> looks',
+      'stats.insight.peakAll': 'All years were busiest in {month}, with <b>{count}</b> looks',
       'stats.insight.top': 'Most reached for: <b>{name}</b>, <b>{count}</b> times',
-      'stats.insight.cat': '<b>{cat}</b> made up <b>{pct}%</b> of uses',
+      'stats.insight.cat': '<b>{cat}</b> is <b>{pct}%</b> of owned products',
       'stats.insight.costHigh': 'Highest <b>{name}</b> ¥{cost}',
       'stats.insight.costLow': 'Lowest <b>{name}</b> ¥{cost}',
       'stats.insight.note': '(Only products used 5+ times)',
@@ -1822,18 +1848,20 @@
       'cat.底妆': 'ベース', 'cat.腮红': 'チーク', 'cat.眼影': 'アイシャドウ', 'cat.口红': 'リップ', 'cat.美瞳': 'カラコン', 'cat.其他': 'その他',
       'product.empty': '完使い', 'product.idle90': '90日未使用', 'product.missingBrand': 'ブランド', 'product.missingType': 'タイプ', 'product.missingShade': '色番', 'product.opened': '開封', 'product.expires': '期限',
       'stats.eyebrow': '振り返り', 'stats.title': '統計',
-      'stats.year': '年',
+      'stats.year': '年', 'stats.allYears': 'すべての年',
       'stats.looksTitle': 'メイク回数', 'stats.productsTitle': 'アイテム使用回数',
       'stats.productsCard': 'アイテム', 'stats.usage': '使用回数',
       'stats.summaryTitle': 'まとめ', 'stats.infoTitle': 'アイテム情報',
-      'stats.peak': '最多の月<br><b>{month}（{count}回）</b>', 'stats.looks': '回',
+      'stats.peak': '最多の月<br><b>{month}（{count}回）</b>', 'stats.peakAll': '最多の月<br><b>{month}（{count}回）</b>', 'stats.looks': '回',
       'stats.categories': 'カテゴリ比率', 'stats.empty': '完使い', 'stats.emptySince': '2023年から',
       'stats.insight.k.count': '回数', 'stats.insight.k.peak': 'ペース', 'stats.insight.k.top': '愛用', 'stats.insight.k.cat': '分類', 'stats.insight.k.cost': 'コスト',
       'stats.insight.count': '今年これまで <b>{count}</b>回',
+      'stats.insight.countAll': '全期間 <b>{count}</b>回',
       'stats.insight.countYear': '{year}年 <b>{count}</b>回',
-      'stats.insight.peak': '<b>{month}</b> が最多、<b>{count}</b>回',
+      'stats.insight.peak': '{year}年は{month}が最多、<b>{count}</b>回',
+      'stats.insight.peakAll': '全期間は{month}が最多、<b>{count}</b>回',
       'stats.insight.top': '一番使ったのは <b>{name}</b>、<b>{count}</b>回',
-      'stats.insight.cat': '<b>{cat}</b> が使用回数の <b>{pct}%</b>',
+      'stats.insight.cat': '<b>{cat}</b> が所有アイテムの <b>{pct}%</b>',
       'stats.insight.costHigh': '最高 <b>{name}</b> ¥{cost}',
       'stats.insight.costLow': '最安 <b>{name}</b> ¥{cost}',
       'stats.insight.note': '（5回以上使ったアイテムのみ）',
@@ -1918,18 +1946,20 @@
       'cat.底妆': '베이스', 'cat.腮红': '블러셔', 'cat.眼影': '아이섀도', 'cat.口红': '립', 'cat.美瞳': '컬러렌즈', 'cat.其他': '기타',
       'product.empty': '공병', 'product.idle90': '90일 미사용', 'product.missingBrand': '브랜드', 'product.missingType': '유형', 'product.missingShade': '색상', 'product.opened': '개봉', 'product.expires': '만료',
       'stats.eyebrow': '돌아보기', 'stats.title': '통계',
-      'stats.year': '연도',
+      'stats.year': '연도', 'stats.allYears': '전체 연도',
       'stats.looksTitle': '메이크업 횟수', 'stats.productsTitle': '제품 사용 횟수',
       'stats.productsCard': '제품', 'stats.usage': '사용 횟수',
       'stats.summaryTitle': '요약', 'stats.infoTitle': '제품 정보',
-      'stats.peak': '가장 많은 달<br><b>{month} ({count}회)</b>', 'stats.looks': '회',
+      'stats.peak': '가장 많은 달<br><b>{month} ({count}회)</b>', 'stats.peakAll': '가장 많은 달<br><b>{month} ({count}회)</b>', 'stats.looks': '회',
       'stats.categories': '카테고리 비중', 'stats.empty': '공병', 'stats.emptySince': '2023년부터',
       'stats.insight.k.count': '횟수', 'stats.insight.k.peak': '리듬', 'stats.insight.k.top': '애용', 'stats.insight.k.cat': '분류', 'stats.insight.k.cost': '비용',
       'stats.insight.count': '올해 지금까지 <b>{count}</b>회',
+      'stats.insight.countAll': '전체 기간 <b>{count}</b>회',
       'stats.insight.countYear': '{year}년 <b>{count}</b>회',
-      'stats.insight.peak': '<b>{month}</b>에 가장 많았어요, <b>{count}</b>회',
+      'stats.insight.peak': '{year}년은 {month}에 가장 많았어요, <b>{count}</b>회',
+      'stats.insight.peakAll': '전체 기간은 {month}에 가장 많았어요, <b>{count}</b>회',
       'stats.insight.top': '가장 많이 쓴 제품은 <b>{name}</b>, <b>{count}</b>회',
-      'stats.insight.cat': '<b>{cat}</b>이(가) 사용 횟수의 <b>{pct}%</b>',
+      'stats.insight.cat': '<b>{cat}</b>이(가) 보유 제품의 <b>{pct}%</b>',
       'stats.insight.costHigh': '최고 <b>{name}</b> ¥{cost}',
       'stats.insight.costLow': '최저 <b>{name}</b> ¥{cost}',
       'stats.insight.note': '(5회 이상 사용한 제품만)',
@@ -2230,6 +2260,14 @@
     captureTextNodes();
     applyStaticText();
     $('#statUnit').textContent = t('stats.looks');
+    $('#statsLooksLabel').textContent = t('stats.looksTitle');
+    $$('#statsYear option[data-year]').forEach(opt => {
+      const suffix = LANG === 'zh' || LANG === 'ja' ? '年' : (LANG === 'ko' ? '년' : '');
+      opt.textContent = opt.value + suffix;
+    });
+    const statsAllOption = document.querySelector('#statsYear option[value="all"]');
+    if (statsAllOption) statsAllOption.textContent = t('stats.allYears');
+    $('#statsYear').setAttribute('aria-label', t('stats.year'));
     $('#statsProductsCard').textContent = t('stats.productsCard');
     $('#statsUsageLabel').textContent = t('stats.usage');
     $('#statsProductsTitle').textContent = t('stats.productsTitle');
@@ -3152,14 +3190,19 @@
 
   // ---------------- stats ----------------
   function renderStats() {
-    const year = STATS_YEARS[state.statsYear] ? state.statsYear : 2026;
-    const yearData = year === 2026
-      ? { count: state.yearCount, months: [6, 5, 3, 3, 4, 6, 4, 5, 6, 10, 18, state.monthCount] }
-      : STATS_YEARS[year];
+    const allYears = state.statsYear === 'all';
+    const year = allYears ? null : (STATS_YEARS[state.statsYear] ? state.statsYear : 2026);
+    const currentData = { count: state.yearCount, months: [6, 5, 3, 3, 4, 6, 4, 5, 6, 10, 18, state.monthCount] };
+    const allData = [currentData, STATS_YEARS[2025], STATS_YEARS[2024], STATS_YEARS[2023]];
+    const yearData = allYears
+      ? {
+          count: allData.reduce((sum, item) => sum + item.count, 0),
+          months: Array.from({ length: 12 }, (_, i) => allData.reduce((sum, item) => sum + item.months[i], 0))
+        }
+      : (year === 2026 ? currentData : STATS_YEARS[year]);
     const yearCount = yearData.count;
     const values = yearData.months;
     $('#statYear').textContent = yearCount;
-    $('#statsLooksTitle').textContent = `${t('stats.looksTitle')} · ${year}`;
     const peakValue = Math.max(...values, 1);
     const peakIndex = values.indexOf(peakValue);
     const peakMonth = LANG === 'en'
@@ -3167,11 +3210,11 @@
       : LANG === 'ko'
         ? `${peakIndex + 1}월`
         : `${peakIndex + 1}月`;
-    $('#statPeak').innerHTML = t('stats.peak', { month: peakMonth, count: peakValue });
+    $('#statPeak').innerHTML = t(allYears ? 'stats.peakAll' : 'stats.peak', { month: peakMonth, count: peakValue });
     const max = Math.max(...values, 1);
     $('#bars').innerHTML = values.map((v, i) => `
       <div class="bar-wrap">
-        <div class="bar ${year === 2026 && i === 11 ? 'current' : ''}" style="height:${v ? Math.max(6, v / max * 84) : 3}px"></div>
+        <div class="bar ${!allYears && year === 2026 && i === 11 ? 'current' : ''}" style="height:${v ? Math.max(6, v / max * 84) : 3}px"></div>
         <span class="bar-label">${i + 1}</span>
       </div>`).join('');
 
@@ -3186,26 +3229,28 @@
         <span class="rank-num">${p.uses}</span>
       </div>`).join('');
 
-    const cats = ['口红','底妆','腮红','美瞳','眼影'];
-    const sums = cats.map(c => PRODUCTS.filter(p => p.cat === c).reduce((s, p) => s + p.uses, 0));
-    const total = sums.reduce((a, b) => a + b, 0) || 1;
-    const topCatIndex = sums.indexOf(Math.max(...sums));
+    const cats = allCats().filter(cat => PRODUCTS.some(p => p.cat === cat));
+    const counts = cats.map(c => PRODUCTS.filter(p => p.cat === c).length);
+    const total = counts.reduce((a, b) => a + b, 0) || 1;
+    const topCatIndex = counts.indexOf(Math.max(...counts));
     const topCat = cats[topCatIndex];
-    const topCatPct = Math.round(sums[topCatIndex] / total * 100);
+    const topCatPct = Math.round(counts[topCatIndex] / total * 100);
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     const m = accent.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
     const rgb = m ? `${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}` : '184, 94, 122';
-    const alphas = [1, .72, .48, .3, .16];
+    const alphas = [1, .78, .58, .42, .3, .22, .14];
     let acc = 0;
     const segs = cats.map((c, i) => {
       const start = acc / total * 100;
-      acc += sums[i];
+      acc += counts[i];
       const end = acc / total * 100;
-      return `rgba(${rgb}, ${alphas[i]}) ${start}% ${end}%`;
+      return `rgba(${rgb}, ${alphas[i % alphas.length]}) ${start}% ${end}%`;
     });
     $('#donut').style.background = `conic-gradient(${segs.join(',')})`;
-    $('#legend').innerHTML = cats.map((c, i) => `
-      <div class="legend-item"><i style="background:rgba(${rgb}, ${alphas[i]})"></i>${catLabel(c)} ${sums[i]}</div>`).join('');
+    $('#legend').innerHTML = cats.map((c, i) => {
+      const pct = Math.round(counts[i] / total * 100);
+      return `<div class="legend-item"><i style="background:rgba(${rgb}, ${alphas[i % alphas.length]})"></i>${catLabel(c)} ${counts[i]} · ${pct}%</div>`;
+    }).join('');
 
     const costPool = PRODUCTS.filter(p => p.uses >= 5 && Number(p.price) > 0);
     const perUse = p => p.price / p.uses;
@@ -3214,11 +3259,11 @@
     const items = [
       {
         k: t('stats.insight.k.count'),
-        v: year === 2026
-          ? t('stats.insight.count', { count: yearCount })
+        v: allYears
+          ? t('stats.insight.countAll', { count: yearCount })
           : t('stats.insight.countYear', { year, count: yearCount })
       },
-      { k: t('stats.insight.k.peak'), v: t('stats.insight.peak', { month: peakMonth, count: peakValue }) },
+      { k: t('stats.insight.k.peak'), v: t(allYears ? 'stats.insight.peakAll' : 'stats.insight.peak', { year, month: peakMonth, count: peakValue }) },
       { k: t('stats.insight.k.top'), v: t('stats.insight.top', { name: topProduct ? topProduct.name : '—', count: topProduct ? topProduct.uses : 0 }) },
       { k: t('stats.insight.k.cat'), v: t('stats.insight.cat', { cat: catLabel(topCat), pct: topCatPct }) }
     ];
@@ -3239,9 +3284,9 @@
     $('#insight').innerHTML = `<ul class="insight-list">${items.map(item => `<li><span class="insight-k">${item.k}</span><span>${item.v}</span></li>`).join('')}</ul>`;
   }
   $('#statsYear').addEventListener('change', e => {
-    const year = Number(e.target.value);
-    if (!STATS_YEARS[year] && year !== 2026) return;
-    state.statsYear = year;
+    const raw = e.target.value;
+    state.statsYear = raw === 'all' ? 'all' : Number(raw);
+    if (state.statsYear !== 'all' && state.statsYear !== 2026 && !STATS_YEARS[state.statsYear]) return;
     renderStats();
   });
 
