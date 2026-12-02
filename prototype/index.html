@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF9FB">
+<meta name="theme-color" content="#FFF9F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="四时">
@@ -63,56 +63,64 @@
     --shadow: 0 10px 30px rgba(30, 30, 30, .06);
   }
   [data-theme="spring"] {
-    --bg: #FFF9FB;
-    --accent: #B85E7A;
-    --accent-deep: #9E4863;
-    --accent-soft: #FBEFF3;
-    --accent-ink: #7A3A4E;
-    --accent-border: #F0D3DD;
-    --insight-bg: #FDF3F6;
-    --insight-border: #F5DFE6;
-    --insight-ink: #6B4A55;
-    --rank-a: #E7B3C2;
-    --rank-b: #B85E7A;
+    --bg: #FFF9F7;
+    --accent: #FFA3A8;
+    --accent-deep: #CE6576;
+    --accent-soft: #FFF1F0;
+    --accent-ink: #7E4247;
+    --accent-border: #F8D7D4;
+    --insight-bg: #FFF4F3;
+    --insight-border: #F8E0DE;
+    --insight-ink: #6B4A4C;
+    --rank-a: #FFC2C5;
+    --rank-b: #FFA3A8;
+    --hero-start: #F79A9A;
+    --hero-end: #DD7580;
   }
   [data-theme="summer"] {
-    --bg: #F8FCF9;
-    --accent: #4A8463;
-    --accent-deep: #3A6E50;
-    --accent-soft: #EDF6F1;
-    --accent-ink: #2F5A40;
-    --accent-border: #D3E8DB;
-    --insight-bg: #F1F8F4;
-    --insight-border: #DCEBE2;
-    --insight-ink: #3F5E4B;
-    --rank-a: #A9CDB8;
-    --rank-b: #4A8463;
+    --bg: #F7FDF9;
+    --accent: #5FD07F;
+    --accent-deep: #2F9A5C;
+    --accent-soft: #EAFBF0;
+    --accent-ink: #2F6B45;
+    --accent-border: #CFF0DB;
+    --insight-bg: #F0FDF5;
+    --insight-border: #D8F3E3;
+    --insight-ink: #35604A;
+    --rank-a: #A8E9BD;
+    --rank-b: #5FD07F;
+    --hero-start: #43B36D;
+    --hero-end: #2C8A52;
   }
   [data-theme="autumn"] {
-    --bg: #FFF9F3;
-    --accent: #B4672E;
-    --accent-deep: #9A5321;
-    --accent-soft: #FDF1E7;
-    --accent-ink: #7A441B;
-    --accent-border: #F0D8C3;
-    --insight-bg: #FDF5ED;
-    --insight-border: #F1DFCC;
-    --insight-ink: #6E5138;
-    --rank-a: #E3B58E;
-    --rank-b: #B4672E;
+    --bg: #FFF9F2;
+    --accent: #FF922E;
+    --accent-deep: #D96300;
+    --accent-soft: #FFF2E0;
+    --accent-ink: #8A4400;
+    --accent-border: #FFD9AE;
+    --insight-bg: #FFF5E8;
+    --insight-border: #FFE2C0;
+    --insight-ink: #6E4A1E;
+    --rank-a: #FFC27A;
+    --rank-b: #FF922E;
+    --hero-start: #F57C12;
+    --hero-end: #D65A00;
   }
   [data-theme="winter"] {
-    --bg: #F8FAFE;
-    --accent: #54759E;
-    --accent-deep: #436387;
-    --accent-soft: #EDF3FA;
-    --accent-ink: #3A5270;
-    --accent-border: #D6E2F0;
-    --insight-bg: #F1F5FA;
-    --insight-border: #DFE8F3;
-    --insight-ink: #465A72;
-    --rank-a: #AEC1D8;
-    --rank-b: #54759E;
+    --bg: #F7F9FF;
+    --accent: #5B7CFA;
+    --accent-deep: #3A5BD9;
+    --accent-soft: #EDF2FF;
+    --accent-ink: #33477F;
+    --accent-border: #D8E1FA;
+    --insight-bg: #F1F5FF;
+    --insight-border: #DCE5FA;
+    --insight-ink: #465A85;
+    --rank-a: #AFC2FF;
+    --rank-b: #5B7CFA;
+    --hero-start: #4A6FE8;
+    --hero-end: #2F4FC4;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -249,7 +257,7 @@
     color: #fff;
     background:
       radial-gradient(120% 100% at 92% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 55%),
-      linear-gradient(145deg, var(--accent) 0%, var(--accent-deep) 100%);
+      linear-gradient(145deg, var(--hero-start) 0%, var(--hero-end) 100%);
     overflow: hidden;
     box-shadow: 0 18px 36px rgba(0, 0, 0, .16);
   }
@@ -371,7 +379,7 @@
   .log-body { min-width: 0; flex: 1; }
   .log-title { font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500; }
   .log-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 10px; color: var(--muted); }
-  .log-meta .new { color: var(--accent); font-weight: 700; }
+  .log-meta .new { color: var(--accent-deep); font-weight: 700; }
   .empty-timeline { font-size: 12px; color: var(--muted); padding: 16px 0; }
 
   /* products */
@@ -473,7 +481,7 @@
   .big { font-size: 54px; line-height: .95; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
   .big small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
   .stat-sub { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
-  .stat-sub b { color: var(--accent); font-weight: 650; }
+  .stat-sub b { color: var(--accent-deep); font-weight: 650; }
   .bars { display: flex; align-items: flex-end; gap: 5px; height: 84px; margin-top: 22px; }
   .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 5px; }
   .bar {
@@ -523,7 +531,7 @@
   .app-icon {
     width: 52px; height: 52px;
     border-radius: 16px;
-    background: linear-gradient(145deg, var(--accent), var(--accent-deep));
+    background: linear-gradient(145deg, var(--hero-start), var(--hero-end));
     color: #FFFFFF;
     display: grid; place-items: center;
     font-size: 20px;
@@ -537,7 +545,7 @@
   .profile p { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
   .brand-cn { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 18px; font-weight: 600; letter-spacing: .06em; }
   .brand-en { font-size: 7.5px; font-weight: 650; letter-spacing: .16em; color: var(--muted); margin-left: 4px; vertical-align: 2px; }
-  .brand-tag { font-size: 9.5px; letter-spacing: .14em; color: var(--accent); margin-top: 2px; }
+  .brand-tag { font-size: 9.5px; letter-spacing: .14em; color: var(--accent-deep); margin-top: 2px; }
   .profile-stats { font-size: 9px !important; margin-top: 5px !important; color: var(--placeholder) !important; }
 
   /* preferences inside the settings list */
@@ -748,7 +756,7 @@
     align-items: center;
     gap: 6px;
   }
-  .selected-chip button { width: 14px; height: 14px; color: var(--accent); padding: 0; display: grid; place-items: center; line-height: 0; }
+  .selected-chip button { width: 14px; height: 14px; color: var(--accent-ink); padding: 0; display: grid; place-items: center; line-height: 0; }
   .selected-empty { font-size: 10.5px; color: var(--placeholder); margin-top: 10px; }
   .group { margin-top: 16px; }
   .group-label { font-size: 9.5px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
