@@ -263,8 +263,6 @@
   }
   .hero-row { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }
   .hero-kicker { font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.55); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; }
-  .hero-season-icon { width: 13px; height: 13px; margin-right: 5px; color: rgba(255,255,255,.8); display: inline-flex; flex: none; }
-  .hero-season-icon svg { width: 100%; height: 100%; display: block; }
   .hero-title { font-size: 21px; font-weight: 650; letter-spacing: -.01em; }
   .hero-sub { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 6px; }
   .hero-badge {
@@ -750,7 +748,7 @@
     align-items: center;
     gap: 6px;
   }
-  .selected-chip button { color: var(--accent); font-size: 14px; line-height: 1; padding: 2px; }
+  .selected-chip button { width: 14px; height: 14px; color: var(--accent); padding: 0; display: grid; place-items: center; line-height: 0; }
   .selected-empty { font-size: 10.5px; color: var(--placeholder); margin-top: 10px; }
   .group { margin-top: 16px; }
   .group-label { font-size: 9.5px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
@@ -831,7 +829,7 @@
     font-size: 11.5px;
     font-weight: 600;
   }
-  .lookup-toggle .chevron { color: var(--chev); font-size: 14px; transition: transform .2s; }
+  .lookup-toggle .chevron { color: var(--chev); flex: none; transition: transform .2s; }
   .lookup-toggle.open .chevron { transform: rotate(180deg); }
   .lookup-panel { margin-top: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
   .lookup-tabs { display: flex; gap: 6px; margin-bottom: 9px; }
@@ -867,7 +865,6 @@
     color: var(--muted);
     display: grid; place-items: center;
     flex: none;
-    font-size: 11px;
   }
   .lookup-card {
     display: flex;
@@ -988,7 +985,7 @@
           <div class="hero">
             <div class="hero-row">
               <div>
-                <div class="hero-kicker"><span class="hero-season-icon" id="heroSeasonIcon"></span>四时 · <span id="seasonName">冬</span></div>
+                <div class="hero-kicker">四时 · <span id="seasonName">冬</span></div>
                 <div class="hero-title" id="heroTitle">今天还没记录</div>
                 <div class="hero-sub" id="heroSub">上次记录是 11.29</div>
               </div>
@@ -1293,7 +1290,7 @@
 
           <button class="lookup-toggle" id="lookupToggle" type="button">
             <span id="lookupToggleText">可选：从产品库搜索</span>
-            <span class="chevron">⌄</span>
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="lookup-panel hidden" id="lookupPanel">
             <div class="lookup-tabs">
@@ -1400,7 +1397,7 @@
       'app.title': '四时 · 妆容消耗记录',
       'brand.tagline': '四时有记',
       'tab.today': '记录', 'tab.products': '产品', 'tab.stats': '统计', 'tab.me': '我的',
-      'common.all': '全部', 'common.less': '收起', 'common.empty': '空瓶', 'common.today': '今天',
+      'common.all': '全部', 'common.less': '收起', 'common.empty': '空瓶', 'common.today': '今天', 'common.remove': '移除',
       'unit.times': '次', 'unit.items': '件',
       'today.eyebrow': '{year} 年 · 第 {count} 次',
       'today.heroNew': '今天还没记录', 'today.heroDone': '今天已记录',
@@ -1490,7 +1487,7 @@
       'app.title': '四时 · Makeup Journal',
       'brand.tagline': 'A record of seasons',
       'tab.today': 'Log', 'tab.products': 'Products', 'tab.stats': 'Stats', 'tab.me': 'Me',
-      'common.all': 'All', 'common.less': 'Less', 'common.empty': 'Empty', 'common.today': 'Today',
+      'common.all': 'All', 'common.less': 'Less', 'common.empty': 'Empty', 'common.today': 'Today', 'common.remove': 'Remove',
       'unit.times': ' uses', 'unit.items': 'items',
       'today.eyebrow': '{year} · Look {count}',
       'today.heroNew': 'Not logged today', 'today.heroDone': 'Logged today',
@@ -1580,7 +1577,7 @@
       'app.title': '四时 · メイク記録',
       'brand.tagline': '四季の記録',
       'tab.today': '記録', 'tab.products': '製品', 'tab.stats': '統計', 'tab.me': 'マイ',
-      'common.all': 'すべて', 'common.less': '閉じる', 'common.empty': '完使い', 'common.today': '今日',
+      'common.all': 'すべて', 'common.less': '閉じる', 'common.empty': '完使い', 'common.today': '今日', 'common.remove': '削除',
       'unit.times': '回', 'unit.items': '点',
       'today.eyebrow': '{year}年 · {count}回目',
       'today.heroNew': '今日はまだ記録なし', 'today.heroDone': '今日は記録済み',
@@ -1670,7 +1667,7 @@
       'app.title': '四时 · 메이크업 기록',
       'brand.tagline': '사계의 기록',
       'tab.today': '기록', 'tab.products': '제품', 'tab.stats': '통계', 'tab.me': '내 정보',
-      'common.all': '전체', 'common.less': '접기', 'common.empty': '공병', 'common.today': '오늘',
+      'common.all': '전체', 'common.less': '접기', 'common.empty': '공병', 'common.today': '오늘', 'common.remove': '삭제',
       'unit.times': '회', 'unit.items': '개',
       'today.eyebrow': '{year}년 · {count}회',
       'today.heroNew': '오늘 아직 기록 없음', 'today.heroDone': '오늘 기록 완료',
@@ -2052,7 +2049,8 @@
     } else {
       row.innerHTML = ids.map(id => {
         const p = byId(id);
-        return `<span class="selected-chip">${p.name}<button data-remove="${id}" aria-label="移除">×</button></span>`;
+        const xIcon = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+        return `<span class="selected-chip">${p.name}<button data-remove="${id}" aria-label="${t('common.remove')}">${xIcon}</button></span>`;
       }).join('');
       $$('#selectedRow [data-remove]').forEach(b => b.addEventListener('click', () => {
         state.selected.delete(b.dataset.remove);
@@ -2399,7 +2397,7 @@
       const img = p.image_front_small_url || p.image_front_url || '';
       const visual = img
         ? `<img src="${escapeHtml(img)}" alt="">`
-        : `<span class="lookup-noimg">?</span>`;
+        : `<span class="lookup-noimg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span>`;
       return `
         <div class="lookup-card">
           ${visual}
@@ -2766,9 +2764,7 @@
   function renderSeasonIcons() {
     const marks = SEASON_ICONS[currentTheme()] || SEASON_ICONS.spring;
     const app = document.getElementById('appIcon');
-    const hero = document.getElementById('heroSeasonIcon');
     if (app) app.innerHTML = marks.replaceAll('leafCut', 'leafCutApp');
-    if (hero) hero.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${marks.replaceAll('leafCut', 'leafCutHero')}</svg>`;
   }
 
   function currentTheme() {
