@@ -1,0 +1,43 @@
+{
+  "name": "妆匣 · 一匣四季",
+  "short_name": "妆匣",
+  "description": "把每一次妆容收进季节里。化妆品使用记录与消耗管理。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F4",
+  "theme_color": "#FBF7F4",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "../brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../brand/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "记录今天",
+      "short_name": "记录",
+      "url": "./index.html?tab=today&sheet=log"
+    },
+    {
+      "name": "看统计",
+      "short_name": "统计",
+      "url": "./index.html?tab=stats"
+    }
+  ]
+}

@@ -1,33 +1,111 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="spring">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBF8F4">
+<meta name="theme-color" content="#FFF9FB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>妆匣 · 化妆品消耗记录</title>
+<meta name="apple-mobile-web-app-title" content="妆匣">
+<link rel="icon" type="image/svg+xml" href="../brand/icon-base.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>妆匣 · 一匣四季</title>
+<script>
+  (function () {
+    var valid = ['spring', 'summer', 'autumn', 'winter'];
+    var theme = 'spring';
+    try {
+      var qp = new URLSearchParams(location.search);
+      var q = qp.get('theme');
+      var saved = null;
+      try { saved = localStorage.getItem('zhuangxia-theme'); } catch (e) {}
+      var m = new Date().getMonth() + 1;
+      var season = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
+      theme = valid.indexOf(q) >= 0 ? q : (valid.indexOf(saved) >= 0 ? saved : season);
+      if (qp.get('preview') === 'ios') document.documentElement.classList.add('preview-ios');
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
 <style>
+  /* ---------- seasonal palettes: one seasonal hue + white ---------- */
   :root {
-    --bg: #FBF8F4;
     --card: #FFFFFF;
-    --ink: #2A2420;
-    --ink-2: #5D534B;
-    --muted: #948A80;
-    --line: #EDE6DE;
-    --soft: #F4EEE7;
-    --rose: #B76E79;
-    --rose-soft: #F6E7E7;
-    --mauve: #8B7B96;
-    --blue: #7E93B8;
-    --sand: #D9B99B;
-    --shadow: 0 10px 30px rgba(42, 36, 32, .06);
+    --ink: #2B2B2B;
+    --ink-2: #5F5F5F;
+    --muted: #9A9A9A;
+    --line: #ECECEC;
+    --soft: #F6F6F6;
+    --stage-bg: #ECECEC;
+    --placeholder: #BDBDBD;
+    --chev: #C9C9C9;
+    --bar-bg: #EFEFEF;
+    --tag-idle-bg: #F4F4F4;
+    --tag-idle-ink: #7A7A7A;
+    --toast-bg: rgba(30, 30, 30, .94);
+    --scrim: rgba(20, 20, 20, .38);
+    --tabbar-bg: rgba(255, 255, 255, .92);
+    --sheet-foot-bg: rgba(255, 255, 255, .96);
+    --shadow: 0 10px 30px rgba(30, 30, 30, .06);
+  }
+  [data-theme="spring"] {
+    --bg: #FFF9FB;
+    --accent: #B85E7A;
+    --accent-deep: #9E4863;
+    --accent-soft: #FBEFF3;
+    --accent-ink: #7A3A4E;
+    --accent-border: #F0D3DD;
+    --insight-bg: #FDF3F6;
+    --insight-border: #F5DFE6;
+    --insight-ink: #6B4A55;
+    --rank-a: #E7B3C2;
+    --rank-b: #B85E7A;
+  }
+  [data-theme="summer"] {
+    --bg: #F8FCF9;
+    --accent: #4A8463;
+    --accent-deep: #3A6E50;
+    --accent-soft: #EDF6F1;
+    --accent-ink: #2F5A40;
+    --accent-border: #D3E8DB;
+    --insight-bg: #F1F8F4;
+    --insight-border: #DCEBE2;
+    --insight-ink: #3F5E4B;
+    --rank-a: #A9CDB8;
+    --rank-b: #4A8463;
+  }
+  [data-theme="autumn"] {
+    --bg: #FFF9F3;
+    --accent: #B4672E;
+    --accent-deep: #9A5321;
+    --accent-soft: #FDF1E7;
+    --accent-ink: #7A441B;
+    --accent-border: #F0D8C3;
+    --insight-bg: #FDF5ED;
+    --insight-border: #F1DFCC;
+    --insight-ink: #6E5138;
+    --rank-a: #E3B58E;
+    --rank-b: #B4672E;
+  }
+  [data-theme="winter"] {
+    --bg: #F8FAFE;
+    --accent: #54759E;
+    --accent-deep: #436387;
+    --accent-soft: #EDF3FA;
+    --accent-ink: #3A5270;
+    --accent-border: #D6E2F0;
+    --insight-bg: #F1F5FA;
+    --insight-border: #DFE8F3;
+    --insight-ink: #465A72;
+    --rank-a: #AEC1D8;
+    --rank-b: #54759E;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-    background: #E8E2DA;
+    background: var(--stage-bg);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
   }
@@ -60,6 +138,45 @@
     background: var(--bg);
     overflow: hidden;
   }
+
+  /* iOS preview chrome (only with ?preview=ios) */
+  .ios-status {
+    display: none;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 44px;
+    z-index: 100;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 26px;
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .ios-time { font-size: 12.5px; font-weight: 650; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+  .ios-island {
+    position: absolute;
+    left: 50%; top: 9px;
+    transform: translateX(-50%);
+    width: 100px; height: 27px;
+    border-radius: 999px;
+    background: #0B0B0C;
+  }
+  .ios-icons { display: flex; align-items: center; gap: 5px; }
+  .home-indicator {
+    display: none;
+    position: absolute;
+    left: 50%; bottom: 6px;
+    transform: translateX(-50%);
+    width: 120px; height: 4px;
+    border-radius: 999px;
+    background: rgba(0,0,0,.26);
+    z-index: 45;
+    pointer-events: none;
+  }
+  html.preview-ios .ios-status { display: flex; }
+  html.preview-ios .app { padding-top: 44px; }
+  html.preview-ios .home-indicator { display: block; }
+  html.preview-ios .tabbar { height: calc(72px + 12px); padding-bottom: 12px; }
 
   /* screens */
   .screens { flex: 1; position: relative; overflow: hidden; }
@@ -107,7 +224,7 @@
   .round-add {
     width: 40px; height: 40px;
     border-radius: 50%;
-    background: var(--ink);
+    background: var(--accent-deep);
     color: #fff;
     display: grid; place-items: center;
     flex: none;
@@ -127,10 +244,10 @@
     padding: 20px;
     color: #fff;
     background:
-      radial-gradient(120% 100% at 92% 0%, rgba(183,110,121,.55) 0%, rgba(183,110,121,0) 55%),
-      linear-gradient(145deg, #33272A 0%, #2A2420 58%, #3E2F31 100%);
+      radial-gradient(120% 100% at 92% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(145deg, var(--accent) 0%, var(--accent-deep) 100%);
     overflow: hidden;
-    box-shadow: 0 18px 36px rgba(42, 36, 32, .22);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, .16);
   }
   .hero::after {
     content: "";
@@ -157,28 +274,18 @@
   .hero .primary {
     margin-top: 18px;
     width: 100%;
-    background: #F7EDE8;
-    color: #2A2420;
+    background: #FFFFFF;
+    color: var(--accent-deep);
     box-shadow: none;
     position: relative;
     z-index: 1;
   }
   .hero .primary:active { transform: scale(.985); }
-  .hero-foot {
-    margin-top: 12px;
-    font-size: 11px;
-    color: rgba(255,255,255,.45);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    position: relative;
-    z-index: 1;
-  }
 
   .primary {
     height: 50px;
     border-radius: 16px;
-    background: var(--ink);
+    background: var(--accent-deep);
     color: #fff;
     font-size: 15px;
     font-weight: 650;
@@ -255,7 +362,6 @@
   .month-left { flex: 1; }
   .month-num { font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   .month-num small { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
-  .month-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
   .mini-cal { display: grid; grid-template-columns: repeat(7, 20px); gap: 2px; flex: none; }
   .mini-cal .dow { font-size: 8px; color: var(--muted); text-align: center; height: 13px; line-height: 13px; }
   .mini-cal .day {
@@ -266,8 +372,8 @@
     color: var(--ink-2);
     font-variant-numeric: tabular-nums;
   }
-  .mini-cal .day.today { box-shadow: inset 0 0 0 1.5px var(--rose); color: var(--rose); font-weight: 700; }
-  .mini-cal .day.logged { background: var(--rose); color: #fff; font-weight: 700; box-shadow: none; }
+  .mini-cal .day.today { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); font-weight: 700; }
+  .mini-cal .day.logged { background: var(--accent-deep); color: #fff; font-weight: 700; box-shadow: none; }
 
   /* timeline */
   .timeline { display: flex; flex-direction: column; }
@@ -284,9 +390,7 @@
   .log-body { min-width: 0; flex: 1; }
   .log-title { font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 500; }
   .log-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 10px; color: var(--muted); }
-  .log-meta .new { color: var(--rose); font-weight: 700; }
-  .dot-row { display: flex; }
-  .dot-row i { width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; opacity: .8; }
+  .log-meta .new { color: var(--accent); font-weight: 700; }
   .empty-timeline { font-size: 12px; color: var(--muted); padding: 16px 0; }
 
   /* products */
@@ -303,7 +407,7 @@
     margin-bottom: 12px;
   }
   .search input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 13px; color: var(--ink); min-width: 0; }
-  .search input::placeholder { color: #B4AAA0; }
+  .search input::placeholder { color: var(--placeholder); }
   .filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
   .chip-filter {
@@ -317,7 +421,7 @@
     color: var(--ink-2);
     font-weight: 500;
   }
-  .chip-filter.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip-filter.active { background: var(--accent-deep); color: #fff; border-color: var(--accent-deep); }
   .inventory-summary {
     font-size: 11px;
     color: var(--muted);
@@ -343,7 +447,12 @@
     width: 38px; height: 38px;
     border-radius: 50%;
     flex: none;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.06), 0 2px 6px rgba(0,0,0,.06);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-ink);
+    display: grid; place-items: center;
+    font-size: 13px;
+    font-weight: 650;
   }
   .p-main { flex: 1; min-width: 0; }
   .p-name { display: block; font-size: 13.5px; font-weight: 620; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -352,15 +461,15 @@
     display: inline-block;
     font-style: normal;
     font-size: 8.5px;
-    color: var(--rose);
-    background: var(--rose-soft);
+    color: var(--accent-ink);
+    background: var(--accent-soft);
     border-radius: 5px;
     padding: 1px 5px;
     margin-left: 4px;
     vertical-align: 1px;
     font-weight: 600;
   }
-  .tag.idle { color: #8A7458; background: #F5EDE2; }
+  .tag.idle { color: var(--tag-idle-ink); background: var(--tag-idle-bg); }
   .p-stats { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
   .p-uses { display: flex; align-items: baseline; gap: 1px; }
   .p-stats b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
@@ -383,17 +492,17 @@
   .big { font-size: 54px; line-height: .95; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
   .big small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
   .stat-sub { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
-  .stat-sub b { color: var(--rose); font-weight: 650; }
+  .stat-sub b { color: var(--accent); font-weight: 650; }
   .bars { display: flex; align-items: flex-end; gap: 5px; height: 84px; margin-top: 22px; }
   .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 5px; }
   .bar {
     width: 100%;
     max-width: 18px;
     border-radius: 5px 5px 2px 2px;
-    background: #E7DED4;
+    background: var(--bar-bg);
     transition: height .4s cubic-bezier(.2,.8,.2,1), background .2s;
   }
-  .bar.current { background: var(--rose); }
+  .bar.current { background: var(--accent); }
   .bar-label { font-size: 8px; color: var(--muted); line-height: 1; }
   .card-block { padding: 18px; margin-top: 12px; }
   .card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
@@ -402,7 +511,7 @@
   .rank { display: flex; align-items: center; gap: 9px; }
   .rank-name { width: 86px; flex: none; font-size: 11px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rank-track { flex: 1; height: 7px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
-  .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #D9A6AB, var(--rose)); }
+  .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rank-a), var(--rank-b)); }
   .rank-num { width: 20px; flex: none; text-align: right; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; margin-top: 12px; }
   .mini-card { padding: 16px; }
@@ -420,11 +529,11 @@
     margin-top: 12px;
     padding: 15px 16px;
     border-radius: 18px;
-    background: #F5EDE8;
-    border: 1px solid #EEDFD8;
+    background: var(--insight-bg);
+    border: 1px solid var(--insight-border);
     font-size: 11px;
     line-height: 1.6;
-    color: #6D5A50;
+    color: var(--insight-ink);
   }
   .insight b { color: var(--ink); }
 
@@ -433,8 +542,8 @@
   .app-icon {
     width: 52px; height: 52px;
     border-radius: 16px;
-    background: linear-gradient(145deg, #33272A, #5A3E42);
-    color: #F7EDE8;
+    background: linear-gradient(145deg, var(--accent), var(--accent-deep));
+    color: #FFFFFF;
     display: grid; place-items: center;
     font-size: 20px;
     font-weight: 650;
@@ -442,13 +551,29 @@
     box-shadow: 0 6px 16px rgba(42,36,32,.2);
     flex: none;
   }
+  .app-icon svg { width: 30px; height: 30px; display: block; }
   .profile h2 { font-size: 16px; }
   .profile p { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
-  .me-stats { display: flex; margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 19px; padding: 14px 0; }
-  .me-stat { flex: 1; text-align: center; border-right: 1px solid var(--line); }
-  .me-stat:last-child { border-right: 0; }
-  .me-stat b { display: block; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-  .me-stat span { display: block; font-size: 9px; color: var(--muted); margin-top: 4px; }
+  .brand-en { font-size: 7.5px; font-weight: 650; letter-spacing: .16em; color: var(--muted); margin-left: 4px; vertical-align: 2px; }
+  .brand-tag { font-size: 9.5px; letter-spacing: .14em; color: var(--accent); margin-top: 2px; }
+  .profile-stats { font-size: 9px !important; margin-top: 5px !important; color: var(--placeholder) !important; }
+
+  /* theme picker */
+  .theme-card { margin-top: 12px; padding: 16px; }
+  .theme-head { margin-bottom: 12px; }
+  .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .theme-option {
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .theme-option.active { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+
   .menu { margin-top: 12px; overflow: hidden; }
   .menu-item {
     width: 100%;
@@ -460,7 +585,7 @@
     text-align: left;
   }
   .menu-item:last-child { border-bottom: 0; }
-  .menu-item:active { background: #FCFAF7; }
+  .menu-item:active { background: var(--soft); }
   .menu-ic {
     width: 32px; height: 32px;
     border-radius: 10px;
@@ -472,8 +597,8 @@
   .menu-body { flex: 1; min-width: 0; }
   .menu-body b { display: block; font-size: 12.5px; font-weight: 600; }
   .menu-body span { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
-  .chev { color: #C4B9AE; flex: none; }
-  .fine { font-size: 9.5px; color: #A99E93; line-height: 1.7; margin: 16px 4px 0; text-align: center; }
+  .chev { color: var(--chev); flex: none; }
+  .fine { font-size: 9.5px; color: var(--muted); line-height: 1.7; margin: 16px 4px 0; text-align: center; }
 
   /* tab bar */
   .tabbar {
@@ -484,10 +609,10 @@
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: start;
-    background: rgba(251,248,244,.92);
+    background: var(--tabbar-bg);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
-    border-top: 1px solid rgba(237,230,222,.9);
+    border-top: 1px solid var(--line);
     z-index: 20;
   }
   .tab {
@@ -497,7 +622,7 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    color: #A69B90;
+    color: var(--muted);
     font-size: 9px;
     font-weight: 550;
   }
@@ -506,7 +631,7 @@
   .fab {
     width: 54px; height: 54px;
     border-radius: 50%;
-    background: var(--ink);
+    background: var(--accent);
     color: #fff;
     display: grid; place-items: center;
     margin: -14px auto 0;
@@ -519,7 +644,7 @@
   .scrim {
     position: absolute;
     inset: 0;
-    background: rgba(30,25,22,.38);
+    background: var(--scrim);
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
     opacity: 0;
@@ -542,7 +667,7 @@
     box-shadow: 0 -16px 50px rgba(30,25,22,.18);
   }
   .sheet.open { transform: translateY(0); }
-  .sheet-grab { width: 36px; height: 4px; border-radius: 99px; background: #D8CEC4; margin: 8px auto 0; flex: none; }
+  .sheet-grab { width: 36px; height: 4px; border-radius: 99px; background: var(--line); margin: 8px auto 0; flex: none; }
   .sheet-head {
     display: flex;
     align-items: flex-start;
@@ -580,7 +705,7 @@
     font-weight: 500;
   }
   .chip:active { transform: scale(.97); }
-  .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip.active { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
   .chip .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
   .quick-input {
     display: flex;
@@ -594,7 +719,7 @@
     box-shadow: var(--shadow);
   }
   .quick-input input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; min-width: 0; letter-spacing: .01em; }
-  .quick-input input::placeholder { color: #C0B5AA; font-size: 13px; }
+  .quick-input input::placeholder { color: var(--placeholder); font-size: 13px; }
   .quick-add {
     width: 38px; height: 38px;
     border-radius: 11px;
@@ -608,7 +733,7 @@
     height: 29px;
     padding: 0 10px;
     border-radius: 9px;
-    background: #F1EAE2;
+    background: var(--soft);
     font-size: 10.5px;
     color: var(--ink-2);
     display: inline-flex;
@@ -620,30 +745,30 @@
     height: 30px;
     padding: 0 9px 0 10px;
     border-radius: 9px;
-    background: var(--rose-soft);
-    color: #7D444C;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
     font-size: 10.5px;
     font-weight: 550;
     display: inline-flex;
     align-items: center;
     gap: 6px;
   }
-  .selected-chip button { color: #B78A90; font-size: 14px; line-height: 1; padding: 2px; }
-  .selected-empty { font-size: 10.5px; color: #B4AAA0; margin-top: 10px; }
+  .selected-chip button { color: var(--accent); font-size: 14px; line-height: 1; padding: 2px; }
+  .selected-empty { font-size: 10.5px; color: var(--placeholder); margin-top: 10px; }
   .group { margin-top: 16px; }
   .group-label { font-size: 9.5px; color: var(--muted); font-weight: 600; margin-bottom: 7px; }
   .group .chips { gap: 6px; }
   .group .chip { height: 30px; padding: 0 10px; font-size: 10.5px; }
   .sheet-foot {
     padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
-    background: rgba(251,248,244,.96);
+    background: var(--sheet-foot-bg);
     border-top: 1px solid var(--line);
     flex: none;
   }
 
   /* detail */
   .detail-hero { display: flex; align-items: center; gap: 15px; padding: 2px 0 2px; }
-  .detail-swatch { width: 64px; height: 64px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .detail-swatch { width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 22px; }
   .detail-name { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
   .detail-meta { font-size: 11px; color: var(--muted); margin-top: 5px; }
   .detail-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
@@ -658,7 +783,7 @@
   .detail-actions .primary { flex: 1; height: 44px; font-size: 13px; }
   .detail-actions .secondary { flex: 1; }
   .danger-ghost {
-    height: 44px; border-radius: 14px; background: var(--rose-soft); color: #8E4B54;
+    height: 44px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink);
     font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;
   }
 
@@ -679,9 +804,9 @@
   .hint { font-size: 10.5px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
   .import-result { margin-top: 14px; }
   .import-banner {
-    background: #EDF3EC;
-    border: 1px solid #DCE8DA;
-    color: #4F6B4C;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-ink);
     border-radius: 13px;
     padding: 11px 12px;
     font-size: 10.5px;
@@ -698,7 +823,7 @@
   .preview-row:last-child { border-bottom: 0; }
   .preview-date { width: 40px; flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
   .preview-text { flex: 1; color: var(--ink-2); line-height: 1.5; }
-  .preview-state { color: #5F7D5B; flex: none; font-size: 9px; }
+  .preview-state { color: var(--accent-ink); flex: none; font-size: 9px; }
   .hidden { display: none !important; }
 
   /* toast */
@@ -707,7 +832,7 @@
     left: 50%;
     bottom: 96px;
     transform: translate(-50%, 14px);
-    background: rgba(42,36,32,.94);
+    background: var(--toast-bg);
     color: #fff;
     font-size: 11.5px;
     font-weight: 500;
@@ -756,7 +881,7 @@
           <div class="hero">
             <div class="hero-row">
               <div>
-                <div class="hero-kicker">TODAY</div>
+                <div class="hero-kicker">妆匣 · <span id="seasonName">冬</span></div>
                 <div class="hero-title" id="heroTitle">今天还没记录</div>
                 <div class="hero-sub" id="heroSub">上次记录是 11.29</div>
               </div>
@@ -766,10 +891,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               <span id="heroBtnText">记录今天的妆容</span>
             </button>
-            <div class="hero-foot">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              目标 15 秒 · 自动累计次数
-            </div>
+
           </div>
 
           <div class="section-head">
@@ -785,7 +907,6 @@
           <div class="month-card card">
             <div class="month-left">
               <div class="month-num"><span id="monthCount">0</span><small>次</small></div>
-              <div class="month-note">2026 年累计<br><b id="yearCountBottom">70</b> 次</div>
             </div>
             <div class="mini-cal" id="miniCal"></div>
           </div>
@@ -811,7 +932,7 @@
 
           <div class="search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-            <input id="productSearch" placeholder="搜索品牌、色号或简写" autocomplete="off">
+            <input id="productSearch" placeholder="买之前先搜：品牌、色号或简写" autocomplete="off">
           </div>
           <div class="filters" id="productFilters"></div>
           <div class="inventory-summary">
@@ -859,12 +980,8 @@
           </div>
 
           <div class="insight" id="insight">
-            今年你化了 <b>70</b> 次妆，比 2025 年全年多 <b>8</b> 次。<br>
-            最常出现的是 <b>彩棠</b> 和 <b>bm</b>，眼影盘 <b>W04</b> 从 2025 年的 40 次降到了 6 次。
-          </div>
-          <div class="insight" id="costInsight">
-            单次使用成本最高：<b>MAC 508</b> ¥190 ÷ 7 次 = <b>¥27.1 / 次</b>。<br>
-            最划算：<b>诗佩妮 M02</b> ¥39 ÷ 9 次 = <b>¥4.3 / 次</b>。
+            今年你化了 <b>70</b> 次妆，比 2025 年全年多 <b>8</b> 次。最常出现的是 <b>彩棠</b> 和 <b>bm</b>。<br>
+            单次成本最高 <b>MAC 508</b> ¥27.1 / 次，最划算 <b>诗佩妮 M02</b> ¥4.3 / 次。
           </div>
         </section>
 
@@ -878,17 +995,26 @@
           </header>
 
           <div class="profile card">
-            <div class="app-icon">妆</div>
+            <div class="app-icon">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <g fill="currentColor">
+                  <path d="M32 26C26.5 21 26.5 13 32 7C37.5 13 37.5 21 32 26Z"/>
+                  <path d="M32 26C26.5 21 26.5 13 32 7C37.5 13 37.5 21 32 26Z" transform="rotate(90 32 32)"/>
+                  <path d="M32 26C26.5 21 26.5 13 32 7C37.5 13 37.5 21 32 26Z" transform="rotate(180 32 32)"/>
+                  <path d="M32 26C26.5 21 26.5 13 32 7C37.5 13 37.5 21 32 26Z" transform="rotate(270 32 32)"/>
+                </g>
+              </svg>
+            </div>
             <div>
-              <h2>妆匣</h2>
-              <p>本地优先 · 数据默认只在这台设备</p>
+              <h2>妆匣 <span class="brand-en">ZHUANGXIA</span></h2>
+              <p class="brand-tag">一匣四季</p>
+              <p class="profile-stats">只给自己和朋友用 · 80 件产品 · 255 次记录</p>
             </div>
           </div>
 
-          <div class="me-stats">
-            <div class="me-stat"><b>255</b><span>累计记录</span></div>
-            <div class="me-stat"><b>80</b><span>件产品</span></div>
-            <div class="me-stat"><b>9</b><span>件空瓶</span></div>
+          <div class="card theme-card">
+            <div class="theme-head"><h2>界面主题</h2></div>
+            <div class="theme-grid" id="themeGrid"></div>
           </div>
 
           <div class="menu card">
@@ -1036,29 +1162,39 @@
 
       <div class="toast" id="toast"></div>
     </div>
+    <div class="ios-status" aria-hidden="true">
+      <span class="ios-time">9:41</span>
+      <span class="ios-island"></span>
+      <span class="ios-icons">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".7"/><rect x="4.5" y="5" width="3" height="6" rx=".7"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7"/><rect x="13.5" y="0" width="3" height="11" rx=".7"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 3.5a10 10 0 0 1 14 0"/><path d="M3.5 6a6.5 6.5 0 0 1 9 0"/><path d="M6 8.5a3 3 0 0 1 4 0"/><circle cx="8" cy="10" r=".8" fill="currentColor" stroke="none"/></svg>
+        <svg width="23" height="11" viewBox="0 0 23 11" fill="none"><rect x=".5" y=".5" width="19" height="10" rx="3" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="7" rx="1.6" fill="currentColor"/><path d="M21 4v3a2 2 0 0 0 0-3z" fill="currentColor" opacity=".5"/></svg>
+      </span>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
   </div>
 </div>
 
 <script>
   // ---------------- data ----------------
   const PRODUCTS = [
-    { id:'caitang', name:'彩棠', brand:'彩棠', shade:'持妆粉底', cat:'底妆', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09', status:'active', aliases:['ct','彩棠'] },
+    { id:'caitang', name:'彩棠', brand:'彩棠', shade:'持妆粉底', cat:'底妆', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09', pao:12, status:'active', aliases:['ct','彩棠'] },
     { id:'pl', name:'PL', brand:'Passional Lover', shade:'蹭不掉', cat:'底妆', color:'#E3C6B0', uses:5, total:112, last:'10.01', price:169, opened:'2025.02', status:'active', aliases:['pl','粉底'] },
     { id:'maybelline', name:'美宝莲', brand:'Maybelline', shade:'Fit Me', cat:'底妆', color:'#D8B79B', uses:1, total:9, last:'07.17', price:99, status:'active', aliases:['mbl','美宝莲'] },
     { id:'maogp', name:'毛戈平', brand:'毛戈平', shade:'水奶油', cat:'底妆', color:'#E8CDB8', uses:3, total:3, last:'11.29', price:390, status:'active', aliases:['mgp','毛戈平'] },
     { id:'clinique', name:'倩碧', brand:'Clinique', shade:'裸杏', cat:'腮红', color:'#D89A86', uses:6, total:6, last:'11.21', price:215, status:'active', aliases:['clinique','倩碧'] },
     { id:'m02', name:'诗佩妮 M02', brand:'诗佩妮', shade:'M02 灰粉', cat:'腮红', color:'#C98F96', uses:9, total:9, last:'11.29', price:39, status:'active', aliases:['m02','诗佩妮'] },
     { id:'qianyan', name:'千妍 S07', brand:'千妍', shade:'S07 杏色', cat:'腮红', color:'#E0A98F', uses:5, total:5, last:'08.04', price:59, status:'active', aliases:['qy','千妍'] },
-    { id:'w04', name:'W04', brand:'INTO YOU', shade:'粉棕', cat:'眼影', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, status:'active', aliases:['w04','粉棕'] },
+    { id:'w04', name:'W04', brand:'INTO YOU', shade:'粉棕', cat:'眼影', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, opened:'2026.03', pao:24, status:'active', aliases:['w04','粉棕'] },
     { id:'nyx', name:'NYX 牛仔', brand:'NYX', shade:'16 色', cat:'眼影', color:'#6E7A8A', uses:4, total:8, last:'11.26', price:129, status:'active', aliases:['nyx','牛仔'] },
     { id:'judydoll15', name:'橘朵 15', brand:'橘朵', shade:'星光盘', cat:'眼影', color:'#C98A62', uses:4, total:10, last:'11.09', price:49, status:'active', aliases:['jd15','橘朵15','橘朵'] },
-    { id:'s03', name:'花知晓 S03', brand:'花知晓', shade:'S03', cat:'口红', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, status:'active', aliases:['s03','花知晓s03','花知晓'] },
-    { id:'mac508', name:'MAC 508', brand:'MAC', shade:'508', cat:'口红', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, status:'active', aliases:['mac508','mac','508'] },
+    { id:'s03', name:'花知晓 S03', brand:'花知晓', shade:'S03', cat:'口红', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, opened:'2026.05', pao:12, status:'active', aliases:['s03','花知晓s03','花知晓'] },
+    { id:'mac508', name:'MAC 508', brand:'MAC', shade:'508', cat:'口红', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, opened:'2026.10', pao:12, status:'active', aliases:['mac508','mac','508'] },
     { id:'shu678', name:'植村秀 678', brand:'植村秀', shade:'678', cat:'口红', color:'#A34A4E', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀'] },
     { id:'bm', name:'bm Y1', brand:'bm', shade:'Y1', cat:'口红', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','bmy1','bm16'] },
     { id:'r02', name:'半熟蜜桃 R02', brand:'花知晓', shade:'R02', cat:'口红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃'] },
-    { id:'haichang', name:'海昌 黄', brand:'海昌', shade:'日抛', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', aliases:['海昌黄','海昌','美瞳'] },
-    { id:'yunluo', name:'云罗蓝', brand:'晶硕', shade:'月抛', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', aliases:['云罗蓝','云罗'] }
+    { id:'haichang', name:'海昌 黄', brand:'海昌', shade:'日抛', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', replacement:'日抛', aliases:['海昌黄','海昌','美瞳'] },
+    { id:'yunluo', name:'云罗蓝', brand:'晶硕', shade:'月抛', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', replacement:'月抛', aliases:['云罗蓝','云罗'] }
   ];
 
   const THEMES = ['粉棕','蓝','橘','绿','紫','烟熏','淡妆','cos'];
@@ -1088,7 +1224,6 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const byId = id => PRODUCTS.find(p => p.id === id);
-  const catColor = { '底妆':'#D9B99B', '腮红':'#D89A86', '眼影':'#8B7B96', '口红':'#B76E79', '美瞳':'#7E93B8', '其他':'#C9BEB2' };
 
   // ---------------- toast ----------------
   let toastTimer;
@@ -1160,9 +1295,7 @@
       return `<div class="group">
         <div class="group-label">${cat}</div>
         <div class="chips">${items.map(p => `
-          <button class="chip ${state.selected.has(p.id) ? 'active' : ''}" data-pick="${p.id}">
-            <span class="dot" style="background:${p.color}"></span>${p.name}
-          </button>`).join('')}</div>
+          <button class="chip ${state.selected.has(p.id) ? 'active' : ''}" data-pick="${p.id}">${p.name}</button>`).join('')}</div>
       </div>`;
     }).join('');
   }
@@ -1191,7 +1324,7 @@
     } else {
       row.innerHTML = ids.map(id => {
         const p = byId(id);
-        return `<span class="selected-chip"><span class="dot" style="background:${p.color};width:6px;height:6px;border-radius:50%;display:inline-block"></span>${p.name}<button data-remove="${id}" aria-label="移除">×</button></span>`;
+        return `<span class="selected-chip">${p.name}<button data-remove="${id}" aria-label="移除">×</button></span>`;
       }).join('');
       $$('#selectedRow [data-remove]').forEach(b => b.addEventListener('click', () => {
         state.selected.delete(b.dataset.remove);
@@ -1240,9 +1373,7 @@
     if (!token) { box.innerHTML = ''; return; }
     const matches = PRODUCTS.filter(p => productText(p).includes(token.toLowerCase())).slice(0, 4);
     box.innerHTML = matches.map(p => `
-      <button class="suggestion" data-suggest="${p.id}">
-        <span class="dot" style="background:${p.color};width:6px;height:6px;border-radius:50%;display:inline-block"></span>${p.name}
-      </button>`).join('');
+      <button class="suggestion" data-suggest="${p.id}">${p.name}</button>`).join('');
     $$('#suggestions [data-suggest]').forEach(b => b.addEventListener('click', () => {
       state.selected.add(b.dataset.suggest);
       $('#quickInput').value = '';
@@ -1285,7 +1416,6 @@
   // hero / month / calendar
   function renderToday() {
     $('#yearCountTop').textContent = state.yearCount;
-    $('#yearCountBottom').textContent = state.yearCount;
     $('#monthCount').textContent = state.monthCount;
     if (state.todayLogged) {
       $('#heroTitle').textContent = '今天已记录';
@@ -1322,7 +1452,7 @@
     ];
     $('#comboRow').innerHTML = combos.map(c => `
       <button class="combo" data-combo="${c.ids.join(',')}">
-        <span class="combo-dots">${c.ids.map(id => `<i style="background:${byId(id).color}"></i>`).join('')}</span>
+        <span class="combo-dots">${c.ids.map((id, i) => `<i style="background:var(--accent);opacity:${1 - i * .35}"></i>`).join('')}</span>
         <span class="combo-name">${c.name}</span>
         <span class="combo-meta">${c.meta}</span>
       </button>`).join('');
@@ -1332,13 +1462,12 @@
   function renderTimeline() {
     const list = state.showAll ? state.wears : state.wears.slice(0, 4);
     $('#timeline').innerHTML = list.map(w => {
-      const dots = (w.ids || []).slice(0, 4).map(id => `<i style="background:${byId(id).color}"></i>`).join('');
       const meta = w.type === 'conceal' ? '局部妆容 · 不计入次数' : `${w.ids.length} 件产品`;
       return `<div class="log-item">
         <div class="log-date"><b>${w.date}</b><span>${w.weekday}</span></div>
         <div class="log-body">
           <div class="log-title">${w.title}</div>
-          <div class="log-meta">${w.isNew ? '<span class="new">今天</span>' : ''}${dots ? `<span class="dot-row">${dots}</span>` : ''}<span>${meta}</span></div>
+          <div class="log-meta">${w.isNew ? '<span class="new">今天</span>' : ''}<span>${meta}</span></div>
         </div>
       </div>`;
     }).join('');
@@ -1387,7 +1516,7 @@
         ? '<em class="tag">空瓶</em>'
         : (idle ? '<em class="tag idle">90 天未用</em>' : '');
       return `<button class="product-card" data-id="${p.id}">
-        <span class="swatch" style="background:${p.color}"></span>
+        <span class="swatch">${p.name.slice(0, 1)}</span>
         <span class="p-main">
           <span class="p-name">${p.name}${badge}</span>
           <span class="p-sub">${p.cat} · ${p.shade || ''}</span>
@@ -1404,6 +1533,13 @@
   $('#newProduct').addEventListener('click', () => toast('新建产品 · 原型未开放'));
 
   // ---------------- detail ----------------
+  function expiryLabel(p) {
+    if (!p.pao || !p.opened) return '';
+    const [y, m] = p.opened.split('.').map(Number);
+    const d = new Date(y, m - 1 + p.pao, 1);
+    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
   function openDetail(id) {
     state.detailId = id;
     const p = byId(id);
@@ -1416,13 +1552,15 @@
     const together = Object.entries(co).sort((a, b) => b[1] - a[1]).slice(0, 3)
       .map(([pid]) => byId(pid)?.name).filter(Boolean);
     const perUse = p.price && p.total ? (p.price / p.total).toFixed(1) : '—';
+    const expiry = expiryLabel(p);
+    const life = p.replacement || (expiry ? `${p.pao}M · ${expiry} 到期` : '未记录');
     $('#detailBody').innerHTML = `
       <div class="detail-hero">
-        <span class="detail-swatch" style="background:${p.color}"></span>
+        <span class="detail-swatch swatch">${p.name.slice(0, 1)}</span>
         <div>
           <div class="detail-name">${p.name}</div>
           <div class="detail-meta">${p.brand} · ${p.cat}${p.shade ? ' · ' + p.shade : ''}</div>
-          <div class="detail-meta" style="margin-top:3px">${p.status === 'empty' ? '已空瓶' : '在用'}${p.opened ? ' · ' + p.opened + ' 开封' : ''}</div>
+          <div class="detail-meta" style="margin-top:3px">${p.status === 'empty' ? '已空瓶' : '在用'}${p.opened ? ' · ' + p.opened + ' 开封' : ''}${expiry ? ' · ' + expiry + ' 到期' : ''}</div>
         </div>
       </div>
       <div class="detail-stats">
@@ -1433,6 +1571,7 @@
       <div style="margin-top:18px">
         <div class="detail-row"><span>最近使用</span><b>${p.last || '—'}</b></div>
         <div class="detail-row"><span>最常一起用</span><b>${together.length ? together.join(' · ') : '还没有搭配记录'}</b></div>
+        <div class="detail-row"><span>${p.replacement ? '抛期' : '保质期'}</span><b>${life}</b></div>
         <div class="detail-row"><span>状态</span><b>${p.status === 'empty' ? '空瓶' : '在用'}</b></div>
         <div class="detail-row"><span>价格</span><b>${p.price ? '¥' + p.price : '未记录'}</b></div>
       </div>`;
@@ -1461,7 +1600,7 @@
     p.emptyAt = '12.2';
     closeSheets();
     renderProducts();
-    toast(`${p.name} 已加入空瓶墙`);
+    toast(`${p.name} 空瓶 +1 · 累计 ${p.total} 次`);
   });
 
   // ---------------- stats ----------------
@@ -1471,7 +1610,7 @@
     const max = Math.max(...values, 1);
     $('#bars').innerHTML = values.map((v, i) => `
       <div class="bar-wrap">
-        <div class="bar ${i === 11 ? 'current' : ''}" style="height:${v ? Math.max(6, v / max * 84) : 3}px;${i === 11 ? 'background:#B76E79' : ''}"></div>
+        <div class="bar ${i === 11 ? 'current' : ''}" style="height:${v ? Math.max(6, v / max * 84) : 3}px"></div>
         <span class="bar-label">${i + 1}</span>
       </div>`).join('');
 
@@ -1487,16 +1626,20 @@
     const cats = ['口红','底妆','腮红','美瞳','眼影'];
     const sums = cats.map(c => PRODUCTS.filter(p => p.cat === c).reduce((s, p) => s + p.uses, 0));
     const total = sums.reduce((a, b) => a + b, 0) || 1;
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    const m = accent.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+    const rgb = m ? `${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}` : '184, 94, 122';
+    const alphas = [1, .72, .48, .3, .16];
     let acc = 0;
     const segs = cats.map((c, i) => {
       const start = acc / total * 100;
       acc += sums[i];
       const end = acc / total * 100;
-      return `${catColor[c]} ${start}% ${end}%`;
+      return `rgba(${rgb}, ${alphas[i]}) ${start}% ${end}%`;
     });
     $('#donut').style.background = `conic-gradient(${segs.join(',')})`;
     $('#legend').innerHTML = cats.map((c, i) => `
-      <div class="legend-item"><i style="background:${catColor[c]}"></i>${c} ${Math.round(sums[i] / total * 100)}%</div>`).join('');
+      <div class="legend-item"><i style="background:rgba(${rgb}, ${alphas[i]})"></i>${c} ${Math.round(sums[i] / total * 100)}%</div>`).join('');
   }
 
   // ---------------- import ----------------
@@ -1541,6 +1684,47 @@
   $('#remindBtn').addEventListener('click', () => toast('美瞳 3 天后到期 · 粉扑该换了（示意）'));
   $('#installBtn').addEventListener('click', () => toast('iOS：分享 → 添加到主屏幕'));
 
+  // ---------------- seasonal themes ----------------
+  const THEME_KEY = 'zhuangxia-theme';
+  const THEMES_META = [
+    { id: 'spring', name: '春' },
+    { id: 'summer', name: '夏' },
+    { id: 'autumn', name: '秋' },
+    { id: 'winter', name: '冬' }
+  ];
+
+  function currentTheme() {
+    const t = document.documentElement.getAttribute('data-theme');
+    return THEMES_META.some(x => x.id === t) ? t : 'spring';
+  }
+
+  function updateMetaTheme() {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && bg) meta.setAttribute('content', bg);
+  }
+
+  function renderThemePicker() {
+    const cur = currentTheme();
+    const seasonName = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
+    const seasonEl = $('#seasonName');
+    if (seasonEl) seasonEl.textContent = seasonName[cur] || '四时';
+    $('#themeGrid').innerHTML = THEMES_META.map(t => `
+      <button class="theme-option ${t.id === cur ? 'active' : ''}" data-theme-option="${t.id}" aria-pressed="${t.id === cur}">${t.name}</button>`).join('');
+    $$('#themeGrid [data-theme-option]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeOption)));
+  }
+
+  function setTheme(id) {
+    if (!THEMES_META.some(t => t.id === id)) return;
+    document.documentElement.setAttribute('data-theme', id);
+    try { localStorage.setItem(THEME_KEY, id); } catch (e) {}
+    updateMetaTheme();
+    renderThemePicker();
+    renderStats();
+    const name = THEMES_META.find(t => t.id === id).name;
+    toast(`已切换到 ${name}`);
+  }
+
   // ---------------- init ----------------
   renderThemeChips();
   renderCombos();
@@ -1549,12 +1733,21 @@
   renderFilters();
   renderProducts();
   renderStats();
+  renderThemePicker();
+  updateMetaTheme();
 
   // 方便预览与分享：?tab=products / ?tab=stats / ?sheet=log
   const params = new URLSearchParams(location.search);
   const startTab = params.get('tab');
   if (['today', 'products', 'stats', 'me'].includes(startTab)) switchTab(startTab);
   if (params.get('sheet') === 'log') setTimeout(() => openLog(), 300);
+
+  // 原型也支持安装/离线；file:// 下不注册
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 </script>
 </body>
 </html>
