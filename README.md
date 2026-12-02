@@ -75,6 +75,16 @@ iPhone 预览（冬）：
 
 ![iPhone 预览](preview/ios-today.png)
 
+## 四国语言
+
+中文 / English / 日本語 / 한국어。在「我的 → 语言」切换；默认跟随浏览器语言，手动选择会记住。
+
+![四种语言](preview/languages.png)
+
+- 界面文案、日期、星期、按钮、空状态都会跟着切换
+- 产品名、妆容标题、备注属于用户内容，保持原样
+- 预览参数：`?lang=zh|en|ja|ko`
+
 ## 产品图与找图
 
 - **自己的产品图**：添加产品时可以拍照 / 从相册选，压缩到最长边 800px，只存本机 IndexedDB。
@@ -121,10 +131,11 @@ python3 -m http.server 4173
 预览参数：
 
 - `?theme=spring|summer|autumn|winter`：强制主题
+- `?lang=zh|en|ja|ko`：强制语言
 - `?tab=today|products|stats|me`：直接打开某个 Tab
 - `?preview=ios`：显示 iPhone 状态栏 / 灵动岛 / home indicator
 - `?sheet=log`：直接打开快速记录；`?sheet=product`：打开添加产品
-- 组合示例：`?theme=winter&preview=ios&tab=me`
+- 组合示例：`?theme=winter&lang=ja&preview=ios&tab=me`
 
 ## 下一步
 
