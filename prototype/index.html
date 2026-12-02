@@ -54,29 +54,32 @@
     --line: #EEE5E6;
     --soft: #F8F1F2;
     --stage-bg: #EDE6E7;
-    --placeholder: #BEB0B3;
+    --placeholder: #75676B;
     --chev: #CDBEC1;
     --bar-pink: #FFE3E6;
     --bar-bg: #F2EAEB;
     --tag-idle-bg: #F5EEEF;
-    --tag-idle-ink: #7D6E71;
+    --tag-idle-ink: #6F6165;
     --toast-bg: rgba(35, 28, 30, .94);
     --toast-ink: #FFF8F7;
     --scrim: rgba(28, 20, 22, .39);
     --sheet-foot-bg: rgba(255, 250, 250, .96);
     --shadow: 0 8px 26px rgba(48, 30, 35, .045);
     --accent: #FFA3A8;
-    --accent-deep: #CE6576;
+    --accent-deep: #B34C5E;
     --accent-soft: #FFF0EF;
     --accent-ink: #7A3F49;
     --accent-border: #F6D3D2;
     --insight-bg: #FFF3F2;
     --insight-border: #F6DEDD;
     --insight-ink: #684548;
+    --insight-note-ink: #6F6165;
     --rank-a: #FFC5C8;
     --rank-b: #FFA3A8;
-    --hero-start: #F79A9A;
-    --hero-end: #DD7580;
+    --hero-start: #F7A6AC;
+    --hero-end: #E88A93;
+    --hero-ink: #3A3033;
+    --hero-sub-ink: #4A2D33;
   }
   [data-mode="dark"] {
     color-scheme: dark;
@@ -88,7 +91,7 @@
     --line: #35282C;
     --soft: #2A2023;
     --stage-bg: #0D090A;
-    --placeholder: #806B70;
+    --placeholder: #9A858A;
     --chev: #7F6A6F;
     --bar-pink: #3D272C;
     --bar-bg: #2B2124;
@@ -100,17 +103,20 @@
     --sheet-foot-bg: rgba(23, 17, 19, .96);
     --shadow: 0 12px 34px rgba(0, 0, 0, .32);
     --accent: #F29DA9;
-    --accent-deep: #C76172;
+    --accent-deep: #B34C5E;
     --accent-soft: #3A252A;
     --accent-ink: #FFD6DC;
     --accent-border: #56343A;
     --insight-bg: #291D20;
     --insight-border: #4A2E34;
     --insight-ink: #F0D2D7;
+    --insight-note-ink: var(--muted);
     --rank-a: #B75C6C;
     --rank-b: #F29DA9;
-    --hero-start: #D67383;
-    --hero-end: #9B4859;
+    --hero-start: #B34C5E;
+    --hero-end: #8E3E4E;
+    --hero-ink: #FFF8F7;
+    --hero-sub-ink: #FFF8F7;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -301,7 +307,7 @@
     border-radius: 28px;
     padding: 20px;
     margin-top: 12px;
-    color: #fff;
+    color: var(--hero-ink);
     background:
       radial-gradient(120% 100% at 92% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 55%),
       linear-gradient(145deg, var(--hero-start) 0%, var(--hero-end) 100%);
@@ -316,19 +322,21 @@
     border: 1px solid rgba(255,255,255,.12);
     right: -70px; top: -80px;
   }
-  .hero-date { display: flex; align-items: baseline; gap: 8px; color: rgba(255,255,255,.9); position: relative; z-index: 1; }
+  .hero-date { display: flex; align-items: baseline; gap: 8px; color: var(--hero-sub-ink); position: relative; z-index: 1; }
   .hero-date b { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .hero-date span { font-size: 10px; color: rgba(255,255,255,.72); letter-spacing: .1em; }
+  .hero-date span { font-size: 10px; color: var(--hero-sub-ink); letter-spacing: .1em; }
   .hero .primary {
     margin-top: 0;
     height: 48px;
     width: 100%;
     background: #FFFFFF;
     color: #8B4050;
-    box-shadow: none;
+    border: 1px solid rgba(122, 63, 73, .16);
+    box-shadow: 0 3px 12px rgba(90, 35, 45, .12);
     position: relative;
     z-index: 1;
   }
+  [data-mode="dark"] .hero .primary { border-color: rgba(255, 255, 255, .18); box-shadow: none; }
   .hero .primary:active { transform: scale(.985); }
 
   .primary {
@@ -360,6 +368,7 @@
     width: 100%;
   }
   .text-btn { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .secondary.danger { color: var(--accent-deep); }
 
   /* calendar */
   .calendar-card { padding: 8px; margin-top: 16px; }
@@ -425,8 +434,8 @@
     color: var(--muted);
     margin-bottom: 12px;
   }
-  .search input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 13px; color: var(--ink); min-width: 0; }
-  .search input::placeholder { color: var(--placeholder); }
+  .search input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; color: var(--ink); min-width: 0; }
+  .search input::placeholder { color: var(--placeholder); font-size: 13px; }
   .filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
   .chip-filter {
@@ -441,6 +450,7 @@
     font-weight: 500;
   }
   .chip-filter.active { background: var(--accent-deep); color: #fff; border-color: var(--accent-deep); }
+  .chip-count { margin-left: 3px; font-size: 10.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
   /* category panel */
   .cat-panel { padding: 14px 16px 10px; margin: 10px 0 12px; }
@@ -469,18 +479,7 @@
   .cat-del.blocked { opacity: .35; }
   .cat-inline { display: flex; gap: 8px; margin-top: 8px; }
   .cat-inline .form-input { flex: 1; height: 40px; }
-  .product-list-card { padding: 0 16px; margin: 10px 0 12px; }
-  .inventory-summary {
-    font-size: 10.5px;
-    color: var(--muted);
-    margin: 0;
-    padding: 13px 0 9px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-  .inventory-summary b { color: var(--ink-2); font-weight: 600; }
+  .product-list-card { padding: 4px 16px 0; margin: 10px 0 12px; }
   .product-list { display: flex; flex-direction: column; }
   .product-card {
     display: flex;
@@ -523,7 +522,6 @@
   .p-uses { display: flex; align-items: baseline; gap: 1px; }
   .p-stats b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
   .p-stats small { font-size: 9px; color: var(--muted); font-weight: 500; }
-  .p-last { font-size: 9px; color: var(--muted); margin-top: 2px; }
 
   /* stats */
   .year-pill {
@@ -585,6 +583,30 @@
     color: var(--insight-ink);
   }
   .insight b { color: var(--ink); }
+  .insight-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .insight-list li { position: relative; display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 7px; padding-left: 12px; }
+  .insight-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .58em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-deep);
+  }
+  .insight-k { color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
+  [data-lang="en"] .insight-list li { grid-template-columns: 5em minmax(0, 1fr); }
+  [data-lang="ja"] .insight-list li,
+  [data-lang="ko"] .insight-list li { grid-template-columns: 3.8em minmax(0, 1fr); }
+  .insight-note {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid var(--insight-border);
+    font-size: 9px;
+    line-height: 1.55;
+    color: var(--insight-note-ink);
+  }
 
   /* me */
   .profile { padding: 18px; display: flex; align-items: center; gap: 14px; }
@@ -602,12 +624,35 @@
   }
   .app-icon img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 9px; }
   .app-icon svg { width: 80%; height: 80%; display: block; color: #fff; }
+  .profile-main { flex: 1; min-width: 0; }
   .profile h2 { font-size: 16px; }
   .profile p { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+  .profile .profile-sub { font-size: 9.5px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-cn { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: .06em; }
   .brand-en { font-size: 7.5px; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-left: 4px; vertical-align: 2px; }
   .brand-tag { font-size: 9.5px; letter-spacing: .14em; color: var(--accent-deep); margin-top: 2px; }
-  .profile-stats { font-size: 9px !important; margin-top: 5px !important; color: var(--placeholder) !important; }
+  [data-mode="dark"] .brand-tag,
+  [data-mode="dark"] .menu-item.danger .menu-body b,
+  [data-mode="dark"] .secondary.danger { color: var(--accent-ink); }
+
+  .me-section { margin-top: 16px; }
+  .me-section-title { font-size: 10px; font-weight: 600; letter-spacing: .1em; color: var(--muted); margin: 0 4px 8px; }
+  .me-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .me-stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 14px;
+    text-align: left;
+  }
+  .me-stat:active { opacity: .7; }
+  .me-stat-label { font-size: 10px; color: var(--muted); font-weight: 500; }
+  .me-stat-value { display: flex; align-items: baseline; gap: 3px; }
+  .me-stat-value b { font-size: 27px; line-height: 1; font-weight: 600; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .me-stat-value small { font-size: 9.5px; color: var(--muted); }
+  .me-stat-chev { position: absolute; top: 14px; right: 12px; color: var(--chev); }
 
   /* preferences inside the settings list */
   .pref-item { padding: 14px 16px; border-bottom: 1px solid var(--line); }
@@ -665,7 +710,20 @@
   .menu-body { flex: 1; min-width: 0; }
   .menu-body b { display: block; font-size: 12.5px; font-weight: 600; }
   .menu-body span { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
+  .menu-item.danger .menu-body b { color: var(--accent-deep); }
   .chev { color: var(--chev); flex: none; }
+  .install-details { border-bottom: 1px solid var(--line); }
+  .install-details:last-child { border-bottom: 0; }
+  .install-details summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 15px 16px; cursor: pointer; }
+  .install-details summary::-webkit-details-marker { display: none; }
+  .install-details summary .chev { transition: transform .2s ease; }
+  .install-details[open] summary .chev { transform: rotate(90deg); }
+  .install-details[open] summary { border-bottom: 1px solid var(--line); }
+  .install-note { padding: 12px 16px 16px 60px; font-size: 10px; color: var(--muted); line-height: 1.65; }
+  .install-note b { display: block; color: var(--ink-2); font-size: 10.5px; font-weight: 600; }
+  .install-note b + ol { margin-top: 4px; }
+  .install-note ol { margin: 10px 0 0; padding-left: 16px; }
+  .install-note li { margin: 2px 0; }
   .fine { font-size: 9.5px; color: var(--muted); line-height: 1.7; margin: 16px 4px 0; text-align: center; }
   .local-note { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 9.5px; color: var(--muted); margin: 14px 4px 0; }
   .local-note svg { flex: none; }
@@ -745,7 +803,21 @@
   }
   .sheet-body { overflow-y: auto; padding: 0 20px 16px; flex: 1; scrollbar-width: none; }
   .sheet-body::-webkit-scrollbar { display: none; }
+  .sheet-hint { font-size: 10.5px; line-height: 1.7; color: var(--muted); padding: 2px 0 6px; }
   .field-label { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .04em; margin: 18px 0 9px; }
+  .toggle-list { margin-top: 6px; }
+  .toggle-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .toggle-row:last-child { border-bottom: 0; }
+  .toggle-copy { flex: 1; min-width: 0; }
+  .toggle-copy b { display: block; font-size: 12.5px; font-weight: 600; }
+  .toggle-copy span { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
+  .switch { position: relative; width: 42px; height: 25px; flex: none; }
+  .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .switch > span { position: absolute; inset: 0; border-radius: 999px; background: var(--line); transition: background .2s ease; pointer-events: none; }
+  .switch > span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); transition: transform .2s ease; }
+  .switch input:checked + span { background: var(--accent-deep); }
+  .switch input:checked + span::after { transform: translateX(17px); }
+  .switch input:focus-visible + span { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   #themeChips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   #themeChips::-webkit-scrollbar { display: none; }
@@ -889,7 +961,7 @@
     border-radius: 13px;
     background: var(--soft);
     padding: 0 38px 0 12px;
-    font-size: 13px;
+    font-size: 16px;
     outline: 0;
     color: var(--ink);
   }
@@ -936,7 +1008,7 @@
   }
   .lookup-tab.active { background: var(--accent-soft); color: var(--accent-ink); }
   .lookup-fields { display: flex; gap: 8px; }
-  .lookup-fields .form-input { height: 40px; font-size: 14px; }
+  .lookup-fields .form-input { height: 40px; font-size: 16px; }
   .lookup-fields .secondary { width: auto; flex: none; height: 40px; padding: 0 14px; font-size: 12px; }
   .lookup-hint { font-size: 9px; color: var(--muted); line-height: 1.5; margin-top: 7px; }
   .lookup-privacy { font-size: 8.5px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
@@ -1141,7 +1213,6 @@
             <div class="cat-list" id="catList"></div>
           </div>
           <div class="card product-list-card">
-            <div class="inventory-summary" id="inventorySummary"></div>
             <div class="product-list" id="productList"></div>
           </div>
         </section>
@@ -1165,7 +1236,7 @@
           </div>
 
           <div class="card card-block">
-            <div class="card-head"><h2>今年爱用</h2><span>按使用次数</span></div>
+            <div class="card-head"><h2>今年目前爱用</h2><span>按使用次数</span></div>
             <div class="rank-list" id="rankList"></div>
           </div>
 
@@ -1184,10 +1255,7 @@
             </div>
           </div>
 
-          <div class="insight" id="insight">
-            今年你化了 <b>70</b> 次妆，比 2025 年全年多 <b>8</b> 次。最常出现的是 <b>彩棠</b> 和 <b>bm</b>。<br>
-            单次成本最高 <b>MAC 508</b> ¥27.1 / 次，最划算 <b>诗佩妮 M02</b> ¥4.3 / 次。
-          </div>
+          <div class="insight" id="insight"></div>
         </section>
 
         <!-- ================= ME ================= -->
@@ -1201,37 +1269,73 @@
 
           <div class="profile card">
             <div class="app-icon" id="appIconSlot" data-app-icon-slot></div>
-            <div>
+            <div class="profile-main">
               <h2><span class="brand-cn">一妆一页</span> <span class="brand-en">PAGE</span></h2>
               <p class="brand-tag">一妆一页，页页有记。</p>
-              <p class="profile-stats" id="profileStats"></p>
+              <p class="profile-sub" id="profileSub">把每一次妆容翻成一页。</p>
             </div>
           </div>
 
-          <div class="menu card">
-            <div class="pref-item">
-              <div class="pref-label" id="appearanceLabel">外观</div>
-              <div class="mode-grid" id="modeGrid"></div>
+          <div class="me-section">
+            <h3 class="me-section-title" id="meRecordsLabel">记录</h3>
+            <div class="me-stats">
+              <button class="me-stat card" data-goto="stats" id="meStatsBtn">
+                <span class="me-stat-label" id="meYearLabel">今年目前妆容</span>
+                <span class="me-stat-value"><b id="meYearCount">70</b><small id="meYearUnit">次</small></span>
+                <svg class="me-stat-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+              <button class="me-stat card" data-goto="products" id="meProductsBtn">
+                <span class="me-stat-label" id="meProductLabel">在册产品</span>
+                <span class="me-stat-value"><b id="meProductCount">17</b><small id="meProductUnit">件</small></span>
+                <svg class="me-stat-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
             </div>
-            <div class="pref-item">
-              <div class="pref-label">语言</div>
-              <div class="lang-grid" id="langGrid"></div>
-            </div>
-            <button class="menu-item" id="remindBtn">
-              <span class="menu-ic">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
-              </span>
-              <span class="menu-body"><b>提醒</b><span>美瞳到期 · 粉扑更换 · 保质期</span></span>
-              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-            </button>
-            <button class="menu-item" id="installBtn">
-              <span class="menu-ic">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
-              </span>
-              <span class="menu-body"><b>安装到主屏幕</b><span>iOS：分享 → 添加到主屏幕</span></span>
-              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-            </button>
           </div>
+
+          <div class="me-section">
+            <h3 class="me-section-title" id="meSettingsLabel">设置</h3>
+            <div class="menu card">
+              <div class="pref-item">
+                <div class="pref-label" id="appearanceLabel">外观</div>
+                <div class="mode-grid" id="modeGrid"></div>
+              </div>
+              <div class="pref-item">
+                <div class="pref-label" id="languageLabel">语言</div>
+                <div class="lang-grid" id="langGrid"></div>
+              </div>
+              <button class="menu-item" id="remindBtn">
+                <span class="menu-ic">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
+                </span>
+                <span class="menu-body"><b id="remindTitle">提醒</b><span id="remindSub">美瞳到期 · 粉扑更换 · 保质期</span></span>
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+              <details class="install-details" id="installDetails">
+                <summary>
+                  <span class="menu-ic">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+                  </span>
+                  <span class="menu-body"><b id="installTitle">安装到主屏幕</b><span id="installSub">iOS：分享 → 添加到主屏幕</span></span>
+                  <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+                </summary>
+                <div class="install-note" id="installNote"></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="me-section">
+            <h3 class="me-section-title" id="meDataLabel">数据</h3>
+            <div class="menu card">
+              <button class="menu-item danger" id="resetBtn">
+                <span class="menu-ic">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M10 7V5h4v2M8 7l1 12h6l1-12"/></svg>
+                </span>
+                <span class="menu-body"><b id="resetTitle">重置本地数据</b><span id="resetSub">清除自定义分类、外观、语言和提醒设置</span></span>
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
           <p class="local-note" id="localNote">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
             数据只在这台设备上，不会上传。
@@ -1422,6 +1526,60 @@
         </div>
       </div>
 
+      <!-- ============ REMINDERS SHEET ============ -->
+      <div class="sheet" id="remindSheet" role="dialog" aria-modal="true" aria-label="提醒">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow" id="remindSheetEyebrow">提醒</div>
+            <h2 id="remindSheetTitle">提醒设置</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <p class="sheet-hint" id="remindSheetHint">选择需要提醒的项目。原型只保存开关状态，不会真的推送通知。</p>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span class="toggle-copy"><b id="remindContactsLabel">美瞳到期</b><span id="remindContactsSub">日抛、月抛到期前提醒</span></span>
+              <span class="switch"><input type="checkbox" id="remindContacts"><span></span></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-copy"><b id="remindPuffsLabel">粉扑更换</b><span id="remindPuffsSub">按使用次数估算更换时间</span></span>
+              <span class="switch"><input type="checkbox" id="remindPuffs"><span></span></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-copy"><b id="remindExpiryLabel">保质期</b><span id="remindExpirySub">开封后按 PAO 提醒</span></span>
+              <span class="switch"><input type="checkbox" id="remindExpiry"><span></span></span>
+            </label>
+          </div>
+        </div>
+        <div class="sheet-foot">
+          <button class="primary" id="saveReminders">保存提醒</button>
+        </div>
+      </div>
+
+      <!-- ============ RESET SHEET ============ -->
+      <div class="sheet" id="resetSheet" role="dialog" aria-modal="true" aria-label="重置本地数据">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow" id="resetEyebrow">数据</div>
+            <h2 id="resetSheetTitle">重置本地数据</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <p class="sheet-hint" id="resetBody">会清除自定义分类、外观、语言和提醒设置，并恢复演示数据。此操作不能撤销。</p>
+        </div>
+        <div class="sheet-foot">
+          <button class="secondary danger" id="confirmReset">重置</button>
+        </div>
+      </div>
+
       <div class="toast" id="toast"></div>
     </div>
     <div class="ios-status" aria-hidden="true">
@@ -1453,7 +1611,7 @@
     { id:'s03', name:'花知晓 S03', brand:'花知晓', shade:'S03', cat:'口红', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, opened:'2026.05', pao:12, status:'active', aliases:['s03','花知晓s03','花知晓'] },
     { id:'mac508', name:'MAC 508', brand:'MAC', shade:'508', cat:'口红', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, opened:'2026.10', pao:12, status:'active', aliases:['mac508','mac','508'] },
     { id:'shu678', name:'植村秀 678', brand:'植村秀', shade:'678', cat:'口红', color:'#A34A4E', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀'] },
-    { id:'bm', name:'Blank Me Y1', brand:'Blank Me', shade:'Y1', cat:'口红', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blank me','blankme','bmy1','bm16'] },
+    { id:'bm', name:'Blank Me 小源泉粉底液 Y1', brand:'Blank Me', shade:'小源泉粉底液 Y1', cat:'底妆', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blank me','blankme','bmy1','bm16','小源泉','小源泉粉底液'] },
     { id:'r02', name:'半熟蜜桃 R02', brand:'花知晓', shade:'半熟蜜桃 R02', cat:'口红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃'] },
     { id:'haichang', name:'海昌 黄', brand:'海昌', shade:'黄 日抛', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', replacement:'日抛', aliases:['海昌黄','海昌','美瞳'] },
     { id:'yunluo', name:'云罗蓝', brand:'晶硕', shade:'云罗蓝 月抛', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', replacement:'月抛', aliases:['云罗蓝','云罗'] }
@@ -1491,6 +1649,21 @@
     try { localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(state.customCats)); } catch (e) {}
   }
 
+  const REMINDERS_KEY = 'sishi-reminders';
+  function loadReminders() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(REMINDERS_KEY) || 'null');
+      if (!saved || typeof saved !== 'object') return { contacts: true, puffs: true, expiry: true };
+      return {
+        contacts: saved.contacts !== false,
+        puffs: saved.puffs !== false,
+        expiry: saved.expiry !== false
+      };
+    } catch (e) {
+      return { contacts: true, puffs: true, expiry: true };
+    }
+  }
+
   const state = {
     tab: 'today',
     todayLogged: false,
@@ -1501,13 +1674,13 @@
     filter: '全部',
     query: '',
     customCats: loadCustomCats(),
+    reminders: loadReminders(),
     catPanelOpen: false,
     calendarYear: 2026,
     calendarMonth: 11,
     wearISO: null,
     detailId: null,
     editingProductId: null,
-    inventoryCount: 80,
     pendingPhoto: null,
     pendingPhotoSource: null,
     pendingCategory: '口红',
@@ -1550,30 +1723,47 @@
       'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'calendar.count': '本月记录 {count} 天', 'recent.title': '最近', 'recent.hint': '点开看明细', 'recent.empty': '还没有记录',
       'wear.eyebrow': '妆容记录', 'wear.noProducts': '没有产品明细', 'wear.again': '用这次的产品再记',
       'products.eyebrow': '我的收藏', 'products.title': '产品', 'products.add': '添加产品',
-      'products.search': '买之前先搜：品牌、类型、型号或简写',
-      'products.summary': '<b>{inventory}</b> 件在册 · <b>{empty}</b> 件空瓶 · <b>{idle}</b> 件吃灰', 'products.none': '没有找到产品', 'products.emptyCat': '「{cat}」里还没有产品',
+      'products.search': '买之前先搜：品牌、类型、型号或简写', 'products.searchAria': '搜索产品',
+'products.none': '没有找到产品', 'products.emptyCat': '「{cat}」里还没有产品',
       'cats.title': '产品分类', 'cats.short': '分类', 'cats.hint': '新建、查看或删除分类', 'cats.new': '新建分类', 'cats.newPlaceholder': '新分类名称', 'cats.add': '添加',
-      'cats.default': '默认', 'cats.inUse': '{count} 件', 'cats.delete': '删除分类',
+      'cats.default': '默认', 'cats.inUse': '（{count}）', 'cats.delete': '删除分类',
       'cats.toast.added': '已新建分类「{name}」', 'cats.toast.exists': '这个分类已经有了', 'cats.toast.empty': '先填分类名称',
       'cats.toast.deleted': '已删除分类「{name}」', 'cats.toast.blocked': '这个分类里还有产品，先把它们移到别的分类',
       'filter.idle': '吃灰',
       'cat.底妆': '底妆', 'cat.腮红': '腮红', 'cat.眼影': '眼影', 'cat.口红': '口红', 'cat.美瞳': '美瞳', 'cat.其他': '其他',
       'product.empty': '空瓶', 'product.idle90': '90 天未用', 'product.missingBrand': '品牌', 'product.missingType': '类型', 'product.missingShade': '色号',
       'stats.eyebrow': '回顾', 'stats.title': '统计', 'stats.looks': '次化妆',
-      'stats.peak': '11 月 <b>{count} 次</b><br>今年最高',
-      'stats.top': '今年爱用', 'stats.byUses': '按使用次数',
+      'stats.peak': '{month} <b>{count} 次</b><br>今年目前最高',
+      'stats.top': '今年目前爱用', 'stats.byUses': '按使用次数',
       'stats.categories': '类别占比', 'stats.empty': '空瓶',
       'stats.since': '2023 年至今', 'stats.avg': '平均 11.4 天 / 次使用',
-      'stats.insight': '今年你化了 <b>{count}</b> 次妆，比 2025 年全年多 <b>{diff}</b> 次。最常出现的是 <b>{top1}</b> 和 <b>{top2}</b>。<br>单次成本最高 <b>{name}</b> ¥{cost} / 次，最划算 <b>{name2}</b> ¥{cost2} / 次。',
+      'stats.insight.k.count': '次数', 'stats.insight.k.peak': '节奏', 'stats.insight.k.top': '爱用', 'stats.insight.k.cat': '类别', 'stats.insight.k.cost': '成本',
+      'stats.insight.count': '今年目前 <b>{count}</b> 次',
+      'stats.insight.peak': '<b>{month}</b> 最活跃，<b>{count}</b> 次',
+      'stats.insight.top': '最常拿起 <b>{name}</b>，<b>{count}</b> 次',
+      'stats.insight.cat': '<b>{cat}</b> 占使用次数 <b>{pct}%</b>',
+      'stats.insight.cost': '单次成本：<b>{name}</b> ¥{cost}，<b>{name2}</b> ¥{cost2}',
+      'stats.insight.note': '成本按今年目前使用次数计算，仅统计用过 5 次以上的产品。',
       'me.eyebrow': '设置', 'me.title': '我的',
-      'me.subtitle': '本地优先 · 先给自己和朋友用',
-      'me.stats': '只给自己和朋友用 · {products} 件产品 · {records} 次记录',
       'me.appearance': '外观', 'me.language': '语言',
       'menu.remind': '提醒', 'menu.remindSub': '美瞳到期 · 粉扑更换 · 保质期',
       'menu.install': '安装到主屏幕', 'menu.installSub': 'iOS：分享 → 添加到主屏幕',
       'me.localOnly': '数据只在这台设备上，不会上传。',
       'me.fine1': '原型演示 · 产品与记录来自 2023–2026 备忘录',
       'me.fine2': '价格与部分次数为示意数据',
+      'me.profileSub': '记录真正用到的每一件。',
+      'me.section.records': '记录', 'me.section.settings': '设置', 'me.section.data': '数据',
+      'me.yearLooks': '今年目前妆容', 'me.products': '在册产品',
+      'me.reminders.title': '提醒', 'me.reminders.hint': '选择需要提醒的项目。原型只保存开关状态，不会真的推送通知。',
+      'me.reminders.contacts': '美瞳到期', 'me.reminders.contactsSub': '日抛、月抛到期前提醒',
+      'me.reminders.puffs': '粉扑更换', 'me.reminders.puffsSub': '按使用次数估算更换时间',
+      'me.reminders.expiry': '保质期', 'me.reminders.expirySub': '开封后按 PAO 提醒',
+      'me.reminders.save': '保存提醒', 'me.reminders.saved': '提醒设置已保存',
+      'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Safari 打开 → 分享 → 添加到主屏幕',
+      'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari：文件 → 添加到程序坞', 'me.install.macChrome': 'Chrome：点地址栏的安装图标',
+      'me.reset.title': '重置本地数据', 'me.reset.sub': '清除自定义分类、外观、语言和提醒设置',
+      'me.reset.body': '会清除自定义分类、外观、语言和提醒设置，并恢复演示数据。此操作不能撤销。',
+      'me.reset.action': '重置',
       'mode.light': '浅色', 'mode.dark': '深色', 'mode.toast': '已切换到{mode}',
       'log.eyebrow': '快速记录', 'log.theme': '妆容主题', 'log.inputLabel': '像备忘录一样输入',
       'log.placeholder': '粉棕 w04 em08 海昌黄',
@@ -1585,7 +1775,7 @@
       'log.toast.added': '已添加 {count} 件',
       'log.toast.unknown': '已添加 {count} 件，未识别：{list}',
       'detail.eyebrow': '产品详情', 'detail.title': '使用记录', 'detail.edit': '编辑',
-      'detail.thisYear': '今年使用', 'detail.total': '累计使用', 'detail.cost': '单次成本',
+      'detail.thisYear': '今年目前使用', 'detail.total': '累计使用', 'detail.cost': '单次成本',
       'detail.last': '最近使用', 'detail.together': '最常一起用', 'detail.none': '还没有搭配记录',
       'detail.life': '保质期', 'detail.replacement': '抛期', 'detail.status': '状态',
       'detail.active': '在用', 'detail.empty': '空瓶', 'detail.price': '价格',
@@ -1603,7 +1793,7 @@
       'add.shadeLabel': '型号 / 色号', 'add.shadePlaceholder': '选择型号 / 色号（可选）', 'add.otherShade': '其他（手动输入）', 'add.customShade': '输入型号 / 色号',
       'add.preview': '将保存为', 'add.previewEmpty': '还没填品牌', 'add.lookupQuery': '输入产品名称',
       'add.barcodePlaceholder': '输入条码（EAN / UPC）', 'add.noBarcode': '这个条码没有记录。拍一张更快，或手动填写。',
-      'add.searchToggle': '可选：从产品库搜索', 'add.searchToggleClose': '收起产品库搜索',
+      'add.searchToggle': '可选：从产品库搜索', 'add.customBrandAria': '自定义品牌名', 'add.customShadeAria': '自定义型号或色号', 'add.lookupAria': '按名称搜索产品', 'add.barcodeAria': '输入产品条码', 'add.searchToggleClose': '收起产品库搜索',
       'add.toast.brand': '先选择品牌',
       'shade.ivory': '象牙白', 'shade.natural': '自然色', 'shade.tan': '小麦色', 'shade.apricot': '杏色', 'shade.pink': '粉调', 'shade.coral': '珊瑚', 'shade.rose': '玫瑰',
       'shade.earth': '大地色', 'shade.pinkbrown': '粉棕', 'shade.smoky': '烟熏', 'shade.mauve': '豆沙', 'shade.milktea': '奶茶', 'shade.truered': '正红', 'shade.nude': '裸色',
@@ -1620,8 +1810,6 @@
       'add.toast.selected': '已选择这个产品，可继续补充信息',
       'add.toast.saved': '已添加 {name}', 'add.toast.updated': '已更新 {name}',
       'add.network': '网络不可用，或产品库暂时没响应。先拍一张，或手动填写。',
-      'toast.remind': '美瞳 3 天后到期 · 粉扑该换了（示意）',
-      'toast.install': 'iOS：分享 → 添加到主屏幕',
       'lang.toast': '已切换到 {language}'
     },
     en: {
@@ -1636,30 +1824,47 @@
       'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'calendar.count': '{count} days logged', 'recent.title': 'Recent', 'recent.hint': 'Tap for details', 'recent.empty': 'No looks yet',
       'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again',
       'products.eyebrow': 'My collection', 'products.title': 'Products', 'products.add': 'Add product',
-      'products.search': 'Search brand, type, model, or nickname',
-      'products.summary': '<b>{inventory}</b> owned · <b>{empty}</b> empties · <b>{idle}</b> unused', 'products.none': 'No products found', 'products.emptyCat': 'No products in {cat} yet',
+      'products.search': 'Search brand, type, model, or nickname', 'products.searchAria': 'Search products',
+'products.none': 'No products found', 'products.emptyCat': 'No products in {cat} yet',
       'cats.title': 'Product categories', 'cats.short': 'Category', 'cats.hint': 'Create, review, or delete categories', 'cats.new': 'New category', 'cats.newPlaceholder': 'New category name', 'cats.add': 'Add',
-      'cats.default': 'Default', 'cats.inUse': '{count} products', 'cats.inUseOne': '{count} product', 'cats.delete': 'Delete category',
+      'cats.default': 'Default', 'cats.inUse': '({count})', 'cats.inUseOne': '({count})', 'cats.delete': 'Delete category',
       'cats.toast.added': 'Created “{name}”', 'cats.toast.exists': 'That category already exists', 'cats.toast.empty': 'Enter a category name',
       'cats.toast.deleted': 'Deleted “{name}”', 'cats.toast.blocked': 'Move products out of this category first',
       'filter.idle': 'Unused',
       'cat.底妆': 'Base', 'cat.腮红': 'Blush', 'cat.眼影': 'Eyeshadow', 'cat.口红': 'Lip', 'cat.美瞳': 'Lenses', 'cat.其他': 'Other',
       'product.empty': 'Empty', 'product.idle90': 'Unused 90d', 'product.missingBrand': 'Brand', 'product.missingType': 'Type', 'product.missingShade': 'Shade',
       'stats.eyebrow': 'Review', 'stats.title': 'Stats', 'stats.looks': 'looks',
-      'stats.peak': '<b>{count}</b> in November<br>Best this year',
-      'stats.top': 'Top this year', 'stats.byUses': 'By usage',
+      'stats.peak': '<b>{count} looks</b> in {month}<br>Highest so far this year',
+      'stats.top': 'Most used so far this year', 'stats.byUses': 'By use count',
       'stats.categories': 'Category mix', 'stats.empty': 'Empties',
       'stats.since': 'Since 2023', 'stats.avg': 'Avg 11.4 days / use',
-      'stats.insight': 'You logged <b>{count}</b> looks this year, <b>{diff}</b> more than all of 2025. Most used: <b>{top1}</b> and <b>{top2}</b>.<br>Highest cost per use: <b>{name}</b> ¥{cost}; best value: <b>{name2}</b> ¥{cost2}.',
+      'stats.insight.k.count': 'Logged', 'stats.insight.k.peak': 'Rhythm', 'stats.insight.k.top': 'Favorite', 'stats.insight.k.cat': 'Mix', 'stats.insight.k.cost': 'Cost',
+      'stats.insight.count': '<b>{count}</b> looks so far this year',
+      'stats.insight.peak': '<b>{month}</b> was busiest with <b>{count}</b> looks',
+      'stats.insight.top': 'Most reached for: <b>{name}</b>, <b>{count}</b> times',
+      'stats.insight.cat': '<b>{cat}</b> made up <b>{pct}%</b> of uses',
+      'stats.insight.cost': 'Cost per use: <b>{name}</b> ¥{cost}; best value <b>{name2}</b> ¥{cost2}',
+      'stats.insight.note': 'Cost uses the use count so far this year; only products used 5+ times.',
       'me.eyebrow': 'Settings', 'me.title': 'Me',
-      'me.subtitle': 'Local-first · for me and friends',
-      'me.stats': 'For me and friends · {products} products · {records} logs',
       'me.appearance': 'Appearance', 'me.language': 'Language',
       'menu.remind': 'Reminders', 'menu.remindSub': 'Lens expiry · puff replacement · PAO',
       'menu.install': 'Add to Home Screen', 'menu.installSub': 'iOS: Share → Add to Home Screen',
       'me.localOnly': 'Your data stays on this device and is never uploaded.',
       'me.fine1': 'Prototype · products and logs from 2023–2026 notes',
       'me.fine2': 'Prices and some counts are illustrative',
+      'me.profileSub': 'A quiet log of what I actually wear.',
+      'me.section.records': 'Records', 'me.section.settings': 'Settings', 'me.section.data': 'Data',
+      'me.yearLooks': 'Looks so far this year', 'me.products': 'Products',
+      'me.reminders.title': 'Reminders', 'me.reminders.hint': 'Choose what to be reminded about. This prototype only saves the switches; it does not send notifications.',
+      'me.reminders.contacts': 'Lens expiry', 'me.reminders.contactsSub': 'Remind before daily or monthly lenses expire',
+      'me.reminders.puffs': 'Puff replacement', 'me.reminders.puffsSub': 'Estimate replacement from use count',
+      'me.reminders.expiry': 'Shelf life', 'me.reminders.expirySub': 'Remind by PAO after opening',
+      'me.reminders.save': 'Save reminders', 'me.reminders.saved': 'Reminder settings saved',
+      'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Open in Safari → Share → Add to Home Screen',
+      'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari: File → Add to Dock', 'me.install.macChrome': 'Chrome: the install icon in the address bar',
+      'me.reset.title': 'Reset local data', 'me.reset.sub': 'Clear custom categories, appearance, language and reminders',
+      'me.reset.body': 'This clears custom categories, appearance, language and reminder settings, then restores the demo data. It cannot be undone.',
+      'me.reset.action': 'Reset',
       'mode.light': 'Light', 'mode.dark': 'Dark', 'mode.toast': 'Switched to {mode}',
       'log.eyebrow': 'Quick log', 'log.theme': 'Look theme', 'log.inputLabel': 'Type like a note',
       'log.placeholder': 'Pink-brown w04 em08',
@@ -1671,7 +1876,7 @@
       'log.toast.added': 'Added {count}',
       'log.toast.unknown': 'Added {count}; not found: {list}',
       'detail.eyebrow': 'Product detail', 'detail.title': 'Usage', 'detail.edit': 'Edit',
-      'detail.thisYear': 'This year', 'detail.total': 'All time', 'detail.cost': 'Cost / use',
+      'detail.thisYear': 'This year so far', 'detail.total': 'All time', 'detail.cost': 'Cost / use',
       'detail.last': 'Last used', 'detail.together': 'Used with', 'detail.none': 'No pairings yet',
       'detail.life': 'Shelf life', 'detail.replacement': 'Replacement', 'detail.status': 'Status',
       'detail.active': 'In use', 'detail.empty': 'Empty', 'detail.price': 'Price',
@@ -1689,7 +1894,7 @@
       'add.shadeLabel': 'Model / shade', 'add.shadePlaceholder': 'Choose model / shade (optional)', 'add.otherShade': 'Other (enter manually)', 'add.customShade': 'Enter model / shade',
       'add.preview': 'Will be saved as', 'add.previewEmpty': 'No brand yet', 'add.lookupQuery': 'Enter product name',
       'add.barcodePlaceholder': 'Enter barcode (EAN / UPC)', 'add.noBarcode': 'No record for this barcode. Take a photo or enter manually.',
-      'add.searchToggle': 'Optional: search catalog', 'add.searchToggleClose': 'Hide catalog search',
+      'add.searchToggle': 'Optional: search catalog', 'add.customBrandAria': 'Custom brand', 'add.customShadeAria': 'Custom shade', 'add.lookupAria': 'Search products by name', 'add.barcodeAria': 'Product barcode', 'add.searchToggleClose': 'Hide catalog search',
       'add.toast.brand': 'Choose a brand',
       'shade.ivory': 'Ivory', 'shade.natural': 'Natural', 'shade.tan': 'Tan', 'shade.apricot': 'Apricot', 'shade.pink': 'Pink', 'shade.coral': 'Coral', 'shade.rose': 'Rose',
       'shade.earth': 'Earth', 'shade.pinkbrown': 'Pink brown', 'shade.smoky': 'Smoky', 'shade.mauve': 'Mauve', 'shade.milktea': 'Milk tea', 'shade.truered': 'True red', 'shade.nude': 'Nude',
@@ -1706,8 +1911,6 @@
       'add.toast.selected': 'Selected. Add more details.',
       'add.toast.saved': 'Added {name}', 'add.toast.updated': 'Updated {name}',
       'add.network': 'Network unavailable or catalog not responding. Take a photo or enter manually.',
-      'toast.remind': 'Lenses expire in 3 days · time to swap the puff (demo)',
-      'toast.install': 'iOS: Share → Add to Home Screen',
       'lang.toast': 'Language: {language}'
     },
     ja: {
@@ -1722,30 +1925,47 @@
       'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'calendar.count': '今月{count}日記録', 'recent.title': '最近', 'recent.hint': 'タップで詳細', 'recent.empty': 'まだ記録がありません',
       'wear.eyebrow': 'メイク記録', 'wear.noProducts': 'アイテム情報なし', 'wear.again': 'このメイクをもう一度',
       'products.eyebrow': 'マイコレクション', 'products.title': 'アイテム', 'products.add': 'アイテム追加',
-      'products.search': '買う前に検索：ブランド・タイプ・型番・略称',
-      'products.summary': '<b>{inventory}</b>点 · <b>{empty}</b>完使い · <b>{idle}</b>放置', 'products.none': 'アイテムが見つかりません', 'products.emptyCat': '「{cat}」にはまだアイテムがありません',
+      'products.search': '買う前に検索：ブランド・タイプ・型番・略称', 'products.searchAria': '製品を検索',
+'products.none': 'アイテムが見つかりません', 'products.emptyCat': '「{cat}」にはまだアイテムがありません',
       'cats.title': 'アイテムカテゴリ', 'cats.short': 'カテゴリ', 'cats.hint': '作成・確認・削除', 'cats.new': '新規カテゴリ', 'cats.newPlaceholder': '新しいカテゴリ名', 'cats.add': '追加',
-      'cats.default': '標準', 'cats.inUse': '{count}点', 'cats.delete': 'カテゴリを削除',
+      'cats.default': '標準', 'cats.inUse': '（{count}）', 'cats.delete': 'カテゴリを削除',
       'cats.toast.added': '「{name}」を追加しました', 'cats.toast.exists': 'そのカテゴリはすでにあります', 'cats.toast.empty': 'カテゴリ名を入力してください',
       'cats.toast.deleted': '「{name}」を削除しました', 'cats.toast.blocked': 'このカテゴリにアイテムがあります。先に移動してください',
       'filter.idle': '放置気味',
       'cat.底妆': 'ベース', 'cat.腮红': 'チーク', 'cat.眼影': 'アイシャドウ', 'cat.口红': 'リップ', 'cat.美瞳': 'カラコン', 'cat.其他': 'その他',
       'product.empty': '完使い', 'product.idle90': '90日未使用', 'product.missingBrand': 'ブランド', 'product.missingType': 'タイプ', 'product.missingShade': '色番',
       'stats.eyebrow': '振り返り', 'stats.title': '統計', 'stats.looks': '回のメイク',
-      'stats.peak': '11月 <b>{count}回</b><br>今年最高',
-      'stats.top': '今年の愛用', 'stats.byUses': '使用回数順',
+      'stats.peak': '{month} <b>{count}回</b><br>今年これまでの最高',
+      'stats.top': '今年これまでの愛用', 'stats.byUses': '使用回数順',
       'stats.categories': 'カテゴリ比率', 'stats.empty': '完使い',
       'stats.since': '2023年から', 'stats.avg': '平均11.4日 / 回',
-      'stats.insight': '今年は<b>{count}</b>回メイクしました。2025年より<b>{diff}</b>回多いです。よく使ったのは<b>{top1}</b>と<b>{top2}</b>。<br>1回あたり最高：<b>{name}</b> ¥{cost}、最もお得：<b>{name2}</b> ¥{cost2}。',
+      'stats.insight.k.count': '回数', 'stats.insight.k.peak': 'ペース', 'stats.insight.k.top': '愛用', 'stats.insight.k.cat': '分類', 'stats.insight.k.cost': 'コスト',
+      'stats.insight.count': '今年これまで <b>{count}</b>回',
+      'stats.insight.peak': '<b>{month}</b> が最多、<b>{count}</b>回',
+      'stats.insight.top': '一番使ったのは <b>{name}</b>、<b>{count}</b>回',
+      'stats.insight.cat': '<b>{cat}</b> が使用回数の <b>{pct}%</b>',
+      'stats.insight.cost': '1回あたり：<b>{name}</b> ¥{cost}、最もお得 <b>{name2}</b> ¥{cost2}',
+      'stats.insight.note': 'コストは今年これまでの使用回数で計算。5回以上使ったアイテムのみ。',
       'me.eyebrow': '設定', 'me.title': 'マイ',
-      'me.subtitle': 'ローカル優先 · 自分と友達用',
-      'me.stats': '自分と友達だけ · {products}点 · {records}件',
       'me.appearance': '外観', 'me.language': '言語',
       'menu.remind': 'リマインダー', 'menu.remindSub': 'カラコン期限 · パフ交換 · 使用期限',
       'menu.install': 'ホーム画面に追加', 'menu.installSub': 'iOS：共有 → ホーム画面に追加',
       'me.localOnly': 'データはこの端末内にだけ保存され、送信されません。',
       'me.fine1': 'プロトタイプ · 2023–2026のメモ由来',
       'me.fine2': '価格と一部回数はサンプル',
+      'me.profileSub': '実際に使ったものを、静かに記録。',
+      'me.section.records': '記録', 'me.section.settings': '設定', 'me.section.data': 'データ',
+      'me.yearLooks': '今年これまでのメイク', 'me.products': '登録アイテム',
+      'me.reminders.title': 'リマインダー', 'me.reminders.hint': '通知する項目を選びます。このプロトタイプはスイッチの状態だけを保存し、実際の通知は送りません。',
+      'me.reminders.contacts': 'カラコン期限', 'me.reminders.contactsSub': 'ワンデー・マンスリーの期限前に通知',
+      'me.reminders.puffs': 'パフ交換', 'me.reminders.puffsSub': '使用回数から交換時期を目安に',
+      'me.reminders.expiry': '使用期限', 'me.reminders.expirySub': '開封後のPAOで通知',
+      'me.reminders.save': 'リマインダーを保存', 'me.reminders.saved': 'リマインダーを保存しました',
+      'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Safariで開く → 共有 → ホーム画面に追加',
+      'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari：ファイル → Dockに追加', 'me.install.macChrome': 'Chrome：アドレスバーのインストールアイコン',
+      'me.reset.title': 'ローカルデータをリセット', 'me.reset.sub': 'カスタムカテゴリ・外観・言語・リマインダーを消去',
+      'me.reset.body': 'カスタムカテゴリ、外観、言語、リマインダー設定を消去し、デモデータに戻します。元に戻せません。',
+      'me.reset.action': 'リセット',
       'mode.light': 'ライト', 'mode.dark': 'ダーク', 'mode.toast': '{mode}に切り替えました',
       'log.eyebrow': 'クイック記録', 'log.theme': 'メイクテーマ', 'log.inputLabel': 'メモのように入力',
       'log.placeholder': 'ピンクブラウン w04 em08',
@@ -1757,7 +1977,7 @@
       'log.toast.added': '{count}点を追加',
       'log.toast.unknown': '{count}点追加、未認識：{list}',
       'detail.eyebrow': 'アイテム詳細', 'detail.title': '使用記録', 'detail.edit': '編集',
-      'detail.thisYear': '今年', 'detail.total': '累計', 'detail.cost': '1回あたりのコスト',
+      'detail.thisYear': '今年これまで', 'detail.total': '累計', 'detail.cost': '1回あたりのコスト',
       'detail.last': '最近使用', 'detail.together': 'よく一緒に使う', 'detail.none': '組み合わせ記録なし',
       'detail.life': '使用期限', 'detail.replacement': '装用期間', 'detail.status': '状態',
       'detail.active': '使用中', 'detail.empty': '完使い', 'detail.price': '価格',
@@ -1775,7 +1995,7 @@
       'add.shadeLabel': '型番・色番', 'add.shadePlaceholder': '型番・色番を選択（任意）', 'add.otherShade': 'その他（手入力）', 'add.customShade': '型番・色番を入力',
       'add.preview': '保存名', 'add.previewEmpty': 'ブランド未入力', 'add.lookupQuery': '商品名を入力',
       'add.barcodePlaceholder': 'バーコードを入力（EAN / UPC）', 'add.noBarcode': 'このバーコードの記録はありません。撮影するか手入力してください。',
-      'add.searchToggle': '任意：カタログを検索', 'add.searchToggleClose': 'カタログ検索を閉じる',
+      'add.searchToggle': '任意：カタログを検索', 'add.customBrandAria': 'カスタムブランド', 'add.customShadeAria': 'カスタム色番', 'add.lookupAria': '名前で製品を検索', 'add.barcodeAria': '製品バーコード', 'add.searchToggleClose': 'カタログ検索を閉じる',
       'add.toast.brand': 'ブランドを選択してください',
       'shade.ivory': 'アイボリー', 'shade.natural': 'ナチュラル', 'shade.tan': 'タン', 'shade.apricot': 'アプリコット', 'shade.pink': 'ピンク', 'shade.coral': 'コーラル', 'shade.rose': 'ローズ',
       'shade.earth': 'アース', 'shade.pinkbrown': 'ピンクブラウン', 'shade.smoky': 'スモーキー', 'shade.mauve': 'モーヴ', 'shade.milktea': 'ミルクティー', 'shade.truered': 'トゥルーレッド', 'shade.nude': 'ヌード',
@@ -1792,8 +2012,6 @@
       'add.toast.selected': '選択しました。詳細を追加できます。',
       'add.toast.saved': '{name}を追加しました',
       'add.network': 'ネットワークに接続できないか、カタログが応答しません。撮影するか手入力してください。',
-      'toast.remind': 'カラコンは3日後に期限 · パフ交換時期（サンプル）',
-      'toast.install': 'iOS：共有 → ホーム画面に追加',
       'lang.toast': '{language}に切り替えました'
     },
     ko: {
@@ -1808,30 +2026,47 @@
       'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'calendar.count': '이번 달 {count}일 기록', 'recent.title': '최근', 'recent.hint': '탭하여 상세 보기', 'recent.empty': '아직 기록이 없어요',
       'wear.eyebrow': '메이크업 기록', 'wear.noProducts': '제품 정보 없음', 'wear.again': '이 메이크업 다시 기록',
       'products.eyebrow': '내 컬렉션', 'products.title': '제품', 'products.add': '제품 추가',
-      'products.search': '사기 전 검색: 브랜드, 유형, 모델, 별칭',
-      'products.summary': '<b>{inventory}</b>개 보유 · <b>{empty}</b>개 공병 · <b>{idle}</b>개 미사용', 'products.none': '제품을 찾지 못했어요', 'products.emptyCat': '{cat}에 아직 제품이 없어요',
+      'products.search': '사기 전 검색: 브랜드, 유형, 모델, 별칭', 'products.searchAria': '제품 검색',
+'products.none': '제품을 찾지 못했어요', 'products.emptyCat': '{cat}에 아직 제품이 없어요',
       'cats.title': '제품 카테고리', 'cats.short': '카테고리', 'cats.hint': '만들기, 확인, 삭제', 'cats.new': '새 카테고리', 'cats.newPlaceholder': '새 카테고리 이름', 'cats.add': '추가',
-      'cats.default': '기본', 'cats.inUse': '{count}개', 'cats.delete': '카테고리 삭제',
+      'cats.default': '기본', 'cats.inUse': '（{count}）', 'cats.delete': '카테고리 삭제',
       'cats.toast.added': '“{name}” 카테고리를 만들었어요', 'cats.toast.exists': '이미 있는 카테고리예요', 'cats.toast.empty': '카테고리 이름을 입력하세요',
       'cats.toast.deleted': '“{name}” 카테고리를 삭제했어요', 'cats.toast.blocked': '이 카테고리에 제품이 있어요. 먼저 옮겨 주세요',
       'filter.idle': '미사용',
       'cat.底妆': '베이스', 'cat.腮红': '블러셔', 'cat.眼影': '아이섀도', 'cat.口红': '립', 'cat.美瞳': '컬러렌즈', 'cat.其他': '기타',
       'product.empty': '공병', 'product.idle90': '90일 미사용', 'product.missingBrand': '브랜드', 'product.missingType': '유형', 'product.missingShade': '색상',
       'stats.eyebrow': '돌아보기', 'stats.title': '통계', 'stats.looks': '회 메이크업',
-      'stats.peak': '11월 <b>{count}회</b><br>올해 최고',
-      'stats.top': '올해 애용', 'stats.byUses': '사용 횟수순',
+      'stats.peak': '{month} <b>{count}회</b><br>올해 지금까지 최고',
+      'stats.top': '올해 지금까지 애용', 'stats.byUses': '사용 횟수순',
       'stats.categories': '카테고리 비중', 'stats.empty': '공병',
       'stats.since': '2023년부터', 'stats.avg': '평균 11.4일 / 회',
-      'stats.insight': '올해 <b>{count}</b>회 메이크업을 기록했어요. 2025년보다 <b>{diff}</b>회 더 많아요. 가장 많이 쓴 제품은 <b>{top1}</b>, <b>{top2}</b>.<br>1회 최고 비용: <b>{name}</b> ¥{cost}, 가장 저렴: <b>{name2}</b> ¥{cost2}.',
+      'stats.insight.k.count': '횟수', 'stats.insight.k.peak': '리듬', 'stats.insight.k.top': '애용', 'stats.insight.k.cat': '분류', 'stats.insight.k.cost': '비용',
+      'stats.insight.count': '올해 지금까지 <b>{count}</b>회',
+      'stats.insight.peak': '<b>{month}</b>에 가장 많았어요, <b>{count}</b>회',
+      'stats.insight.top': '가장 많이 쓴 제품은 <b>{name}</b>, <b>{count}</b>회',
+      'stats.insight.cat': '<b>{cat}</b>이(가) 사용 횟수의 <b>{pct}%</b>',
+      'stats.insight.cost': '1회 비용: <b>{name}</b> ¥{cost}, 가장 저렴 <b>{name2}</b> ¥{cost2}',
+      'stats.insight.note': '비용은 올해 지금까지 사용 횟수 기준, 5회 이상 사용한 제품만 집계.',
       'me.eyebrow': '설정', 'me.title': '내 정보',
-      'me.subtitle': '로컬 우선 · 나와 친구를 위한 앱',
-      'me.stats': '나와 친구만 · 제품 {products}개 · 기록 {records}회',
       'me.appearance': '화면', 'me.language': '언어',
       'menu.remind': '알림', 'menu.remindSub': '렌즈 만료 · 퍼프 교체 · 유통기한',
       'menu.install': '홈 화면에 추가', 'menu.installSub': 'iOS: 공유 → 홈 화면에 추가',
       'me.localOnly': '데이터는 이 기기에만 저장되고 업로드되지 않아요.',
       'me.fine1': '프로토타입 · 2023–2026 메모 기반',
       'me.fine2': '가격과 일부 횟수는 예시',
+      'me.profileSub': '실제로 사용한 것들을 조용히 기록해요.',
+      'me.section.records': '기록', 'me.section.settings': '설정', 'me.section.data': '데이터',
+      'me.yearLooks': '올해 지금까지 메이크업', 'me.products': '등록 제품',
+      'me.reminders.title': '알림', 'me.reminders.hint': '알림받을 항목을 선택하세요. 이 프로토타입은 스위치 상태만 저장하고 실제 알림은 보내지 않아요.',
+      'me.reminders.contacts': '렌즈 만료', 'me.reminders.contactsSub': '데일리·먼슬리 렌즈 만료 전 알림',
+      'me.reminders.puffs': '퍼프 교체', 'me.reminders.puffsSub': '사용 횟수로 교체 시기 예상',
+      'me.reminders.expiry': '유통기한', 'me.reminders.expirySub': '개봉 후 PAO 기준 알림',
+      'me.reminders.save': '알림 저장', 'me.reminders.saved': '알림 설정을 저장했어요',
+      'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Safari에서 열기 → 공유 → 홈 화면에 추가',
+      'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari: 파일 → Dock에 추가', 'me.install.macChrome': 'Chrome: 주소창의 설치 아이콘',
+      'me.reset.title': '로컬 데이터 초기화', 'me.reset.sub': '사용자 분류·화면·언어·알림 설정 삭제',
+      'me.reset.body': '사용자 분류, 화면, 언어, 알림 설정을 지우고 데모 데이터로 되돌립니다. 되돌릴 수 없어요.',
+      'me.reset.action': '초기화',
       'mode.light': '라이트', 'mode.dark': '다크', 'mode.toast': '{mode}(으)로 변경',
       'log.eyebrow': '빠른 기록', 'log.theme': '메이크업 테마', 'log.inputLabel': '메모처럼 입력',
       'log.placeholder': '핑크브라운 w04 em08',
@@ -1843,7 +2078,7 @@
       'log.toast.added': '{count}개 추가',
       'log.toast.unknown': '{count}개 추가, 인식 안 됨: {list}',
       'detail.eyebrow': '제품 상세', 'detail.title': '사용 기록', 'detail.edit': '수정',
-      'detail.thisYear': '올해', 'detail.total': '누적', 'detail.cost': '1회 비용',
+      'detail.thisYear': '올해 지금까지', 'detail.total': '누적', 'detail.cost': '1회 비용',
       'detail.last': '최근 사용', 'detail.together': '함께 많이 쓴 제품', 'detail.none': '조합 기록 없음',
       'detail.life': '유통기한', 'detail.replacement': '교체 주기', 'detail.status': '상태',
       'detail.active': '사용 중', 'detail.empty': '공병', 'detail.price': '가격',
@@ -1861,7 +2096,7 @@
       'add.shadeLabel': '모델 / 색상', 'add.shadePlaceholder': '모델 / 색상 선택 (선택)', 'add.otherShade': '기타 (직접 입력)', 'add.customShade': '모델 / 색상 입력',
       'add.preview': '저장 이름', 'add.previewEmpty': '브랜드 없음', 'add.lookupQuery': '제품명 입력',
       'add.barcodePlaceholder': '바코드 입력 (EAN / UPC)', 'add.noBarcode': '이 바코드 기록이 없어요. 사진을 찍거나 직접 입력하세요.',
-      'add.searchToggle': '선택: 카탈로그 검색', 'add.searchToggleClose': '카탈로그 검색 닫기',
+      'add.searchToggle': '선택: 카탈로그 검색', 'add.customBrandAria': '사용자 브랜드', 'add.customShadeAria': '사용자 색상', 'add.lookupAria': '이름으로 제품 검색', 'add.barcodeAria': '제품 바코드', 'add.searchToggleClose': '카탈로그 검색 닫기',
       'add.toast.brand': '브랜드를 선택하세요',
       'shade.ivory': '아이보리', 'shade.natural': '내추럴', 'shade.tan': '탠', 'shade.apricot': '살구', 'shade.pink': '핑크', 'shade.coral': '코럴', 'shade.rose': '로즈',
       'shade.earth': '어스', 'shade.pinkbrown': '핑크 브라운', 'shade.smoky': '스모키', 'shade.mauve': '모브', 'shade.milktea': '밀크티', 'shade.truered': '트루 레드', 'shade.nude': '누드',
@@ -1878,8 +2113,6 @@
       'add.toast.selected': '선택했어요. 정보를 더 입력하세요.',
       'add.toast.saved': '{name} 추가 완료',
       'add.network': '네트워크가 없거나 카탈로그 응답이 없어요. 사진을 찍거나 직접 입력하세요.',
-      'toast.remind': '렌즈는 3일 후 만료 · 퍼프 교체 시기 (예시)',
-      'toast.install': 'iOS: 공유 → 홈 화면에 추가',
       'lang.toast': '{language}(으)로 변경'
     }
   };
@@ -1903,7 +2136,7 @@
     '吃灰': 'filter.idle',
     '回顾': 'stats.eyebrow',
     '次化妆': 'stats.looks',
-    '今年爱用': 'stats.top',
+    '今年目前爱用': 'stats.top',
     '按使用次数': 'stats.byUses',
     '类别占比': 'stats.categories',
     '空瓶': 'common.empty',
@@ -1911,7 +2144,6 @@
     '2023 年至今': 'stats.since',
     '平均 11.4 天 / 次使用': 'stats.avg',
     '设置': 'me.eyebrow',
-    '本地优先 · 先给自己和朋友用': 'me.subtitle',
     '语言': 'me.language',
     '提醒': 'menu.remind',
     '美瞳到期 · 粉扑更换 · 保质期': 'menu.remindSub',
@@ -2025,12 +2257,55 @@
     });
   }
 
+  function renderMe() {
+    const reminders = state.reminders;
+    $('#meRecordsLabel').textContent = t('me.section.records');
+    $('#meSettingsLabel').textContent = t('me.section.settings');
+    $('#meDataLabel').textContent = t('me.section.data');
+    $('#meYearLabel').textContent = t('me.yearLooks');
+    $('#meProductLabel').textContent = t('me.products');
+    $('#meYearCount').textContent = state.yearCount;
+    $('#meProductCount').textContent = PRODUCTS.length;
+    $('#meYearUnit').textContent = t('unit.times').trim();
+    $('#meProductUnit').textContent = t('unit.items').trim();
+    $('#profileSub').textContent = t('me.profileSub');
+    $('#remindTitle').textContent = t('me.reminders.title');
+    $('#remindSub').textContent = t('menu.remindSub');
+    $('#remindSheetEyebrow').textContent = t('me.reminders.title');
+    $('#remindSheetTitle').textContent = t('me.reminders.title');
+    $('#remindSheetHint').textContent = t('me.reminders.hint');
+    $('#remindContactsLabel').textContent = t('me.reminders.contacts');
+    $('#remindContactsSub').textContent = t('me.reminders.contactsSub');
+    $('#remindPuffsLabel').textContent = t('me.reminders.puffs');
+    $('#remindPuffsSub').textContent = t('me.reminders.puffsSub');
+    $('#remindExpiryLabel').textContent = t('me.reminders.expiry');
+    $('#remindExpirySub').textContent = t('me.reminders.expirySub');
+    $('#saveReminders').textContent = t('me.reminders.save');
+    $('#remindContacts').checked = reminders.contacts;
+    $('#remindPuffs').checked = reminders.puffs;
+    $('#remindExpiry').checked = reminders.expiry;
+    $('#installTitle').textContent = t('menu.install');
+    $('#installSub').textContent = t('menu.installSub');
+    $('#installNote').innerHTML = `
+      <b>${escapeHtml(t('me.install.ios'))}</b>
+      <ol><li>${escapeHtml(t('me.install.iosSteps'))}</li></ol>
+      <b>${escapeHtml(t('me.install.mac'))}</b>
+      <ol><li>${escapeHtml(t('me.install.macSafari'))}</li><li>${escapeHtml(t('me.install.macChrome'))}</li></ol>`;
+    $('#resetTitle').textContent = t('me.reset.title');
+    $('#resetSub').textContent = t('me.reset.sub');
+    $('#resetEyebrow').textContent = t('me.section.data');
+    $('#resetSheetTitle').textContent = t('me.reset.title');
+    $('#resetBody').textContent = t('me.reset.body');
+    $('#confirmReset').textContent = t('me.reset.action');
+  }
+
   function applyI18n() {
     document.documentElement.dataset.lang = LANG;
     document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
     document.title = t('app.title');
     $('#appbarTagline').textContent = t('brand.tagline');
     $('#appearanceLabel').textContent = t('me.appearance');
+    $('#languageLabel').textContent = t('me.language');
     $('#localNote').lastChild.textContent = ' ' + t('me.localOnly');
     $('#detailEdit').setAttribute('aria-label', t('detail.edit'));
     setProductSheetMode(state.editingProductId ? 'edit' : 'add');
@@ -2055,6 +2330,7 @@
     renderStats();
     renderModePicker();
     renderLanguagePicker();
+    renderMe();
     renderThemeChips();
     renderBrandOptions();
     renderProductCats();
@@ -2063,7 +2339,18 @@
     renderSheetGroups();
     updateSelected();
     $('#productSearch').placeholder = t('products.search');
+    $('#productSearch').setAttribute('aria-label', t('products.searchAria'));
     $('#quickInput').placeholder = t('log.placeholder');
+    $('#quickInput').setAttribute('aria-label', t('log.inputLabel'));
+    $('#catInput').setAttribute('aria-label', t('cats.newPlaceholder'));
+    $('#pCatInput').setAttribute('aria-label', t('cats.newPlaceholder'));
+    $('#pBrandSelect').setAttribute('aria-label', t('add.brandLabel'));
+    $('#pBrandCustom').setAttribute('aria-label', t('add.customBrandAria'));
+    $('#pCats').setAttribute('aria-label', t('add.category'));
+    $('#pShadeSelect').setAttribute('aria-label', t('add.shadeLabel'));
+    $('#pShadeCustom').setAttribute('aria-label', t('add.customShadeAria'));
+    $('#lookupQuery').setAttribute('aria-label', t('add.lookupAria'));
+    $('#barcodeInput').setAttribute('aria-label', t('add.barcodeAria'));
     $('#pBrandLabel').textContent = t('add.brandLabel');
     $('#pCatLabel').textContent = t('add.category');
     $('#pShadeLabel').textContent = t('add.shadeLabel');
@@ -2072,7 +2359,6 @@
     $('#pShadeCustom').placeholder = t('add.customShade');
     $('#lookupQuery').placeholder = t('add.lookupQuery');
     $('#barcodeInput').placeholder = t('add.barcodePlaceholder');
-    $('#profileStats').textContent = t('me.stats', { products: 80, records: 255 });
     $('#lookupToggleText').textContent = $('#lookupPanel').classList.contains('hidden') ? t('add.searchToggle') : t('add.searchToggleClose');
     captureTextNodes();
     applyStaticText();
@@ -2121,9 +2407,13 @@
   $('#heroLog').addEventListener('click', () => openLog());
 
   // ---------------- sheets ----------------
+  let sheetReturnFocus = null;
   function openSheet(id) {
-    closeSheets();
-    $(id).classList.add('open');
+    const sheet = $(id);
+    if (!sheet) return;
+    if (!sheet.classList.contains('open')) sheetReturnFocus = document.activeElement;
+    closeSheets(false);
+    sheet.classList.add('open');
     $('#scrim').classList.add('open');
     if (id === '#logSheet') {
       renderSheetGroups();
@@ -2132,14 +2422,30 @@
       if (window.matchMedia('(pointer: fine)').matches) {
         setTimeout(() => $('#quickInput').focus(), 280);
       }
+      return;
     }
+    setTimeout(() => {
+      if (!sheet.classList.contains('open') || sheet.contains(document.activeElement)) return;
+      const first = sheet.querySelector('input:not([type="hidden"]), select, textarea, button:not([data-close]), [href], summary');
+      if (first) first.focus({ preventScroll: true });
+    }, 320);
   }
-  function closeSheets() {
+  function closeSheets(restoreFocus = true) {
+    const wasOpen = $$('.sheet.open').length > 0;
     $$('.sheet').forEach(s => s.classList.remove('open'));
     $('#scrim').classList.remove('open');
+    if (restoreFocus) {
+      if (wasOpen && sheetReturnFocus && document.contains(sheetReturnFocus)) {
+        sheetReturnFocus.focus({ preventScroll: true });
+      }
+      sheetReturnFocus = null;
+    }
   }
-  $('#scrim').addEventListener('click', closeSheets);
-  $$('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
+  $('#scrim').addEventListener('click', () => closeSheets());
+  $$('[data-close]').forEach(b => b.addEventListener('click', () => closeSheets()));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $$('.sheet.open').length) closeSheets();
+  });
 
   // ---------------- today ----------------
   function openLog(preselect = []) {
@@ -2448,13 +2754,15 @@
   }
 
   function renderFilters() {
+    const countFor = cat => PRODUCTS.filter(p => p.cat === cat).length;
+    const comma = LANG === 'en' ? ['(', ')'] : ['（', '）'];
     const cats = [
-      { value: '全部', label: t('common.all') },
-      ...allCats().map(cat => ({ value: cat, label: catLabel(cat) })),
-      { value: '吃灰', label: t('filter.idle') }
+      { value: '全部', label: t('common.all'), count: PRODUCTS.length },
+      ...allCats().map(cat => ({ value: cat, label: catLabel(cat), count: countFor(cat) })),
+      { value: '吃灰', label: t('filter.idle'), count: PRODUCTS.filter(isIdle).length }
     ];
     $('#productFilters').innerHTML = cats.map(c =>
-      `<button class="chip-filter ${state.filter === c.value ? 'active' : ''}" data-filter="${c.value}">${c.label}</button>`
+      `<button class="chip-filter ${state.filter === c.value ? 'active' : ''}" data-filter="${c.value}">${c.label}<span class="chip-count">${comma[0]}${c.count}${comma[1]}</span></button>`
     ).join('');
     $$('#productFilters [data-filter]').forEach(b => b.addEventListener('click', () => {
       state.filter = b.dataset.filter;
@@ -2563,6 +2871,10 @@
     return [brand, type, shade].join(' ');
   }
 
+  function productShortName(p) {
+    return [p.brand, p.shade].filter(Boolean).join(' ') || p.name;
+  }
+
   function renderProducts() {
     let items = PRODUCTS.slice();
     if (state.filter === '吃灰') items = items.filter(isIdle);
@@ -2572,11 +2884,6 @@
       items = items.filter(p => productText(p).includes(q));
     }
     items.sort((a, b) => b.uses - a.uses);
-    $('#inventorySummary').innerHTML = t('products.summary', {
-      inventory: state.inventoryCount,
-      empty: 9,
-      idle: PRODUCTS.filter(isIdle).length
-    });
     if (!items.length) {
       const cat = state.filter !== '全部' && state.filter !== '吃灰' && !state.query ? state.filter : null;
       if (cat) {
@@ -2603,7 +2910,7 @@
         <span class="p-main">
           <span class="p-name">${escapeHtml(productDisplayName(p))}${badge}</span>
         </span>
-        <span class="p-stats"><span class="p-uses"><b>${p.uses}</b><small>${t('unit.times')}</small></span><span class="p-last">${p.last || '—'}</span></span>
+        <span class="p-stats"><span class="p-uses"><b>${p.uses}</b><small>${t('unit.times')}</small></span></span>
       </button>`;
     }).join('');
     $$('#productList .product-card').forEach(c => c.addEventListener('click', () => openDetail(c.dataset.id)));
@@ -3121,7 +3428,6 @@
       catalogName: state.pendingCatalog?.name || null,
       catalogBrand: state.pendingCatalog?.brand || null
     });
-    state.inventoryCount += 1;
     closeSheets();
     if (state.filter !== '全部' && state.filter !== state.pendingCategory) state.filter = '全部';
     state.query = '';
@@ -3221,18 +3527,11 @@
   // ---------------- stats ----------------
   function renderStats() {
     $('#statYear').textContent = state.yearCount;
-    $('#statPeak').innerHTML = t('stats.peak', { count: 18 });
-    $('#insight').innerHTML = t('stats.insight', {
-      count: state.yearCount,
-      diff: 8,
-      top1: '彩棠',
-      top2: 'Blank Me',
-      name: 'MAC 508',
-      cost: '27.1',
-      name2: '诗佩妮 M02',
-      cost2: '4.3'
-    });
     const values = [7, 5, 3, 3, 4, 6, 4, 5, 6, 10, 18, state.monthCount];
+    const peakValue = Math.max(...values, 1);
+    const peakIndex = values.indexOf(peakValue);
+    const peakMonth = new Intl.DateTimeFormat(locale(), { month: 'long' }).format(new Date(2026, peakIndex, 1));
+    $('#statPeak').innerHTML = t('stats.peak', { month: peakMonth, count: peakValue });
     const max = Math.max(...values, 1);
     $('#bars').innerHTML = values.map((v, i) => `
       <div class="bar-wrap">
@@ -3240,7 +3539,9 @@
         <span class="bar-label">${i + 1}</span>
       </div>`).join('');
 
-    const top = PRODUCTS.slice().sort((a, b) => b.uses - a.uses).slice(0, 6);
+    const sorted = PRODUCTS.slice().sort((a, b) => b.uses - a.uses);
+    const top = sorted.slice(0, 6);
+    const topProduct = sorted[0];
     const topMax = top[0]?.uses || 1;
     $('#rankList').innerHTML = top.map(p => `
       <div class="rank">
@@ -3252,6 +3553,9 @@
     const cats = ['口红','底妆','腮红','美瞳','眼影'];
     const sums = cats.map(c => PRODUCTS.filter(p => p.cat === c).reduce((s, p) => s + p.uses, 0));
     const total = sums.reduce((a, b) => a + b, 0) || 1;
+    const topCatIndex = sums.indexOf(Math.max(...sums));
+    const topCat = cats[topCatIndex];
+    const topCatPct = Math.round(sums[topCatIndex] / total * 100);
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     const m = accent.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
     const rgb = m ? `${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}` : '184, 94, 122';
@@ -3266,11 +3570,55 @@
     $('#donut').style.background = `conic-gradient(${segs.join(',')})`;
     $('#legend').innerHTML = cats.map((c, i) => `
       <div class="legend-item"><i style="background:rgba(${rgb}, ${alphas[i]})"></i>${catLabel(c)} ${Math.round(sums[i] / total * 100)}%</div>`).join('');
+
+    const costPool = PRODUCTS.filter(p => p.uses >= 5 && Number(p.price) > 0);
+    const perUse = p => p.price / p.uses;
+    const costHigh = costPool.slice().sort((a, b) => perUse(b) - perUse(a))[0];
+    const costLow = costPool.slice().sort((a, b) => perUse(a) - perUse(b))[0];
+    const items = [
+      { k: t('stats.insight.k.count'), v: t('stats.insight.count', { count: state.yearCount }) },
+      { k: t('stats.insight.k.peak'), v: t('stats.insight.peak', { month: peakMonth, count: peakValue }) },
+      { k: t('stats.insight.k.top'), v: t('stats.insight.top', { name: topProduct ? topProduct.name : '—', count: topProduct ? topProduct.uses : 0 }) },
+      { k: t('stats.insight.k.cat'), v: t('stats.insight.cat', { cat: catLabel(topCat), pct: topCatPct }) }
+    ];
+    if (costHigh && costLow) {
+      items.push({
+        k: t('stats.insight.k.cost'),
+        v: t('stats.insight.cost', {
+          name: productShortName(costHigh),
+          cost: perUse(costHigh).toFixed(1),
+          name2: productShortName(costLow),
+          cost2: perUse(costLow).toFixed(1)
+        })
+      });
+    }
+    $('#insight').innerHTML = `<ul class="insight-list">${items.map(item => `<li><span class="insight-k">${item.k}</span><span>${item.v}</span></li>`).join('')}</ul><p class="insight-note">${t('stats.insight.note')}</p>`;
   }
 
   // ---------------- me ----------------
-  $('#remindBtn').addEventListener('click', () => toast(t('toast.remind')));
-  $('#installBtn').addEventListener('click', () => toast(t('toast.install')));
+  $('#meStatsBtn').addEventListener('click', () => switchTab('stats'));
+  $('#meProductsBtn').addEventListener('click', () => switchTab('products'));
+  $('#remindBtn').addEventListener('click', () => {
+    renderMe();
+    openSheet('#remindSheet');
+  });
+  $('#saveReminders').addEventListener('click', () => {
+    state.reminders = {
+      contacts: $('#remindContacts').checked,
+      puffs: $('#remindPuffs').checked,
+      expiry: $('#remindExpiry').checked
+    };
+    try { localStorage.setItem(REMINDERS_KEY, JSON.stringify(state.reminders)); } catch (e) {}
+    closeSheets();
+    toast(t('me.reminders.saved'));
+  });
+  $('#resetBtn').addEventListener('click', () => openSheet('#resetSheet'));
+  $('#confirmReset').addEventListener('click', () => {
+    try {
+      Object.keys(localStorage).filter(key => key.startsWith('sishi-')).forEach(key => localStorage.removeItem(key));
+    } catch (e) {}
+    location.reload();
+  });
 
   // ---------------- appearance ----------------
   const MODE_KEY = 'sishi-mode';
