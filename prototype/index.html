@@ -758,6 +758,68 @@
     font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;
   }
 
+  /* add product */
+  .photo-row { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+  .photo-slot {
+    width: 92px; height: 92px;
+    border-radius: 16px;
+    border: 1.5px dashed var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    display: grid; place-items: center;
+    overflow: hidden;
+    flex: none;
+    position: relative;
+  }
+  .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 9px; line-height: 1.2; }
+  .photo-copy { min-width: 0; }
+  .photo-copy b { display: block; font-size: 12px; font-weight: 600; }
+  .photo-copy span { display: block; font-size: 9.5px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+  .form-input {
+    width: 100%;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 0 12px;
+    font-size: 16px;
+    outline: 0;
+    color: var(--ink);
+  }
+  .form-input:focus { border-color: var(--accent); }
+  .form-input::placeholder { color: var(--placeholder); font-size: 12px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lookup-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .lookup-row .secondary { width: auto; flex: none; height: 40px; padding: 0 14px; font-size: 12px; }
+  .lookup-note { font-size: 9px; color: var(--muted); line-height: 1.4; }
+  .lookup-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    margin-top: 8px;
+  }
+  .lookup-card img { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; flex: none; background: var(--soft); }
+  .lookup-main { flex: 1; min-width: 0; }
+  .lookup-name { font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lookup-brand { font-size: 9px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lookup-use {
+    flex: none;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 7px 9px;
+  }
+  .lookup-empty { font-size: 10px; color: var(--muted); line-height: 1.55; margin-top: 10px; }
+  .photo-attribution { font-size: 8.5px; color: var(--muted); line-height: 1.45; margin-top: 8px; }
+  .swatch-photo { object-fit: cover; background: var(--soft); }
+
   /* import */
   .import-area {
     width: 100%;
@@ -893,7 +955,7 @@
           </div>
           <div class="filters" id="productFilters"></div>
           <div class="inventory-summary">
-            <b>80</b> 件在册 · <b>9</b> 件空瓶 · <b id="idleCount">3</b> 件吃灰
+            <b id="inventoryTotal">80</b> 件在册 · <b>9</b> 件空瓶 · <b id="idleCount">3</b> 件吃灰
           </div>
           <div class="product-list" id="productList"></div>
         </section>
@@ -1110,6 +1172,56 @@
         </div>
       </div>
 
+      <!-- ============ ADD PRODUCT SHEET ============ -->
+      <div class="sheet" id="productSheet" role="dialog" aria-modal="true" aria-label="添加产品">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow">新产品</div>
+            <h2>添加产品</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <div class="photo-row">
+            <button class="photo-slot" id="photoSlot" type="button" aria-label="添加产品图片">
+              <img id="photoPreview" alt="" class="hidden">
+              <span class="photo-placeholder" id="photoPlaceholder">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2h5L16 6"/></svg>
+                拍照 / 相册
+              </span>
+            </button>
+            <div class="photo-copy">
+              <b>产品图片（可选）</b>
+              <span>正面包装、色号标签或试色都可以。图片只存在本机。</span>
+            </div>
+          </div>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+
+          <div class="field-label">产品名称</div>
+          <input class="form-input" id="pName" placeholder="例如：花知晓 S03" autocomplete="off">
+          <div class="form-grid" style="margin-top:8px">
+            <input class="form-input" id="pBrand" placeholder="品牌（可选）">
+            <input class="form-input" id="pShade" placeholder="色号（可选）">
+          </div>
+
+          <div class="field-label">类别</div>
+          <div class="chips" id="pCats"></div>
+
+          <div class="lookup-row">
+            <button class="secondary" id="lookupBtn">按名称找图</button>
+            <span class="lookup-note">公开图片库<br>只发送名称，不发送记录</span>
+          </div>
+          <div id="lookupResults"></div>
+          <p class="photo-attribution hidden" id="photoAttribution">图片来源：Open Beauty Facts · CC-BY-SA</p>
+        </div>
+        <div class="sheet-foot">
+          <button class="primary" id="saveProduct">保存产品</button>
+        </div>
+      </div>
+
       <div class="toast" id="toast"></div>
     </div>
     <div class="ios-status" aria-hidden="true">
@@ -1161,6 +1273,11 @@
     showAll: false,
     detailId: null,
     parsed: false,
+    inventoryCount: 80,
+    pendingPhoto: null,
+    pendingPhotoSource: null,
+    pendingCategory: '口红',
+    lookupResults: [],
     wears: [
       { date:'11.29', weekday:'周日', title:'植村秀678 · 毛戈平 · 半熟蜜桃R02', ids:['shu678','maogp','r02'], type:'makeup' },
       { date:'11.26', weekday:'周四', title:'bm16 半熟蜜桃 · NYX16', ids:['bm','nyx','r02'], type:'makeup' },
@@ -1440,6 +1557,7 @@
       items = items.filter(p => productText(p).includes(q));
     }
     items.sort((a, b) => b.uses - a.uses);
+    $('#inventoryTotal').textContent = state.inventoryCount;
     $('#idleCount').textContent = PRODUCTS.filter(isIdle).length;
     if (!items.length) {
       $('#productList').innerHTML = '<div class="empty-timeline">没有找到产品</div>';
@@ -1450,11 +1568,14 @@
       const badge = p.status === 'empty'
         ? '<em class="tag">空瓶</em>'
         : (idle ? '<em class="tag idle">90 天未用</em>' : '');
+      const visual = p.photo
+        ? `<img class="swatch swatch-photo" src="${escapeHtml(p.photo)}" alt="">`
+        : `<span class="swatch">${escapeHtml(p.name.slice(0, 1))}</span>`;
       return `<button class="product-card" data-id="${p.id}">
-        <span class="swatch">${p.name.slice(0, 1)}</span>
+        ${visual}
         <span class="p-main">
-          <span class="p-name">${p.name}${badge}</span>
-          <span class="p-sub">${p.cat} · ${p.shade || ''}</span>
+          <span class="p-name">${escapeHtml(p.name)}${badge}</span>
+          <span class="p-sub">${escapeHtml(p.cat)} · ${escapeHtml(p.shade || '')}</span>
         </span>
         <span class="p-stats"><span class="p-uses"><b>${p.uses}</b><small>次</small></span><span class="p-last">${p.last || '—'}</span></span>
       </button>`;
@@ -1465,7 +1586,196 @@
     state.query = e.target.value.trim();
     renderProducts();
   });
-  $('#newProduct').addEventListener('click', () => toast('新建产品 · 原型未开放'));
+  $('#newProduct').addEventListener('click', () => openProductSheet());
+
+  // ---------------- add product ----------------
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function renderProductCats() {
+    const cats = ['底妆', '腮红', '眼影', '口红', '美瞳', '其他'];
+    $('#pCats').innerHTML = cats.map(c => `
+      <button class="chip ${state.pendingCategory === c ? 'active' : ''}" data-pcat="${c}" type="button">${c}</button>`).join('');
+    $$('#pCats [data-pcat]').forEach(b => b.addEventListener('click', () => {
+      state.pendingCategory = b.dataset.pcat;
+      renderProductCats();
+    }));
+  }
+
+  function setPendingPhoto(url, source) {
+    state.pendingPhoto = url;
+    state.pendingPhotoSource = source;
+    const img = $('#photoPreview');
+    img.src = url;
+    img.classList.remove('hidden');
+    $('#photoPlaceholder').classList.add('hidden');
+    $('#photoAttribution').classList.toggle('hidden', source !== 'openbeautyfacts');
+  }
+
+  function resetProductForm() {
+    $('#pName').value = '';
+    $('#pBrand').value = '';
+    $('#pShade').value = '';
+    state.pendingPhoto = null;
+    state.pendingPhotoSource = null;
+    state.pendingCategory = '口红';
+    state.lookupResults = [];
+    $('#photoPreview').src = '';
+    $('#photoPreview').classList.add('hidden');
+    $('#photoPlaceholder').classList.remove('hidden');
+    $('#photoAttribution').classList.add('hidden');
+    $('#lookupResults').innerHTML = '';
+    renderProductCats();
+  }
+
+  function openProductSheet() {
+    resetProductForm();
+    openSheet('#productSheet');
+  }
+
+  function compressImage(dataUrl) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 800;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', .82));
+      };
+      img.onerror = reject;
+      img.src = dataUrl;
+    });
+  }
+
+  $('#photoSlot').addEventListener('click', () => $('#photoInput').click());
+  $('#photoInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const compressed = await compressImage(reader.result);
+        setPendingPhoto(compressed, 'user');
+      } catch (err) {
+        toast('这张图片格式暂不支持，换一张 JPG / PNG');
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  });
+
+  async function lookupImages() {
+    const query = $('#pName').value.trim();
+    if (!query) { toast('先输入产品名称'); return; }
+    const btn = $('#lookupBtn');
+    btn.disabled = true;
+    btn.textContent = '查找中…';
+    $('#lookupResults').innerHTML = '<div class="lookup-empty">正在公开图片库里查找…</div>';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const url = `https://world.openbeautyfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=8`;
+      const res = await fetch(url, { signal: controller.signal });
+      const data = await res.json();
+      const q = query.toLowerCase();
+      const score = p => {
+        const name = (p.product_name || '').toLowerCase();
+        const brands = (p.brands || '').toLowerCase();
+        let s = 0;
+        if (brands.includes(q)) s += 4;
+        if (name.startsWith(q)) s += 2;
+        if (name.includes(q)) s += 1;
+        return s;
+      };
+      const items = (data.products || [])
+        .filter(p => p.product_name && p.image_front_small_url)
+        .sort((a, b) => score(b) - score(a))
+        .slice(0, 4);
+      state.lookupResults = items;
+      if (!items.length) {
+        $('#lookupResults').innerHTML = '<div class="lookup-empty">公开图片库里没有找到。中文品牌和新色号覆盖很低，建议直接拍一张。</div>';
+        return;
+      }
+      $('#lookupResults').innerHTML = `<div class="lookup-empty" style="margin-top:8px">公开图片库结果可能不准确，请确认品牌和色号。图片来自 Open Beauty Facts · CC-BY-SA。</div>` + items.map((p, i) => `
+        <div class="lookup-card">
+          <img src="${escapeHtml(p.image_front_small_url)}" alt="">
+          <div class="lookup-main">
+            <div class="lookup-name">${escapeHtml(p.product_name)}</div>
+            <div class="lookup-brand">${escapeHtml(p.brands || '未标品牌')}</div>
+          </div>
+          <button class="lookup-use" data-lookup-index="${i}" type="button">使用</button>
+        </div>`).join('');
+    } catch (err) {
+      $('#lookupResults').innerHTML = '<div class="lookup-empty">网络不可用，或图片库暂时没响应。先拍一张更快。</div>';
+    } finally {
+      clearTimeout(timer);
+      btn.disabled = false;
+      btn.textContent = '按名称找图';
+    }
+  }
+  $('#lookupBtn').addEventListener('click', lookupImages);
+
+  $('#lookupResults').addEventListener('click', async e => {
+    const btn = e.target.closest('[data-lookup-index]');
+    if (!btn) return;
+    const p = state.lookupResults[Number(btn.dataset.lookupIndex)];
+    if (!p) return;
+    btn.textContent = '…';
+    try {
+      const res = await fetch(p.image_front_small_url);
+      const blob = await res.blob();
+      const reader = new FileReader();
+      reader.onload = () => setPendingPhoto(reader.result, 'openbeautyfacts');
+      reader.readAsDataURL(blob);
+    } catch (err) {
+      setPendingPhoto(p.image_front_small_url, 'openbeautyfacts');
+    }
+    if (!$('#pName').value.trim()) $('#pName').value = p.product_name || '';
+    if (!$('#pBrand').value.trim()) $('#pBrand').value = p.brands || '';
+    toast('已使用这张候选图');
+  });
+
+  $('#saveProduct').addEventListener('click', () => {
+    const name = $('#pName').value.trim();
+    if (!name) { toast('先填产品名称'); return; }
+    const id = 'custom-' + Date.now();
+    PRODUCTS.push({
+      id,
+      name,
+      brand: $('#pBrand').value.trim(),
+      shade: $('#pShade').value.trim(),
+      cat: state.pendingCategory,
+      uses: 0,
+      total: 0,
+      last: '',
+      status: 'active',
+      aliases: [name.toLowerCase()],
+      photo: state.pendingPhoto || null,
+      photoSource: state.pendingPhotoSource || null
+    });
+    state.inventoryCount += 1;
+    closeSheets();
+    state.filter = '全部';
+    state.query = '';
+    $('#productSearch').value = '';
+    renderFilters();
+    renderProducts();
+    switchTab('products');
+    toast(`已添加 ${name}`);
+    setTimeout(() => {
+      const el = document.querySelector(`#productList [data-id="${id}"]`);
+      if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 80);
+  });
 
   // ---------------- detail ----------------
   function expiryLabel(p) {
@@ -1489,12 +1799,15 @@
     const perUse = p.price && p.total ? (p.price / p.total).toFixed(1) : '—';
     const expiry = expiryLabel(p);
     const life = p.replacement || (expiry ? `${p.pao}M · ${expiry} 到期` : '未记录');
+    const detailVisual = p.photo
+      ? `<img class="detail-swatch swatch swatch-photo" src="${escapeHtml(p.photo)}" alt="">`
+      : `<span class="detail-swatch swatch">${escapeHtml(p.name.slice(0, 1))}</span>`;
     $('#detailBody').innerHTML = `
       <div class="detail-hero">
-        <span class="detail-swatch swatch">${p.name.slice(0, 1)}</span>
+        ${detailVisual}
         <div>
-          <div class="detail-name">${p.name}</div>
-          <div class="detail-meta">${p.brand} · ${p.cat}${p.shade ? ' · ' + p.shade : ''}</div>
+          <div class="detail-name">${escapeHtml(p.name)}</div>
+          <div class="detail-meta">${escapeHtml(p.brand || '未标品牌')} · ${escapeHtml(p.cat)}${p.shade ? ' · ' + escapeHtml(p.shade) : ''}</div>
           <div class="detail-meta" style="margin-top:3px">${p.status === 'empty' ? '已空瓶' : '在用'}${p.opened ? ' · ' + p.opened + ' 开封' : ''}${expiry ? ' · ' + expiry + ' 到期' : ''}</div>
         </div>
       </div>
@@ -1720,6 +2033,7 @@
   const startTab = params.get('tab');
   if (['today', 'products', 'stats', 'me'].includes(startTab)) switchTab(startTab);
   if (params.get('sheet') === 'log') setTimeout(() => openLog(), 300);
+  if (params.get('sheet') === 'product') setTimeout(() => openProductSheet(), 300);
 
   // 原型也支持安装/离线；file:// 下不注册
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

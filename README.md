@@ -74,6 +74,15 @@ iPhone 预览（冬）：
 
 ![iPhone 预览](preview/ios-today.png)
 
+## 产品图与找图
+
+- **自己的产品图**：添加产品时可以拍照 / 从相册选，压缩到最长边 800px，只存本机 IndexedDB。
+- **按名称找图**：原型已接 Open Beauty Facts 的公开搜索，会列出候选图和品牌，用户确认后才使用。图片会下载到本地，并显示来源署名。
+- **不要期待 100% 命中**：中文品牌、新色号、限量款在公开图片库里覆盖很低；名称搜索也可能出现不相关结果。更可靠的是直接拍照，条码查询放 P2。
+- **隐私**：只发送产品名称，不发送你的使用记录；自己拍的照片不上传。
+
+![添加产品](preview/add-product.png)
+
 ## 产品原则
 
 - 记录快于整理：先让用户把话打出来，结构化是 App 的事。
@@ -104,6 +113,7 @@ python3 -m http.server 4173
 - `?theme=spring|summer|autumn|winter`：强制主题
 - `?tab=today|products|stats|me`：直接打开某个 Tab
 - `?preview=ios`：显示 iPhone 状态栏 / 灵动岛 / home indicator
+- `?sheet=log`：直接打开快速记录；`?sheet=product`：打开添加产品
 - 组合示例：`?theme=winter&preview=ios&tab=me`
 
 ## 下一步
