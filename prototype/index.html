@@ -540,29 +540,29 @@
   .brand-tag { font-size: 9.5px; letter-spacing: .14em; color: var(--accent); margin-top: 2px; }
   .profile-stats { font-size: 9px !important; margin-top: 5px !important; color: var(--placeholder) !important; }
 
-  /* theme picker */
-  .theme-card { margin-top: 12px; padding: 16px; }
-  .theme-head { margin-bottom: 12px; }
-  .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  /* preferences inside the settings list */
+  .pref-item { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .pref-label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
+  .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .theme-option {
-    height: 44px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--card);
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: var(--soft);
     color: var(--ink-2);
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 600;
     transition: background .2s, border-color .2s, color .2s;
   }
   .theme-option.active { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
-  .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .lang-option {
-    height: 40px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--card);
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: var(--soft);
     color: var(--ink-2);
-    font-size: 12px;
+    font-size: 10.5px;
     font-weight: 600;
     transition: background .2s, border-color .2s, color .2s;
   }
@@ -978,7 +978,7 @@
           <header class="top">
             <div>
               <div class="eyebrow" id="todayEyebrow"></div>
-              <h1><span id="todayDate"></span> <span class="weekday" id="todayWeekday"></span></h1>
+              <h1 id="todayHeader"></h1>
             </div>
           </header>
 
@@ -1096,17 +1096,15 @@
             </div>
           </div>
 
-          <div class="card theme-card">
-            <div class="theme-head"><h2>界面主题</h2></div>
-            <div class="theme-grid" id="themeGrid"></div>
-          </div>
-
-          <div class="card theme-card">
-            <div class="theme-head"><h2>语言</h2></div>
-            <div class="lang-grid" id="langGrid"></div>
-          </div>
-
           <div class="menu card">
+            <div class="pref-item">
+              <div class="pref-label">界面主题</div>
+              <div class="theme-grid" id="themeGrid"></div>
+            </div>
+            <div class="pref-item">
+              <div class="pref-label">语言</div>
+              <div class="lang-grid" id="langGrid"></div>
+            </div>
             <button class="menu-item" id="importBtn">
               <span class="menu-ic">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
@@ -1491,33 +1489,33 @@
       'unit.times': ' uses', 'unit.items': 'items',
       'today.eyebrow': '{year} · Look {count}',
       'today.heroNew': 'Not logged today', 'today.heroDone': 'Logged today',
-      'today.last': 'Last logged 11.29',
+      'today.last': 'Last logged on 11.29',
       'today.monthCount': '#{count} this month · keep going',
       'today.btnLog': "Log today's look", 'today.btnAgain': 'Log another',
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
       'today.combos': 'Recent combos', 'today.combosHint': 'Tap to prefill', 'today.timeline': 'Timeline',
-      'combo.recent': 'Used twice in 3 days', 'combo.nov': 'Most used together in Nov',
+      'combo.recent': 'Used twice in 3 days', 'combo.nov': 'Most used together in November',
       'combo.work': 'Workday base combo', 'combo.daily': 'Everyday pink-brown',
       'products.eyebrow': 'My collection', 'products.title': 'Products',
-      'products.search': 'Search before buying: brand, shade, alias',
+      'products.search': 'Search before buying: brand, shade, or nickname',
       'products.summary': '<b>{inventory}</b> owned · <b>{empty}</b> empties · <b>{idle}</b> unused', 'products.none': 'No products found',
       'filter.idle': 'Unused',
       'cat.底妆': 'Base', 'cat.腮红': 'Blush', 'cat.眼影': 'Eyeshadow', 'cat.口红': 'Lip', 'cat.美瞳': 'Lenses', 'cat.其他': 'Other',
       'product.empty': 'Empty', 'product.idle90': 'Unused 90d',
       'stats.eyebrow': 'Review', 'stats.title': 'Stats', 'stats.looks': 'looks',
-      'stats.peak': '<b>{count}</b> in Nov<br>Best this year',
-      'stats.top': 'Top this year', 'stats.byUses': 'By uses',
+      'stats.peak': '<b>{count}</b> in November<br>Best this year',
+      'stats.top': 'Top this year', 'stats.byUses': 'By usage',
       'stats.categories': 'Category mix', 'stats.empty': 'Empties',
       'stats.since': 'Since 2023', 'stats.avg': 'Avg 11.4 days / use',
       'stats.insight': 'You logged <b>{count}</b> looks this year, <b>{diff}</b> more than all of 2025. Most used: <b>{top1}</b> and <b>{top2}</b>.<br>Highest cost per use: <b>{name}</b> ¥{cost}; best value: <b>{name2}</b> ¥{cost2}.',
       'me.eyebrow': 'Settings', 'me.title': 'Me',
       'me.subtitle': 'Local-first · for me and friends',
-      'me.stats': 'Just me and friends · {products} products · {records} logs',
+      'me.stats': 'For me and friends · {products} products · {records} logs',
       'me.theme': 'Theme', 'me.language': 'Language',
       'menu.import': 'Import from notes', 'menu.importSub': 'Paste old logs, detect ~221 entries',
       'menu.backup': 'Backup & restore', 'menu.backupSub': 'Last backup: never',
-      'menu.remind': 'Reminders', 'menu.remindSub': 'Lens expiry · puff swap · PAO',
+      'menu.remind': 'Reminders', 'menu.remindSub': 'Lens expiry · puff replacement · PAO',
       'menu.install': 'Add to Home Screen', 'menu.installSub': 'iOS: Share → Add to Home Screen',
       'me.fine1': 'Prototype · products and logs from 2023–2026 notes',
       'me.fine2': 'Prices and some counts are illustrative',
@@ -1525,8 +1523,8 @@
       'log.eyebrow': 'Quick log', 'log.theme': 'Look theme', 'log.inputLabel': 'Type like a note',
       'log.placeholder': 'Pink-brown w04 em08',
       'log.noSelection': 'No products yet · type an alias or pick below',
-      'log.pick': 'Pick from my products · multi-select',
-      'log.save': 'Save {count} · auto count', 'log.saveEmpty': 'Save · auto count',
+      'log.pick': 'Pick from my products · select multiple',
+      'log.save': 'Save {count} · update counts', 'log.saveEmpty': 'Save · update counts',
       'log.toast.saved': 'Logged · #{count} this month',
       'log.toast.pick': 'Pick at least one product',
       'log.toast.added': 'Added {count}',
@@ -1549,7 +1547,7 @@
       'add.brand': 'Brand (optional)', 'add.shade': 'Shade (optional)', 'add.category': 'Category',
       'add.searchToggle': 'Optional: search catalog', 'add.searchToggleClose': 'Hide catalog search',
       'add.modeName': 'Name', 'add.modeBarcode': 'Barcode', 'add.searchBtn': 'Search',
-      'add.nameHint': 'Use the product name above; Chinese brands are poorly covered—take a photo if not found.',
+      'add.nameHint': 'Use the product name above. Chinese brands are poorly covered; take a photo if not found.',
       'add.privacy': 'Only the name or barcode is sent, never your logs. Images from Open Beauty Facts · CC-BY-SA.',
       'add.photoCta': 'Take a product photo', 'add.save': 'Save product',
       'add.searching': 'Searching the public catalog…', 'add.noResult': 'Not found. Take a photo or enter manually; Chinese brands and new shades are poorly covered.',
@@ -1576,26 +1574,26 @@
     ja: {
       'app.title': '四时 · メイク記録',
       'brand.tagline': '四季の記録',
-      'tab.today': '記録', 'tab.products': '製品', 'tab.stats': '統計', 'tab.me': 'マイ',
+      'tab.today': '記録', 'tab.products': 'アイテム', 'tab.stats': '統計', 'tab.me': 'マイ',
       'common.all': 'すべて', 'common.less': '閉じる', 'common.empty': '完使い', 'common.today': '今日', 'common.remove': '削除',
       'unit.times': '回', 'unit.items': '点',
       'today.eyebrow': '{year}年 · {count}回目',
       'today.heroNew': '今日はまだ記録なし', 'today.heroDone': '今日は記録済み',
-      'today.last': '前回は 11.29',
+      'today.last': '前回の記録は 11.29',
       'today.monthCount': '今月{count}回目 · その調子',
       'today.btnLog': '今日のメイクを記録', 'today.btnAgain': 'もう1件記録',
-      'today.productsCount': '{count}点の製品',
+      'today.productsCount': '{count}アイテム',
       'today.concealMeta': '部分メイク · 回数対象外',
-      'today.combos': '最近の組み合わせ', 'today.combosHint': 'タップで入力', 'today.timeline': 'タイムライン',
-      'combo.recent': '3日で2回使用', 'combo.nov': '11月に最も一緒に使用',
+      'today.combos': '最近の組み合わせ', 'today.combosHint': 'タップして入力', 'today.timeline': 'タイムライン',
+      'combo.recent': '3日で2回使用', 'combo.nov': '11月によく一緒に使った組み合わせ',
       'combo.work': '通勤ベースの組み合わせ', 'combo.daily': 'ピンクブラウンの普段使い',
-      'products.eyebrow': 'マイコレクション', 'products.title': '製品',
+      'products.eyebrow': 'マイコレクション', 'products.title': 'アイテム',
       'products.search': '買う前に検索：ブランド・色番・略称',
-      'products.summary': '<b>{inventory}</b>点 · <b>{empty}</b>完使い · <b>{idle}</b>放置', 'products.none': '製品が見つかりません',
+      'products.summary': '<b>{inventory}</b>点 · <b>{empty}</b>完使い · <b>{idle}</b>放置', 'products.none': 'アイテムが見つかりません',
       'filter.idle': '放置気味',
       'cat.底妆': 'ベース', 'cat.腮红': 'チーク', 'cat.眼影': 'アイシャドウ', 'cat.口红': 'リップ', 'cat.美瞳': 'カラコン', 'cat.其他': 'その他',
       'product.empty': '完使い', 'product.idle90': '90日未使用',
-      'stats.eyebrow': '振り返り', 'stats.title': '統計', 'stats.looks': '回メイク',
+      'stats.eyebrow': '振り返り', 'stats.title': '統計', 'stats.looks': '回のメイク',
       'stats.peak': '11月 <b>{count}回</b><br>今年最高',
       'stats.top': '今年の愛用', 'stats.byUses': '使用回数順',
       'stats.categories': 'カテゴリ比率', 'stats.empty': '完使い',
@@ -1615,50 +1613,50 @@
       'log.eyebrow': 'クイック記録', 'log.theme': 'メイクテーマ', 'log.inputLabel': 'メモのように入力',
       'log.placeholder': 'ピンクブラウン w04 em08',
       'log.noSelection': 'まだ未選択 · 略称を入力するか下から選択',
-      'log.pick': 'マイ製品から選択 · 複数可',
+      'log.pick': '自分のアイテムから選択 · 複数可',
       'log.save': '{count}点を保存 · 自動集計', 'log.saveEmpty': '保存 · 自動集計',
       'log.toast.saved': '記録しました · 今月{count}回目',
       'log.toast.pick': '製品を1つ以上選択',
       'log.toast.added': '{count}点を追加',
       'log.toast.unknown': '{count}点追加、未認識：{list}',
-      'detail.eyebrow': '製品詳細', 'detail.title': '使用記録',
-      'detail.thisYear': '今年', 'detail.total': '累計', 'detail.cost': '1回コスト',
+      'detail.eyebrow': 'アイテム詳細', 'detail.title': '使用記録',
+      'detail.thisYear': '今年', 'detail.total': '累計', 'detail.cost': '1回あたりのコスト',
       'detail.last': '最近使用', 'detail.together': 'よく一緒に使う', 'detail.none': '組み合わせ記録なし',
       'detail.life': '使用期限', 'detail.replacement': '装用期間', 'detail.status': '状態',
       'detail.active': '使用中', 'detail.empty': '完使い', 'detail.price': '価格',
       'detail.unset': '未記録', 'detail.source': 'データ元',
-      'detail.markEmpty': '完使いにする', 'detail.emptyDone': '完使い済み', 'detail.logUse': '1回記録',
+      'detail.markEmpty': '完使いにする', 'detail.emptyDone': '完使い済み', 'detail.logUse': '1回使用を記録',
       'detail.toast.empty': '{name} 完使い · 累計{count}回',
       'detail.opened': '{date} 開封', 'detail.expires': '{date} 期限',
       'detail.noBrand': 'ブランドなし', 'detail.noLife': '未記録',
-      'add.eyebrow': '新製品', 'add.title': '製品を追加',
-      'add.photoTitle': '製品写真（任意）',
-      'add.photoHint': '正面パケ・色番ラベル・スウォッチ可。端末内のみ保存。',
+      'add.eyebrow': '新しいアイテム', 'add.title': 'アイテムを追加',
+      'add.photoTitle': 'アイテム写真（任意）',
+      'add.photoHint': '正面パッケージ・色番ラベル・スウォッチ可。端末内のみ保存。',
       'add.photoAction': '撮影 / アルバム',
-      'add.name': '製品名', 'add.namePlaceholder': '例：MAC 508', 'add.barcodePlaceholder': 'バーコードを入力（EAN / UPC）', 'add.noBarcode': 'このバーコードの記録はありません。撮影するか手入力してください。',
+      'add.name': 'アイテム名', 'add.namePlaceholder': '例：MAC 508', 'add.barcodePlaceholder': 'バーコードを入力（EAN / UPC）', 'add.noBarcode': 'このバーコードの記録はありません。撮影するか手入力してください。',
       'add.brand': 'ブランド（任意）', 'add.shade': '色番（任意）', 'add.category': 'カテゴリ',
       'add.searchToggle': '任意：カタログを検索', 'add.searchToggleClose': 'カタログ検索を閉じる',
       'add.modeName': '名前', 'add.modeBarcode': 'バーコード', 'add.searchBtn': '検索',
-      'add.nameHint': '上の製品名で検索します。中国ブランドは収録が少ないので、見つからなければ撮影してください。',
+      'add.nameHint': '上のアイテム名で検索します。中国ブランドは収録が少ないので、見つからなければ撮影してください。',
       'add.privacy': '名前またはバーコードのみ送信し、使用記録は送信しません。画像：Open Beauty Facts · CC-BY-SA。',
-      'add.photoCta': '製品写真を撮る', 'add.save': '製品を保存',
+      'add.photoCta': 'アイテム写真を撮る', 'add.save': 'アイテムを保存',
       'add.searching': '公開カタログを検索中…', 'add.noResult': '見つかりません。撮影するか手入力してください。中国ブランドは収録が少ないです。',
       'add.resultNote': '結果は不正確な場合があります。ブランドと色番を確認してください。画像：Open Beauty Facts · CC-BY-SA。',
       'add.select': '選択', 'add.attribution': '画像元：Open Beauty Facts · CC-BY-SA',
-      'add.toast.name': '製品名を入力', 'add.toast.barcode': 'バーコードを入力',
+      'add.toast.name': 'アイテム名を入力', 'add.toast.barcode': 'バーコードを入力',
       'add.toast.image': 'この画像形式は未対応です。JPG/PNGをお試しください',
       'add.toast.selected': '選択しました。詳細を追加できます。',
       'add.toast.saved': '{name}を追加しました',
-      'add.network': 'ネットワーク不可、またはカタログ応答なし。撮影するか手入力してください。',
+      'add.network': 'ネットワークに接続できないか、カタログが応答しません。撮影するか手入力してください。',
       'import.eyebrow': '履歴の移行',
       'import.hint': '古いメモを貼り付け。日付・略称・括弧内回数・カラコンを自動認識。取り込み前に確認できます。',
       'import.parse': 'テキストを解析', 'import.confirm': '記録をインポート',
       'import.banner': '{count}件を認識 · {ok}件はそのまま · {pending}件は要確認',
       'import.state.ready': '取込可', 'import.state.review': '要確認', 'import.state.skip': 'スキップ',
       'import.toast.none': '日付行が見つかりません',
-      'import.toast.demo': 'プロトタイプ：インポーターはMVPで実装',
+      'import.toast.demo': 'プロトタイプ：インポート機能はMVPで実装予定',
       'toast.backup': 'バックアップと復元 · プロトタイプ未対応',
-      'toast.remind': 'カラコン3日後期限 · パフ交換時期（サンプル）',
+      'toast.remind': 'カラコンは3日後に期限 · パフ交換時期（サンプル）',
       'toast.install': 'iOS：共有 → ホーム画面に追加',
       'theme.toast': '{theme}に切り替えました',
       'lang.toast': '{language}に切り替えました'
@@ -1670,14 +1668,14 @@
       'common.all': '전체', 'common.less': '접기', 'common.empty': '공병', 'common.today': '오늘', 'common.remove': '삭제',
       'unit.times': '회', 'unit.items': '개',
       'today.eyebrow': '{year}년 · {count}회',
-      'today.heroNew': '오늘 아직 기록 없음', 'today.heroDone': '오늘 기록 완료',
-      'today.last': '마지막 기록 11.29',
+      'today.heroNew': '오늘은 아직 기록이 없어요', 'today.heroDone': '오늘 기록을 완료했어요',
+      'today.last': '마지막 기록은 11.29',
       'today.monthCount': '이번 달 {count}번째 · 계속',
-      'today.btnLog': '오늘 메이크업 기록', 'today.btnAgain': '하나 더 기록',
+      'today.btnLog': '오늘 메이크업 기록하기', 'today.btnAgain': '하나 더 기록하기',
       'today.productsCount': '{count}개 제품',
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
       'today.combos': '최근 조합', 'today.combosHint': '탭해서 불러오기', 'today.timeline': '타임라인',
-      'combo.recent': '최근 3일간 2회', 'combo.nov': '11월에 가장 많이 함께 사용',
+      'combo.recent': '최근 3일간 2회', 'combo.nov': '11월에 가장 많이 함께 쓴 조합',
       'combo.work': '출근 베이스 조합', 'combo.daily': '핑크브라운 데일리',
       'products.eyebrow': '내 컬렉션', 'products.title': '제품',
       'products.search': '사기 전 검색: 브랜드, 색상, 별칭',
@@ -1692,7 +1690,7 @@
       'stats.since': '2023년부터', 'stats.avg': '평균 11.4일 / 회',
       'stats.insight': '올해 <b>{count}</b>회 메이크업을 기록했어요. 2025년보다 <b>{diff}</b>회 더 많아요. 가장 많이 쓴 제품은 <b>{top1}</b>, <b>{top2}</b>.<br>1회 최고 비용: <b>{name}</b> ¥{cost}, 가장 저렴: <b>{name2}</b> ¥{cost2}.',
       'me.eyebrow': '설정', 'me.title': '내 정보',
-      'me.subtitle': '로컬 우선 · 나와 친구용',
+      'me.subtitle': '로컬 우선 · 나와 친구를 위한 앱',
       'me.stats': '나와 친구만 · 제품 {products}개 · 기록 {records}회',
       'me.theme': '테마', 'me.language': '언어',
       'menu.import': '메모에서 가져오기', 'menu.importSub': '이전 기록 붙여넣기, 221개 자동 인식',
@@ -1746,9 +1744,9 @@
       'import.banner': '{count}개 인식 · {ok}개 바로 가능 · {pending}개 확인 필요',
       'import.state.ready': '가능', 'import.state.review': '확인', 'import.state.skip': '건너뛰기',
       'import.toast.none': '날짜 줄을 찾지 못했어요',
-      'import.toast.demo': '프로토타입: 가져오기는 MVP에서 구현',
+      'import.toast.demo': '프로토타입: 가져오기 기능은 MVP에서 구현 예정',
       'toast.backup': '백업 및 복원 · 프로토타입 미지원',
-      'toast.remind': '렌즈 3일 후 만료 · 퍼프 교체 시기 (예시)',
+      'toast.remind': '렌즈는 3일 후 만료 · 퍼프 교체 시기 (예시)',
       'toast.install': 'iOS: 공유 → 홈 화면에 추가',
       'theme.toast': '{theme}(으)로 변경',
       'lang.toast': '{language}(으)로 변경'
@@ -1871,6 +1869,24 @@
   function weekdayFromZh(zh) {
     const idx = WEEKDAY_INDEX[zh] ?? 0;
     return weekdayText(new Date(2026, 0, 4 + idx));
+  }
+
+  function dateHeaderText(date) {
+    const d = dateText(date);
+    const w = weekdayText(date);
+    if (LANG === 'en') return `${w}, ${d}`;
+    if (LANG === 'ja') return `${d}（${w}）`;
+    if (LANG === 'ko') return `${d} (${w})`;
+    return `${d} · ${w}`;
+  }
+
+  function dateHeaderHTML(date) {
+    const d = dateText(date);
+    const w = weekdayText(date);
+    if (LANG === 'en') return `<span class="weekday">${w},</span> ${d}`;
+    if (LANG === 'ja') return `${d}<span class="weekday">（${w}）</span>`;
+    if (LANG === 'ko') return `${d} <span class="weekday">(${w})</span>`;
+    return `${d} <span class="weekday">${w}</span>`;
   }
 
   function captureTextNodes() {
@@ -1998,7 +2014,7 @@
     $('#quickInput').value = '';
     $('#suggestions').innerHTML = '';
     const day = new Date(2026, 11, 2);
-    $('#sheetDate').textContent = `${dateText(day)} · ${weekdayText(day)}`;
+    $('#sheetDate').textContent = dateHeaderText(day);
     renderThemeChips();
     openSheet('#logSheet');
   }
@@ -2143,8 +2159,7 @@
   function renderToday() {
     $('#todayEyebrow').textContent = t('today.eyebrow', { year: 2026, count: state.yearCount });
     const day = new Date(2026, 11, 2);
-    $('#todayDate').textContent = dateText(day);
-    $('#todayWeekday').textContent = weekdayText(day);
+    $('#todayHeader').innerHTML = dateHeaderHTML(day);
     if (state.todayLogged) {
       $('#heroTitle').textContent = t('today.heroDone');
       $('#heroSub').textContent = t('today.monthCount', { count: state.monthCount });
