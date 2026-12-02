@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#FFF9FB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="妆匣">
+<meta name="apple-mobile-web-app-title" content="四时">
 <link rel="icon" type="image/svg+xml" href="../brand/icon-base.svg">
 <link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>妆匣 · 一匣四季</title>
+<title>四时 · 妆容消耗记录</title>
 <script>
   (function () {
     var valid = ['spring', 'summer', 'autumn', 'winter'];
@@ -19,7 +19,7 @@
       var qp = new URLSearchParams(location.search);
       var q = qp.get('theme');
       var saved = null;
-      try { saved = localStorage.getItem('zhuangxia-theme'); } catch (e) {}
+      try { saved = localStorage.getItem('sishi-theme'); } catch (e) {}
       var m = new Date().getMonth() + 1;
       var season = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
       theme = valid.indexOf(q) >= 0 ? q : (valid.indexOf(saved) >= 0 ? saved : season);
@@ -212,15 +212,6 @@
   h1 { font-size: 27px; line-height: 1.15; letter-spacing: -.02em; font-weight: 700; }
   h1 .weekday { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; letter-spacing: 0; }
   h2 { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
-  .icon-btn {
-    width: 40px; height: 40px;
-    border-radius: 14px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    display: grid; place-items: center;
-    color: var(--ink-2);
-    flex: none;
-  }
   .round-add {
     width: 40px; height: 40px;
     border-radius: 50%;
@@ -258,7 +249,9 @@
     right: -70px; top: -80px;
   }
   .hero-row { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }
-  .hero-kicker { font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.55); font-weight: 700; margin-bottom: 8px; }
+  .hero-kicker { font-size: 10px; letter-spacing: .18em; color: rgba(255,255,255,.55); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; }
+  .hero-season-icon { width: 13px; height: 13px; margin-right: 5px; color: rgba(255,255,255,.8); display: inline-flex; flex: none; }
+  .hero-season-icon svg { width: 100%; height: 100%; display: block; }
   .hero-title { font-size: 21px; font-weight: 650; letter-spacing: -.01em; }
   .hero-sub { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 6px; }
   .hero-badge {
@@ -351,29 +344,6 @@
   }
   .combo-name { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: var(--ink); }
   .combo-meta { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
-
-  /* month */
-  .month-card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 16px 14px;
-  }
-  .month-left { flex: 1; }
-  .month-num { font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-  .month-num small { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
-  .mini-cal { display: grid; grid-template-columns: repeat(7, 20px); gap: 2px; flex: none; }
-  .mini-cal .dow { font-size: 8px; color: var(--muted); text-align: center; height: 13px; line-height: 13px; }
-  .mini-cal .day {
-    width: 20px; height: 20px;
-    border-radius: 7px;
-    display: grid; place-items: center;
-    font-size: 9px;
-    color: var(--ink-2);
-    font-variant-numeric: tabular-nums;
-  }
-  .mini-cal .day.today { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); font-weight: 700; }
-  .mini-cal .day.logged { background: var(--accent-deep); color: #fff; font-weight: 700; box-shadow: none; }
 
   /* timeline */
   .timeline { display: flex; flex-direction: column; }
@@ -554,6 +524,7 @@
   .app-icon svg { width: 30px; height: 30px; display: block; }
   .profile h2 { font-size: 16px; }
   .profile p { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+  .brand-cn { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 18px; font-weight: 600; letter-spacing: .06em; }
   .brand-en { font-size: 7.5px; font-weight: 650; letter-spacing: .16em; color: var(--muted); margin-left: 4px; vertical-align: 2px; }
   .brand-tag { font-size: 9.5px; letter-spacing: .14em; color: var(--accent); margin-top: 2px; }
   .profile-stats { font-size: 9px !important; margin-top: 5px !important; color: var(--placeholder) !important; }
@@ -873,15 +844,12 @@
               <div class="eyebrow">2026 年 · 第 <span id="yearCountTop">70</span> 次</div>
               <h1>12 月 2 日 <span class="weekday">周三</span></h1>
             </div>
-            <button class="icon-btn" aria-label="日历">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/></svg>
-            </button>
           </header>
 
           <div class="hero">
             <div class="hero-row">
               <div>
-                <div class="hero-kicker">妆匣 · <span id="seasonName">冬</span></div>
+                <div class="hero-kicker"><span class="hero-season-icon" id="heroSeasonIcon"></span>四时 · <span id="seasonName">冬</span></div>
                 <div class="hero-title" id="heroTitle">今天还没记录</div>
                 <div class="hero-sub" id="heroSub">上次记录是 11.29</div>
               </div>
@@ -899,17 +867,6 @@
             <span>点一下直接带入</span>
           </div>
           <div class="combo-row" id="comboRow"></div>
-
-          <div class="section-head">
-            <h2>本月</h2>
-            <span>11 月化了 18 次</span>
-          </div>
-          <div class="month-card card">
-            <div class="month-left">
-              <div class="month-num"><span id="monthCount">0</span><small>次</small></div>
-            </div>
-            <div class="mini-cal" id="miniCal"></div>
-          </div>
 
           <div class="section-head">
             <h2>时间线</h2>
@@ -996,18 +953,11 @@
 
           <div class="profile card">
             <div class="app-icon">
-              <svg viewBox="0 0 64 64" aria-hidden="true">
-                <g fill="currentColor">
-                  <path d="M32 26C26.5 21 26.5 13 32 7C37.5 13 37.5 21 32 26Z"/>
-                  <path d="M32 26C26.5 21 26.5 13 32 7C37.5 13 37.5 21 32 26Z" transform="rotate(90 32 32)"/>
-                  <path d="M32 26C26.5 21 26.5 13 32 7C37.5 13 37.5 21 32 26Z" transform="rotate(180 32 32)"/>
-                  <path d="M32 26C26.5 21 26.5 13 32 7C37.5 13 37.5 21 32 26Z" transform="rotate(270 32 32)"/>
-                </g>
-              </svg>
+              <svg id="appIcon" viewBox="0 0 64 64" aria-hidden="true"></svg>
             </div>
             <div>
-              <h2>妆匣 <span class="brand-en">ZHUANGXIA</span></h2>
-              <p class="brand-tag">一匣四季</p>
+              <h2><span class="brand-cn">四时</span> <span class="brand-en">ALMANAC</span></h2>
+              <p class="brand-tag">四时有记</p>
               <p class="profile-stats">只给自己和朋友用 · 80 件产品 · 255 次记录</p>
             </div>
           </div>
@@ -1413,10 +1363,9 @@
   }
   $('#saveLog').addEventListener('click', saveLog);
 
-  // hero / month / calendar
+  // hero
   function renderToday() {
     $('#yearCountTop').textContent = state.yearCount;
-    $('#monthCount').textContent = state.monthCount;
     if (state.todayLogged) {
       $('#heroTitle').textContent = '今天已记录';
       $('#heroSub').textContent = `本月第 ${state.monthCount} 次 · 继续保持`;
@@ -1426,20 +1375,6 @@
       $('#heroSub').textContent = '上次记录是 11.29';
       $('#heroBtnText').textContent = '记录今天的妆容';
     }
-    renderCalendar();
-  }
-
-  function renderCalendar() {
-    const dow = ['一','二','三','四','五','六','日'];
-    let html = dow.map(d => `<span class="dow">${d}</span>`).join('');
-    const first = new Date(2026, 11, 1).getDay(); // 0 Sun
-    const blanks = (first + 6) % 7;
-    for (let i = 0; i < blanks; i++) html += '<span></span>';
-    for (let d = 1; d <= 31; d++) {
-      const logged = d === 2 && state.todayLogged;
-      html += `<span class="day ${d === 2 ? 'today' : ''} ${logged ? 'logged' : ''}">${d}</span>`;
-    }
-    $('#miniCal').innerHTML = html;
   }
 
   // combos
@@ -1685,13 +1620,56 @@
   $('#installBtn').addEventListener('click', () => toast('iOS：分享 → 添加到主屏幕'));
 
   // ---------------- seasonal themes ----------------
-  const THEME_KEY = 'zhuangxia-theme';
+  const THEME_KEY = 'sishi-theme';
   const THEMES_META = [
     { id: 'spring', name: '春' },
     { id: 'summer', name: '夏' },
     { id: 'autumn', name: '秋' },
     { id: 'winter', name: '冬' }
   ];
+
+  // 四季图标槽位：以后换图形只需要替换这里
+  const SEASON_ICONS = {
+    spring: `<g fill="currentColor">
+      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z"/>
+      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z" transform="rotate(72 32 32)"/>
+      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z" transform="rotate(144 32 32)"/>
+      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z" transform="rotate(216 32 32)"/>
+      <path d="M32 30C27 26 26 16 32 9C38 16 37 26 32 30Z" transform="rotate(288 32 32)"/>
+    </g>`,
+    summer: `<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M32 56V23"/></g>
+    <g fill="currentColor">
+      <path d="M32 37C23 37 16 30 14 19C24 19 31 26 32 37Z"/>
+      <path d="M32 45C41 45 48 38 50 27C40 27 33 34 32 45Z"/>
+    </g>`,
+    autumn: `<defs><mask id="leafCut">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M32 54V25M32 33L20 24M32 41L44 32M32 49L23 41" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/>
+    </mask></defs>
+    <g transform="rotate(-15 32 32)">
+      <path d="M32 7C19 7 11 17 11 30C11 43 21 52 32 57C43 52 53 43 53 30C53 17 45 7 32 7Z" fill="currentColor" mask="url(#leafCut)"/>
+      <path d="M32 57C32 60 34 62 38 63" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>`,
+    winter: `<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 7V57"/>
+      <path d="M10 19L54 45"/>
+      <path d="M54 19L10 45"/>
+      <path d="M32 16L26 10M32 16L38 10"/>
+      <path d="M32 48L26 54M32 48L38 54"/>
+      <path d="M17 25L10 24M17 25L16 18"/>
+      <path d="M47 39L54 40M47 39L48 46"/>
+      <path d="M47 25L54 24M47 25L48 18"/>
+      <path d="M17 39L10 40M17 39L16 46"/>
+    </g>`
+  };
+
+  function renderSeasonIcons() {
+    const marks = SEASON_ICONS[currentTheme()] || SEASON_ICONS.spring;
+    const app = document.getElementById('appIcon');
+    const hero = document.getElementById('heroSeasonIcon');
+    if (app) app.innerHTML = marks.replaceAll('leafCut', 'leafCutApp');
+    if (hero) hero.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${marks.replaceAll('leafCut', 'leafCutHero')}</svg>`;
+  }
 
   function currentTheme() {
     const t = document.documentElement.getAttribute('data-theme');
@@ -1709,6 +1687,7 @@
     const seasonName = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
     const seasonEl = $('#seasonName');
     if (seasonEl) seasonEl.textContent = seasonName[cur] || '四时';
+    renderSeasonIcons();
     $('#themeGrid').innerHTML = THEMES_META.map(t => `
       <button class="theme-option ${t.id === cur ? 'active' : ''}" data-theme-option="${t.id}" aria-pressed="${t.id === cur}">${t.name}</button>`).join('');
     $$('#themeGrid [data-theme-option]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeOption)));

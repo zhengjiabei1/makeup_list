@@ -1,14 +1,14 @@
 {
-  "name": "妆匣 · 一匣四季",
-  "short_name": "妆匣",
-  "description": "把每一次妆容收进季节里。化妆品使用记录与消耗管理。",
+  "name": "四时 · 妆容消耗记录",
+  "short_name": "四时",
+  "description": "四时有记。把每一次妆容，收进季节里。",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FBF7F4",
-  "theme_color": "#FBF7F4",
+  "background_color": "#FFF9FB",
+  "theme_color": "#FFF9FB",
   "categories": ["lifestyle", "productivity"],
   "icons": [
     {
