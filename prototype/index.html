@@ -44,11 +44,12 @@
   /* ---------- one pink palette, light / dark ---------- */
   :root {
     color-scheme: light;
+    --font-display: "Songti SC", "STSong", "Noto Serif SC", "Yu Mincho", "Hiragino Mincho ProN", "Nanum Myeongjo", "AppleMyungjo", serif;
     --bg: #FFF8F7;
     --card: #FFFFFF;
-    --ink: #2B2527;
-    --ink-2: #5F5356;
-    --muted: #8F7F83;
+    --ink: #3A3033;
+    --ink-2: #6A5B5F;
+    --muted: #9B888C;
     --line: #EEE5E6;
     --soft: #F8F1F2;
     --stage-bg: #EDE6E7;
@@ -82,8 +83,8 @@
     --bg: #171113;
     --card: #221A1D;
     --ink: #F8EFF0;
-    --ink-2: #D8C6C9;
-    --muted: #A58F94;
+    --ink-2: #D7C4C8;
+    --muted: #A78F94;
     --line: #35282C;
     --soft: #2A2023;
     --stage-bg: #0D090A;
@@ -181,12 +182,12 @@
     white-space: nowrap;
   }
   .brand-lockup-text span {
-    font-size: 6.5px; font-weight: 650; letter-spacing: .22em;
+    font-size: 6.5px; font-weight: 600; letter-spacing: .22em;
     color: var(--muted); white-space: nowrap;
   }
   .appbar-tagline {
     display: flex; align-items: center; gap: 6px;
-    font-size: 9px; font-weight: 550; letter-spacing: .1em;
+    font-size: 9px; font-weight: 500; letter-spacing: .1em;
     color: var(--muted); white-space: nowrap;
   }
   .appbar-tagline::before {
@@ -207,7 +208,7 @@
     color: var(--ink);
     pointer-events: none;
   }
-  .ios-time { font-size: 12.5px; font-weight: 650; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+  .ios-time { font-size: 12.5px; font-weight: 600; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
   .ios-island {
     position: absolute;
     left: 50%; top: 9px;
@@ -260,15 +261,15 @@
     gap: 12px;
   }
   .eyebrow {
-    font-size: 11px;
-    letter-spacing: .08em;
-    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--accent-ink);
     font-weight: 600;
     margin-bottom: 6px;
   }
-  h1 { font-size: 27px; line-height: 1.15; letter-spacing: -.02em; font-weight: 700; }
+  h1 { font-family: var(--font-display); font-size: 29px; line-height: 1.18; letter-spacing: .01em; font-weight: 600; color: var(--ink); }
   h1 .weekday { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; letter-spacing: 0; }
-  h2 { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+  h2 { font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: .03em; color: var(--ink); }
   .head-actions { display: flex; align-items: center; gap: 6px; flex: none; }
   .head-btn {
     height: 34px; padding: 0 10px;
@@ -313,7 +314,7 @@
   }
   .hero-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; position: relative; z-index: 1; }
   .hero-copy { min-width: 0; }
-  .hero-title { font-size: 21px; font-weight: 650; letter-spacing: -.01em; text-shadow: 0 1px 2px rgba(80,25,35,.14); }
+  .hero-title { font-family: var(--font-display); font-size: 23px; font-weight: 600; letter-spacing: .02em; text-shadow: 0 1px 2px rgba(80,25,35,.14); }
   .hero-sub { font-size: 12px; color: rgba(255,255,255,.78); margin-top: 4px; text-shadow: 0 1px 2px rgba(80,25,35,.12); }
   .hero-date { flex: none; text-align: right; padding-top: 1px; color: rgba(255,255,255,.9); }
   .hero-date b { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -336,7 +337,7 @@
     background: var(--accent-deep);
     color: #fff;
     font-size: 15px;
-    font-weight: 650;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -360,18 +361,10 @@
   }
   .text-btn { font-size: 12px; color: var(--muted); font-weight: 500; }
 
-  .section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 20px 0 10px;
-  }
-  .section-head span { font-size: 11px; color: var(--muted); }
-
   /* calendar */
-  .calendar-card { padding: 12px; }
+  .calendar-card { padding: 12px; margin-top: 14px; }
   .calendar-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-  .calendar-title { flex: 1; text-align: center; font-size: 13.5px; font-weight: 650; letter-spacing: -.01em; }
+  .calendar-title { flex: 1; text-align: center; font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
   .cal-nav { width: 30px; height: 30px; border-radius: 9px; background: var(--soft); color: var(--ink-2); display: grid; place-items: center; flex: none; }
   .cal-today { height: 30px; padding: 0 9px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; font-weight: 600; flex: none; }
   .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 2px; }
@@ -390,16 +383,20 @@
     font-variant-numeric: tabular-nums;
     position: relative;
   }
-  .cal-day.has-log { background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; }
+  .cal-day.has-log { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
   .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent-deep); }
   .cal-day.has-log::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-deep); margin-top: 2px; }
+  .calendar-hint { font-size: 9.5px; color: var(--muted); text-align: right; padding: 9px 2px 1px; }
 
   /* recent */
-  .recent-list { padding: 4px 16px; }
+  .recent-card { padding: 14px 16px 4px; margin-top: 12px; }
+  .recent-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 7px; }
+  .recent-head span { font-size: 10px; color: var(--muted); }
+  .recent-list { padding: 0; }
   .recent-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); text-align: left; }
   .recent-item:last-child { border-bottom: 0; }
   .recent-date { width: 58px; flex: none; }
-  .recent-date b { display: block; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.35; }
+  .recent-date b { display: block; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.35; }
   .recent-date small { display: block; font-size: 9px; color: var(--muted); margin-top: 3px; }
   .recent-main { flex: 1; min-width: 0; }
   .recent-main b { display: block; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -443,7 +440,7 @@
   /* category panel */
   .cat-panel { padding: 14px 16px 10px; margin: 10px 0 12px; }
   .cat-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
-  .cat-panel-title { font-size: 13px; font-weight: 650; }
+  .cat-panel-title { font-size: 13px; font-weight: 600; }
   .cat-panel-hint { font-size: 9.5px; color: var(--muted); margin-top: 3px; }
   .cat-close { width: 26px; height: 26px; border-radius: 8px; background: var(--soft); color: var(--muted); display: grid; place-items: center; flex: none; }
   .cat-new-row { display: flex; gap: 8px; }
@@ -453,35 +450,38 @@
     border-radius: 12px;
     background: var(--accent-soft);
     color: var(--accent-ink);
-    font-size: 11.5px; font-weight: 650;
+    font-size: 11.5px; font-weight: 600;
     flex: none;
   }
   .cat-list { margin-top: 10px; max-height: 300px; overflow-y: auto; scrollbar-width: none; }
   .cat-list::-webkit-scrollbar { display: none; }
   .cat-row { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); }
   .cat-row:last-child { border-bottom: 0; }
-  .cat-row-name { flex: 1; font-size: 12px; font-weight: 550; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat-row-name { flex: 1; font-size: 12px; font-weight: 500; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cat-row-count { font-size: 9.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .cat-row-default { font-size: 8px; color: var(--placeholder); letter-spacing: .06em; }
   .cat-del { width: 27px; height: 27px; border-radius: 8px; background: var(--soft); color: var(--muted); display: grid; place-items: center; flex: none; }
   .cat-del.blocked { opacity: .35; }
   .cat-inline { display: flex; gap: 8px; margin-top: 8px; }
   .cat-inline .form-input { flex: 1; height: 40px; }
+  .product-list-card { padding: 0 16px; margin: 10px 0 12px; }
   .inventory-summary {
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--muted);
-    margin: 16px 2px 8px;
+    margin: 0;
+    padding: 13px 0 9px;
+    border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
     gap: 7px;
   }
-  .inventory-summary b { color: var(--ink); font-weight: 650; }
+  .inventory-summary b { color: var(--ink-2); font-weight: 600; }
   .product-list { display: flex; flex-direction: column; }
   .product-card {
     display: flex;
     align-items: center;
     gap: 13px;
-    padding: 13px 2px;
+    padding: 13px 0;
     border-bottom: 1px solid var(--line);
     text-align: left;
     width: 100%;
@@ -497,11 +497,10 @@
     color: var(--accent-ink);
     display: grid; place-items: center;
     font-size: 13px;
-    font-weight: 650;
+    font-weight: 600;
   }
   .p-main { flex: 1; min-width: 0; }
-  .p-name { display: block; font-size: 13.5px; font-weight: 620; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-sub { display: block; font-size: 10.5px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-name { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tag {
     display: inline-block;
     font-style: normal;
@@ -517,7 +516,7 @@
   .tag.idle { color: var(--tag-idle-ink); background: var(--tag-idle-bg); }
   .p-stats { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
   .p-uses { display: flex; align-items: baseline; gap: 1px; }
-  .p-stats b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .p-stats b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
   .p-stats small { font-size: 8px; color: var(--muted); font-weight: 500; }
   .p-last { font-size: 8.5px; color: var(--muted); margin-top: 2px; }
 
@@ -529,15 +528,15 @@
     background: var(--card);
     border: 1px solid var(--line);
     display: flex; align-items: center;
-    font-size: 12px; font-weight: 650;
+    font-size: 12px; font-weight: 600;
     color: var(--ink-2);
   }
   .stat-hero { padding: 20px 18px 16px; }
   .stat-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
-  .big { font-size: 54px; line-height: .95; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .big { font-family: var(--font-display); font-size: 58px; line-height: .95; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .big small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
   .stat-sub { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
-  .stat-sub b { color: var(--accent-deep); font-weight: 650; }
+  .stat-sub b { color: var(--accent-deep); font-weight: 600; }
   .bars { display: flex; align-items: flex-end; gap: 5px; height: 84px; margin-top: 22px; }
   .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 5px; }
   .bar {
@@ -554,14 +553,14 @@
   .card-head span { font-size: 10px; color: var(--muted); }
   .rank-list { display: flex; flex-direction: column; gap: 11px; }
   .rank { display: flex; align-items: center; gap: 9px; }
-  .rank-name { width: 86px; flex: none; font-size: 11px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank-name { width: 86px; flex: none; font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rank-track { flex: 1; height: 7px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
   .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rank-a), var(--rank-b)); }
   .rank-num { width: 20px; flex: none; text-align: right; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; margin-top: 12px; }
   .mini-card { padding: 16px; }
-  .mini-label { font-size: 10px; color: var(--muted); font-weight: 550; }
-  .mini-num { font-size: 28px; font-weight: 700; letter-spacing: -.04em; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .mini-label { font-size: 10px; color: var(--muted); font-weight: 500; }
+  .mini-num { font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -.02em; margin-top: 8px; font-variant-numeric: tabular-nums; }
   .mini-num small { font-size: 10px; color: var(--muted); font-weight: 500; margin-left: 3px; letter-spacing: 0; }
   .mini-note { font-size: 9.5px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
   .donut-wrap { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
@@ -591,7 +590,7 @@
     color: #FFFFFF;
     display: grid; place-items: center;
     font-size: 20px;
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: .02em;
     box-shadow: 0 6px 16px rgba(42,36,32,.2);
     flex: none;
@@ -600,8 +599,8 @@
   .app-icon svg { width: 80%; height: 80%; display: block; color: #fff; }
   .profile h2 { font-size: 16px; }
   .profile p { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
-  .brand-cn { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; font-size: 18px; font-weight: 600; letter-spacing: .06em; }
-  .brand-en { font-size: 7.5px; font-weight: 650; letter-spacing: .16em; color: var(--muted); margin-left: 4px; vertical-align: 2px; }
+  .brand-cn { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: .06em; }
+  .brand-en { font-size: 7.5px; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-left: 4px; vertical-align: 2px; }
   .brand-tag { font-size: 9.5px; letter-spacing: .14em; color: var(--accent-deep); margin-top: 2px; }
   .profile-stats { font-size: 9px !important; margin-top: 5px !important; color: var(--placeholder) !important; }
 
@@ -688,7 +687,7 @@
     gap: 3px;
     color: var(--muted);
     font-size: 9px;
-    font-weight: 550;
+    font-weight: 500;
   }
   .tab.active { color: var(--ink); }
   .tab svg { width: 21px; height: 21px; }
@@ -727,7 +726,7 @@
     padding: 12px 20px 14px;
     flex: none;
   }
-  .sheet-head h2 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .sheet-head h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: .02em; }
   .sheet-head .eyebrow { margin-bottom: 4px; }
   .close {
     width: 32px; height: 32px;
@@ -739,7 +738,7 @@
   }
   .sheet-body { overflow-y: auto; padding: 0 20px 16px; flex: 1; scrollbar-width: none; }
   .sheet-body::-webkit-scrollbar { display: none; }
-  .field-label { font-size: 10px; color: var(--muted); font-weight: 650; letter-spacing: .04em; margin: 18px 0 9px; }
+  .field-label { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .04em; margin: 18px 0 9px; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   #themeChips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   #themeChips::-webkit-scrollbar { display: none; }
@@ -801,7 +800,7 @@
     background: var(--accent-soft);
     color: var(--accent-ink);
     font-size: 10.5px;
-    font-weight: 550;
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -823,16 +822,16 @@
   /* detail */
   .detail-hero { display: flex; align-items: center; gap: 15px; padding: 2px 0 2px; }
   .detail-swatch { width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 22px; }
-  .detail-name { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .detail-name { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
   .detail-meta { font-size: 11px; color: var(--muted); margin-top: 5px; }
   .detail-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
   .dstat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 10px; }
-  .dstat b { display: block; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .dstat b { display: block; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
   .dstat span { display: block; font-size: 8.5px; color: var(--muted); margin-top: 3px; }
   .detail-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; }
   .detail-row:last-child { border-bottom: 0; }
   .detail-row span { color: var(--muted); }
-  .detail-row b { font-weight: 550; text-align: right; }
+  .detail-row b { font-weight: 500; text-align: right; }
   .detail-actions { display: flex; gap: 8px; margin-top: 18px; }
   .detail-actions .primary { flex: 1; height: 44px; font-size: 13px; }
   .detail-actions .secondary { flex: 1; }
@@ -899,7 +898,7 @@
     color: var(--accent-ink);
   }
   .product-preview span { font-size: 9.5px; color: var(--muted); flex: none; }
-  .product-preview b { font-size: 12px; font-weight: 650; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .product-preview b { font-size: 12px; font-weight: 600; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lookup-toggle {
     width: 100%;
     height: 40px;
@@ -926,7 +925,7 @@
     background: var(--soft);
     color: var(--ink-2);
     font-size: 10.5px;
-    font-weight: 550;
+    font-weight: 500;
   }
   .lookup-tab.active { background: var(--accent-soft); color: var(--accent-ink); }
   .lookup-fields { display: flex; gap: 8px; }
@@ -983,7 +982,7 @@
   /* wear detail */
   .wear-card { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .wear-card:last-child { border-bottom: 0; }
-  .wear-theme { display: inline-block; font-size: 9.5px; font-weight: 650; letter-spacing: .06em; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 3px 8px; margin-bottom: 7px; }
+  .wear-theme { display: inline-block; font-size: 9.5px; font-weight: 600; letter-spacing: .06em; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 3px 8px; margin-bottom: 7px; }
   .wear-card-title { font-size: 13.5px; line-height: 1.55; font-weight: 600; }
   .wear-card-meta { font-size: 10px; color: var(--muted); margin-top: 4px; }
   .wear-note { font-size: 11px; color: var(--ink-2); line-height: 1.65; margin-top: 8px; }
@@ -1019,7 +1018,7 @@
     font-size: 10.5px;
     line-height: 1.6;
   }
-  .import-banner b { font-weight: 700; }
+  .import-banner b { font-weight: 600; }
   .preview-row {
     display: flex;
     gap: 10px;
@@ -1112,10 +1111,6 @@
             </button>
           </div>
 
-          <div class="section-head">
-            <h2>日历</h2>
-            <span>点有记录的日子查看</span>
-          </div>
           <div class="card calendar-card">
             <div class="calendar-head">
               <button class="cal-nav" id="calPrev" aria-label="上个月">
@@ -1129,13 +1124,16 @@
             </div>
             <div class="cal-weekdays" id="calWeekdays"></div>
             <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="calendar-hint">点有记录的日子查看</div>
           </div>
 
-          <div class="section-head">
-            <h2>最近三次</h2>
-            <span>点开看明细</span>
+          <div class="card recent-card">
+            <div class="recent-head">
+              <h2>最近</h2>
+              <span>点开看明细</span>
+            </div>
+            <div class="recent-list" id="recentList"></div>
           </div>
-          <div class="card recent-list" id="recentList"></div>
         </section>
 
         <!-- ================= PRODUCTS ================= -->
@@ -1159,7 +1157,7 @@
 
           <div class="search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-            <input id="productSearch" placeholder="买之前先搜：品牌、色号或简写" autocomplete="off">
+            <input id="productSearch" placeholder="买之前先搜：品牌、类型、型号或简写" autocomplete="off">
           </div>
           <div class="filters" id="productFilters"></div>
           <div class="cat-panel card hidden" id="categoryPanel">
@@ -1178,8 +1176,10 @@
             </div>
             <div class="cat-list" id="catList"></div>
           </div>
-          <div class="inventory-summary" id="inventorySummary"></div>
-          <div class="product-list" id="productList"></div>
+          <div class="card product-list-card">
+            <div class="inventory-summary" id="inventorySummary"></div>
+            <div class="product-list" id="productList"></div>
+          </div>
         </section>
 
         <!-- ================= STATS ================= -->
@@ -1456,12 +1456,12 @@
             <button class="cat-add" id="pCatAdd" type="button">添加</button>
           </div>
 
-          <div class="field-label" id="pShadeLabel">色号 / 色名</div>
+          <div class="field-label" id="pShadeLabel">型号 / 色号</div>
           <div class="select-field">
             <select class="form-select" id="pShadeSelect"></select>
             <svg class="select-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
           </div>
-          <input class="form-input sub-field hidden" id="pShadeCustom" placeholder="输入色号 / 色名" autocomplete="off">
+          <input class="form-input sub-field hidden" id="pShadeCustom" placeholder="输入型号 / 色号" autocomplete="off">
 
           <div class="product-preview">
             <span id="pPreviewLabel">将保存为</span>
@@ -1513,26 +1513,26 @@
   const PRODUCTS = [
     { id:'caitang', name:'彩棠', brand:'彩棠', shade:'持妆粉底', cat:'底妆', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09', pao:12, status:'active', aliases:['ct','彩棠'] },
     { id:'pl', name:'PL', brand:'Passional Lover', shade:'蹭不掉', cat:'底妆', color:'#E3C6B0', uses:5, total:112, last:'10.01', price:169, opened:'2025.02', status:'active', aliases:['pl','粉底'] },
-    { id:'maybelline', name:'美宝莲', brand:'Maybelline', shade:'Fit Me', cat:'底妆', color:'#D8B79B', uses:1, total:9, last:'07.17', price:99, status:'active', aliases:['mbl','美宝莲'] },
+    { id:'maybelline', name:'美宝莲', brand:'美宝莲', shade:'Fit Me', cat:'底妆', color:'#D8B79B', uses:1, total:9, last:'07.17', price:99, status:'active', aliases:['mbl','美宝莲'] },
     { id:'maogp', name:'毛戈平', brand:'毛戈平', shade:'水奶油', cat:'底妆', color:'#E8CDB8', uses:3, total:3, last:'11.29', price:390, status:'active', aliases:['mgp','毛戈平'] },
-    { id:'clinique', name:'倩碧', brand:'Clinique', shade:'裸杏', cat:'腮红', color:'#D89A86', uses:6, total:6, last:'11.21', price:215, status:'active', aliases:['clinique','倩碧'] },
+    { id:'clinique', name:'倩碧', brand:'倩碧', shade:'小雏菊05 裸杏色', cat:'腮红', color:'#D89A86', uses:6, total:6, last:'11.21', price:215, status:'active', aliases:['clinique','倩碧'] },
     { id:'m02', name:'诗佩妮 M02', brand:'诗佩妮', shade:'M02 灰粉', cat:'腮红', color:'#C98F96', uses:9, total:9, last:'11.29', price:39, status:'active', aliases:['m02','诗佩妮'] },
     { id:'qianyan', name:'千妍 S07', brand:'千妍', shade:'S07 杏色', cat:'腮红', color:'#E0A98F', uses:5, total:5, last:'08.04', price:59, status:'active', aliases:['qy','千妍'] },
-    { id:'w04', name:'W04', brand:'INTO YOU', shade:'粉棕', cat:'眼影', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, opened:'2026.03', pao:24, status:'active', aliases:['w04','粉棕'] },
-    { id:'nyx', name:'NYX 牛仔', brand:'NYX', shade:'16 色', cat:'眼影', color:'#6E7A8A', uses:4, total:8, last:'11.26', price:129, status:'active', aliases:['nyx','牛仔'] },
-    { id:'judydoll15', name:'橘朵 15', brand:'橘朵', shade:'星光盘', cat:'眼影', color:'#C98A62', uses:4, total:10, last:'11.09', price:49, status:'active', aliases:['jd15','橘朵15','橘朵'] },
+    { id:'w04', name:'W04', brand:'INTO YOU', shade:'W04 粉棕', cat:'眼影', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, opened:'2026.03', pao:24, status:'active', aliases:['w04','粉棕'] },
+    { id:'nyx', name:'NYX 牛仔', brand:'NYX', shade:'牛仔 16 色', cat:'眼影', color:'#6E7A8A', uses:4, total:8, last:'11.26', price:129, status:'active', aliases:['nyx','牛仔'] },
+    { id:'judydoll15', name:'橘朵 15', brand:'橘朵', shade:'15 星光盘', cat:'眼影', color:'#C98A62', uses:4, total:10, last:'11.09', price:49, status:'active', aliases:['jd15','橘朵15','橘朵'] },
     { id:'s03', name:'花知晓 S03', brand:'花知晓', shade:'S03', cat:'口红', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, opened:'2026.05', pao:12, status:'active', aliases:['s03','花知晓s03','花知晓'] },
     { id:'mac508', name:'MAC 508', brand:'MAC', shade:'508', cat:'口红', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, opened:'2026.10', pao:12, status:'active', aliases:['mac508','mac','508'] },
     { id:'shu678', name:'植村秀 678', brand:'植村秀', shade:'678', cat:'口红', color:'#A34A4E', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀'] },
-    { id:'bm', name:'bm Y1', brand:'bm', shade:'Y1', cat:'口红', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','bmy1','bm16'] },
-    { id:'r02', name:'半熟蜜桃 R02', brand:'花知晓', shade:'R02', cat:'口红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃'] },
-    { id:'haichang', name:'海昌 黄', brand:'海昌', shade:'日抛', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', replacement:'日抛', aliases:['海昌黄','海昌','美瞳'] },
-    { id:'yunluo', name:'云罗蓝', brand:'晶硕', shade:'月抛', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', replacement:'月抛', aliases:['云罗蓝','云罗'] }
+    { id:'bm', name:'Blank ME Y1', brand:'Blank ME', shade:'Y1', cat:'口红', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blank me','blankme','bmy1','bm16'] },
+    { id:'r02', name:'半熟蜜桃 R02', brand:'花知晓', shade:'半熟蜜桃 R02', cat:'口红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃'] },
+    { id:'haichang', name:'海昌 黄', brand:'海昌', shade:'黄 日抛', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', replacement:'日抛', aliases:['海昌黄','海昌','美瞳'] },
+    { id:'yunluo', name:'云罗蓝', brand:'晶硕', shade:'云罗蓝 月抛', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', replacement:'月抛', aliases:['云罗蓝','云罗'] }
   ];
 
   const THEMES = ['粉棕','蓝','橘','绿','紫','烟熏','淡妆'];
   const BASE_CATS = ['底妆', '腮红', '眼影', '口红', '美瞳', '其他'];
-  const BRAND_OPTIONS = ['彩棠', '花知晓', '橘朵', '完美日记', '珂拉琪', '酵色', 'INTO YOU', '毛戈平', '诗佩妮', '千妍', '美宝莲', '倩碧', 'MAC', '植村秀', 'NYX', '3CE', 'NARS', 'YSL', 'Dior', 'Chanel', 'bm', '海昌', '晶硕', 'Passional Lover'];
+  const BRAND_OPTIONS = ['彩棠', '花知晓', '橘朵', '完美日记', '珂拉琪', '酵色', 'INTO YOU', '毛戈平', '诗佩妮', '千妍', '美宝莲', '倩碧', 'MAC', '植村秀', 'NYX', '3CE', 'NARS', 'YSL', 'Dior', 'Chanel', 'Blank ME', '海昌', '晶硕', 'Passional Lover'];
   const SHADE_PRESETS = {
     '底妆': ['ivory', 'natural', 'tan'],
     '腮红': ['apricot', 'pink', 'coral', 'rose'],
@@ -1586,9 +1586,9 @@
     lookupMode: 'name',
     pendingCatalog: null,
     wears: [
-      { iso:'2026-12-01', date:'12.1', weekday:'周二', title:'彩棠 · 倩碧 · bm Y1', ids:['caitang','clinique','bm'], type:'makeup', theme:'通勤', note:'底妆薄一点，腮红只扫了颧骨。' },
+      { iso:'2026-12-01', date:'12.1', weekday:'周二', title:'彩棠 · 倩碧 · Blank ME Y1', ids:['caitang','clinique','bm'], type:'makeup', theme:'通勤', note:'底妆薄一点，腮红只扫了颧骨。' },
       { iso:'2026-11-29', date:'11.29', weekday:'周日', title:'植村秀678 · 毛戈平 · 半熟蜜桃R02', ids:['shu678','maogp','r02'], type:'makeup', theme:'半熟蜜桃', note:'想试试 678 和 R02 搭在一起。' },
-      { iso:'2026-11-26', date:'11.26', weekday:'周四', title:'bm16 半熟蜜桃 · NYX16', ids:['bm','nyx','r02'], type:'makeup', theme:'日常' },
+      { iso:'2026-11-26', date:'11.26', weekday:'周四', title:'Blank ME Y1 · 半熟蜜桃 R02 · NYX16', ids:['bm','nyx','r02'], type:'makeup', theme:'日常' },
       { iso:'2026-11-24', date:'11.24', weekday:'周二', title:'遮瑕', ids:[], type:'conceal', note:'只遮了痘印和黑眼圈。' },
       { iso:'2026-11-21', date:'11.21', weekday:'周六', title:'银蓝 · 毛戈平 · MAC508 · 贝壳', ids:['maogp','mac508','haichang'], type:'makeup', theme:'银蓝' },
       { iso:'2026-11-19', date:'11.19', weekday:'周四', title:'毛戈平 · 花知晓 JE03', ids:['maogp'], type:'makeup' },
@@ -1621,10 +1621,10 @@
       'today.btnLog': '记录今天的妆容', 'today.btnAgain': '再记一条',
       'today.productsCount': '{count} 件产品',
       'today.concealMeta': '局部妆容 · 不计入次数',
-      'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'recent.title': '最近三次', 'recent.hint': '点开看明细', 'recent.empty': '还没有记录',
+      'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'recent.title': '最近', 'recent.hint': '点开看明细', 'recent.empty': '还没有记录',
       'wear.eyebrow': '妆容记录', 'wear.noProducts': '没有产品明细', 'wear.again': '用这次的产品再记',
       'products.eyebrow': '我的收藏', 'products.title': '产品', 'products.add': '添加产品',
-      'products.search': '买之前先搜：品牌、色号或简写',
+      'products.search': '买之前先搜：品牌、类型、型号或简写',
       'products.summary': '<b>{inventory}</b> 件在册 · <b>{empty}</b> 件空瓶 · <b>{idle}</b> 件吃灰', 'products.none': '没有找到产品', 'products.emptyCat': '「{cat}」里还没有产品',
       'cats.title': '产品分类', 'cats.short': '分类', 'cats.hint': '新建、查看或删除分类', 'cats.new': '新建分类', 'cats.newPlaceholder': '新分类名称', 'cats.add': '添加',
       'cats.default': '默认', 'cats.inUse': '{count} 件', 'cats.delete': '删除分类',
@@ -1632,7 +1632,7 @@
       'cats.toast.deleted': '已删除分类「{name}」', 'cats.toast.blocked': '这个分类里还有产品，先把它们移到别的分类',
       'filter.idle': '吃灰',
       'cat.底妆': '底妆', 'cat.腮红': '腮红', 'cat.眼影': '眼影', 'cat.口红': '口红', 'cat.美瞳': '美瞳', 'cat.其他': '其他',
-      'product.empty': '空瓶', 'product.idle90': '90 天未用',
+      'product.empty': '空瓶', 'product.idle90': '90 天未用', 'product.missingBrand': '品牌', 'product.missingType': '类型', 'product.missingShade': '色号',
       'stats.eyebrow': '回顾', 'stats.title': '统计', 'stats.looks': '次化妆',
       'stats.peak': '11 月 <b>{count} 次</b><br>今年最高',
       'stats.top': '今年爱用', 'stats.byUses': '按使用次数',
@@ -1675,7 +1675,7 @@
       'add.photoAction': '拍照 / 相册',
       'add.brandLabel': '品牌名', 'add.brandPlaceholder': '选择品牌', 'add.otherBrand': '其他品牌…', 'add.customBrand': '输入品牌名',
       'add.category': '产品类别', 'add.newCategoryOpt': '新建分类…',
-      'add.shadeLabel': '色号 / 色名', 'add.shadePlaceholder': '选择色号（可选）', 'add.otherShade': '其他（手动输入）', 'add.customShade': '输入色号 / 色名',
+      'add.shadeLabel': '型号 / 色号', 'add.shadePlaceholder': '选择型号 / 色号（可选）', 'add.otherShade': '其他（手动输入）', 'add.customShade': '输入型号 / 色号',
       'add.preview': '将保存为', 'add.previewEmpty': '还没填品牌', 'add.lookupQuery': '输入产品名称',
       'add.barcodePlaceholder': '输入条码（EAN / UPC）', 'add.noBarcode': '这个条码没有记录。拍一张更快，或手动填写。',
       'add.searchToggle': '可选：从产品库搜索', 'add.searchToggleClose': '收起产品库搜索',
@@ -1719,10 +1719,10 @@
       'today.btnLog': "Log today's look", 'today.btnAgain': 'Log another',
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
-      'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'recent.title': 'Recent 3', 'recent.hint': 'Tap for details', 'recent.empty': 'No looks yet',
+      'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'recent.title': 'Recent', 'recent.hint': 'Tap for details', 'recent.empty': 'No looks yet',
       'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again',
       'products.eyebrow': 'My collection', 'products.title': 'Products', 'products.add': 'Add product',
-      'products.search': 'Search before buying: brand, shade, or nickname',
+      'products.search': 'Search brand, type, model, or nickname',
       'products.summary': '<b>{inventory}</b> owned · <b>{empty}</b> empties · <b>{idle}</b> unused', 'products.none': 'No products found', 'products.emptyCat': 'No products in {cat} yet',
       'cats.title': 'Product categories', 'cats.short': 'Category', 'cats.hint': 'Create, review, or delete categories', 'cats.new': 'New category', 'cats.newPlaceholder': 'New category name', 'cats.add': 'Add',
       'cats.default': 'Default', 'cats.inUse': '{count} products', 'cats.inUseOne': '{count} product', 'cats.delete': 'Delete category',
@@ -1730,7 +1730,7 @@
       'cats.toast.deleted': 'Deleted “{name}”', 'cats.toast.blocked': 'Move products out of this category first',
       'filter.idle': 'Unused',
       'cat.底妆': 'Base', 'cat.腮红': 'Blush', 'cat.眼影': 'Eyeshadow', 'cat.口红': 'Lip', 'cat.美瞳': 'Lenses', 'cat.其他': 'Other',
-      'product.empty': 'Empty', 'product.idle90': 'Unused 90d',
+      'product.empty': 'Empty', 'product.idle90': 'Unused 90d', 'product.missingBrand': 'Brand', 'product.missingType': 'Type', 'product.missingShade': 'Shade',
       'stats.eyebrow': 'Review', 'stats.title': 'Stats', 'stats.looks': 'looks',
       'stats.peak': '<b>{count}</b> in November<br>Best this year',
       'stats.top': 'Top this year', 'stats.byUses': 'By usage',
@@ -1773,7 +1773,7 @@
       'add.photoAction': 'Camera / Gallery',
       'add.brandLabel': 'Brand', 'add.brandPlaceholder': 'Choose a brand', 'add.otherBrand': 'Other brand…', 'add.customBrand': 'Enter brand name',
       'add.category': 'Category', 'add.newCategoryOpt': 'New category…',
-      'add.shadeLabel': 'Shade', 'add.shadePlaceholder': 'Choose a shade (optional)', 'add.otherShade': 'Other (enter manually)', 'add.customShade': 'Enter shade',
+      'add.shadeLabel': 'Model / shade', 'add.shadePlaceholder': 'Choose model / shade (optional)', 'add.otherShade': 'Other (enter manually)', 'add.customShade': 'Enter model / shade',
       'add.preview': 'Will be saved as', 'add.previewEmpty': 'No brand yet', 'add.lookupQuery': 'Enter product name',
       'add.barcodePlaceholder': 'Enter barcode (EAN / UPC)', 'add.noBarcode': 'No record for this barcode. Take a photo or enter manually.',
       'add.searchToggle': 'Optional: search catalog', 'add.searchToggleClose': 'Hide catalog search',
@@ -1817,10 +1817,10 @@
       'today.btnLog': '今日のメイクを記録', 'today.btnAgain': 'もう1件記録',
       'today.productsCount': '{count}アイテム',
       'today.concealMeta': '部分メイク · 回数対象外',
-      'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'recent.title': '最近の3回', 'recent.hint': 'タップで詳細', 'recent.empty': 'まだ記録がありません',
+      'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'recent.title': '最近', 'recent.hint': 'タップで詳細', 'recent.empty': 'まだ記録がありません',
       'wear.eyebrow': 'メイク記録', 'wear.noProducts': 'アイテム情報なし', 'wear.again': 'このメイクをもう一度',
       'products.eyebrow': 'マイコレクション', 'products.title': 'アイテム', 'products.add': 'アイテム追加',
-      'products.search': '買う前に検索：ブランド・色番・略称',
+      'products.search': '買う前に検索：ブランド・タイプ・型番・略称',
       'products.summary': '<b>{inventory}</b>点 · <b>{empty}</b>完使い · <b>{idle}</b>放置', 'products.none': 'アイテムが見つかりません', 'products.emptyCat': '「{cat}」にはまだアイテムがありません',
       'cats.title': 'アイテムカテゴリ', 'cats.short': 'カテゴリ', 'cats.hint': '作成・確認・削除', 'cats.new': '新規カテゴリ', 'cats.newPlaceholder': '新しいカテゴリ名', 'cats.add': '追加',
       'cats.default': '標準', 'cats.inUse': '{count}点', 'cats.delete': 'カテゴリを削除',
@@ -1828,7 +1828,7 @@
       'cats.toast.deleted': '「{name}」を削除しました', 'cats.toast.blocked': 'このカテゴリにアイテムがあります。先に移動してください',
       'filter.idle': '放置気味',
       'cat.底妆': 'ベース', 'cat.腮红': 'チーク', 'cat.眼影': 'アイシャドウ', 'cat.口红': 'リップ', 'cat.美瞳': 'カラコン', 'cat.其他': 'その他',
-      'product.empty': '完使い', 'product.idle90': '90日未使用',
+      'product.empty': '完使い', 'product.idle90': '90日未使用', 'product.missingBrand': 'ブランド', 'product.missingType': 'タイプ', 'product.missingShade': '色番',
       'stats.eyebrow': '振り返り', 'stats.title': '統計', 'stats.looks': '回のメイク',
       'stats.peak': '11月 <b>{count}回</b><br>今年最高',
       'stats.top': '今年の愛用', 'stats.byUses': '使用回数順',
@@ -1871,7 +1871,7 @@
       'add.photoAction': '撮影 / アルバム',
       'add.brandLabel': 'ブランド名', 'add.brandPlaceholder': 'ブランドを選択', 'add.otherBrand': 'その他のブランド…', 'add.customBrand': 'ブランド名を入力',
       'add.category': 'カテゴリ', 'add.newCategoryOpt': '新しいカテゴリ…',
-      'add.shadeLabel': '色番・色名', 'add.shadePlaceholder': '色番を選択（任意）', 'add.otherShade': 'その他（手入力）', 'add.customShade': '色番・色名を入力',
+      'add.shadeLabel': '型番・色番', 'add.shadePlaceholder': '型番・色番を選択（任意）', 'add.otherShade': 'その他（手入力）', 'add.customShade': '型番・色番を入力',
       'add.preview': '保存名', 'add.previewEmpty': 'ブランド未入力', 'add.lookupQuery': '商品名を入力',
       'add.barcodePlaceholder': 'バーコードを入力（EAN / UPC）', 'add.noBarcode': 'このバーコードの記録はありません。撮影するか手入力してください。',
       'add.searchToggle': '任意：カタログを検索', 'add.searchToggleClose': 'カタログ検索を閉じる',
@@ -1915,10 +1915,10 @@
       'today.btnLog': '오늘 메이크업 기록하기', 'today.btnAgain': '하나 더 기록하기',
       'today.productsCount': '{count}개 제품',
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
-      'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'recent.title': '최근 3회', 'recent.hint': '탭하여 상세 보기', 'recent.empty': '아직 기록이 없어요',
+      'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'recent.title': '최근', 'recent.hint': '탭하여 상세 보기', 'recent.empty': '아직 기록이 없어요',
       'wear.eyebrow': '메이크업 기록', 'wear.noProducts': '제품 정보 없음', 'wear.again': '이 메이크업 다시 기록',
       'products.eyebrow': '내 컬렉션', 'products.title': '제품', 'products.add': '제품 추가',
-      'products.search': '사기 전 검색: 브랜드, 색상, 별칭',
+      'products.search': '사기 전 검색: 브랜드, 유형, 모델, 별칭',
       'products.summary': '<b>{inventory}</b>개 보유 · <b>{empty}</b>개 공병 · <b>{idle}</b>개 미사용', 'products.none': '제품을 찾지 못했어요', 'products.emptyCat': '{cat}에 아직 제품이 없어요',
       'cats.title': '제품 카테고리', 'cats.short': '카테고리', 'cats.hint': '만들기, 확인, 삭제', 'cats.new': '새 카테고리', 'cats.newPlaceholder': '새 카테고리 이름', 'cats.add': '추가',
       'cats.default': '기본', 'cats.inUse': '{count}개', 'cats.delete': '카테고리 삭제',
@@ -1926,7 +1926,7 @@
       'cats.toast.deleted': '“{name}” 카테고리를 삭제했어요', 'cats.toast.blocked': '이 카테고리에 제품이 있어요. 먼저 옮겨 주세요',
       'filter.idle': '미사용',
       'cat.底妆': '베이스', 'cat.腮红': '블러셔', 'cat.眼影': '아이섀도', 'cat.口红': '립', 'cat.美瞳': '컬러렌즈', 'cat.其他': '기타',
-      'product.empty': '공병', 'product.idle90': '90일 미사용',
+      'product.empty': '공병', 'product.idle90': '90일 미사용', 'product.missingBrand': '브랜드', 'product.missingType': '유형', 'product.missingShade': '색상',
       'stats.eyebrow': '돌아보기', 'stats.title': '통계', 'stats.looks': '회 메이크업',
       'stats.peak': '11월 <b>{count}회</b><br>올해 최고',
       'stats.top': '올해 애용', 'stats.byUses': '사용 횟수순',
@@ -1969,7 +1969,7 @@
       'add.photoAction': '촬영 / 앨범',
       'add.brandLabel': '브랜드명', 'add.brandPlaceholder': '브랜드 선택', 'add.otherBrand': '다른 브랜드…', 'add.customBrand': '브랜드명 입력',
       'add.category': '카테고리', 'add.newCategoryOpt': '새 카테고리…',
-      'add.shadeLabel': '색상', 'add.shadePlaceholder': '색상 선택 (선택)', 'add.otherShade': '기타 (직접 입력)', 'add.customShade': '색상 입력',
+      'add.shadeLabel': '모델 / 색상', 'add.shadePlaceholder': '모델 / 색상 선택 (선택)', 'add.otherShade': '기타 (직접 입력)', 'add.customShade': '모델 / 색상 입력',
       'add.preview': '저장 이름', 'add.previewEmpty': '브랜드 없음', 'add.lookupQuery': '제품명 입력',
       'add.barcodePlaceholder': '바코드 입력 (EAN / UPC)', 'add.noBarcode': '이 바코드 기록이 없어요. 사진을 찍거나 직접 입력하세요.',
       'add.searchToggle': '선택: 카탈로그 검색', 'add.searchToggleClose': '카탈로그 검색 닫기',
@@ -2012,7 +2012,7 @@
     '今天': 'common.today',
     '日历': 'calendar.title',
     '点有记录的日子查看': 'calendar.hint',
-    '最近三次': 'recent.title',
+    '最近': 'recent.title',
     '点开看明细': 'recent.hint',
     '妆容记录': 'wear.eyebrow',
     '用这次的产品再记': 'wear.again',
@@ -2336,7 +2336,7 @@
 
   // quick input
   function productText(p) {
-    return [p.name, p.brand, p.shade, ...(p.aliases || [])].join(' ').toLowerCase();
+    return [p.name, p.brand, p.cat, catLabel(p.cat), p.shade, ...(p.aliases || [])].join(' ').toLowerCase();
   }
   function findProduct(token) {
     const needle = token.toLowerCase();
@@ -2687,6 +2687,13 @@
     }
   });
 
+  function productDisplayName(p) {
+    const brand = (p.brand || '').trim() || t('product.missingBrand');
+    const type = p.cat ? catLabel(p.cat) : t('product.missingType');
+    const shade = (p.shade || '').trim() || t('product.missingShade');
+    return [brand, type, shade].join(' ');
+  }
+
   function renderProducts() {
     let items = PRODUCTS.slice();
     if (state.filter === '吃灰') items = items.filter(isIdle);
@@ -2725,8 +2732,7 @@
       return `<button class="product-card" data-id="${p.id}">
         ${visual}
         <span class="p-main">
-          <span class="p-name">${escapeHtml(p.name)}${badge}</span>
-          <span class="p-sub">${escapeHtml([catLabel(p.cat), p.shade].filter(Boolean).join(' · '))}</span>
+          <span class="p-name">${escapeHtml(productDisplayName(p))}${badge}</span>
         </span>
         <span class="p-stats"><span class="p-uses"><b>${p.uses}</b><small>${t('unit.times')}</small></span><span class="p-last">${p.last || '—'}</span></span>
       </button>`;
@@ -3292,7 +3298,7 @@
       count: state.yearCount,
       diff: 8,
       top1: '彩棠',
-      top2: 'bm',
+      top2: 'Blank ME',
       name: 'MAC 508',
       cost: '27.1',
       name2: '诗佩妮 M02',
