@@ -1,14 +1,14 @@
 {
-  "name": "一妆一页 · 妆容消耗记录",
+  "name": "一妆一页 · One Look One Page",
   "short_name": "一妆一页",
-  "description": "一妆一页，页页有记。记录每一次妆容，也记录每一件产品用了多少次。",
+  "description": "一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFF8F7",
-  "theme_color": "#FFF8F7",
+  "background_color": "#FFF9F7",
+  "theme_color": "#FFF9F7",
   "categories": [
     "lifestyle",
     "productivity"

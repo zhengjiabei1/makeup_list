@@ -1,7 +1,7 @@
 /* 一妆一页设计原型的最小 Service Worker：让预览可离线、可安装。
    正式 MVP 会用 vite-plugin-pwa / Workbox 生成。 */
 const CACHE_PREFIX = 'yizhuangyiye-preview-';
-const CACHE = CACHE_PREFIX + 'v28';
+const CACHE = CACHE_PREFIX + 'v30';
 const ASSETS = [
   './index.html',
   './manifest.webmanifest',
@@ -11,7 +11,11 @@ const ASSETS = [
   '../brand/mascot/empty-diary.png',
   '../brand/mascot/empty-notepad.png',
   '../brand/mascot/empty-clipboard.png',
-  '../brand/mascot/mascot-bubble.png'
+  '../brand/mascot/mascot-bubble.png',
+  '../brand/mascot/avatar-black.png',
+  '../brand/mascot/avatar-camera.png',
+  '../brand/mascot/avatar-clock.png',
+  '../brand/mascot/avatar-cloud.png'
 ];
 
 self.addEventListener('install', event => {

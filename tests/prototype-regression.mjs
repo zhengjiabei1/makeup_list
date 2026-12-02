@@ -85,7 +85,7 @@ const result = spawnSync(chrome, [
   '--allow-file-access-from-files',
   '--virtual-time-budget=6000',
   '--dump-dom',
-  pathToFileURL(file).href + '?lang=zh&mode=light&tab=today'
+  pathToFileURL(file).href + '?lang=zh&mode=light&tab=today&welcome=0&motion=0'
 ], { encoding: 'utf8' });
 
 const dom = result.stdout || '';

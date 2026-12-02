@@ -1,8 +1,10 @@
-![一妆一页](brand/lockup.png)
+![一妆一页 · One Look One Page](preview/welcome.png)
 
-# 一妆一页 / CARNET
+# 一妆一页 / One Look One Page
 
 > 一妆一页，页页有记。把每一次妆容，翻成一页。
+
+> Logo 与横版 lockup 仍是上一版占位，最后再改；当前先定名字、配色、欢迎页和动效。
 
 一个**本地优先**的化妆品使用 / 消耗记录 PWA。先给自己和身边几个朋友用，不登录、不订阅、数据默认只在本机。
 
@@ -18,20 +20,27 @@
 | `docs/06-产品数据库调研.md` | 产品库/我的产品、可接入数据库、授权与推荐方案 |
 | `brand/` | Logo 标记、App 图标、横版 lockup、主屏幕 PNG |
 | `prototype/index.html` | 高保真可交互原型（单文件） |
-| `preview/` | iPhone、浅色 / 深色、产品与语言预览 |
+| `preview/` | 欢迎页、iPhone、浅色 / 深色、产品与语言预览 |
 
 ### 名字
 
-当前采用 **一妆一页 / CARNET**，品牌语 **一妆一页，页页有记**。
+当前采用 **一妆一页 / One Look One Page**，品牌语 **一妆一页，页页有记**。
 
 | 中文 | 英文 | 气质 |
 | --- | --- | --- |
-| **一妆一页** | **CARNET** | 一次妆容一页，记录感、翻页感 |
+| **一妆一页** | **One Look One Page** | 一次妆容一页；直译，英文用户一眼就懂 |
+| 妆簿 | FOLIO | 书卷、安静；太像艺术书 |
+| 一妆一页 | CARNET | 旧名；法式小记事本，优雅但不好读 |
 | 有妆 | MADE UP | 温暖、包容，英文有双关 |
 | 妆台灯下 | LAMPLIGHT | 旧梳妆台的画面感 |
 | 妆物志 | OBJECTS | 产品与消耗档案 |
-| 妆簿 | FOLIO | 书卷、安静 |
 | 四时 | ALMANAC | 旧名，季节感太强，已弃用 |
+
+英文名怎么用：
+
+- 顶栏短位：`ONE LOOK · ONE PAGE`
+- 欢迎页 / 分享页：`One Look, One Page.`
+- 英文品牌语：`A page for every look.`
 
 完整取舍见 `docs/04-品牌与界面.md` 第 1 节。
 
@@ -58,17 +67,24 @@
 
 完整对照与来源见 `docs/05-竞品调研.md`。
 
-## 一种粉，浅色 / 深色
+## 奶油玫瑰，浅色 / 深色
 
-只保留春天蜜桃粉 + 暖中性色，不再做春夏秋冬四套配色。浅色温柔，深色安静，所有强调色仍然只有这一种粉。
+只保留奶油玫瑰（Rose Milk）的深浅层次 + 暖中性色，不再做春夏秋冬四套配色。浅色像奶油纸，深色像压暗的梅子；所有强调色仍然只有这一种粉。
 
-顶部是固定的品牌栏：Logo 标记 + 一妆一页 / CARNET + 一妆一页，页页有记。页面内容滚动时品牌栏保持不动。
+顶部是固定的品牌栏：Logo 标记 + 一妆一页 / ONE LOOK · ONE PAGE + 一妆一页，页页有记。页面内容滚动时品牌栏保持不动。顶栏 64px，中文 18px，英文位 7px，右侧 tagline 9px，用短线和留白代替硬边框。
 
-顶栏和底栏都用浅粉 `#FFE3E6` 作底，内容卡片保持白色；深色模式对应 `#3D272C`。
+| 角色 | 浅色 | 深色 |
+| --- | --- | --- |
+| 页面底 | `#FFF9F7` | `#1A1214` |
+| 卡片 | `#FFFFFF` | `#241A1D` |
+| 主文字 | `#4A3A3F` | `#F8EFF0` |
+| 顶栏 / 底栏 | `#FBE2E5` | `#3E2A2F` |
+| 主粉 / 深粉 / 浅粉 | `#F2A7B0` / `#B25464` / `#FFF1F1` | `#F2A7B0` / `#B45A6B` / `#3A252A` |
+| Hero | `#F5B6BD → #E699A3` | `#B25464 → #8E3E4E` |
 
-Logo 重新设计为「一页纸 + 一枚小圆镜」：纸页对应「一页」，圆镜对应「一妆」。白色单色线条，缩到 20px 仍能读出来。
+Logo 仍是上一版「一页纸 + 一枚小圆镜」占位；新方向最后再定。
 
-所有界面与字标统一使用 Microsoft YaHei（微软雅黑）；系统没有该字体时回退到 PingFang SC / Noto Sans SC。标题用暖墨色，不用纯黑。
+中文界面与字标使用 Microsoft YaHei（微软雅黑），系统没有该字体时回退到 PingFang SC / Noto Sans SC；英文名和英文小字用 Avenir Next / Helvetica Neue，避免全大写时字面太挤。标题用暖墨色，不用纯黑。
 
 卡片节奏参考了 PawDays 的信息层级（主卡、列表首项强调、日历摘要），但配色、图标、字体和品牌语言完全不同。
 
@@ -93,6 +109,24 @@ iPhone 预览（浅色）：
 点日历上有记录的日期，或点最近，会打开当天完整记录：
 
 ![妆容记录](preview/wear-detail.png)
+
+## 欢迎页与动效
+
+首次打开是一张手帐封面：猫咪日记本、猫猫粉盒、纸张轻浮。点「翻开第一页」或向左滑，页面翻过去就是今天的记录；「先看看」会跳过，「我的 → 欢迎页」可以重看。W2 的整本手帐封面方向保留给分享页/封面，暂未实装。
+
+![欢迎页](preview/welcome.png)
+
+![翻页](preview/welcome-motion.png)
+
+动效不是装饰，而是把「翻页、记录、消耗」这几个动作做得更像手帐：
+
+- 欢迎页：纸张视差、猫猫点击、页面翻转、CTA 扫光
+- 全局：Tab 滑片、按下 ripple、页面进入轻 stagger、弹层下拉关闭
+- 记录：保存后花瓣庆祝；Hero 猫猫可点
+- 我的：点猫头像换一只猫（4 个预设）
+- 统计：柱状图、排行、甜甜圈入场
+- 尊重 `prefers-reduced-motion`；`?motion=0` 可关掉动效
+- 预览参数：`?welcome=1` 强制欢迎页，`?welcome=0` 跳过，`?preview=390` 固定 390×844
 
 ## 四国语言
 
@@ -204,12 +238,14 @@ iPhone 预览（浅色）：
 
 ```bash
 node tests/prototype-regression.mjs
+node tests/prototype-motion.mjs
 ```
 
-覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块。默认使用本机 Chrome；其他路径可这样指定：
+`prototype-regression.mjs` 覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块。`prototype-motion.mjs` 覆盖欢迎页、翻页关闭、重看、头像切换、Hero 猫猫、ripple、弹层下拉关闭、Tab 滑片和统计入场。默认使用本机 Chrome；其他路径可这样指定：
 
 ```bash
 CHROME="/path/to/Google Chrome" node tests/prototype-regression.mjs
+CHROME="/path/to/Google Chrome" node tests/prototype-motion.mjs
 ```
 
 ## 看原型
@@ -234,8 +270,11 @@ python3 -m http.server 4173
 - `?lang=zh|en|ja|ko`：强制语言
 - `?tab=today|products|stats|me`：直接打开某个 Tab
 - `?preview=ios`：显示 iPhone 状态栏 / 灵动岛 / home indicator
+- `?preview=390`：固定 390×844；`?preview=ios390`：390×844 + iOS 状态栏
+- `?welcome=1`：强制欢迎页；`?welcome=0`：跳过欢迎页
+- `?motion=0`：关闭动效，保留最终状态
 - `?sheet=log`：直接打开快速记录；`?sheet=product`：打开添加产品
-- 组合示例：`?mode=dark&lang=ja&preview=ios&tab=me`
+- 组合示例：`?mode=dark&lang=ja&preview=ios390&tab=me`
 
 ## 下一步
 

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF8F7">
+<meta name="theme-color" content="#FFF9F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
+<meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="../brand/icon.svg">
 <link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>一妆一页 · 妆容消耗记录</title>
+<title>一妆一页 · One Look One Page</title>
 <script>
   (function () {
     var mode = 'light';
@@ -22,7 +23,8 @@
       try { saved = localStorage.getItem('sishi-mode'); } catch (e) {}
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       mode = (q === 'dark' || q === 'light') ? q : ((saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light'));
-      if (qp.get('preview') === 'ios') document.documentElement.classList.add('preview-ios');
+      if (qp.get('preview') === 'ios' || qp.get('preview') === 'ios390') document.documentElement.classList.add('preview-ios');
+      if (qp.get('preview') === '390' || qp.get('preview') === 'ios390') document.documentElement.classList.add('preview-390');
     } catch (e) {}
     document.documentElement.dataset.mode = mode;
 
@@ -46,64 +48,67 @@
     color-scheme: light;
     --font-ui: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Segoe UI", sans-serif;
     --font-display: var(--font-ui);
-    --bg: #FFF8F7;
+    --font-en: "Avenir Next", "Helvetica Neue", "Segoe UI", sans-serif;
+    --bg: #FFF9F7;
     --card: #FFFFFF;
-    --ink: #3A3033;
-    --ink-2: #6A5B5F;
-    --muted: #7E6F73;
-    --line: #EEE5E6;
-    --soft: #F8F1F2;
-    --stage-bg: #EDE6E7;
-    --placeholder: #75676B;
+    --ink: #4A3A3F;
+    --ink-2: #756268;
+    --muted: #7E6E74;
+    --line: #F1E3E4;
+    --soft: #FBF1F1;
+    --stage-bg: #EFE7E6;
+    --placeholder: #7E6E74;
     --chev: #CDBEC1;
-    --bar-pink: #FFE3E6;
-    --bar-bg: #F2EAEB;
+    --bar-pink: #FBE2E5;
+    --bar-bg: #F3E6E7;
     --tag-idle-bg: #F5EEEF;
     --tag-idle-ink: #6F6165;
-    --toast-bg: rgba(35, 28, 30, .94);
+    --toast-bg: rgba(45, 33, 37, .94);
     --toast-ink: #FFF8F7;
-    --scrim: rgba(28, 20, 22, .39);
-    --sheet-foot-bg: rgba(255, 250, 250, .96);
-    --shadow: 0 8px 26px rgba(48, 30, 35, .045);
-    --accent: #FFA3A8;
-    --accent-deep: #B34C5E;
-    --accent-soft: #FFF0EF;
-    --accent-ink: #7A3F49;
-    --accent-border: #F6D3D2;
-    --insight-bg: #FFF3F2;
-    --insight-border: #F6DEDD;
-    --insight-ink: #684548;
+    --scrim: rgba(35, 24, 27, .38);
+    --sheet-foot-bg: rgba(255, 250, 249, .96);
+    --shadow: 0 8px 26px rgba(90, 45, 55, .05);
+    --accent: #F2A7B0;
+    --accent-deep: #B25464;
+    --accent-soft: #FFF1F1;
+    --accent-ink: #7C404A;
+    --accent-border: #F4D4D7;
+    --insight-bg: #FFF4F3;
+    --insight-border: #F5DEDD;
+    --insight-ink: #6E4A4F;
     --insight-note-ink: #6F6165;
-    --rank-a: #FFC5C8;
-    --rank-b: #FFA3A8;
-    --hero-start: #F7A6AC;
-    --hero-end: #E88A93;
-    --hero-ink: #3A3033;
-    --hero-sub-ink: #4A2D33;
+    --rank-a: #F6BFC5;
+    --rank-b: #E79AA6;
+    --hero-start: #F5B6BD;
+    --hero-end: #E699A3;
+    --hero-ink: #4A3A3F;
+    --hero-sub-ink: #4A3A3F;
+    --ease-out: cubic-bezier(.22, .9, .25, 1);
+    --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
   }
   [data-mode="dark"] {
     color-scheme: dark;
-    --bg: #171113;
-    --card: #221A1D;
+    --bg: #1A1214;
+    --card: #241A1D;
     --ink: #F8EFF0;
-    --ink-2: #D7C4C8;
-    --muted: #A78F94;
-    --line: #35282C;
-    --soft: #2A2023;
-    --stage-bg: #0D090A;
+    --ink-2: #D8C6CA;
+    --muted: #A99297;
+    --line: #382A2E;
+    --soft: #2C2124;
+    --stage-bg: #0E090A;
     --placeholder: #9A858A;
     --chev: #7F6A6F;
-    --bar-pink: #3D272C;
-    --bar-bg: #2B2124;
-    --tag-idle-bg: #2B2124;
+    --bar-pink: #3E2A2F;
+    --bar-bg: #2D2225;
+    --tag-idle-bg: #2D2225;
     --tag-idle-ink: #C4AEB3;
     --toast-bg: rgba(250, 242, 243, .96);
     --toast-ink: #241A1D;
-    --scrim: rgba(0, 0, 0, .58);
-    --sheet-foot-bg: rgba(23, 17, 19, .96);
-    --shadow: 0 12px 34px rgba(0, 0, 0, .32);
-    --accent: #F29DA9;
-    --accent-deep: #B34C5E;
+    --scrim: rgba(0, 0, 0, .6);
+    --sheet-foot-bg: rgba(26, 18, 20, .96);
+    --shadow: 0 12px 34px rgba(0, 0, 0, .34);
+    --accent: #F2A7B0;
+    --accent-deep: #B45A6B;
     --accent-soft: #3A252A;
     --accent-ink: #FFD6DC;
     --accent-border: #56343A;
@@ -112,8 +117,8 @@
     --insight-ink: #F0D2D7;
     --insight-note-ink: var(--muted);
     --rank-a: #B75C6C;
-    --rank-b: #F29DA9;
-    --hero-start: #B34C5E;
+    --rank-b: #F2A7B0;
+    --hero-start: #B25464;
     --hero-end: #8E3E4E;
     --hero-ink: #FFF8F7;
     --hero-sub-ink: #FFF8F7;
@@ -164,39 +169,50 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    height: calc(62px + env(safe-area-inset-top));
-    padding: env(safe-area-inset-top) 20px 0;
-    background: var(--bar-pink);
-    border-bottom: 1px solid var(--accent-border);
+    height: calc(64px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 18px 0;
+    background-color: var(--bar-pink);
+    background-image:
+      radial-gradient(120% 90% at 88% 0%, rgba(255,255,255,.36), rgba(255,255,255,0) 56%),
+      linear-gradient(180deg, var(--bar-pink), color-mix(in srgb, var(--bar-pink) 84%, var(--bg)));
     position: relative;
     z-index: 30;
   }
-  .brand-lockup { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .appbar::after {
+    content: "";
+    position: absolute;
+    left: 18px; right: 18px; bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-border) 16%, var(--accent-border) 84%, transparent);
+  }
+  [data-mode="dark"] .appbar { background: linear-gradient(180deg, var(--bar-pink), color-mix(in srgb, var(--bar-pink) 84%, var(--bg))); }
+  .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .appbar .appbar-logo {
-    width: 32px; height: 32px;
-    border-radius: 10px;
-    box-shadow: 0 3px 8px rgba(42,36,32,.16);
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    box-shadow: 0 4px 10px -5px rgba(90,35,45,.38), inset 0 0 0 1px rgba(255,255,255,.18);
     flex: none;
   }
   .appbar .appbar-logo img { padding: 5px; }
-  .brand-lockup-text { display: flex; flex-direction: column; gap: 3px; line-height: 1; min-width: 0; }
+  .brand-lockup-text { display: flex; flex-direction: column; gap: 4px; line-height: 1; min-width: 0; }
   .brand-lockup-text b {
     font-family: var(--font-ui);
-    font-size: 17px; font-weight: 600; letter-spacing: .09em;
+    font-size: 18px; font-weight: 600; letter-spacing: .11em;
     white-space: nowrap;
   }
   .brand-lockup-text span {
-    font-size: 7px; font-weight: 600; letter-spacing: .22em;
-    color: var(--muted); white-space: nowrap;
+    font-family: var(--font-en);
+    font-size: 7px; font-weight: 600; letter-spacing: .18em;
+    color: var(--ink-2); white-space: nowrap;
   }
   .appbar-tagline {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 9.5px; font-weight: 500; letter-spacing: .1em;
+    display: flex; align-items: center; gap: 7px;
+    font-size: 9px; font-weight: 500; letter-spacing: .08em;
     color: var(--accent-ink); opacity: .9; white-space: nowrap;
   }
   .appbar-tagline::before {
-    content: ""; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--accent); flex: none;
+    content: ""; width: 14px; height: 1px; border-radius: 0;
+    background: var(--accent-deep); opacity: .42; flex: none;
   }
 
   /* iOS preview chrome (only with ?preview=ios) */
@@ -575,7 +591,7 @@
     max-width: 18px;
     border-radius: 5px 5px 2px 2px;
     background: var(--bar-bg);
-    transition: height .4s cubic-bezier(.2,.8,.2,1), background .2s;
+    transition: height .55s var(--ease-out), background .2s;
   }
   .bar.current { background: var(--accent); }
   .bar-label { font-size: 8px; color: var(--muted); line-height: 1; }
@@ -586,7 +602,7 @@
   .rank { display: flex; align-items: center; gap: 9px; }
   .rank-name { width: 86px; flex: none; font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rank-track { flex: 1; height: 7px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
-  .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rank-a), var(--rank-b)); }
+  .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rank-a), var(--rank-b)); transition: width .55s var(--ease-out); }
   .rank-num { width: 20px; flex: none; text-align: right; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; margin-top: 12px; }
   .mini-card { padding: 14px; }
@@ -647,12 +663,39 @@
   }
   .app-icon img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 9px; }
   .app-icon svg { width: 80%; height: 80%; display: block; color: #fff; }
+  .profile-avatar {
+    width: 52px; height: 52px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    box-shadow: 0 6px 16px -8px rgba(90,35,45,.28);
+    display: grid; place-items: center;
+    flex: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform .15s ease;
+  }
+  .profile-avatar img { width: 100%; height: 100%; object-fit: contain; padding: 3px; display: block; }
+  .profile-avatar:active { transform: scale(.94) rotate(-3deg); }
+  .profile-avatar.pop { animation: avatar-pop .42s var(--ease-spring); }
+  .avatar-spark {
+    position: absolute; right: 2px; bottom: 2px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--card); color: var(--accent-deep);
+    font-size: 8px; display: grid; place-items: center;
+    box-shadow: 0 1px 4px rgba(90,35,45,.14);
+  }
+  @keyframes avatar-pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.08) rotate(-4deg); }
+    100% { transform: scale(1); }
+  }
   .profile-main { flex: 1; min-width: 0; }
-  .profile h2 { font-size: 16px; }
+  .profile h2 { font-size: 16px; line-height: 1.2; }
   .profile p { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
   .profile .profile-sub { font-size: 9.5px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-cn { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: .06em; }
-  .brand-en { font-size: 7.5px; font-weight: 600; letter-spacing: .16em; color: var(--muted); margin-left: 4px; vertical-align: 2px; }
+  .brand-en { display: block; font-family: var(--font-en); font-size: 7px; font-weight: 600; letter-spacing: .13em; color: var(--muted); margin: 3px 0 0; }
   .brand-tag { font-size: 9.5px; letter-spacing: .14em; color: var(--accent-deep); margin-top: 2px; }
   [data-mode="dark"] .brand-tag,
   [data-mode="dark"] .menu-item.danger .menu-body b,
@@ -1066,6 +1109,330 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ---------- motion + welcome ---------- */
+  .motion-ready .screen > [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .55s var(--ease-out), transform .55s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 34ms);
+  }
+  .motion-ready .screen > [data-reveal].is-in { opacity: 1; transform: none; }
+
+  .ripple-host { position: relative; overflow: hidden; }
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .15;
+    transform: scale(0);
+    pointer-events: none;
+    animation: ripple-out .55s ease-out forwards;
+  }
+  .pressable { transition: transform .12s ease; }
+  .pressable:active { transform: scale(.985); }
+  @keyframes ripple-out { to { transform: scale(1); opacity: 0; } }
+
+  .tab-glide {
+    position: absolute;
+    top: 9px;
+    left: 0;
+    width: 44px;
+    height: 34px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    z-index: 0;
+    pointer-events: none;
+    transition: transform .42s var(--ease-spring), width .42s var(--ease-spring);
+    will-change: transform;
+  }
+  .tab { position: relative; z-index: 1; transition: color .24s ease; }
+
+  .hero-cat {
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    width: 43px;
+    height: 43px;
+    z-index: 3;
+    border-radius: 50%;
+    transform: rotate(7deg);
+    filter: drop-shadow(0 6px 10px rgba(90,35,45,.16));
+    transition: transform .16s ease;
+  }
+  .hero-cat img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .hero-cat:active { transform: rotate(2deg) scale(.94); }
+  .hero-cat.wiggle { animation: cat-wiggle .5s var(--ease-spring); }
+  .hero-cat-float {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    font-size: 11px;
+    color: var(--accent-deep);
+    pointer-events: none;
+    animation: heart-float .9s var(--ease-out) forwards;
+    z-index: 4;
+  }
+
+  .celebration {
+    position: absolute;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    left: 50%;
+    bottom: 92px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50% 50% 50% 0;
+    opacity: 0;
+    animation: petal-fly 1.05s var(--ease-out) forwards;
+  }
+  @keyframes petal-fly {
+    0% { opacity: 0; transform: translate(-50%, 0) scale(.55) rotate(0deg); }
+    16% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--x, 0px)), var(--y, -120px)) scale(1) rotate(var(--r, 40deg)); }
+  }
+  @keyframes heart-float {
+    0% { opacity: 0; transform: translate(-50%, 4px) scale(.7); }
+    22% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -28px) scale(1.05); }
+  }
+  @keyframes cat-wiggle {
+    0%, 100% { transform: rotate(6deg) scale(1); }
+    24% { transform: rotate(-5deg) scale(1.07); }
+    52% { transform: rotate(9deg) scale(1.02); }
+    78% { transform: rotate(1deg) scale(1.05); }
+  }
+  @keyframes num-pop {
+    0% { transform: translateY(5px) scale(.96); opacity: .35; }
+    100% { transform: none; opacity: 1; }
+  }
+  .stat-count.pop .big { animation: num-pop .42s var(--ease-spring); }
+  .donut.pop { animation: donut-pop .55s var(--ease-spring); }
+  @keyframes donut-pop {
+    0% { transform: scale(.82) rotate(-8deg); opacity: .35; }
+    100% { transform: none; opacity: 1; }
+  }
+  .calendar-grid.cal-in { animation: grid-in .3s var(--ease-out); }
+  @keyframes grid-in {
+    from { opacity: .35; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+  .sheet-grab { position: relative; touch-action: none; cursor: grab; }
+  .sheet-grab::before { content: ""; position: absolute; left: -30px; right: -30px; top: -10px; bottom: -12px; }
+
+  /* welcome */
+  .welcome {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    overflow: hidden;
+    background-color: transparent;
+    color: var(--ink);
+    opacity: 0;
+    transition: opacity .38s ease;
+  }
+  .welcome[hidden] { display: none; }
+  .welcome.show { opacity: 1; }
+  .welcome.leaving { opacity: 0; }
+  .welcome.revealing { background-color: transparent; }
+  .welcome-glow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .welcome-glow-a {
+    width: 300px; height: 300px; right: -120px; top: 70px;
+    background: radial-gradient(circle, rgba(242,167,176,.4), rgba(242,167,176,0) 68%);
+  }
+  .welcome-glow-b {
+    width: 240px; height: 240px; left: -130px; top: 360px;
+    background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
+  }
+  [data-mode="dark"] .welcome-glow-b { background: radial-gradient(circle, rgba(242,167,176,.1), rgba(242,167,176,0) 70%); }
+  .welcome-page {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 430px;
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 18px 22px calc(20px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: none;
+    background:
+      radial-gradient(120% 80% at 100% 10%, rgba(242,167,176,.3), rgba(242,167,176,0) 58%),
+      var(--bg);
+    transform-origin: left center;
+    backface-visibility: hidden;
+    transition: transform .62s var(--ease-out), opacity .46s ease;
+  }
+  [data-mode="dark"] .welcome-page {
+    background:
+      radial-gradient(120% 80% at 100% 10%, rgba(242,167,176,.13), rgba(242,167,176,0) 58%),
+      var(--bg);
+  }
+  .welcome-page::-webkit-scrollbar { display: none; }
+  .welcome-page:focus { outline: none; }
+  .welcome-page.turning {
+    transform: perspective(1400px) rotateY(-104deg) translateX(-6%);
+    opacity: 1;
+  }
+  .welcome-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 0 10px; }
+  .welcome-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .welcome-mark {
+    width: 34px; height: 34px; border-radius: 11px; overflow: hidden; flex: none;
+    box-shadow: 0 5px 14px -7px rgba(90,35,45,.4);
+  }
+  .welcome-mark img, .welcome-mark svg { width: 100%; height: 100%; display: block; }
+  .welcome-mark img { padding: 4px; }
+  .welcome-brand-text b { display: block; font-size: 15px; font-weight: 600; letter-spacing: .08em; line-height: 1; }
+  .welcome-brand-text span { display: block; font-family: var(--font-en); font-size: 6.5px; font-weight: 600; letter-spacing: .18em; color: var(--muted); margin-top: 4px; }
+  .welcome-skip { font-size: 10.5px; color: var(--muted); padding: 8px 0 8px 10px; flex: none; }
+  .welcome-skip:active { opacity: .6; }
+
+  .welcome-hero { position: relative; padding-top: 6px; }
+  .welcome-paper-wrap {
+    position: relative;
+    width: 300px;
+    max-width: 88%;
+    margin: 4px auto 0;
+    animation: welcome-float 5.2s ease-in-out infinite;
+  }
+  .welcome-paper {
+    position: relative;
+    height: 236px;
+    border-radius: 22px;
+    background: #FFFDFB;
+    box-shadow: 0 26px 50px -26px rgba(90,35,45,.42), inset 0 0 0 1px rgba(255,255,255,.8);
+    transform: rotate(-3.2deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(var(--px, 0px), var(--py, 0px), 0);
+    transition: transform .22s var(--ease-out);
+  }
+  [data-mode="dark"] .welcome-paper {
+    background: #2A1E21;
+    box-shadow: 0 26px 50px -26px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  .welcome-tape {
+    position: absolute; left: 92px; top: -10px; width: 82px; height: 22px; border-radius: 2px;
+    background: rgba(242,167,176,.5); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(90,35,45,.06);
+  }
+  .welcome-page-no {
+    position: absolute; left: 24px; top: 20px;
+    font-family: var(--font-en); font-size: 8px; font-weight: 600; letter-spacing: .2em; color: var(--accent-deep);
+  }
+  .welcome-rule { position: absolute; left: 24px; right: 24px; height: 1px; background: var(--line); }
+  .welcome-rule.r1 { top: 50px; }
+  .welcome-rule.r2 { top: 80px; }
+  .welcome-rule.r3 { top: 110px; }
+  .welcome-ribbon {
+    position: absolute; right: 26px; top: -8px; width: 20px; height: 46px;
+    background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    opacity: .9;
+  }
+  .welcome-diary {
+    position: absolute; left: 22px; bottom: -12px; width: 132px; height: auto;
+    filter: drop-shadow(0 12px 16px rgba(90,35,45,.14));
+  }
+  .welcome-cat {
+    position: absolute; right: 22px; bottom: 20px; width: 66px; height: 66px;
+    border-radius: 50%; display: grid; place-items: center;
+    transform: rotate(6deg); filter: drop-shadow(0 8px 12px rgba(90,35,45,.16));
+  }
+  .welcome-cat img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .welcome-cat:active { transform: rotate(2deg) scale(.94); }
+  .welcome-cat.wiggle { animation: cat-wiggle .5s var(--ease-spring); }
+  .welcome-hello {
+    position: absolute; right: 54px; top: 18px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    border-radius: 999px; padding: 5px 9px; font-size: 9px; font-weight: 600;
+    transform: rotate(4deg);
+  }
+  .welcome-spark { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .55; }
+  .welcome-spark.s1 { left: 7px; top: 82px; }
+  .welcome-spark.s2 { right: 3px; top: 132px; width: 4px; height: 4px; }
+
+  .welcome-copy { padding: 24px 4px 0; }
+  .welcome-kicker {
+    font-family: var(--font-en); font-size: 8px; font-weight: 600; letter-spacing: .22em;
+    color: var(--accent-deep); margin: 0;
+  }
+  .welcome-copy h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.015em; margin: 8px 0 0; font-weight: 600; }
+  .welcome-copy h1 em { font-style: normal; color: var(--accent-deep); }
+  [data-mode="dark"] .welcome-kicker,
+  [data-mode="dark"] .welcome-copy h1 em,
+  [data-mode="dark"] .welcome-page-no { color: var(--accent); }
+  .welcome-lede { font-size: 10.5px; line-height: 1.7; color: var(--muted); margin: 8px 0 0; max-width: 290px; }
+
+  .welcome-features {
+    margin: 18px 0 0;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 6px 14px;
+    box-shadow: var(--shadow);
+  }
+  .welcome-feature { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .welcome-feature:last-child { border-bottom: 0; }
+  .welcome-feature-ic {
+    width: 28px; height: 28px; border-radius: 9px; background: var(--accent-soft);
+    color: var(--accent-ink); display: grid; place-items: center; flex: none;
+  }
+  .welcome-feature-ic svg { width: 15px; height: 15px; }
+  .welcome-feature b { display: block; font-size: 11.5px; font-weight: 600; }
+  .welcome-feature span { display: block; font-size: 9px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+
+  .welcome-cta {
+    width: 100%; height: 50px; border-radius: 16px; margin-top: 16px;
+    background: var(--accent-deep); color: #fff; font-size: 15px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 12px 24px -14px rgba(178,84,100,.6);
+    position: relative; overflow: hidden;
+  }
+  .welcome-cta:active { transform: scale(.985); }
+  .welcome-cta svg { width: 16px; height: 16px; }
+  .welcome-cta::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.22) 48%, transparent 66%);
+    transform: translateX(-120%);
+    animation: welcome-shine 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes welcome-shine {
+    0%, 55% { transform: translateX(-120%); }
+    80%, 100% { transform: translateX(120%); }
+  }
+  @keyframes welcome-float {
+    0%, 100% { transform: translateY(0) rotate(-.4deg); }
+    50% { transform: translateY(-7px) rotate(.4deg); }
+  }
+  .welcome-foot {
+    text-align: center; font-family: var(--font-en); font-size: 8px; letter-spacing: .16em;
+    color: var(--muted); margin: 16px 0 0;
+  }
+  [data-lang="en"] .welcome-copy h1 { font-size: 27px; }
+  [data-lang="ja"] .welcome-copy h1,
+  [data-lang="ko"] .welcome-copy h1 { font-size: 26px; }
+  @media (max-height: 780px) {
+    .welcome-paper-wrap { width: 268px; }
+    .welcome-paper { height: 208px; }
+    .welcome-diary { width: 116px; }
+    .welcome-cat { width: 58px; height: 58px; }
+    .welcome-copy { padding-top: 20px; }
+    .welcome-features { margin-top: 14px; }
+  }
+
+  html.motion-off *,
+  html.motion-off *::before,
+  html.motion-off *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+  }
+  html.motion-off .welcome,
+  html.motion-off .welcome-page { transition: none !important; }
+  html.motion-off .welcome.show { opacity: 1 !important; }
+
   @media (max-width: 520px) {
     body { background: var(--bg); }
     .stage { padding: 0; display: block; }
@@ -1079,6 +1446,8 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   }
+  html.preview-390 .stage { display: block; padding: 0; place-items: start; background: var(--bg); }
+  html.preview-390 .phone { width: 390px; height: 844px; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
 </style>
 </head>
 <body>
@@ -1091,7 +1460,7 @@
           <div class="app-icon appbar-logo" data-app-icon-slot aria-hidden="true"></div>
           <div class="brand-lockup-text">
             <b>一妆一页</b>
-            <span>CARNET</span>
+            <span>ONE LOOK · ONE PAGE</span>
           </div>
         </div>
         <div class="appbar-tagline" id="appbarTagline">一妆一页，页页有记。</div>
@@ -1105,6 +1474,9 @@
               <b id="heroDate">2026.12.02</b>
               <span id="heroWeekday">周三</span>
             </div>
+            <button class="hero-cat" id="heroCat" type="button" aria-label="摸摸猫">
+              <img src="../brand/mascot/avatar-black.png" alt="">
+            </button>
             <button class="primary" id="heroLog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               <span id="heroBtnText">记录今天的妆容</span>
@@ -1245,9 +1617,12 @@
         <section class="screen" data-screen="me">
           <h1 class="sr-only">我的</h1>
           <div class="profile card">
-            <div class="app-icon" id="appIconSlot" data-app-icon-slot></div>
+            <button class="profile-avatar" id="profileAvatarBtn" type="button" aria-label="换一只猫">
+              <img id="profileAvatar" src="../brand/mascot/avatar-black.png" alt="">
+              <span class="avatar-spark" aria-hidden="true">✦</span>
+            </button>
             <div class="profile-main">
-              <h2><span class="brand-cn">一妆一页</span> <span class="brand-en">CARNET</span></h2>
+              <h2><span class="brand-cn">一妆一页</span> <span class="brand-en">ONE LOOK · ONE PAGE</span></h2>
               <p class="brand-tag">一妆一页，页页有记。</p>
               <p class="profile-sub" id="profileSub">把每一次妆容翻成一页。</p>
             </div>
@@ -1264,6 +1639,13 @@
                 <div class="pref-label" id="languageLabel">语言</div>
                 <div class="lang-grid" id="langGrid"></div>
               </div>
+              <button class="menu-item" id="welcomeBtn">
+                <span class="menu-ic">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
+                </span>
+                <span class="menu-body"><b id="welcomeReplayTitle">欢迎页</b><span id="welcomeReplaySub">再看一次开场</span></span>
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
               <button class="menu-item" id="remindBtn">
                 <span class="menu-ic">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
@@ -1284,11 +1666,12 @@
             </div>
           </div>
 
-          <div class="page-sign">一妆一页 · CARNET</div>
+          <div class="page-sign">一妆一页 · ONE LOOK ONE PAGE</div>
         </section>
       </main>
 
       <nav class="tabbar">
+        <span class="tab-glide" id="tabGlide" aria-hidden="true"></span>
         <button class="tab active" data-target="today">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20l3.5-.8L19 7.7a2.2 2.2 0 0 0-3.1-3.1L4.4 16.1 4 20z"/><path d="M13.5 6.5l4 4"/></svg>
           <span>记录</span>
@@ -1504,6 +1887,78 @@
         </div>
       </div>
 
+      <div class="celebration" id="celebration" aria-hidden="true"></div>
+
+      <!-- ============ WELCOME ============ -->
+      <section class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+        <div class="welcome-glow welcome-glow-a" aria-hidden="true"></div>
+        <div class="welcome-glow welcome-glow-b" aria-hidden="true"></div>
+        <div class="welcome-page" id="welcomePage" tabindex="-1">
+          <header class="welcome-top">
+            <div class="welcome-brand">
+              <span class="app-icon welcome-mark" data-app-icon-slot aria-hidden="true"></span>
+              <span class="welcome-brand-text">
+                <b>一妆一页</b>
+                <span>ONE LOOK · ONE PAGE</span>
+              </span>
+            </div>
+            <button class="welcome-skip" id="welcomeSkip" type="button">先看看</button>
+          </header>
+
+          <div class="welcome-hero" id="welcomeHero">
+            <div class="welcome-paper-wrap">
+              <div class="welcome-paper" id="welcomePaper">
+                <span class="welcome-tape" aria-hidden="true"></span>
+                <span class="welcome-ribbon" aria-hidden="true"></span>
+                <span class="welcome-page-no">PAGE 01</span>
+                <span class="welcome-rule r1" aria-hidden="true"></span>
+                <span class="welcome-rule r2" aria-hidden="true"></span>
+                <span class="welcome-rule r3" aria-hidden="true"></span>
+                <span class="welcome-hello">hello!</span>
+                <span class="welcome-spark s1" aria-hidden="true"></span>
+                <span class="welcome-spark s2" aria-hidden="true"></span>
+                <img class="welcome-diary" src="../brand/mascot/empty-diary.png" alt="">
+                <button class="welcome-cat" id="welcomeCat" type="button" aria-label="摸摸猫">
+                  <img src="../brand/mascot/avatar-black.png" alt="">
+                </button>
+              </div>
+            </div>
+            <div class="welcome-copy">
+              <p class="welcome-kicker" id="welcomeKicker">ONE LOOK, ONE PAGE</p>
+              <h1 id="welcomeTitle">把每一次妆容，<br><em>翻成一页。</em></h1>
+              <p class="welcome-lede" id="welcomeLede">记录今天用了什么，也看得到哪些产品在慢慢变少。</p>
+            </div>
+          </div>
+
+          <div class="welcome-features">
+            <div class="welcome-feature">
+              <span class="welcome-feature-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19l3.4-.8L18.6 8a2.2 2.2 0 0 0-3.1-3.1L5.3 15.1 5 19z"/><path d="M13 6.7l4.3 4.3"/></svg>
+              </span>
+              <div><b id="welcomeF1">记一次妆容</b><span id="welcomeF1Sub">主题 + 品类，30 秒记完。</span></div>
+            </div>
+            <div class="welcome-feature">
+              <span class="welcome-feature-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="14.5" rx="4.2" ry="3.4"/><circle cx="6.2" cy="9" r="1.7"/><circle cx="9.6" cy="6.2" r="1.7"/><circle cx="14.4" cy="6.2" r="1.7"/><circle cx="17.8" cy="9" r="1.7"/></svg>
+              </span>
+              <div><b id="welcomeF2">看产品消耗</b><span id="welcomeF2Sub">次数、单次成本、空瓶和吃灰。</span></div>
+            </div>
+            <div class="welcome-feature">
+              <span class="welcome-feature-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              </span>
+              <div><b id="welcomeF3">只存在本机</b><span id="welcomeF3Sub">不登录、不上传，先给自己用。</span></div>
+            </div>
+          </div>
+
+          <button class="welcome-cta" id="welcomeCta" type="button">
+            <span id="welcomeCtaText">翻开第一页</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
+          </button>
+          <p class="welcome-foot" id="welcomeFoot">一妆一页 · ONE LOOK ONE PAGE</p>
+        </div>
+      </section>
+
       <div class="toast" id="toast"></div>
     </div>
     <div class="ios-status" aria-hidden="true">
@@ -1633,10 +2088,12 @@
     { id: 'ko', label: '한국어' }
   ];
   let LANG = document.documentElement.dataset.lang || 'zh';
+  const QUERY = new URLSearchParams(location.search);
+  const MOTION = QUERY.get('motion') !== '0' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const T = {
     zh: {
-      'app.title': '一妆一页 · 妆容消耗记录',
+      'app.title': '一妆一页 · One Look One Page',
       'brand.tagline': '一妆一页，页页有记。',
       'tab.today': '记录', 'tab.products': '产品', 'tab.stats': '统计', 'tab.me': '我的',
       'common.all': '全部', 'common.empty': '空瓶', 'common.today': '今天', 'common.remove': '移除',
@@ -1734,15 +2191,15 @@
       'lang.toast': '已切换到 {language}'
     },
     en: {
-      'app.title': '一妆一页 · Makeup Journal',
-      'brand.tagline': 'Every look, a page.',
+      'app.title': 'One Look One Page · Makeup Journal',
+      'brand.tagline': 'A page for every look.',
       'tab.today': 'Log', 'tab.products': 'Products', 'tab.stats': 'Stats', 'tab.me': 'Me',
       'common.all': 'All', 'common.empty': 'Empty', 'common.today': 'Today', 'common.remove': 'Remove',
       'unit.times': ' uses', 'unit.items': 'items',
       'today.btnLog': "Log today's look", 'today.btnAgain': 'Log another',
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
-      'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'calendar.count': '{count} days logged', 'recent.title': 'Recent', 'recent.empty': 'No looks yet',
+      'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'calendar.count': '{count} days logged', 'calendar.countOne': '1 day logged', 'recent.title': 'Recent', 'recent.empty': 'No looks yet',
       'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again', 'wear.edit': 'Edit record', 'wear.deleted': 'Deleted',
       'products.eyebrow': 'My collection', 'products.title': 'Products', 'products.add': 'Add product',
       'products.search': 'Search brand, type, shade or alias', 'products.searchAria': 'Search products', 'products.searchBtn': 'Search',
@@ -1832,7 +2289,7 @@
       'lang.toast': 'Language: {language}'
     },
     ja: {
-      'app.title': '一妆一页 · メイク記録',
+      'app.title': '一妆一页 · One Look One Page',
       'brand.tagline': 'メイク一頁、記録一頁。',
       'tab.today': '記録', 'tab.products': 'アイテム', 'tab.stats': '統計', 'tab.me': 'マイ',
       'common.all': 'すべて', 'common.empty': '完使い', 'common.today': '今日', 'common.remove': '削除',
@@ -1930,7 +2387,7 @@
       'lang.toast': '{language}に切り替えました'
     },
     ko: {
-      'app.title': '一妆一页 · 메이크업 기록',
+      'app.title': '一妆一页 · One Look One Page',
       'brand.tagline': '메이크업 한 페이지, 기록 한 페이지.',
       'tab.today': '기록', 'tab.products': '제품', 'tab.stats': '통계', 'tab.me': '내 정보',
       'common.all': '전체', 'common.empty': '공병', 'common.today': '오늘', 'common.remove': '삭제',
@@ -2028,6 +2485,78 @@
       'lang.toast': '{language}(으)로 변경'
     }
   };
+
+  const WELCOME_COPY = {
+    zh: {
+      'welcome.skip': '先看看',
+      'welcome.title': '把每一次妆容，<br><em>翻成一页。</em>',
+      'welcome.lede': '记录今天用了什么，也看得到哪些产品在慢慢变少。',
+      'welcome.f1': '记一次妆容',
+      'welcome.f1sub': '主题 + 品类，30 秒记完。',
+      'welcome.f2': '看产品消耗',
+      'welcome.f2sub': '次数、单次成本、空瓶和吃灰。',
+      'welcome.f3': '只存在本机',
+      'welcome.f3sub': '不登录、不上传，先给自己用。',
+      'welcome.cta': '翻开第一页',
+      'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
+      'welcome.replay': '欢迎页',
+      'welcome.replaySub': '再看一次开场',
+      'me.avatar': '换一只猫',
+      'me.avatarToast': '换了一只猫。'
+    },
+    en: {
+      'welcome.skip': 'Skip',
+      'welcome.title': 'Every look,<br><em>a page.</em>',
+      'welcome.lede': 'A quiet place for what you actually wore, and what is slowly running out.',
+      'welcome.f1': 'Log a look',
+      'welcome.f1sub': 'Theme + category. Done in 30 seconds.',
+      'welcome.f2': 'See what you use',
+      'welcome.f2sub': 'Wears, cost per use, empties and idle products.',
+      'welcome.f3': 'Only on this device',
+      'welcome.f3sub': 'No account, no upload. Just for you.',
+      'welcome.cta': 'Open the first page',
+      'welcome.foot': 'ONE LOOK ONE PAGE',
+      'welcome.replay': 'Welcome page',
+      'welcome.replaySub': 'See the opening again',
+      'me.avatar': 'Change cat',
+      'me.avatarToast': 'A new cat, same page.'
+    },
+    ja: {
+      'welcome.skip': 'あとで',
+      'welcome.title': 'メイクを、<br><em>一頁ずつ。</em>',
+      'welcome.lede': '今日使ったものと、少しずつ減っていく产品を記録。',
+      'welcome.f1': 'メイクを記録',
+      'welcome.f1sub': 'テーマ + カテゴリ、30秒で。',
+      'welcome.f2': '使用量を見る',
+      'welcome.f2sub': '回数、1回あたりのコスト、空瓶、放置。',
+      'welcome.f3': 'この端末だけに',
+      'welcome.f3sub': 'ログインなし、アップロードなし。',
+      'welcome.cta': '最初のページを開く',
+      'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
+      'welcome.replay': 'ウェルカムページ',
+      'welcome.replaySub': 'オープニングをもう一度',
+      'me.avatar': '猫を変える',
+      'me.avatarToast': '別の猫にしました。'
+    },
+    ko: {
+      'welcome.skip': '나중에',
+      'welcome.title': '메이크업을,<br><em>한 페이지씩.</em>',
+      'welcome.lede': '오늘 쓴 것과 천천히 줄어드는 제품을 기록해요.',
+      'welcome.f1': '메이크업 기록',
+      'welcome.f1sub': '테마 + 카테고리, 30초면 끝.',
+      'welcome.f2': '사용량 보기',
+      'welcome.f2sub': '횟수, 1회 비용, 공병, 방치.',
+      'welcome.f3': '이 기기에만',
+      'welcome.f3sub': '로그인 없이, 업로드 없이.',
+      'welcome.cta': '첫 페이지 열기',
+      'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
+      'welcome.replay': '웰컴 페이지',
+      'welcome.replaySub': '오프닝 다시 보기',
+      'me.avatar': '고양이 바꾸기',
+      'me.avatarToast': '다른 고양이로 바꿨어요.'
+    }
+  };
+  Object.keys(WELCOME_COPY).forEach(lang => Object.assign(T[lang], WELCOME_COPY[lang]));
 
   const STATIC_MAP = {
     '记录': 'tab.today',
@@ -2196,6 +2725,24 @@
       <ol><li>${escapeHtml(t('me.install.androidSteps'))}</li></ol>`;
   }
 
+  function renderWelcome() {
+    const set = (id, key) => { const el = $('#' + id); if (el) el.textContent = t(key); };
+    set('welcomeSkip', 'welcome.skip');
+    const title = $('#welcomeTitle');
+    if (title) title.innerHTML = t('welcome.title');
+    set('welcomeLede', 'welcome.lede');
+    set('welcomeF1', 'welcome.f1');
+    set('welcomeF1Sub', 'welcome.f1sub');
+    set('welcomeF2', 'welcome.f2');
+    set('welcomeF2Sub', 'welcome.f2sub');
+    set('welcomeF3', 'welcome.f3');
+    set('welcomeF3Sub', 'welcome.f3sub');
+    set('welcomeCtaText', 'welcome.cta');
+    set('welcomeFoot', 'welcome.foot');
+    set('welcomeReplayTitle', 'welcome.replay');
+    set('welcomeReplaySub', 'welcome.replaySub');
+  }
+
   function applyI18n() {
     document.documentElement.dataset.lang = LANG;
     document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
@@ -2230,6 +2777,9 @@
     renderModePicker();
     renderLanguagePicker();
     renderMe();
+    renderWelcome();
+    renderAvatar();
+    $('#profileAvatarBtn')?.setAttribute('aria-label', t('me.avatar'));
     renderThemeChips();
     renderSheetGroups();
     $('#logThemeLabel').textContent = t('log.theme');
@@ -2313,6 +2863,328 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
+  // ---------------- motion + welcome ----------------
+  function haptic(ms = 6) {
+    try { if (MOTION && navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  }
+
+  function popHeart(el) {
+    if (!el || !MOTION) return;
+    const heart = document.createElement('span');
+    heart.className = 'hero-cat-float';
+    heart.textContent = '♡';
+    el.appendChild(heart);
+    setTimeout(() => heart.remove(), 950);
+  }
+
+  function celebrate() {
+    if (!MOTION) return;
+    const box = $('#celebration');
+    if (!box) return;
+    const colors = ['var(--accent)', 'var(--accent-deep)', 'var(--rank-a)', '#FFFFFF'];
+    for (let i = 0; i < 16; i++) {
+      const petal = document.createElement('i');
+      petal.className = 'petal';
+      petal.style.setProperty('--x', `${(Math.random() - .5) * 250}px`);
+      petal.style.setProperty('--y', `${-70 - Math.random() * 160}px`);
+      petal.style.setProperty('--r', `${(Math.random() - .5) * 280}deg`);
+      petal.style.left = `${50 + (Math.random() - .5) * 20}%`;
+      petal.style.background = colors[i % colors.length];
+      petal.style.width = petal.style.height = `${5 + Math.random() * 5}px`;
+      petal.style.animationDelay = `${Math.random() * .12}s`;
+      box.appendChild(petal);
+      setTimeout(() => petal.remove(), 1350);
+    }
+    haptic(12);
+  }
+
+  function updateTabGlide() {
+    const glide = $('#tabGlide');
+    const active = $('.tab.active');
+    if (!glide || !active || !active.offsetWidth) return;
+    const width = Math.max(36, active.offsetWidth - 16);
+    glide.style.width = `${width}px`;
+    glide.style.transform = `translateX(${active.offsetLeft + (active.offsetWidth - width) / 2}px)`;
+  }
+
+  const revealScreens = new WeakSet();
+  function setupReveal(screen) {
+    if (!MOTION || !screen || revealScreens.has(screen)) return;
+    revealScreens.add(screen);
+    const nodes = [...screen.children].filter(el =>
+      !el.classList.contains('sr-only') &&
+      !el.classList.contains('hidden') &&
+      el.id !== 'productSearchWrap' &&
+      el.id !== 'categoryPanel'
+    );
+    nodes.forEach((el, i) => {
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--i', i);
+    });
+    // Reveal everything on screen entry. This keeps the stagger without
+    // leaving content invisible if IntersectionObserver is throttled.
+    setTimeout(() => nodes.forEach(el => el.classList.add('is-in')), 30);
+  }
+
+  // Pointer ripple + press feedback on the controls people touch most.
+  document.addEventListener('pointerdown', event => {
+    if (!MOTION) return;
+    const el = event.target.closest('.primary, .head-btn, .chip, .cal-day, .cal-nav, .cal-today, .product-card, .recent-item, .menu-item, .mode-option, .lang-option, .close, .cat-add, .cat-del, .wear-edit, .selected-chip button, .tab, .welcome-cta, .welcome-skip');
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+    el.classList.add('ripple-host');
+    if (!el.classList.contains('tab')) el.classList.add('pressable');
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 2;
+    const x = (event.clientX ?? rect.left + rect.width / 2) - rect.left;
+    const y = (event.clientY ?? rect.top + rect.height / 2) - rect.top;
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = `${size}px`;
+    ripple.style.left = `${x - size / 2}px`;
+    ripple.style.top = `${y - size / 2}px`;
+    el.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 620);
+    haptic(5);
+  }, { passive: true });
+
+  // Welcome page: first-run, replay, page turn, paper tilt.
+  const WELCOME_KEY = 'sishi-welcomed';
+  let welcomeTimer = 0;
+  function welcomeSeen() {
+    try { return localStorage.getItem(WELCOME_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markWelcomed() {
+    try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
+  }
+  function setAppInert(on) {
+    const targets = [$('.appbar'), $('.screens'), $('.tabbar'), ...$$('.sheet')].filter(Boolean);
+    targets.forEach(el => {
+      if ('inert' in el) el.inert = on;
+      else {
+        if (on) el.setAttribute('aria-hidden', 'true');
+        else el.removeAttribute('aria-hidden');
+        el.style.pointerEvents = on ? 'none' : '';
+      }
+    });
+  }
+  function showWelcome(force = false, instant = false) {
+    const welcome = $('#welcome');
+    if (!welcome || (!force && welcomeSeen())) return;
+    clearTimeout(welcomeTimer);
+    closeSheets(false);
+    welcome.hidden = false;
+    welcome.classList.remove('leaving', 'revealing');
+    $('#welcomePage')?.classList.remove('turning');
+    if ($('#welcomePage')) $('#welcomePage').scrollTop = 0;
+    if (instant) {
+      welcome.style.transition = 'none';
+      void welcome.offsetWidth;
+      welcome.classList.add('show');
+      void welcome.offsetWidth;
+      welcome.style.transition = '';
+    } else {
+      void welcome.offsetWidth;
+      welcome.classList.add('show');
+    }
+    setAppInert(true);
+    setTimeout(() => $('#welcomePage')?.focus({ preventScroll: true }), 380);
+    haptic(8);
+  }
+  function hideWelcome(immediate = false) {
+    const welcome = $('#welcome');
+    if (!welcome || welcome.hidden) return;
+    markWelcomed();
+    clearTimeout(welcomeTimer);
+    if (immediate || !MOTION) {
+      welcome.hidden = true;
+      welcome.classList.remove('show', 'leaving', 'revealing');
+      $('#welcomePage')?.classList.remove('turning');
+      setAppInert(false);
+      return;
+    }
+    welcome.classList.add('leaving');
+    welcomeTimer = setTimeout(() => {
+      welcome.hidden = true;
+      welcome.classList.remove('show', 'leaving', 'revealing');
+      $('#welcomePage')?.classList.remove('turning');
+      setAppInert(false);
+      ($('.tab.active') || $('#heroLog'))?.focus?.({ preventScroll: true });
+    }, 420);
+  }
+
+  function initWelcome() {
+    $('#welcomeSkip')?.addEventListener('click', () => hideWelcome(!MOTION));
+    $('#welcomeCta')?.addEventListener('click', () => {
+      if (!MOTION) { hideWelcome(true); return; }
+      $('#welcomePage')?.classList.add('turning');
+      $('#welcome')?.classList.add('revealing');
+      haptic(10);
+      setTimeout(() => hideWelcome(false), 460);
+    });
+    $('#welcomeBtn')?.addEventListener('click', () => showWelcome(true));
+    const cat = $('#welcomeCat');
+    cat?.addEventListener('click', event => {
+      event.stopPropagation();
+      cat.classList.remove('wiggle');
+      void cat.offsetWidth;
+      cat.classList.add('wiggle');
+      popHeart(cat);
+      haptic(8);
+    });
+    const heroCat = $('#heroCat');
+    heroCat?.addEventListener('click', () => {
+      heroCat.classList.remove('wiggle');
+      void heroCat.offsetWidth;
+      heroCat.classList.add('wiggle');
+      popHeart(heroCat);
+      haptic(8);
+    });
+    const hero = $('#welcomeHero');
+    const paper = $('#welcomePaper');
+    if (hero && paper && MOTION) {
+      hero.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch') return;
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        paper.style.setProperty('--ry', `${x * 9}deg`);
+        paper.style.setProperty('--rx', `${-y * 9}deg`);
+        paper.style.setProperty('--px', `${x * 7}px`);
+        paper.style.setProperty('--py', `${y * 7}px`);
+      });
+      hero.addEventListener('pointerleave', () => {
+        paper.style.setProperty('--ry', '0deg');
+        paper.style.setProperty('--rx', '0deg');
+        paper.style.setProperty('--px', '0px');
+        paper.style.setProperty('--py', '0px');
+      });
+    }
+    let wx = 0, wy = 0, wtrack = false;
+    const page = $('#welcomePage');
+    page?.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1) return;
+      wx = event.touches[0].clientX;
+      wy = event.touches[0].clientY;
+      wtrack = true;
+    }, { passive: true });
+    page?.addEventListener('touchend', event => {
+      if (!wtrack) return;
+      wtrack = false;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - wx;
+      const dy = touch.clientY - wy;
+      if (dx < -64 && Math.abs(dx) > Math.abs(dy) * 1.4) $('#welcomeCta')?.click();
+    }, { passive: true });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !$('#welcome')?.hidden) hideWelcome(false);
+    });
+  }
+
+  function initTabSwipe() {
+    const wrap = $('.screens');
+    if (!wrap) return;
+    const tabs = ['today', 'products', 'stats', 'me'];
+    let sx = 0, sy = 0, tracking = false, fromCalendar = false;
+    wrap.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1) return;
+      const target = event.target;
+      if (target.closest('input, textarea, select, .filters, #themeChips, .log-selected, .cal-nav, .cal-today')) {
+        tracking = false;
+        return;
+      }
+      sx = event.touches[0].clientX;
+      sy = event.touches[0].clientY;
+      fromCalendar = !!target.closest('.calendar-card');
+      tracking = true;
+    }, { passive: true });
+    wrap.addEventListener('touchend', event => {
+      if (!tracking) return;
+      tracking = false;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - sx;
+      const dy = touch.clientY - sy;
+      if (Math.abs(dx) < 72 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      if (fromCalendar) {
+        shiftCalendar(dx < 0 ? 1 : -1);
+        haptic(4);
+        return;
+      }
+      const index = tabs.indexOf(state.tab);
+      if (index < 0) return;
+      const next = Math.min(tabs.length - 1, Math.max(0, index + (dx < 0 ? 1 : -1)));
+      if (next !== index) {
+        switchTab(tabs[next]);
+        haptic(5);
+      }
+    }, { passive: true });
+  }
+
+  // Drag the grab handle down to close a sheet.
+  function initSheetDrag() {
+    $$('.sheet-grab').forEach(grab => {
+      const sheet = grab.closest('.sheet');
+      if (!sheet) return;
+      let startY = 0;
+      let dy = 0;
+      let active = false;
+      grab.addEventListener('pointerdown', event => {
+        if (!sheet.classList.contains('open')) return;
+        active = true;
+        startY = event.clientY;
+        dy = 0;
+        try { grab.setPointerCapture(event.pointerId); } catch (e) {}
+        sheet.style.transition = 'none';
+      });
+      grab.addEventListener('pointermove', event => {
+        if (!active) return;
+        dy = Math.max(0, event.clientY - startY);
+        sheet.style.transform = `translateY(${dy}px)`;
+      });
+      const finish = () => {
+        if (!active) return;
+        active = false;
+        sheet.style.transition = '';
+        sheet.style.transform = '';
+        if (dy > 86) {
+          closeSheets();
+          haptic(10);
+        }
+        dy = 0;
+      };
+      grab.addEventListener('pointerup', finish);
+      grab.addEventListener('pointercancel', finish);
+    });
+  }
+
+  // A cat avatar you can change by tapping.
+  const AVATARS = ['avatar-black', 'avatar-camera', 'avatar-clock', 'avatar-cloud'];
+  const AVATAR_KEY = 'sishi-avatar';
+  let avatarIndex = (() => {
+    try {
+      const saved = Number(localStorage.getItem(AVATAR_KEY));
+      return Number.isInteger(saved) && saved >= 0 && saved < AVATARS.length ? saved : 0;
+    } catch (e) { return 0; }
+  })();
+  function renderAvatar() {
+    const src = `../brand/mascot/${AVATARS[avatarIndex]}.png`;
+    const img = $('#profileAvatar');
+    if (img) img.src = src;
+    const hero = $('#heroCat img');
+    if (hero) hero.src = src;
+    const welcome = $('#welcomeCat img');
+    if (welcome) welcome.src = src;
+  }
+  function cycleAvatar() {
+    avatarIndex = (avatarIndex + 1) % AVATARS.length;
+    try { localStorage.setItem(AVATAR_KEY, String(avatarIndex)); } catch (e) {}
+    renderAvatar();
+    const btn = $('#profileAvatarBtn');
+    btn?.classList.remove('pop');
+    if (btn) { void btn.offsetWidth; btn.classList.add('pop'); }
+    toast(t('me.avatarToast'));
+    haptic(8);
+  }
+
   // ---------------- tabs ----------------
   function switchTab(name) {
     state.tab = name;
@@ -2320,8 +3192,13 @@
     $$('.tab[data-target]').forEach(t => t.classList.toggle('active', t.dataset.target === name));
     const screen = $(`.screen[data-screen="${name}"]`);
     if (screen) screen.scrollTop = 0;
+    updateTabGlide();
+    if (screen) setupReveal(screen);
   }
-  $$('.tab[data-target]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.target)));
+  $$('.tab[data-target]').forEach(btn => btn.addEventListener('click', () => {
+    switchTab(btn.dataset.target);
+    haptic(4);
+  }));
   $('#heroLog').addEventListener('click', () => openLog());
 
   // ---------------- sheets ----------------
@@ -2535,6 +3412,7 @@
     renderStats();
     switchTab('today');
     toast(t('log.toast.saved', { count: state.monthCount }));
+    celebrate();
   }
   $('#saveLog').addEventListener('click', saveLog);
 
@@ -2586,12 +3464,20 @@
     }
     const trailing = (7 - ((offset + total) % 7)) % 7;
     for (let i = 0; i < trailing; i++) html += '<span class="cal-day is-blank" aria-hidden="true"></span>';
-    $('#calendarGrid').innerHTML = html;
+    const grid = $('#calendarGrid');
+    grid.innerHTML = html;
+    if (MOTION) {
+      grid.classList.remove('cal-in');
+      void grid.offsetWidth;
+      grid.classList.add('cal-in');
+    }
     const count = state.wears.filter(w => {
       const d = parseISO(w.iso);
       return d.getFullYear() === y && d.getMonth() === m;
     }).length;
-    $('#calendarHint').textContent = count ? t('calendar.count', { count }) : t('calendar.hint');
+    $('#calendarHint').textContent = count
+      ? t(count === 1 && LANG === 'en' ? 'calendar.countOne' : 'calendar.count', { count })
+      : t('calendar.hint');
   }
 
   function shiftCalendar(delta) {
@@ -3262,6 +4148,12 @@
     const yearCount = yearData.count;
     const values = yearData.months;
     $('#statYear').textContent = yearCount;
+    const countCard = $('.stat-count');
+    if (countCard && MOTION) {
+      countCard.classList.remove('pop');
+      void countCard.offsetWidth;
+      countCard.classList.add('pop');
+    }
     const peakValue = Math.max(...values, 1);
     const peakIndex = values.indexOf(peakValue);
     const peakMonth = LANG === 'en'
@@ -3271,22 +4163,44 @@
         : `${peakIndex + 1}月`;
     $('#statPeak').innerHTML = t(allYears ? 'stats.peakAll' : 'stats.peak', { month: peakMonth, count: peakValue });
     const max = Math.max(...values, 1);
-    $('#bars').innerHTML = values.map((v, i) => `
+    $('#bars').innerHTML = values.map((v, i) => {
+      const h = v ? Math.max(6, v / max * 84) : 3;
+      return `
       <div class="bar-wrap">
-        <div class="bar ${!allYears && year === 2026 && i === 11 ? 'current' : ''}" style="height:${v ? Math.max(6, v / max * 84) : 3}px"></div>
+        <div class="bar ${!allYears && year === 2026 && i === 11 ? 'current' : ''}" data-h="${h}" style="height:${MOTION ? 0 : h}px"></div>
         <span class="bar-label">${i + 1}</span>
-      </div>`).join('');
+      </div>`;
+    }).join('');
+    if (MOTION) {
+      setTimeout(() => {
+        $$('#bars .bar').forEach((bar, i) => {
+          bar.style.transitionDelay = `${i * 18}ms`;
+          bar.style.height = `${bar.dataset.h}px`;
+        });
+      }, 30);
+    }
 
     const sorted = PRODUCTS.slice().sort((a, b) => b.uses - a.uses);
     const top = sorted.slice(0, 6);
     const topProduct = sorted[0];
     const topMax = top[0]?.uses || 1;
-    $('#rankList').innerHTML = top.map(p => `
+    $('#rankList').innerHTML = top.map(p => {
+      const w = p.uses / topMax * 100;
+      return `
       <div class="rank">
         <span class="rank-name">${p.name}</span>
-        <span class="rank-track"><span class="rank-fill" style="width:${p.uses / topMax * 100}%"></span></span>
+        <span class="rank-track"><span class="rank-fill" data-w="${w}" style="width:${MOTION ? 0 : w}%"></span></span>
         <span class="rank-num">${p.uses}</span>
-      </div>`).join('');
+      </div>`;
+    }).join('');
+    if (MOTION) {
+      setTimeout(() => {
+        $$('#rankList .rank-fill').forEach((fill, i) => {
+          fill.style.transitionDelay = `${i * 26}ms`;
+          fill.style.width = `${fill.dataset.w}%`;
+        });
+      }, 30);
+    }
 
     const cats = allCats().filter(cat => PRODUCTS.some(p => p.cat === cat));
     const counts = cats.map(c => PRODUCTS.filter(p => p.cat === c).length);
@@ -3306,6 +4220,12 @@
       return `rgba(${rgb}, ${alphas[i % alphas.length]}) ${start}% ${end}%`;
     });
     $('#donut').style.background = `conic-gradient(${segs.join(',')})`;
+    if (MOTION) {
+      const donut = $('#donut');
+      donut.classList.remove('pop');
+      void donut.offsetWidth;
+      donut.classList.add('pop');
+    }
     $('#legend').innerHTML = cats.map((c, i) => {
       const pct = Math.round(counts[i] / total * 100);
       return `<div class="legend-item"><i style="background:rgba(${rgb}, ${alphas[i % alphas.length]})"></i>${catLabel(c)} ${counts[i]} · ${pct}%</div>`;
@@ -3411,13 +4331,26 @@
 
   // ---------------- init ----------------
   applyI18n();
+  document.documentElement.classList.toggle('motion-off', !MOTION);
+  if (MOTION) document.documentElement.classList.add('motion-ready');
+  initWelcome();
+  initSheetDrag();
+  initTabSwipe();
+  renderAvatar();
+  $('#profileAvatarBtn')?.addEventListener('click', cycleAvatar);
 
-  // 方便预览与分享：?tab=products / ?tab=stats / ?sheet=log
-  const params = new URLSearchParams(location.search);
-  const startTab = params.get('tab');
+  // 方便预览与分享：?tab=products / ?tab=stats / ?sheet=log / ?welcome=1
+  const startTab = QUERY.get('tab');
   if (['today', 'products', 'stats', 'me'].includes(startTab)) switchTab(startTab);
-  if (params.get('sheet') === 'log') setTimeout(() => openLog(), 300);
-  if (params.get('sheet') === 'product') setTimeout(() => openProductSheet(), 300);
+  updateTabGlide();
+  setupReveal($('.screen.active'));
+  window.addEventListener('resize', updateTabGlide);
+  if (QUERY.get('sheet') === 'log') setTimeout(() => openLog(), 300);
+  if (QUERY.get('sheet') === 'product') setTimeout(() => openProductSheet(), 300);
+
+  const welcomeParam = QUERY.get('welcome');
+  if (welcomeParam === '1') setTimeout(() => showWelcome(true), 320);
+  else if (welcomeParam !== '0' && !welcomeSeen()) showWelcome(false, true);
 
   // 原型也支持安装/离线；file:// 下不注册
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
