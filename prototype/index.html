@@ -418,9 +418,14 @@
   .recent-products { display: block; font-size: 10.5px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .recent-chev { color: var(--chev); flex: none; }
   .empty-note { font-size: 12px; color: var(--muted); padding: 16px 0; }
-  .empty-state { text-align: center; padding: 28px 16px 20px; }
-  .empty-state p { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+  .empty-state { text-align: center; padding: 24px 16px 20px; }
+  .empty-state p { font-size: 11.5px; color: var(--muted); line-height: 1.6; max-width: 230px; margin: 0 auto; }
   .empty-state .secondary { width: auto; height: 38px; padding: 0 16px; margin: 12px auto 0; display: inline-flex; font-size: 12px; }
+  .empty-art { display: block; width: 96px; height: auto; margin: 0 auto 6px; user-select: none; }
+  .empty-state-compact { padding: 18px 12px 20px; }
+  .empty-state-compact .empty-art { width: 82px; margin-bottom: 3px; }
+  .empty-art.is-small { width: 40px; margin: 0; flex: none; }
+  .wear-empty-art { display: flex; align-items: center; gap: 8px; }
 
   /* products */
   .search {
@@ -2629,7 +2634,10 @@
     const list = state.wears.slice(0, 3);
     const box = $('#recentList');
     if (!list.length) {
-      box.innerHTML = `<div class="empty-note">${escapeHtml(t('recent.empty'))}</div>`;
+      box.innerHTML = `<div class="empty-state empty-state-compact">
+        <img class="empty-art" src="../brand/mascot/empty-diary.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <p>${escapeHtml(t('recent.empty'))}</p>
+      </div>`;
       return;
     }
     box.innerHTML = list.map((w, i) => {
@@ -2686,7 +2694,7 @@
         <div class="wear-card-title">${escapeHtml(w.title)}</div>
         <div class="wear-card-meta">${escapeHtml(wearMeta(w))}</div>
         ${w.note ? `<div class="wear-note">${escapeHtml(w.note)}</div>` : ''}
-        ${rows ? `<div class="wear-products">${rows}</div>` : `<div class="wear-empty">${escapeHtml(t('wear.noProducts'))}</div>`}
+        ${rows ? `<div class="wear-products">${rows}</div>` : `<div class="wear-empty wear-empty-art"><img class="empty-art is-small" src="../brand/mascot/mascot-bubble.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>${escapeHtml(t('wear.noProducts'))}</span></div>`}
       </div>`;
     }).join('');
 
@@ -2847,12 +2855,16 @@
       const cat = state.filter !== '全部' && state.filter !== '吃灰' && !state.query ? state.filter : null;
       if (cat) {
         $('#productList').innerHTML = `<div class="empty-state">
+          <img class="empty-art" src="../brand/mascot/empty-notepad.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <p>${escapeHtml(t('products.emptyCat', { cat: catLabel(cat) }))}</p>
           <button class="secondary" id="emptyAdd">${escapeHtml(t('products.add'))}</button>
         </div>`;
         $('#emptyAdd').addEventListener('click', () => openProductSheet(cat));
       } else {
-        $('#productList').innerHTML = `<div class="empty-note">${escapeHtml(t('products.none'))}</div>`;
+        $('#productList').innerHTML = `<div class="empty-state empty-state-compact">
+          <img class="empty-art" src="../brand/mascot/empty-clipboard.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <p>${escapeHtml(t('products.none'))}</p>
+        </div>`;
       }
       return;
     }

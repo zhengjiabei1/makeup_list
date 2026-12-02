@@ -177,6 +177,19 @@ iPhone 预览（浅色）：
 
 ![快速记录](preview/quick-log.png)
 
+## 猫咪插画
+
+从用户提供的 `0055猫咪素材` 里挑了 4 张手帐 / 便签 / 夹板 / 对话气泡，裁切压缩后放到 `brand/mascot/`，只用在空状态和小组件：
+
+- 最近没有记录：`empty-diary.png`
+- 产品搜索没有结果：`empty-clipboard.png`
+- 分类里没有产品：`empty-notepad.png`
+- 记录里没有产品明细：`mascot-bubble.png`
+
+这些是插画，不是 UI 图标；不拿来做 Tab、搜索、分类这些 16px 控件，也不替换页镜 Logo。原始 62 张素材不入库。
+
+![空状态插画](preview/empty-states.png)
+
 ## 产品原则
 
 - 入口不重复：记录只在首页，添加产品只在产品页。
