@@ -13,12 +13,12 @@
 | `docs/01-备忘录分析.md` | 对 6 份原始备忘录的拆解与量化分析 |
 | `docs/02-产品设计.md` | 产品定位、信息架构、核心流程、MVP |
 | `docs/03-技术方案.md` | PWA 技术选型、数据模型、iOS/Android 兼容 |
-| `docs/04-品牌与界面.md` | 名字、四季图标槽位、配色、UI 布局、命名备选 |
+| `docs/04-品牌与界面.md` | 名字、Logo、浅色 / 深色、配色、UI 布局 |
 | `docs/05-竞品调研.md` | 2026-12 竞品与开源社区调研、设计取舍 |
 | `docs/06-产品数据库调研.md` | 产品库/我的产品、可接入数据库、授权与推荐方案 |
-| `brand/` | 四季图标槽位（当前占位）、主屏幕 PNG、素材规格 |
+| `brand/` | Logo 标记、App 图标、横版 lockup、主屏幕 PNG |
 | `prototype/index.html` | 高保真可交互原型（单文件） |
-| `preview/` | iPhone 预览与四季主题图 |
+| `preview/` | iPhone、浅色 / 深色、产品与语言预览 |
 
 ### 名字
 
@@ -60,23 +60,31 @@
 
 完整对照与来源见 `docs/05-竞品调研.md`。
 
-## 四季主题
+## 一种粉，浅色 / 深色
 
-春蜜桃粉 / 夏亮绿 / 秋纯橘 / 冬皇室蓝，**每套只用一个季节色 + 白**，没有第二强调色。四季图标位置已预留，当前用白色「页」占位，素材后续替换。
+只保留春天蜜桃粉 + 暖中性色，不再做春夏秋冬四套配色。浅色温柔，深色安静，所有强调色仍然只有这一种粉。
 
-顶部是固定的品牌栏：季节色图标 + 一妆一页 / PAGE + 一妆一页，页页有记。页面内容滚动时品牌栏保持不动。
+顶部是固定的品牌栏：Logo 标记 + 一妆一页 / PAGE + 一妆一页，页页有记。页面内容滚动时品牌栏保持不动。
 
-春天 · 蜜桃粉示例：`preview/spring-today.png`
+Logo 重新设计为「一页纸 + 一枚小圆镜」：纸页对应「一页」，圆镜对应「一妆」。白色单色线条，缩到 20px 仍能读出来。
 
-![四季图标](brand/seasons.png)
+浅色示例：
 
-![四季主题](preview/themes.png)
+![浅色记录页](preview/today-light.png)
 
-主题选择只有「春 夏 秋 冬」四个按钮；默认跟随当前季节，手动选择会记住。
+浅色 / 深色和外观设置：
 
-iPhone 预览（冬）：
+![浅色与深色](preview/appearance.png)
+
+外观只有「浅色 / 深色」两个按钮；首次打开跟随系统，手动选择会记住。
+
+iPhone 预览（浅色）：
 
 ![iPhone 预览](preview/ios-today.png)
+
+深色外观设置：
+
+![iPhone 深色外观](preview/ios-appearance.png)
 
 点日历上有记录的日期，或点最近三次，会打开当天完整记录：
 
@@ -153,12 +161,12 @@ python3 -m http.server 4173
 
 预览参数：
 
-- `?theme=spring|summer|autumn|winter`：强制主题
+- `?mode=light|dark`：强制浅色 / 深色
 - `?lang=zh|en|ja|ko`：强制语言
 - `?tab=today|products|stats|me`：直接打开某个 Tab
 - `?preview=ios`：显示 iPhone 状态栏 / 灵动岛 / home indicator
 - `?sheet=log`：直接打开快速记录；`?sheet=product`：打开添加产品
-- 组合示例：`?theme=winter&lang=ja&preview=ios&tab=me`
+- 组合示例：`?mode=dark&lang=ja&preview=ios&tab=me`
 
 ## 下一步
 
