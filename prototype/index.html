@@ -487,7 +487,6 @@
   .cat-del.blocked { opacity: .35; }
   .cat-inline { display: flex; gap: 8px; margin-top: 8px; }
   .cat-inline .form-input { flex: 1; height: 40px; }
-  .chip-dashed { border-style: dashed; color: var(--muted); }
   .inventory-summary {
     font-size: 11px;
     color: var(--muted);
@@ -889,6 +888,33 @@
   .form-input:focus { border-color: var(--accent); }
   .form-input::placeholder { color: var(--placeholder); font-size: 12px; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .select-field { position: relative; }
+  .form-select {
+    width: 100%;
+    height: 44px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 0 38px 0 12px;
+    font-size: 13px;
+    outline: 0;
+    color: var(--ink);
+  }
+  .form-select:focus { border-color: var(--accent); }
+  .form-select.is-empty { color: var(--placeholder); }
+  .select-chev { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .form-input.sub-field { margin-top: 8px; }
+  .product-preview {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 14px; padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+  .product-preview span { font-size: 9.5px; color: var(--muted); flex: none; }
+  .product-preview b { font-size: 12px; font-weight: 650; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lookup-toggle {
     width: 100%;
     height: 40px;
@@ -1434,18 +1460,33 @@
           </div>
           <input type="file" id="photoInput" accept="image/*" hidden>
 
-          <div class="field-label">产品名称</div>
-          <input class="form-input" id="pName" placeholder="例如：花知晓 S03" autocomplete="off">
-          <div class="form-grid" style="margin-top:8px">
-            <input class="form-input" id="pBrand" placeholder="品牌（可选）">
-            <input class="form-input" id="pShade" placeholder="色号（可选）">
+          <div class="field-label" id="pBrandLabel">品牌名</div>
+          <div class="select-field">
+            <select class="form-select" id="pBrandSelect"></select>
+            <svg class="select-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
           </div>
+          <input class="form-input sub-field hidden" id="pBrandCustom" placeholder="输入品牌名" autocomplete="off">
 
-          <div class="field-label">类别</div>
-          <div class="chips" id="pCats"></div>
+          <div class="field-label" id="pCatLabel">产品类别</div>
+          <div class="select-field">
+            <select class="form-select" id="pCats"></select>
+            <svg class="select-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
           <div class="cat-inline hidden" id="pCatNew">
             <input class="form-input" id="pCatInput" placeholder="新分类名称" maxlength="12" autocomplete="off">
             <button class="cat-add" id="pCatAdd" type="button">添加</button>
+          </div>
+
+          <div class="field-label" id="pShadeLabel">色号 / 色名</div>
+          <div class="select-field">
+            <select class="form-select" id="pShadeSelect"></select>
+            <svg class="select-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <input class="form-input sub-field hidden" id="pShadeCustom" placeholder="输入色号 / 色名" autocomplete="off">
+
+          <div class="product-preview">
+            <span id="pPreviewLabel">将保存为</span>
+            <b id="pPreviewName">—</b>
           </div>
 
           <button class="lookup-toggle" id="lookupToggle" type="button">
@@ -1458,10 +1499,11 @@
               <button class="lookup-tab" data-lookup-mode="barcode" type="button">条码</button>
             </div>
             <div class="lookup-fields">
+              <input class="form-input" id="lookupQuery" placeholder="输入产品名称" autocomplete="off">
               <input class="form-input hidden" id="barcodeInput" placeholder="输入条码（EAN / UPC）" inputmode="numeric" autocomplete="off">
               <button class="secondary" id="lookupBtn" type="button">搜索</button>
             </div>
-            <div class="lookup-hint" id="lookupHint">使用上方产品名称搜索；中文品牌覆盖有限，搜不到就拍一张。</div>
+            <div class="lookup-hint" id="lookupHint">输入产品名称搜索；中文品牌覆盖有限，搜不到就拍一张。</div>
             <div id="lookupResults"></div>
             <p class="lookup-privacy">只发送名称或条码，不发送使用记录。图片来自 Open Beauty Facts · CC-BY-SA。</p>
             <p class="photo-attribution hidden" id="photoAttribution">图片来源：Open Beauty Facts · CC-BY-SA</p>
@@ -1511,6 +1553,16 @@
 
   const THEMES = ['粉棕','蓝','橘','绿','紫','烟熏','淡妆'];
   const BASE_CATS = ['底妆', '腮红', '眼影', '口红', '美瞳', '其他'];
+  const BRAND_OPTIONS = ['彩棠', '花知晓', '橘朵', '完美日记', '珂拉琪', '酵色', 'INTO YOU', '毛戈平', '诗佩妮', '千妍', '美宝莲', '倩碧', 'MAC', '植村秀', 'NYX', '3CE', 'NARS', 'YSL', 'Dior', 'Chanel', 'bm', '海昌', '晶硕', 'Passional Lover'];
+  const SHADE_PRESETS = {
+    '底妆': ['ivory', 'natural', 'tan'],
+    '腮红': ['apricot', 'pink', 'coral', 'rose'],
+    '眼影': ['earth', 'pinkbrown', 'smoky', 'brown'],
+    '口红': ['mauve', 'milktea', 'truered', 'nude', 'rose'],
+    '美瞳': ['brown', 'black', 'grey', 'blue'],
+    '其他': ['natural', 'clear', 'colorless']
+  };
+  const SHADE_FALLBACK = ['natural', 'clear', 'colorless'];
   // 沿用旧存储键，保证改名后本地数据不丢
   const CUSTOM_CATS_KEY = 'sishi-custom-cats';
 
@@ -1643,11 +1695,18 @@
       'add.photoTitle': '产品图片（可选）',
       'add.photoHint': '正面包装、色号标签或试色都可以。图片只存在本机。',
       'add.photoAction': '拍照 / 相册',
-      'add.name': '产品名称', 'add.namePlaceholder': '例如：花知晓 S03', 'add.barcodePlaceholder': '输入条码（EAN / UPC）', 'add.noBarcode': '这个条码没有记录。拍一张更快，或手动填写。',
-      'add.brand': '品牌（可选）', 'add.shade': '色号（可选）', 'add.category': '类别',
+      'add.brandLabel': '品牌名', 'add.brandPlaceholder': '选择品牌', 'add.otherBrand': '其他品牌…', 'add.customBrand': '输入品牌名',
+      'add.category': '产品类别', 'add.newCategoryOpt': '新建分类…',
+      'add.shadeLabel': '色号 / 色名', 'add.shadePlaceholder': '选择色号（可选）', 'add.otherShade': '其他（手动输入）', 'add.customShade': '输入色号 / 色名',
+      'add.preview': '将保存为', 'add.previewEmpty': '还没填品牌', 'add.lookupQuery': '输入产品名称',
+      'add.barcodePlaceholder': '输入条码（EAN / UPC）', 'add.noBarcode': '这个条码没有记录。拍一张更快，或手动填写。',
       'add.searchToggle': '可选：从产品库搜索', 'add.searchToggleClose': '收起产品库搜索',
+      'add.toast.brand': '先选择品牌',
+      'shade.ivory': '象牙白', 'shade.natural': '自然色', 'shade.tan': '小麦色', 'shade.apricot': '杏色', 'shade.pink': '粉调', 'shade.coral': '珊瑚', 'shade.rose': '玫瑰',
+      'shade.earth': '大地色', 'shade.pinkbrown': '粉棕', 'shade.smoky': '烟熏', 'shade.mauve': '豆沙', 'shade.milktea': '奶茶', 'shade.truered': '正红', 'shade.nude': '裸色',
+      'shade.brown': '棕', 'shade.black': '黑', 'shade.grey': '灰', 'shade.blue': '蓝', 'shade.clear': '透明', 'shade.colorless': '无色',
       'add.modeName': '名称', 'add.modeBarcode': '条码', 'add.searchBtn': '搜索',
-      'add.nameHint': '使用上方产品名称搜索；中文品牌覆盖有限，搜不到就拍一张。',
+      'add.nameHint': '输入产品名称搜索；中文品牌覆盖有限，搜不到就拍一张。',
       'add.privacy': '只发送名称或条码，不发送使用记录。图片来自 Open Beauty Facts · CC-BY-SA。',
       'add.photoCta': '拍一张产品图', 'add.save': '保存产品',
       'add.searching': '正在公开产品库里搜索…', 'add.noResult': '公开产品库里没有找到。可以拍一张，或手动填写；中文品牌和新色号覆盖很低。',
@@ -1736,11 +1795,18 @@
       'add.photoTitle': 'Product photo (optional)',
       'add.photoHint': 'Front pack, shade label, or swatch. Stored on this device.',
       'add.photoAction': 'Camera / Gallery',
-      'add.name': 'Product name', 'add.namePlaceholder': 'e.g. MAC 508', 'add.barcodePlaceholder': 'Enter barcode (EAN / UPC)', 'add.noBarcode': 'No record for this barcode. Take a photo or enter manually.',
-      'add.brand': 'Brand (optional)', 'add.shade': 'Shade (optional)', 'add.category': 'Category',
+      'add.brandLabel': 'Brand', 'add.brandPlaceholder': 'Choose a brand', 'add.otherBrand': 'Other brand…', 'add.customBrand': 'Enter brand name',
+      'add.category': 'Category', 'add.newCategoryOpt': 'New category…',
+      'add.shadeLabel': 'Shade', 'add.shadePlaceholder': 'Choose a shade (optional)', 'add.otherShade': 'Other (enter manually)', 'add.customShade': 'Enter shade',
+      'add.preview': 'Will be saved as', 'add.previewEmpty': 'No brand yet', 'add.lookupQuery': 'Enter product name',
+      'add.barcodePlaceholder': 'Enter barcode (EAN / UPC)', 'add.noBarcode': 'No record for this barcode. Take a photo or enter manually.',
       'add.searchToggle': 'Optional: search catalog', 'add.searchToggleClose': 'Hide catalog search',
+      'add.toast.brand': 'Choose a brand',
+      'shade.ivory': 'Ivory', 'shade.natural': 'Natural', 'shade.tan': 'Tan', 'shade.apricot': 'Apricot', 'shade.pink': 'Pink', 'shade.coral': 'Coral', 'shade.rose': 'Rose',
+      'shade.earth': 'Earth', 'shade.pinkbrown': 'Pink brown', 'shade.smoky': 'Smoky', 'shade.mauve': 'Mauve', 'shade.milktea': 'Milk tea', 'shade.truered': 'True red', 'shade.nude': 'Nude',
+      'shade.brown': 'Brown', 'shade.black': 'Black', 'shade.grey': 'Grey', 'shade.blue': 'Blue', 'shade.clear': 'Clear', 'shade.colorless': 'Colorless',
       'add.modeName': 'Name', 'add.modeBarcode': 'Barcode', 'add.searchBtn': 'Search',
-      'add.nameHint': 'Use the product name above. Chinese brands are poorly covered; take a photo if not found.',
+      'add.nameHint': 'Search by product name. Chinese brands are poorly covered; take a photo if not found.',
       'add.privacy': 'Only the name or barcode is sent, never your logs. Images from Open Beauty Facts · CC-BY-SA.',
       'add.photoCta': 'Take a product photo', 'add.save': 'Save product',
       'add.searching': 'Searching the public catalog…', 'add.noResult': 'Not found. Take a photo or enter manually; Chinese brands and new shades are poorly covered.',
@@ -1829,11 +1895,18 @@
       'add.photoTitle': 'アイテム写真（任意）',
       'add.photoHint': '正面パッケージ・色番ラベル・スウォッチ可。端末内のみ保存。',
       'add.photoAction': '撮影 / アルバム',
-      'add.name': 'アイテム名', 'add.namePlaceholder': '例：MAC 508', 'add.barcodePlaceholder': 'バーコードを入力（EAN / UPC）', 'add.noBarcode': 'このバーコードの記録はありません。撮影するか手入力してください。',
-      'add.brand': 'ブランド（任意）', 'add.shade': '色番（任意）', 'add.category': 'カテゴリ',
+      'add.brandLabel': 'ブランド名', 'add.brandPlaceholder': 'ブランドを選択', 'add.otherBrand': 'その他のブランド…', 'add.customBrand': 'ブランド名を入力',
+      'add.category': 'カテゴリ', 'add.newCategoryOpt': '新しいカテゴリ…',
+      'add.shadeLabel': '色番・色名', 'add.shadePlaceholder': '色番を選択（任意）', 'add.otherShade': 'その他（手入力）', 'add.customShade': '色番・色名を入力',
+      'add.preview': '保存名', 'add.previewEmpty': 'ブランド未入力', 'add.lookupQuery': '商品名を入力',
+      'add.barcodePlaceholder': 'バーコードを入力（EAN / UPC）', 'add.noBarcode': 'このバーコードの記録はありません。撮影するか手入力してください。',
       'add.searchToggle': '任意：カタログを検索', 'add.searchToggleClose': 'カタログ検索を閉じる',
+      'add.toast.brand': 'ブランドを選択してください',
+      'shade.ivory': 'アイボリー', 'shade.natural': 'ナチュラル', 'shade.tan': 'タン', 'shade.apricot': 'アプリコット', 'shade.pink': 'ピンク', 'shade.coral': 'コーラル', 'shade.rose': 'ローズ',
+      'shade.earth': 'アース', 'shade.pinkbrown': 'ピンクブラウン', 'shade.smoky': 'スモーキー', 'shade.mauve': 'モーヴ', 'shade.milktea': 'ミルクティー', 'shade.truered': 'トゥルーレッド', 'shade.nude': 'ヌード',
+      'shade.brown': 'ブラウン', 'shade.black': 'ブラック', 'shade.grey': 'グレー', 'shade.blue': 'ブルー', 'shade.clear': 'クリア', 'shade.colorless': '無色',
       'add.modeName': '名前', 'add.modeBarcode': 'バーコード', 'add.searchBtn': '検索',
-      'add.nameHint': '上のアイテム名で検索します。中国ブランドは収録が少ないので、見つからなければ撮影してください。',
+      'add.nameHint': '商品名で検索します。中国ブランドは収録が少ないので、見つからなければ撮影してください。',
       'add.privacy': '名前またはバーコードのみ送信し、使用記録は送信しません。画像：Open Beauty Facts · CC-BY-SA。',
       'add.photoCta': 'アイテム写真を撮る', 'add.save': 'アイテムを保存',
       'add.searching': '公開カタログを検索中…', 'add.noResult': '見つかりません。撮影するか手入力してください。中国ブランドは収録が少ないです。',
@@ -1922,11 +1995,18 @@
       'add.photoTitle': '제품 사진 (선택)',
       'add.photoHint': '정면 패키지, 색상 라벨, 스와치 가능. 기기에만 저장.',
       'add.photoAction': '촬영 / 앨범',
-      'add.name': '제품명', 'add.namePlaceholder': '예: MAC 508', 'add.barcodePlaceholder': '바코드 입력 (EAN / UPC)', 'add.noBarcode': '이 바코드 기록이 없어요. 사진을 찍거나 직접 입력하세요.',
-      'add.brand': '브랜드 (선택)', 'add.shade': '색상 (선택)', 'add.category': '카테고리',
+      'add.brandLabel': '브랜드명', 'add.brandPlaceholder': '브랜드 선택', 'add.otherBrand': '다른 브랜드…', 'add.customBrand': '브랜드명 입력',
+      'add.category': '카테고리', 'add.newCategoryOpt': '새 카테고리…',
+      'add.shadeLabel': '색상', 'add.shadePlaceholder': '색상 선택 (선택)', 'add.otherShade': '기타 (직접 입력)', 'add.customShade': '색상 입력',
+      'add.preview': '저장 이름', 'add.previewEmpty': '브랜드 없음', 'add.lookupQuery': '제품명 입력',
+      'add.barcodePlaceholder': '바코드 입력 (EAN / UPC)', 'add.noBarcode': '이 바코드 기록이 없어요. 사진을 찍거나 직접 입력하세요.',
       'add.searchToggle': '선택: 카탈로그 검색', 'add.searchToggleClose': '카탈로그 검색 닫기',
+      'add.toast.brand': '브랜드를 선택하세요',
+      'shade.ivory': '아이보리', 'shade.natural': '내추럴', 'shade.tan': '탠', 'shade.apricot': '살구', 'shade.pink': '핑크', 'shade.coral': '코럴', 'shade.rose': '로즈',
+      'shade.earth': '어스', 'shade.pinkbrown': '핑크 브라운', 'shade.smoky': '스모키', 'shade.mauve': '모브', 'shade.milktea': '밀크티', 'shade.truered': '트루 레드', 'shade.nude': '누드',
+      'shade.brown': '브라운', 'shade.black': '블랙', 'shade.grey': '그레이', 'shade.blue': '블루', 'shade.clear': '투명', 'shade.colorless': '무색',
       'add.modeName': '이름', 'add.modeBarcode': '바코드', 'add.searchBtn': '검색',
-      'add.nameHint': '위 제품명으로 검색합니다. 중국 브랜드는 거의 없으니 안 보이면 사진을 찍으세요.',
+      'add.nameHint': '제품명으로 검색하세요. 중국 브랜드는 거의 없으니 안 보이면 사진을 찍으세요.',
       'add.privacy': '이름 또는 바코드만 전송하며 사용 기록은 보내지 않습니다. 이미지: Open Beauty Facts · CC-BY-SA.',
       'add.photoCta': '제품 사진 찍기', 'add.save': '제품 저장',
       'add.searching': '공개 카탈로그 검색 중…', 'add.noResult': '찾지 못했어요. 사진을 찍거나 직접 입력하세요. 중국 브랜드와 신규 색상은 거의 없어요.',
@@ -2022,16 +2102,12 @@
     '产品图片（可选）': 'add.photoTitle',
     '正面包装、色号标签或试色都可以。图片只存在本机。': 'add.photoHint',
     '拍照 / 相册': 'add.photoAction',
-    '产品名称': 'add.name',
-    '品牌（可选）': 'add.brand',
-    '色号（可选）': 'add.shade',
-    '类别': 'add.category',
     '可选：从产品库搜索': 'add.searchToggle',
     '收起产品库搜索': 'add.searchToggleClose',
     '名称': 'add.modeName',
     '条码': 'add.modeBarcode',
     '搜索': 'add.searchBtn',
-    '使用上方产品名称搜索；中文品牌覆盖有限，搜不到就拍一张。': 'add.nameHint',
+    '输入产品名称搜索；中文品牌覆盖有限，搜不到就拍一张。': 'add.nameHint',
     '只发送名称或条码，不发送使用记录。图片来自 Open Beauty Facts · CC-BY-SA。': 'add.privacy',
     '图片来源：Open Beauty Facts · CC-BY-SA': 'add.attribution',
     '拍一张产品图': 'add.photoCta',
@@ -2139,14 +2215,21 @@
     renderThemePicker();
     renderLanguagePicker();
     renderThemeChips();
+    renderBrandOptions();
     renderProductCats();
+    renderShadeOptions();
+    updateProductPreview();
     renderSheetGroups();
     updateSelected();
     $('#productSearch').placeholder = t('products.search');
     $('#quickInput').placeholder = t('log.placeholder');
-    $('#pName').placeholder = t('add.namePlaceholder');
-    $('#pBrand').placeholder = t('add.brand');
-    $('#pShade').placeholder = t('add.shade');
+    $('#pBrandLabel').textContent = t('add.brandLabel');
+    $('#pCatLabel').textContent = t('add.category');
+    $('#pShadeLabel').textContent = t('add.shadeLabel');
+    $('#pPreviewLabel').textContent = t('add.preview');
+    $('#pBrandCustom').placeholder = t('add.customBrand');
+    $('#pShadeCustom').placeholder = t('add.customShade');
+    $('#lookupQuery').placeholder = t('add.lookupQuery');
     $('#barcodeInput').placeholder = t('add.barcodePlaceholder');
     $('#profileStats').textContent = t('me.stats', { products: 80, records: 255 });
     $('#lookupToggleText').textContent = $('#lookupPanel').classList.contains('hidden') ? t('add.searchToggle') : t('add.searchToggleClose');
@@ -2554,6 +2637,7 @@
     persistCustomCats();
     renderFilters();
     renderProductCats();
+    renderShadeOptions();
     if (state.catPanelOpen) renderCategoryPanel();
     toast(t('cats.toast.added', { name }));
     return name;
@@ -2570,6 +2654,7 @@
     renderFilters();
     renderProducts();
     renderProductCats();
+    renderShadeOptions();
     renderCategoryPanel();
     toast(t('cats.toast.deleted', { name }));
   }
@@ -2620,6 +2705,7 @@
     state.pendingCategory = name;
     $('#pCatNew').classList.add('hidden');
     renderProductCats();
+    renderShadeOptions();
   }));
   $('#pCatInput').addEventListener('keydown', e => {
     if (e.key === 'Enter') {
@@ -2628,6 +2714,7 @@
         state.pendingCategory = name;
         $('#pCatNew').classList.add('hidden');
         renderProductCats();
+        renderShadeOptions();
       });
     }
   });
@@ -2671,7 +2758,7 @@
         ${visual}
         <span class="p-main">
           <span class="p-name">${escapeHtml(p.name)}${badge}</span>
-          <span class="p-sub">${escapeHtml(catLabel(p.cat))} · ${escapeHtml(p.shade || '')}</span>
+          <span class="p-sub">${escapeHtml([catLabel(p.cat), p.shade].filter(Boolean).join(' · '))}</span>
         </span>
         <span class="p-stats"><span class="p-uses"><b>${p.uses}</b><small>${t('unit.times')}</small></span><span class="p-last">${p.last || '—'}</span></span>
       </button>`;
@@ -2691,20 +2778,167 @@
     }[c]));
   }
 
+  function getBrandValue() {
+    const select = $('#pBrandSelect');
+    if (!select) return '';
+    return select.value === '__other__' ? $('#pBrandCustom').value.trim() : select.value;
+  }
+
+  function updateProductPreview() {
+    const name = [getBrandValue(), getShadeValue()].filter(Boolean).join(' ');
+    const preview = $('#pPreviewName');
+    if (preview) preview.textContent = name || t('add.previewEmpty');
+  }
+
+  function setBrandValue(value) {
+    const name = String(value || '').trim();
+    const select = $('#pBrandSelect');
+    const custom = $('#pBrandCustom');
+    const match = BRAND_OPTIONS.find(brand => brand.toLowerCase() === name.toLowerCase());
+    if (match) {
+      select.value = match;
+      custom.value = '';
+      custom.classList.add('hidden');
+    } else if (name) {
+      select.value = '__other__';
+      custom.value = name;
+      custom.classList.remove('hidden');
+    } else {
+      select.value = '';
+      custom.value = '';
+      custom.classList.add('hidden');
+    }
+    select.classList.toggle('is-empty', !select.value);
+    updateProductPreview();
+  }
+
+  function renderBrandOptions() {
+    const select = $('#pBrandSelect');
+    if (!select) return;
+    const current = getBrandValue();
+    select.innerHTML = `<option value="">${escapeHtml(t('add.brandPlaceholder'))}</option>`
+      + BRAND_OPTIONS.map(brand => `<option value="${escapeHtml(brand)}">${escapeHtml(brand)}</option>`).join('')
+      + `<option value="__other__">${escapeHtml(t('add.otherBrand'))}</option>`;
+    if (BRAND_OPTIONS.includes(current)) {
+      select.value = current;
+      $('#pBrandCustom').value = '';
+      $('#pBrandCustom').classList.add('hidden');
+    } else if (current) {
+      select.value = '__other__';
+      $('#pBrandCustom').value = current;
+      $('#pBrandCustom').classList.remove('hidden');
+    } else {
+      select.value = '';
+      $('#pBrandCustom').value = '';
+      $('#pBrandCustom').classList.add('hidden');
+    }
+    select.classList.toggle('is-empty', !select.value);
+    updateProductPreview();
+  }
+
+  function shadeKeysFor(category) {
+    return SHADE_PRESETS[category] || SHADE_FALLBACK;
+  }
+
+  function getShadeValue() {
+    const select = $('#pShadeSelect');
+    if (!select) return '';
+    if (select.value === '__other__') return $('#pShadeCustom').value.trim();
+    if (select.value.startsWith('shade:')) return t('shade.' + select.value.slice(6));
+    return '';
+  }
+
+  function setShadeValue(value) {
+    const shade = String(value || '').trim();
+    const select = $('#pShadeSelect');
+    const custom = $('#pShadeCustom');
+    const keys = shadeKeysFor(state.pendingCategory);
+    const match = keys.find(key => key === shade || t('shade.' + key) === shade);
+    if (match) {
+      select.value = 'shade:' + match;
+      custom.value = '';
+      custom.classList.add('hidden');
+    } else if (shade) {
+      select.value = '__other__';
+      custom.value = shade;
+      custom.classList.remove('hidden');
+    } else {
+      select.value = '';
+      custom.value = '';
+      custom.classList.add('hidden');
+    }
+    select.classList.toggle('is-empty', !select.value);
+    updateProductPreview();
+  }
+
+  function renderShadeOptions() {
+    const select = $('#pShadeSelect');
+    if (!select) return;
+    const current = getShadeValue();
+    const keys = shadeKeysFor(state.pendingCategory);
+    select.innerHTML = `<option value="">${escapeHtml(t('add.shadePlaceholder'))}</option>`
+      + keys.map(key => `<option value="shade:${key}">${escapeHtml(t('shade.' + key))}</option>`).join('')
+      + `<option value="__other__">${escapeHtml(t('add.otherShade'))}</option>`;
+    const match = keys.find(key => t('shade.' + key) === current);
+    if (match) {
+      select.value = 'shade:' + match;
+      $('#pShadeCustom').value = '';
+      $('#pShadeCustom').classList.add('hidden');
+    } else if (current) {
+      select.value = '__other__';
+      $('#pShadeCustom').value = current;
+      $('#pShadeCustom').classList.remove('hidden');
+    } else {
+      select.value = '';
+      $('#pShadeCustom').value = '';
+      $('#pShadeCustom').classList.add('hidden');
+    }
+    select.classList.toggle('is-empty', !select.value);
+    updateProductPreview();
+  }
+
   function renderProductCats() {
-    $('#pCats').innerHTML = allCats().map(c => `
-      <button class="chip ${state.pendingCategory === c ? 'active' : ''}" data-pcat="${escapeHtml(c)}" type="button">${escapeHtml(catLabel(c))}</button>`).join('')
-      + `<button class="chip chip-dashed" data-new-pcat type="button">+ ${escapeHtml(t('cats.new'))}</button>`;
-    $$('#pCats [data-pcat]').forEach(b => b.addEventListener('click', () => {
-      state.pendingCategory = b.dataset.pcat;
-      renderProductCats();
-    }));
-    const newBtn = $('#pCats [data-new-pcat]');
-    if (newBtn) newBtn.addEventListener('click', () => {
+    const select = $('#pCats');
+    if (!select) return;
+    const cats = allCats();
+    if (!cats.includes(state.pendingCategory)) state.pendingCategory = '其他';
+    select.innerHTML = cats.map(cat =>
+      `<option value="${escapeHtml(cat)}">${escapeHtml(catLabel(cat))}</option>`).join('')
+      + `<option value="__new__">${escapeHtml('＋ ' + t('add.newCategoryOpt'))}</option>`;
+    select.value = state.pendingCategory;
+  }
+
+  $('#pBrandSelect').addEventListener('change', e => {
+    const isOther = e.target.value === '__other__';
+    $('#pBrandCustom').classList.toggle('hidden', !isOther);
+    if (isOther) $('#pBrandCustom').focus();
+    else $('#pBrandCustom').value = '';
+    e.target.classList.toggle('is-empty', !e.target.value);
+    updateProductPreview();
+  });
+  $('#pBrandCustom').addEventListener('input', updateProductPreview);
+
+  $('#pCats').addEventListener('change', e => {
+    if (e.target.value === '__new__') {
       $('#pCatNew').classList.remove('hidden');
       $('#pCatInput').focus();
-    });
-  }
+      return;
+    }
+    state.pendingCategory = e.target.value;
+    $('#pCatNew').classList.add('hidden');
+    $('#pCatInput').value = '';
+    renderShadeOptions();
+  });
+
+  $('#pShadeSelect').addEventListener('change', e => {
+    const isOther = e.target.value === '__other__';
+    $('#pShadeCustom').classList.toggle('hidden', !isOther);
+    if (isOther) $('#pShadeCustom').focus();
+    else $('#pShadeCustom').value = '';
+    e.target.classList.toggle('is-empty', !e.target.value);
+    updateProductPreview();
+  });
+  $('#pShadeCustom').addEventListener('input', updateProductPreview);
 
   function setPendingPhoto(url, source) {
     state.pendingPhoto = url;
@@ -2717,22 +2951,22 @@
   }
 
   function resetProductForm() {
-    $('#pName').value = '';
-    $('#pBrand').value = '';
-    $('#pShade').value = '';
     state.pendingPhoto = null;
     state.pendingPhotoSource = null;
     state.pendingCategory = '口红';
-    $('#pCatNew').classList.add('hidden');
-    $('#pCatInput').value = '';
     state.lookupResults = [];
     state.lookupMode = 'name';
     state.pendingCatalog = null;
+    $('#pCatNew').classList.add('hidden');
+    $('#pCatInput').value = '';
+    $('#pBrandCustom').value = '';
+    $('#pShadeCustom').value = '';
     $('#photoPreview').src = '';
     $('#photoPreview').classList.add('hidden');
     $('#photoPlaceholder').classList.remove('hidden');
     $('#photoAttribution').classList.add('hidden');
     $('#lookupResults').innerHTML = '';
+    $('#lookupQuery').value = '';
     $('#lookupPanel').classList.add('hidden');
     $('#lookupToggle').classList.remove('open');
     $('#lookupToggleText').textContent = t('add.searchToggle');
@@ -2740,7 +2974,12 @@
     $$('.lookup-tab').forEach(b => b.classList.toggle('active', b.dataset.lookupMode === 'name'));
     $('#barcodeInput').classList.add('hidden');
     $('#lookupHint').classList.remove('hidden');
+    renderBrandOptions();
+    setBrandValue('');
     renderProductCats();
+    renderShadeOptions();
+    setShadeValue('');
+    updateProductPreview();
   }
 
   function openProductSheet(presetCategory) {
@@ -2748,6 +2987,7 @@
     if (presetCategory && allCats().includes(presetCategory)) {
       state.pendingCategory = presetCategory;
       renderProductCats();
+      renderShadeOptions();
     }
     openSheet('#productSheet');
   }
@@ -2793,11 +3033,12 @@
     state.lookupMode = mode;
     $$('.lookup-tab').forEach(b => b.classList.toggle('active', b.dataset.lookupMode === mode));
     const isBarcode = mode === 'barcode';
+    $('#lookupQuery').classList.toggle('hidden', isBarcode);
     $('#barcodeInput').classList.toggle('hidden', !isBarcode);
     $('#lookupHint').classList.toggle('hidden', isBarcode);
     $('#lookupResults').innerHTML = '';
     state.lookupResults = [];
-    if (isBarcode) setTimeout(() => $('#barcodeInput').focus(), 50);
+    setTimeout(() => (isBarcode ? $('#barcodeInput') : $('#lookupQuery')).focus(), 50);
   }
 
   function setLookupLoading() {
@@ -2845,7 +3086,7 @@
   }
 
   async function lookupByName() {
-    const query = $('#pName').value.trim();
+    const query = $('#lookupQuery').value.trim();
     if (!query) { toast(t('add.toast.name')); return; }
     setLookupLoading();
     const controller = new AbortController();
@@ -2933,8 +3174,13 @@
         setPendingPhoto(imageUrl, 'openbeautyfacts');
       }
     }
-    $('#pName').value = p.product_name || $('#pName').value;
-    $('#pBrand').value = p.brands || $('#pBrand').value;
+    const brand = (p.brands || '').trim();
+    let shade = (p.product_name || '').trim();
+    if (brand && shade.toLowerCase().startsWith(brand.toLowerCase())) {
+      shade = shade.slice(brand.length).replace(/^[\s\-–—·]+/, '').trim();
+    }
+    setBrandValue(brand || getBrandValue());
+    setShadeValue(shade);
     state.pendingCatalog = {
       source: 'openbeautyfacts',
       code: p.code || $('#barcodeInput').value.trim() || '',
@@ -2948,20 +3194,31 @@
   });
 
   $('#saveProduct').addEventListener('click', () => {
-    const name = $('#pName').value.trim();
-    if (!name) { toast(t('add.toast.name')); return; }
+    const brand = getBrandValue();
+    if (!brand) { toast(t('add.toast.brand')); return; }
+    let cat = $('#pCats').value;
+    if (cat === '__new__') {
+      cat = addCustomCategory($('#pCatInput').value);
+      if (!cat) return;
+      state.pendingCategory = cat;
+      $('#pCatNew').classList.add('hidden');
+      renderProductCats();
+      renderShadeOptions();
+    }
+    const shade = getShadeValue();
+    const name = [brand, shade].filter(Boolean).join(' ');
     const id = 'custom-' + Date.now();
     PRODUCTS.push({
       id,
       name,
-      brand: $('#pBrand').value.trim(),
-      shade: $('#pShade').value.trim(),
-      cat: state.pendingCategory,
+      brand,
+      shade,
+      cat,
       uses: 0,
       total: 0,
       last: '',
       status: 'active',
-      aliases: [name.toLowerCase()],
+      aliases: [...new Set([name, brand, shade].filter(Boolean).map(value => value.toLowerCase()))],
       photo: state.pendingPhoto || null,
       photoSource: state.pendingPhotoSource || null,
       catalogSource: state.pendingCatalog?.source || null,
