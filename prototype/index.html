@@ -64,7 +64,7 @@
     --tabbar-bg: rgba(255, 250, 250, .92);
     --appbar-bg: rgba(255, 250, 250, .90);
     --sheet-foot-bg: rgba(255, 250, 250, .96);
-    --shadow: 0 10px 30px rgba(48, 30, 35, .07);
+    --shadow: 0 8px 26px rgba(48, 30, 35, .045);
     --accent: #FFA3A8;
     --accent-deep: #CE6576;
     --accent-soft: #FFF0EF;
@@ -99,7 +99,7 @@
     --tabbar-bg: rgba(23, 17, 19, .93);
     --appbar-bg: rgba(23, 17, 19, .91);
     --sheet-foot-bg: rgba(23, 17, 19, .96);
-    --shadow: 0 12px 32px rgba(0, 0, 0, .38);
+    --shadow: 0 12px 34px rgba(0, 0, 0, .32);
     --accent: #F29DA9;
     --accent-deep: #C76172;
     --accent-soft: #3A252A;
@@ -163,7 +163,7 @@
     background: var(--appbar-bg);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(0,0,0,.035);
     position: relative;
     z-index: 30;
   }
@@ -230,6 +230,7 @@
     pointer-events: none;
   }
   [data-mode="dark"] .home-indicator { background: rgba(255,255,255,.3); }
+  [data-mode="dark"] .appbar { border-bottom-color: rgba(255,255,255,.05); }
   html.preview-ios .ios-status { display: flex; }
   html.preview-ios .app { padding-top: 0; }
   html.preview-ios .appbar { height: calc(52px + 44px); padding-top: 44px; }
@@ -287,16 +288,16 @@
 
   .card {
     background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 22px;
+    border: 0;
+    border-radius: 24px;
     box-shadow: var(--shadow);
   }
 
   /* hero */
   .hero {
     position: relative;
-    border-radius: 26px;
-    padding: 18px;
+    border-radius: 28px;
+    padding: 19px;
     color: #fff;
     background:
       radial-gradient(120% 100% at 92% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 55%),
@@ -364,15 +365,16 @@
   /* calendar */
   .calendar-card { padding: 12px; margin-top: 14px; }
   .calendar-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-  .calendar-title { flex: 1; text-align: center; font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+  .calendar-title { flex: 1; text-align: center; font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: .02em; }
   .cal-nav { width: 30px; height: 30px; border-radius: 9px; background: var(--soft); color: var(--ink-2); display: grid; place-items: center; flex: none; }
   .cal-today { height: 30px; padding: 0 9px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; font-weight: 600; flex: none; }
   .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 2px; }
   .cal-weekdays span { text-align: center; font-size: 9px; color: var(--muted); font-weight: 500; }
   .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
   .cal-day {
-    height: 33px;
-    border-radius: 10px;
+    width: 33px; height: 33px;
+    margin: 0 auto;
+    border-radius: 50%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -383,10 +385,10 @@
     font-variant-numeric: tabular-nums;
     position: relative;
   }
-  .cal-day.has-log { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+  .cal-day.has-log { background: transparent; color: var(--accent-ink); font-weight: 600; }
   .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent-deep); }
   .cal-day.has-log::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-deep); margin-top: 2px; }
-  .calendar-hint { font-size: 9.5px; color: var(--muted); text-align: right; padding: 9px 2px 1px; }
+  .calendar-hint { width: fit-content; margin: 9px 0 0 auto; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 9.5px; font-weight: 500; }
 
   /* recent */
   .recent-card { padding: 14px 16px 4px; margin-top: 12px; }
@@ -395,6 +397,10 @@
   .recent-list { padding: 0; }
   .recent-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); text-align: left; }
   .recent-item:last-child { border-bottom: 0; }
+  .recent-item.is-first .recent-date { width: 64px; padding: 7px 8px; border-radius: 13px; background: var(--accent-soft); }
+  .recent-item.is-first .recent-date b { color: var(--accent-ink); }
+  .recent-item.is-first .recent-date small { color: var(--accent-ink); opacity: .6; }
+  .recent-item.is-first .recent-main b { font-size: 13px; }
   .recent-date { width: 58px; flex: none; }
   .recent-date b { display: block; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.35; }
   .recent-date small { display: block; font-size: 9px; color: var(--muted); margin-top: 3px; }
@@ -413,9 +419,9 @@
     align-items: center;
     gap: 9px;
     height: 46px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 15px;
+    background: var(--soft);
+    border: 1px solid transparent;
+    border-radius: 16px;
     padding: 0 14px;
     color: var(--muted);
     margin-bottom: 12px;
@@ -429,8 +435,8 @@
     height: 31px;
     padding: 0 13px;
     border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--card);
+    border: 1px solid transparent;
+    background: var(--soft);
     font-size: 12px;
     color: var(--ink-2);
     font-weight: 500;
@@ -662,6 +668,8 @@
   .menu-body span { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
   .chev { color: var(--chev); flex: none; }
   .fine { font-size: 9.5px; color: var(--muted); line-height: 1.7; margin: 16px 4px 0; text-align: center; }
+  .local-note { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 9.5px; color: var(--muted); margin: 14px 4px 0; }
+  .local-note svg { flex: none; }
 
   /* tab bar */
   .tabbar {
@@ -747,8 +755,8 @@
     height: 32px;
     padding: 0 12px;
     border-radius: 999px;
-    background: var(--card);
-    border: 1px solid var(--line);
+    background: var(--soft);
+    border: 1px solid transparent;
     font-size: 11.5px;
     color: var(--ink-2);
     display: inline-flex;
@@ -861,9 +869,9 @@
   .form-input {
     width: 100%;
     height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--card);
+    border: 1px solid transparent;
+    border-radius: 13px;
+    background: var(--soft);
     padding: 0 12px;
     font-size: 16px;
     outline: 0;
@@ -878,9 +886,9 @@
     height: 44px;
     appearance: none;
     -webkit-appearance: none;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--card);
+    border: 1px solid transparent;
+    border-radius: 13px;
+    background: var(--soft);
     padding: 0 38px 0 12px;
     font-size: 13px;
     outline: 0;
@@ -993,43 +1001,6 @@
   .wear-product small { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
   .wear-empty { font-size: 10px; color: var(--muted); margin-top: 8px; }
 
-  /* import */
-  .import-area {
-    width: 100%;
-    min-height: 132px;
-    border: 1px solid var(--line);
-    border-radius: 15px;
-    background: var(--card);
-    padding: 13px;
-    font-size: 12px;
-    line-height: 1.8;
-    resize: vertical;
-    outline: 0;
-    color: var(--ink);
-  }
-  .hint { font-size: 10.5px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
-  .import-result { margin-top: 14px; }
-  .import-banner {
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    color: var(--accent-ink);
-    border-radius: 13px;
-    padding: 11px 12px;
-    font-size: 10.5px;
-    line-height: 1.6;
-  }
-  .import-banner b { font-weight: 600; }
-  .preview-row {
-    display: flex;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 10.5px;
-  }
-  .preview-row:last-child { border-bottom: 0; }
-  .preview-date { width: 40px; flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .preview-text { flex: 1; color: var(--ink-2); line-height: 1.5; }
-  .preview-state { color: var(--accent-ink); flex: none; font-size: 9px; }
   .hidden { display: none !important; }
 
   /* toast */
@@ -1124,7 +1095,7 @@
             </div>
             <div class="cal-weekdays" id="calWeekdays"></div>
             <div class="calendar-grid" id="calendarGrid"></div>
-            <div class="calendar-hint">点有记录的日子查看</div>
+            <div class="calendar-hint" id="calendarHint">点有记录的日子查看</div>
           </div>
 
           <div class="card recent-card">
@@ -1253,20 +1224,6 @@
               <div class="pref-label">语言</div>
               <div class="lang-grid" id="langGrid"></div>
             </div>
-            <button class="menu-item" id="importBtn">
-              <span class="menu-ic">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
-              </span>
-              <span class="menu-body"><b>从备忘录导入</b><span>粘贴旧记录，自动识别 221 条历史</span></span>
-              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-            </button>
-            <button class="menu-item" id="backupBtn">
-              <span class="menu-ic">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-              </span>
-              <span class="menu-body"><b>备份与恢复</b><span>上次备份：还没备份过</span></span>
-              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-            </button>
             <button class="menu-item" id="remindBtn">
               <span class="menu-ic">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
@@ -1282,6 +1239,10 @@
               <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
             </button>
           </div>
+          <p class="local-note" id="localNote">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            数据只在这台设备上，不会上传。
+          </p>
           <p class="fine">原型演示 · 产品与记录来自 2023–2026 备忘录<br>价格与部分次数为示意数据</p>
         </section>
       </main>
@@ -1359,37 +1320,6 @@
             <button class="secondary" id="detailEmpty">标记空瓶</button>
             <button class="primary" id="detailLog">记录一次</button>
           </div>
-        </div>
-      </div>
-
-      <!-- ============ IMPORT SHEET ============ -->
-      <div class="sheet" id="importSheet" role="dialog" aria-modal="true" aria-label="从备忘录导入">
-        <div class="sheet-grab"></div>
-        <div class="sheet-head">
-          <div>
-            <div class="eyebrow">迁移历史</div>
-            <h2>从备忘录导入</h2>
-          </div>
-          <button class="close" data-close aria-label="关闭">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-        </div>
-        <div class="sheet-body">
-          <p class="hint">粘贴任意一段旧备忘录。日期、产品简写、括号次数和美瞳会被自动识别，导入前可以逐条确认。</p>
-          <textarea class="import-area" id="importText">9.15 橘朵杏 pl em08
-11.26 bm16半熟蜜桃nyx16(11)
-11.21 银蓝 毛戈平 mac508 (14) 贝壳(1)
-11.23 遮瑕
-6.12 换粉扑</textarea>
-          <div style="height:10px"></div>
-          <button class="secondary" id="parseImport">解析文本</button>
-          <div class="import-result hidden" id="importResult">
-            <div class="import-banner" id="importBanner"></div>
-            <div id="importPreview"></div>
-          </div>
-        </div>
-        <div class="sheet-foot">
-          <button class="primary" id="confirmImport" disabled>导入记录</button>
         </div>
       </div>
 
@@ -1524,7 +1454,7 @@
     { id:'s03', name:'花知晓 S03', brand:'花知晓', shade:'S03', cat:'口红', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, opened:'2026.05', pao:12, status:'active', aliases:['s03','花知晓s03','花知晓'] },
     { id:'mac508', name:'MAC 508', brand:'MAC', shade:'508', cat:'口红', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, opened:'2026.10', pao:12, status:'active', aliases:['mac508','mac','508'] },
     { id:'shu678', name:'植村秀 678', brand:'植村秀', shade:'678', cat:'口红', color:'#A34A4E', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀'] },
-    { id:'bm', name:'Blank ME Y1', brand:'Blank ME', shade:'Y1', cat:'口红', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blank me','blankme','bmy1','bm16'] },
+    { id:'bm', name:'Blank Me Y1', brand:'Blank Me', shade:'Y1', cat:'口红', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blank me','blankme','bmy1','bm16'] },
     { id:'r02', name:'半熟蜜桃 R02', brand:'花知晓', shade:'半熟蜜桃 R02', cat:'口红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃'] },
     { id:'haichang', name:'海昌 黄', brand:'海昌', shade:'黄 日抛', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', replacement:'日抛', aliases:['海昌黄','海昌','美瞳'] },
     { id:'yunluo', name:'云罗蓝', brand:'晶硕', shade:'云罗蓝 月抛', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', replacement:'月抛', aliases:['云罗蓝','云罗'] }
@@ -1532,7 +1462,7 @@
 
   const THEMES = ['粉棕','蓝','橘','绿','紫','烟熏','淡妆'];
   const BASE_CATS = ['底妆', '腮红', '眼影', '口红', '美瞳', '其他'];
-  const BRAND_OPTIONS = ['彩棠', '花知晓', '橘朵', '完美日记', '珂拉琪', '酵色', 'INTO YOU', '毛戈平', '诗佩妮', '千妍', '美宝莲', '倩碧', 'MAC', '植村秀', 'NYX', '3CE', 'NARS', 'YSL', 'Dior', 'Chanel', 'Blank ME', '海昌', '晶硕', 'Passional Lover'];
+  const BRAND_OPTIONS = ['彩棠', '花知晓', '橘朵', '完美日记', '珂拉琪', '酵色', 'INTO YOU', '毛戈平', '诗佩妮', '千妍', '美宝莲', '倩碧', 'MAC', '植村秀', 'NYX', '3CE', 'NARS', 'YSL', 'Dior', 'Chanel', 'Blank Me', '海昌', '晶硕', 'Passional Lover'];
   const SHADE_PRESETS = {
     '底妆': ['ivory', 'natural', 'tan'],
     '腮红': ['apricot', 'pink', 'coral', 'rose'],
@@ -1577,7 +1507,6 @@
     calendarMonth: 11,
     wearISO: null,
     detailId: null,
-    parsed: false,
     inventoryCount: 80,
     pendingPhoto: null,
     pendingPhotoSource: null,
@@ -1586,9 +1515,9 @@
     lookupMode: 'name',
     pendingCatalog: null,
     wears: [
-      { iso:'2026-12-01', date:'12.1', weekday:'周二', title:'彩棠 · 倩碧 · Blank ME Y1', ids:['caitang','clinique','bm'], type:'makeup', theme:'通勤', note:'底妆薄一点，腮红只扫了颧骨。' },
+      { iso:'2026-12-01', date:'12.1', weekday:'周二', title:'彩棠 · 倩碧 · Blank Me Y1', ids:['caitang','clinique','bm'], type:'makeup', theme:'通勤', note:'底妆薄一点，腮红只扫了颧骨。' },
       { iso:'2026-11-29', date:'11.29', weekday:'周日', title:'植村秀678 · 毛戈平 · 半熟蜜桃R02', ids:['shu678','maogp','r02'], type:'makeup', theme:'半熟蜜桃', note:'想试试 678 和 R02 搭在一起。' },
-      { iso:'2026-11-26', date:'11.26', weekday:'周四', title:'Blank ME Y1 · 半熟蜜桃 R02 · NYX16', ids:['bm','nyx','r02'], type:'makeup', theme:'日常' },
+      { iso:'2026-11-26', date:'11.26', weekday:'周四', title:'Blank Me Y1 · 半熟蜜桃 R02 · NYX16', ids:['bm','nyx','r02'], type:'makeup', theme:'日常' },
       { iso:'2026-11-24', date:'11.24', weekday:'周二', title:'遮瑕', ids:[], type:'conceal', note:'只遮了痘印和黑眼圈。' },
       { iso:'2026-11-21', date:'11.21', weekday:'周六', title:'银蓝 · 毛戈平 · MAC508 · 贝壳', ids:['maogp','mac508','haichang'], type:'makeup', theme:'银蓝' },
       { iso:'2026-11-19', date:'11.19', weekday:'周四', title:'毛戈平 · 花知晓 JE03', ids:['maogp'], type:'makeup' },
@@ -1621,7 +1550,7 @@
       'today.btnLog': '记录今天的妆容', 'today.btnAgain': '再记一条',
       'today.productsCount': '{count} 件产品',
       'today.concealMeta': '局部妆容 · 不计入次数',
-      'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'recent.title': '最近', 'recent.hint': '点开看明细', 'recent.empty': '还没有记录',
+      'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'calendar.count': '本月记录 {count} 天', 'recent.title': '最近', 'recent.hint': '点开看明细', 'recent.empty': '还没有记录',
       'wear.eyebrow': '妆容记录', 'wear.noProducts': '没有产品明细', 'wear.again': '用这次的产品再记',
       'products.eyebrow': '我的收藏', 'products.title': '产品', 'products.add': '添加产品',
       'products.search': '买之前先搜：品牌、类型、型号或简写',
@@ -1643,10 +1572,9 @@
       'me.subtitle': '本地优先 · 先给自己和朋友用',
       'me.stats': '只给自己和朋友用 · {products} 件产品 · {records} 次记录',
       'me.appearance': '外观', 'me.language': '语言',
-      'menu.import': '从备忘录导入', 'menu.importSub': '粘贴旧记录，自动识别 221 条历史',
-      'menu.backup': '备份与恢复', 'menu.backupSub': '上次备份：还没备份过',
       'menu.remind': '提醒', 'menu.remindSub': '美瞳到期 · 粉扑更换 · 保质期',
       'menu.install': '安装到主屏幕', 'menu.installSub': 'iOS：分享 → 添加到主屏幕',
+      'me.localOnly': '数据只在这台设备上，不会上传。',
       'me.fine1': '原型演示 · 产品与记录来自 2023–2026 备忘录',
       'me.fine2': '价格与部分次数为示意数据',
       'mode.light': '浅色', 'mode.dark': '深色', 'mode.toast': '已切换到{mode}',
@@ -1695,14 +1623,6 @@
       'add.toast.selected': '已选择这个产品，可继续补充信息',
       'add.toast.saved': '已添加 {name}',
       'add.network': '网络不可用，或产品库暂时没响应。先拍一张，或手动填写。',
-      'import.eyebrow': '迁移历史',
-      'import.hint': '粘贴任意一段旧备忘录。日期、产品简写、括号次数和美瞳会被自动识别，导入前可以逐条确认。',
-      'import.parse': '解析文本', 'import.confirm': '导入记录',
-      'import.banner': '识别到 {count} 条记录 · {ok} 条可直接导入 · {pending} 条待确认',
-      'import.state.ready': '可导入', 'import.state.review': '待确认', 'import.state.skip': '跳过',
-      'import.toast.none': '没识别到日期行',
-      'import.toast.demo': '演示原型：导入器将在 MVP 中实现',
-      'toast.backup': '备份与恢复 · 原型未开放',
       'toast.remind': '美瞳 3 天后到期 · 粉扑该换了（示意）',
       'toast.install': 'iOS：分享 → 添加到主屏幕',
       'lang.toast': '已切换到 {language}'
@@ -1719,7 +1639,7 @@
       'today.btnLog': "Log today's look", 'today.btnAgain': 'Log another',
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
-      'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'recent.title': 'Recent', 'recent.hint': 'Tap for details', 'recent.empty': 'No looks yet',
+      'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'calendar.count': '{count} days logged', 'recent.title': 'Recent', 'recent.hint': 'Tap for details', 'recent.empty': 'No looks yet',
       'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again',
       'products.eyebrow': 'My collection', 'products.title': 'Products', 'products.add': 'Add product',
       'products.search': 'Search brand, type, model, or nickname',
@@ -1741,10 +1661,9 @@
       'me.subtitle': 'Local-first · for me and friends',
       'me.stats': 'For me and friends · {products} products · {records} logs',
       'me.appearance': 'Appearance', 'me.language': 'Language',
-      'menu.import': 'Import from notes', 'menu.importSub': 'Paste old logs, detect ~221 entries',
-      'menu.backup': 'Backup & restore', 'menu.backupSub': 'Last backup: never',
       'menu.remind': 'Reminders', 'menu.remindSub': 'Lens expiry · puff replacement · PAO',
       'menu.install': 'Add to Home Screen', 'menu.installSub': 'iOS: Share → Add to Home Screen',
+      'me.localOnly': 'Your data stays on this device and is never uploaded.',
       'me.fine1': 'Prototype · products and logs from 2023–2026 notes',
       'me.fine2': 'Prices and some counts are illustrative',
       'mode.light': 'Light', 'mode.dark': 'Dark', 'mode.toast': 'Switched to {mode}',
@@ -1793,14 +1712,6 @@
       'add.toast.selected': 'Selected. Add more details.',
       'add.toast.saved': 'Added {name}',
       'add.network': 'Network unavailable or catalog not responding. Take a photo or enter manually.',
-      'import.eyebrow': 'Migration',
-      'import.hint': 'Paste old notes. Dates, aliases, bracketed counts, and lenses are detected; review before import.',
-      'import.parse': 'Parse text', 'import.confirm': 'Import logs',
-      'import.banner': 'Found {count} entries · {ok} ready · {pending} need review',
-      'import.state.ready': 'Ready', 'import.state.review': 'Review', 'import.state.skip': 'Skip',
-      'import.toast.none': 'No dated lines found',
-      'import.toast.demo': 'Prototype: importer coming in MVP',
-      'toast.backup': 'Backup & restore · not available in prototype',
       'toast.remind': 'Lenses expire in 3 days · time to swap the puff (demo)',
       'toast.install': 'iOS: Share → Add to Home Screen',
       'lang.toast': 'Language: {language}'
@@ -1817,7 +1728,7 @@
       'today.btnLog': '今日のメイクを記録', 'today.btnAgain': 'もう1件記録',
       'today.productsCount': '{count}アイテム',
       'today.concealMeta': '部分メイク · 回数対象外',
-      'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'recent.title': '最近', 'recent.hint': 'タップで詳細', 'recent.empty': 'まだ記録がありません',
+      'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'calendar.count': '今月{count}日記録', 'recent.title': '最近', 'recent.hint': 'タップで詳細', 'recent.empty': 'まだ記録がありません',
       'wear.eyebrow': 'メイク記録', 'wear.noProducts': 'アイテム情報なし', 'wear.again': 'このメイクをもう一度',
       'products.eyebrow': 'マイコレクション', 'products.title': 'アイテム', 'products.add': 'アイテム追加',
       'products.search': '買う前に検索：ブランド・タイプ・型番・略称',
@@ -1839,10 +1750,9 @@
       'me.subtitle': 'ローカル優先 · 自分と友達用',
       'me.stats': '自分と友達だけ · {products}点 · {records}件',
       'me.appearance': '外観', 'me.language': '言語',
-      'menu.import': 'メモからインポート', 'menu.importSub': '過去ログを貼り付け、221件を自動認識',
-      'menu.backup': 'バックアップと復元', 'menu.backupSub': '前回のバックアップ：なし',
       'menu.remind': 'リマインダー', 'menu.remindSub': 'カラコン期限 · パフ交換 · 使用期限',
       'menu.install': 'ホーム画面に追加', 'menu.installSub': 'iOS：共有 → ホーム画面に追加',
+      'me.localOnly': 'データはこの端末内にだけ保存され、送信されません。',
       'me.fine1': 'プロトタイプ · 2023–2026のメモ由来',
       'me.fine2': '価格と一部回数はサンプル',
       'mode.light': 'ライト', 'mode.dark': 'ダーク', 'mode.toast': '{mode}に切り替えました',
@@ -1891,14 +1801,6 @@
       'add.toast.selected': '選択しました。詳細を追加できます。',
       'add.toast.saved': '{name}を追加しました',
       'add.network': 'ネットワークに接続できないか、カタログが応答しません。撮影するか手入力してください。',
-      'import.eyebrow': '履歴の移行',
-      'import.hint': '古いメモを貼り付け。日付・略称・括弧内回数・カラコンを自動認識。取り込み前に確認できます。',
-      'import.parse': 'テキストを解析', 'import.confirm': '記録をインポート',
-      'import.banner': '{count}件を認識 · {ok}件はそのまま · {pending}件は要確認',
-      'import.state.ready': '取込可', 'import.state.review': '要確認', 'import.state.skip': 'スキップ',
-      'import.toast.none': '日付行が見つかりません',
-      'import.toast.demo': 'プロトタイプ：インポート機能はMVPで実装予定',
-      'toast.backup': 'バックアップと復元 · プロトタイプ未対応',
       'toast.remind': 'カラコンは3日後に期限 · パフ交換時期（サンプル）',
       'toast.install': 'iOS：共有 → ホーム画面に追加',
       'lang.toast': '{language}に切り替えました'
@@ -1915,7 +1817,7 @@
       'today.btnLog': '오늘 메이크업 기록하기', 'today.btnAgain': '하나 더 기록하기',
       'today.productsCount': '{count}개 제품',
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
-      'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'recent.title': '최근', 'recent.hint': '탭하여 상세 보기', 'recent.empty': '아직 기록이 없어요',
+      'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'calendar.count': '이번 달 {count}일 기록', 'recent.title': '최근', 'recent.hint': '탭하여 상세 보기', 'recent.empty': '아직 기록이 없어요',
       'wear.eyebrow': '메이크업 기록', 'wear.noProducts': '제품 정보 없음', 'wear.again': '이 메이크업 다시 기록',
       'products.eyebrow': '내 컬렉션', 'products.title': '제품', 'products.add': '제품 추가',
       'products.search': '사기 전 검색: 브랜드, 유형, 모델, 별칭',
@@ -1937,10 +1839,9 @@
       'me.subtitle': '로컬 우선 · 나와 친구를 위한 앱',
       'me.stats': '나와 친구만 · 제품 {products}개 · 기록 {records}회',
       'me.appearance': '화면', 'me.language': '언어',
-      'menu.import': '메모에서 가져오기', 'menu.importSub': '이전 기록 붙여넣기, 221개 자동 인식',
-      'menu.backup': '백업 및 복원', 'menu.backupSub': '마지막 백업: 없음',
       'menu.remind': '알림', 'menu.remindSub': '렌즈 만료 · 퍼프 교체 · 유통기한',
       'menu.install': '홈 화면에 추가', 'menu.installSub': 'iOS: 공유 → 홈 화면에 추가',
+      'me.localOnly': '데이터는 이 기기에만 저장되고 업로드되지 않아요.',
       'me.fine1': '프로토타입 · 2023–2026 메모 기반',
       'me.fine2': '가격과 일부 횟수는 예시',
       'mode.light': '라이트', 'mode.dark': '다크', 'mode.toast': '{mode}(으)로 변경',
@@ -1989,14 +1890,6 @@
       'add.toast.selected': '선택했어요. 정보를 더 입력하세요.',
       'add.toast.saved': '{name} 추가 완료',
       'add.network': '네트워크가 없거나 카탈로그 응답이 없어요. 사진을 찍거나 직접 입력하세요.',
-      'import.eyebrow': '기록 이전',
-      'import.hint': '이전 메모를 붙여넣으세요. 날짜, 별칭, 괄호 횟수, 렌즈를 자동 인식하고 가져오기 전에 확인할 수 있어요.',
-      'import.parse': '텍스트 분석', 'import.confirm': '기록 가져오기',
-      'import.banner': '{count}개 인식 · {ok}개 바로 가능 · {pending}개 확인 필요',
-      'import.state.ready': '가능', 'import.state.review': '확인', 'import.state.skip': '건너뛰기',
-      'import.toast.none': '날짜 줄을 찾지 못했어요',
-      'import.toast.demo': '프로토타입: 가져오기 기능은 MVP에서 구현 예정',
-      'toast.backup': '백업 및 복원 · 프로토타입 미지원',
       'toast.remind': '렌즈는 3일 후 만료 · 퍼프 교체 시기 (예시)',
       'toast.install': 'iOS: 공유 → 홈 화면에 추가',
       'lang.toast': '{language}(으)로 변경'
@@ -2032,10 +1925,6 @@
     '设置': 'me.eyebrow',
     '本地优先 · 先给自己和朋友用': 'me.subtitle',
     '语言': 'me.language',
-    '从备忘录导入': 'menu.import',
-    '粘贴旧记录，自动识别 221 条历史': 'menu.importSub',
-    '备份与恢复': 'menu.backup',
-    '上次备份：还没备份过': 'menu.backupSub',
     '提醒': 'menu.remind',
     '美瞳到期 · 粉扑更换 · 保质期': 'menu.remindSub',
     '安装到主屏幕': 'menu.install',
@@ -2082,10 +1971,6 @@
     '图片来源：Open Beauty Facts · CC-BY-SA': 'add.attribution',
     '拍一张产品图': 'add.photoCta',
     '保存产品': 'add.save',
-    '迁移历史': 'import.eyebrow',
-    '粘贴任意一段旧备忘录。日期、产品简写、括号次数和美瞳会被自动识别，导入前可以逐条确认。': 'import.hint',
-    '解析文本': 'import.parse',
-    '导入记录': 'import.confirm'
   };
 
   const textNodes = [];
@@ -2161,6 +2046,7 @@
     document.title = t('app.title');
     $('#appbarTagline').textContent = t('brand.tagline');
     $('#appearanceLabel').textContent = t('me.appearance');
+    $('#localNote').lastChild.textContent = ' ' + t('me.localOnly');
     $('.brand-tag').textContent = t('brand.tagline');
     $('#addProductLabel').textContent = t('products.add');
     $('#newProduct').setAttribute('aria-label', t('products.add'));
@@ -2474,6 +2360,11 @@
     const trailing = (7 - ((offset + total) % 7)) % 7;
     for (let i = 0; i < trailing; i++) html += '<span class="cal-day is-blank" aria-hidden="true"></span>';
     $('#calendarGrid').innerHTML = html;
+    const count = state.wears.filter(w => {
+      const d = parseISO(w.iso);
+      return d.getFullYear() === y && d.getMonth() === m;
+    }).length;
+    $('#calendarHint').textContent = count ? t('calendar.count', { count }) : t('calendar.hint');
   }
 
   function shiftCalendar(delta) {
@@ -2510,9 +2401,9 @@
       box.innerHTML = `<div class="empty-note">${escapeHtml(t('recent.empty'))}</div>`;
       return;
     }
-    box.innerHTML = list.map(w => {
+    box.innerHTML = list.map((w, i) => {
       const d = parseISO(w.iso);
-      return `<button class="recent-item" data-wear-iso="${w.iso}">
+      return `<button class="recent-item${i === 0 ? ' is-first' : ''}" data-wear-iso="${w.iso}">
         <span class="recent-date"><b>${escapeHtml(dateText(d))}</b><small>${escapeHtml(weekdayText(d))}</small></span>
         <span class="recent-main"><b>${escapeHtml(w.title)}</b><small>${escapeHtml(wearMeta(w))}${w.theme ? ' · ' + escapeHtml(w.theme) : ''}</small></span>
         <svg class="recent-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -3298,7 +3189,7 @@
       count: state.yearCount,
       diff: 8,
       top1: '彩棠',
-      top2: 'Blank ME',
+      top2: 'Blank Me',
       name: 'MAC 508',
       cost: '27.1',
       name2: '诗佩妮 M02',
@@ -3340,45 +3231,7 @@
       <div class="legend-item"><i style="background:rgba(${rgb}, ${alphas[i]})"></i>${catLabel(c)} ${Math.round(sums[i] / total * 100)}%</div>`).join('');
   }
 
-  // ---------------- import ----------------
-  $('#importBtn').addEventListener('click', () => {
-    state.parsed = false;
-    $('#importResult').classList.add('hidden');
-    $('#confirmImport').disabled = true;
-    openSheet('#importSheet');
-  });
-  $('#parseImport').addEventListener('click', () => {
-    const lines = $('#importText').value.split('\n').map(s => s.trim()).filter(Boolean);
-    const rows = [];
-    let unknown = 0;
-    lines.forEach(line => {
-      const m = line.match(/^(\d{1,2})\s*[.．]\s*(\d{1,2})\s*(.*)$/);
-      if (!m) return;
-      const rest = m[3];
-      const known = PRODUCTS.filter(p => productText(p).split(/\s+/).some(t => t && rest.toLowerCase().includes(t))).length;
-      if (!known && !/换粉扑|遮瑕/.test(rest)) unknown++;
-      rows.push({ date: `${m[1]}.${m[2]}`, text: rest, known, special: /换粉扑/.test(rest) });
-    });
-    if (!rows.length) { toast(t('import.toast.none')); return; }
-    $('#importBanner').innerHTML = t('import.banner', { count: rows.length, ok: rows.length - unknown, pending: unknown });
-    $('#importPreview').innerHTML = rows.slice(0, 4).map(r => `
-      <div class="preview-row">
-        <span class="preview-date">${r.date}</span>
-        <span class="preview-text">${r.text || '—'}</span>
-        <span class="preview-state">${r.special ? t('import.state.skip') : (r.known ? t('import.state.ready') : t('import.state.review'))}</span>
-      </div>`).join('');
-    $('#importResult').classList.remove('hidden');
-    $('#confirmImport').disabled = false;
-    state.parsed = true;
-  });
-  $('#confirmImport').addEventListener('click', () => {
-    if (!state.parsed) return;
-    closeSheets();
-    toast(t('import.toast.demo'));
-  });
-
   // ---------------- me ----------------
-  $('#backupBtn').addEventListener('click', () => toast(t('toast.backup')));
   $('#remindBtn').addEventListener('click', () => toast(t('toast.remind')));
   $('#installBtn').addEventListener('click', () => toast(t('toast.install')));
 
