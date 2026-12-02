@@ -1,6 +1,6 @@
 /* 妆匣设计原型的最小 Service Worker：让预览可离线、可安装。
    正式 MVP 会用 vite-plugin-pwa / Workbox 生成。 */
-const CACHE = 'sishi-preview-v9';
+const CACHE = 'sishi-preview-v10';
 const ASSETS = [
   './index.html',
   './manifest.webmanifest',
