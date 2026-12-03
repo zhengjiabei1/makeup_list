@@ -259,21 +259,60 @@
   html.preview-ios .tabbar { height: calc(72px + 12px); padding-bottom: 12px; }
 
   /* screens */
-  .screens { flex: 1; position: relative; overflow: hidden; }
+  .screens { flex: 1; position: relative; overflow: hidden; perspective: 1400px; }
   .screen {
     position: absolute;
     inset: 0;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 0 20px 120px;
+    background: var(--bg);
     opacity: 0;
     pointer-events: none;
     transform: translateY(10px);
+    transform-origin: left center;
+    backface-visibility: hidden;
     transition: opacity .26s ease, transform .26s ease;
     scrollbar-width: none;
   }
   .screen::-webkit-scrollbar { display: none; }
   .screen.active { opacity: 1; pointer-events: auto; transform: none; }
+  .screen.page-out-left {
+    z-index: 6; pointer-events: none;
+    animation: page-out-left .55s var(--ease-out) forwards;
+    box-shadow: 20px 0 30px -22px rgba(60,30,35,.42);
+  }
+  .screen.page-in-right {
+    z-index: 5;
+    animation: page-in-right .55s var(--ease-out) both;
+  }
+  .screen.page-out-right {
+    z-index: 5; pointer-events: none;
+    transform-origin: right center;
+    animation: page-out-right .55s var(--ease-out) forwards;
+    box-shadow: -20px 0 30px -22px rgba(60,30,35,.42);
+  }
+  .screen.page-in-left {
+    z-index: 6;
+    transform-origin: right center;
+    animation: page-in-left .55s var(--ease-out) both;
+  }
+  @keyframes page-out-left {
+    0% { opacity: 1; transform: translateY(0) rotateY(0deg); }
+    100% { opacity: 0; transform: translateY(-2px) rotateY(-58deg) translateX(-8%); }
+  }
+  @keyframes page-in-right {
+    0% { opacity: 0; transform: translateY(4px) rotateY(20deg) translateX(18px); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes page-out-right {
+    0% { opacity: 1; transform: translateY(0) rotateY(0deg); }
+    100% { opacity: 0; transform: translateY(-2px) rotateY(58deg) translateX(8%); }
+  }
+  @keyframes page-in-left {
+    0% { opacity: 0; transform: translateY(4px) rotateY(-20deg) translateX(-18px); }
+    100% { opacity: 1; transform: none; }
+  }
 
   .top {
     padding: 14px 0 14px;
@@ -412,16 +451,18 @@
     background: transparent;
     font-variant-numeric: tabular-nums;
     position: relative;
+    transition: transform .12s ease, background .18s ease;
   }
+  .cal-day:active { transform: scale(.86); }
   .cal-day.has-log { background: transparent; color: var(--accent-ink); font-weight: 600; }
   .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent-deep); }
   .cal-day.has-log::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-deep); margin-top: 1px; }
   .calendar-hint { width: fit-content; margin: 6px 0 0 auto; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; font-weight: 500; }
 
   /* recent */
-  .recent-card { padding: 14px 16px 4px; margin-top: 12px; }
-  .recent-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 7px; }
-  .recent-list { padding: 0; }
+  .recent-card { padding: 0; margin-top: 12px; overflow: hidden; }
+  .recent-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 16px 9px; background: var(--bar-pink); border-bottom: 1px solid var(--accent-border); border-radius: 24px 24px 0 0; }
+  .recent-list { padding: 0 16px 4px; }
   .recent-item { width: 100%; display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--line); text-align: left; }
   .recent-item:last-child { border-bottom: 0; }
   .recent-date { flex: none; display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
@@ -437,7 +478,7 @@
   .empty-state { text-align: center; padding: 24px 16px 20px; }
   .empty-state p { font-size: 11.5px; color: var(--muted); line-height: 1.6; max-width: 230px; margin: 0 auto; }
   .empty-state .secondary { width: auto; height: 38px; padding: 0 16px; margin: 12px auto 0; display: inline-flex; font-size: 12px; }
-  .empty-art { display: block; width: 96px; height: auto; margin: 0 auto 6px; user-select: none; }
+  .empty-art { display: block; width: 96px; height: auto; margin: 0 auto 6px; user-select: none; animation: sticker-bob 4.6s ease-in-out infinite; }
   .empty-state-compact { padding: 18px 12px 20px; }
   .empty-state-compact .empty-art { width: 82px; margin-bottom: 3px; }
   .empty-art.is-small { width: 40px; margin: 0; flex: none; }
@@ -492,7 +533,7 @@
   }
   .cat-list { margin-top: 10px; max-height: 300px; overflow-y: auto; scrollbar-width: none; }
   .cat-list::-webkit-scrollbar { display: none; }
-  .cat-row { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .cat-row { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); animation: row-in .3s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 24ms); }
   .cat-row:last-child { border-bottom: 0; }
   .cat-row-name { flex: 1; font-size: 12px; font-weight: 500; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cat-row-count { font-size: 9.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -504,15 +545,6 @@
   .cat-inline { display: flex; gap: 8px; margin-top: 8px; }
   .cat-inline .form-input { flex: 1; height: 40px; }
   .product-list-card { padding: 4px 16px 0; margin: 10px 0 12px; }
-  .shelf-card { padding: 13px 16px 12px; margin: 10px 0 8px; }
-  .shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .shelf-head h2 { font-size: 14px; }
-  .shelf-head span { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
-  .shelf-cat { width: 34px; height: 34px; object-fit: contain; transform: rotate(5deg); filter: drop-shadow(0 3px 5px rgba(90,35,45,.12)); flex: none; }
-  .recent-shelf { display: flex; gap: 8px; margin-top: 10px; }
-  .shelf-item { flex: 1; min-width: 0; background: var(--soft); border-radius: 14px; padding: 8px 5px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
-  .shelf-item b { display: block; max-width: 100%; font-size: 9px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .shelf-item span { font-size: 8px; color: var(--muted); }
   .product-list { display: flex; flex-direction: column; }
   .product-card {
     display: flex;
@@ -525,6 +557,8 @@
   }
   .product-card:last-child { border-bottom: 0; }
   .product-card:active { opacity: .65; }
+  .product-card { animation: row-in .32s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 22ms); }
+  .product-card:active .prod-art { transform: scale(.93) rotate(-3deg); }
   .swatch {
     width: 38px; height: 38px;
     border-radius: 50%;
@@ -550,6 +584,7 @@
   }
   .prod-art svg { width: 22px; height: 22px; }
   .prod-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .prod-art { transition: transform .16s ease; }
   .shelf-art { width: 44px; height: 44px; border-radius: 14px; }
   .shelf-art svg { width: 24px; height: 24px; }
   .rank-art { width: 24px; height: 24px; border-radius: 8px; }
@@ -629,7 +664,7 @@
   .card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
   .card-head span { font-size: 10px; color: var(--muted); }
   .rank-list { display: flex; flex-direction: column; gap: 9px; }
-  .rank { display: flex; align-items: center; gap: 8px; }
+  .rank { display: flex; align-items: center; gap: 8px; animation: row-in .3s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 26ms); }
   .rank-name { width: 68px; flex: none; font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rank-track { flex: 1; height: 7px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
   .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rank-a), var(--rank-b)); transition: width .55s var(--ease-out); }
@@ -940,7 +975,7 @@
   .sheet-search input::placeholder { color: var(--placeholder); font-size: 13px; }
   .sheet-search-hint { font-size: 9px; color: var(--muted); margin: 8px 2px 10px; }
   .search-result-list { display: flex; flex-direction: column; }
-  .search-result { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; width: 100%; }
+  .search-result { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; width: 100%; animation: row-in .3s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 24ms); }
   .search-result:last-child { border-bottom: 0; }
   .search-result .prod-art { width: 42px; height: 42px; border-radius: 12px; }
   .search-result .prod-art svg { width: 23px; height: 23px; }
@@ -955,7 +990,7 @@
   /* detail */
   .detail-hero { display: flex; align-items: center; gap: 15px; padding: 2px 0 2px; }
   .detail-swatch { width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 22px; }
-  .detail-art { width: 64px; height: 64px; border-radius: 18px; }
+  .detail-art { width: 64px; height: 64px; border-radius: 18px; animation: detail-pop .45s var(--ease-spring); }
   .detail-art svg { width: 34px; height: 34px; }
   .detail-name { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
   .detail-meta { font-size: 11px; color: var(--muted); margin-top: 5px; }
@@ -1195,6 +1230,7 @@
     will-change: transform;
   }
   .tab { position: relative; z-index: 1; transition: color .24s ease; }
+  .tab.active svg { animation: tab-pop .38s var(--ease-spring); }
 
   .hero-cat {
     position: absolute;
@@ -1254,6 +1290,23 @@
     24% { transform: rotate(-5deg) scale(1.07); }
     52% { transform: rotate(9deg) scale(1.02); }
     78% { transform: rotate(1deg) scale(1.05); }
+  }
+  @keyframes row-in {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes tab-pop {
+    0% { transform: scale(.82); }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  @keyframes detail-pop {
+    0% { transform: scale(.86) rotate(-3deg); opacity: .5; }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes sticker-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
   }
   @keyframes num-pop {
     0% { transform: translateY(5px) scale(.96); opacity: .35; }
@@ -1444,16 +1497,142 @@
     text-align: center; font-family: var(--font-en); font-size: 8px; letter-spacing: .16em;
     color: var(--muted); margin: 16px 0 0;
   }
-  [data-lang="en"] .welcome-copy h1 { font-size: 27px; }
-  [data-lang="ja"] .welcome-copy h1,
-  [data-lang="ko"] .welcome-copy h1 { font-size: 26px; }
+
+  /* softcover welcome */
+  .welcome-spine {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 12px; z-index: 5;
+    background: linear-gradient(180deg, var(--accent-deep), #9E4454);
+    box-shadow: inset -1px 0 0 rgba(255,255,255,.22);
+  }
+  .welcome-spine:after {
+    content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px;
+    border-left: 1px dashed rgba(255,248,244,.35);
+  }
+  .welcome-spine span {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    writing-mode: vertical-rl; font-size: 6px; letter-spacing: .22em;
+    color: rgba(255,248,244,.78); white-space: nowrap;
+  }
+  .welcome-edge {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 6px; z-index: 5;
+    background: repeating-linear-gradient(180deg, var(--bg) 0 3px, var(--line) 3px 4px);
+    box-shadow: inset 1px 0 0 var(--accent-border);
+  }
+  .welcome-top { position: relative; z-index: 6; }
+  .welcome-cover {
+    position: relative; z-index: 2; flex: 1; min-height: 0;
+    margin: 0; padding: 22px 18px 16px;
+    display: flex; flex-direction: column; align-items: center;
+    border-radius: 18px; overflow: hidden;
+    background:
+      radial-gradient(90% 70% at 80% 0%, rgba(255,255,255,.45), rgba(255,255,255,0) 60%),
+      linear-gradient(160deg, var(--bar-pink), #F7D4D9);
+    border: 1px solid rgba(255,255,255,.7);
+    box-shadow: 0 18px 34px -24px rgba(90,35,45,.35), inset 0 0 0 1px rgba(255,255,255,.2);
+  }
+  [data-mode="dark"] .welcome-cover {
+    background: radial-gradient(90% 70% at 80% 0%, rgba(242,167,176,.12), rgba(242,167,176,0) 60%), linear-gradient(160deg,#3E2A2F,#2A2023);
+    border-color: #56343A;
+    box-shadow: 0 18px 34px -24px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  .welcome-cover-frame {
+    position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,.55);
+    border-radius: 12px; pointer-events: none; z-index: 1;
+  }
+  [data-mode="dark"] .welcome-cover-frame { border-color: rgba(242,167,176,.2); }
+  .welcome-cover-ribbon {
+    position: absolute; right: 28px; top: 0; width: 18px; height: 94px; z-index: 3;
+    background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+    box-shadow: 0 5px 10px rgba(90,35,45,.16);
+  }
+  .welcome-cover-no {
+    position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%);
+    font-family: var(--font-display); font-size: 88px; font-weight: 600;
+    color: rgba(255,255,255,.28); letter-spacing: .02em; z-index: 0; pointer-events: none;
+  }
+  [data-mode="dark"] .welcome-cover-no { color: rgba(242,167,176,.12); }
+  .welcome-paper-wrap {
+    position: relative; z-index: 2; width: 292px; max-width: 88%;
+    margin: 14px auto 0; animation: welcome-float 5.2s ease-in-out infinite;
+  }
+  .welcome-paper {
+    position: relative; width: 100%; height: auto; min-height: 292px;
+    padding: 24px 18px 20px; border-radius: 8px;
+    background: #FFFDFB; border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 24px 45px -26px rgba(90,35,45,.42), inset 0 0 0 1px rgba(255,255,255,.7);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    transform: rotate(-1.2deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(var(--px, 0px), var(--py, 0px), 0);
+    transition: transform .22s var(--ease-out);
+  }
+  [data-mode="dark"] .welcome-paper {
+    background: #2A1E21; border-color: #56343A;
+    box-shadow: 0 24px 45px -26px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  .welcome-tape {
+    position: absolute; left: 50%; margin-left: -34px; top: -9px; width: 68px; height: 18px;
+    border-radius: 2px; background: rgba(242,167,176,.58); transform: rotate(-4deg);
+    box-shadow: 0 1px 2px rgba(90,35,45,.06); z-index: 3;
+  }
+  .welcome-label-top {
+    font-family: var(--font-en); font-size: 6px; font-weight: 600;
+    letter-spacing: .22em; color: var(--accent-deep); margin-bottom: 14px;
+  }
+  .welcome-paper h1 {
+    font-family: var(--font-display); font-size: 33px; line-height: 1.22;
+    font-weight: 600; letter-spacing: .03em; color: var(--ink); margin: 0;
+  }
+  .welcome-paper h1 em { font-style: normal; color: var(--accent-deep); }
+  [data-mode="dark"] .welcome-paper h1 em { color: var(--accent); }
+  .welcome-label-en {
+    font-family: var(--font-en); font-size: 7px; font-weight: 600;
+    letter-spacing: .2em; color: var(--muted); margin-top: 9px;
+  }
+  .welcome-label-rule { width: 30px; height: 1px; background: var(--accent); margin: 15px auto 12px; opacity: .7; }
+  .welcome-paper .welcome-lede {
+    font-size: 10px; line-height: 1.7; color: var(--muted); max-width: 210px; margin: 0 auto;
+  }
+  .welcome-edition {
+    font-family: var(--font-en); font-size: 5.5px; letter-spacing: .17em;
+    color: #A38F8F; margin-top: 18px;
+  }
+  .welcome-diary {
+    position: absolute; left: 18px; bottom: 92px; width: 124px; height: auto;
+    z-index: 3; filter: drop-shadow(0 12px 16px rgba(90,35,45,.16));
+  }
+  .welcome-cat {
+    position: absolute; right: 20px; bottom: 100px; width: 68px; height: 68px;
+    border-radius: 50%; display: grid; place-items: center; z-index: 4;
+    background: #FFFDFB; border: 1px solid var(--accent-border); padding: 5px;
+    transform: rotate(6deg);
+    box-shadow: 0 8px 16px -8px rgba(90,35,45,.3);
+    filter: none;
+  }
+  [data-mode="dark"] .welcome-cat { background: #2A1E21; border-color: #56343A; }
+  .welcome-cat img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .welcome-cover .welcome-spark.s1 { left: 24px; top: 132px; }
+  .welcome-cover .welcome-spark.s2 { right: 40px; top: 250px; }
+  .welcome-cover .welcome-cta {
+    width: 100%; margin-top: auto; height: 48px; border-radius: 14px;
+    font-size: 14px; position: relative; z-index: 5;
+    box-shadow: 0 12px 22px -14px rgba(178,84,100,.6);
+  }
+  .welcome-cover .welcome-foot {
+    margin: 9px 0 0; color: var(--accent-ink); opacity: .72;
+    font-size: 7px; z-index: 5;
+  }
+  [data-lang="en"] .welcome-paper h1 { font-size: 29px; }
+  [data-lang="ja"] .welcome-paper h1,
+  [data-lang="ko"] .welcome-paper h1 { font-size: 28px; }
   @media (max-height: 780px) {
-    .welcome-paper-wrap { width: 268px; }
-    .welcome-paper { height: 208px; }
-    .welcome-diary { width: 116px; }
-    .welcome-cat { width: 58px; height: 58px; }
-    .welcome-copy { padding-top: 20px; }
-    .welcome-spacer { min-height: 18px; }
+    .welcome-cover { padding: 18px 16px 14px; }
+    .welcome-paper-wrap { width: 262px; margin-top: 10px; }
+    .welcome-paper { min-height: 260px; padding: 20px 16px 16px; }
+    .welcome-paper h1 { font-size: 29px; }
+    .welcome-diary { width: 106px; bottom: 72px; }
+    .welcome-cat { width: 58px; height: 58px; bottom: 80px; }
+    .welcome-cover-no { font-size: 74px; }
+    .welcome-cover .welcome-cta { height: 44px; }
   }
 
   html.motion-off *,
@@ -1461,6 +1640,7 @@
   html.motion-off *::after {
     animation-duration: .01ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
   html.motion-off .welcome,
@@ -1478,7 +1658,12 @@
     .head-actions { gap: 4px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    *, *::before, *::after {
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+    }
   }
   html.preview-390 .stage { display: block; padding: 0; place-items: start; background: var(--bg); }
   html.preview-390 .phone { width: 390px; height: 844px; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
@@ -1513,7 +1698,6 @@
             <span>ONE LOOK · ONE PAGE</span>
           </div>
         </div>
-        <div class="appbar-tagline" id="appbarTagline">一妆一页，页页有记。</div>
       </header>
 
       <main class="screens">
@@ -1576,13 +1760,6 @@
           </div>
 
           <div class="filters" id="productFilters"></div>
-          <div class="card shelf-card" id="recentShelfCard">
-            <div class="shelf-head">
-              <div><h2 id="recentShelfTitle">最近在用</h2><span id="recentShelfSub">按使用次数</span></div>
-              <img class="shelf-cat" src="assets/mascot/cat-products.png" alt="">
-            </div>
-            <div class="recent-shelf" id="recentShelf"></div>
-          </div>
           <div class="card product-list-card">
             <div class="product-list" id="productList"></div>
           </div>
@@ -1976,6 +2153,8 @@
         <div class="welcome-glow welcome-glow-a" aria-hidden="true"></div>
         <div class="welcome-glow welcome-glow-b" aria-hidden="true"></div>
         <div class="welcome-page" id="welcomePage" tabindex="-1">
+          <div class="welcome-spine" aria-hidden="true"><span>一妆一页</span></div>
+          <div class="welcome-edge" aria-hidden="true"></div>
           <header class="welcome-top">
             <div class="welcome-brand">
               <span class="app-icon welcome-mark" data-app-icon-slot aria-hidden="true"></span>
@@ -1987,38 +2166,34 @@
             <button class="welcome-skip" id="welcomeSkip" type="button">先看看</button>
           </header>
 
-          <div class="welcome-hero" id="welcomeHero">
+          <div class="welcome-cover" id="welcomeHero">
+            <span class="welcome-cover-frame" aria-hidden="true"></span>
+            <span class="welcome-cover-ribbon" aria-hidden="true"></span>
+            <span class="welcome-cover-no" aria-hidden="true">01</span>
             <div class="welcome-paper-wrap">
               <div class="welcome-paper" id="welcomePaper">
                 <span class="welcome-tape" aria-hidden="true"></span>
-                <span class="welcome-ribbon" aria-hidden="true"></span>
-                <span class="welcome-page-no">PAGE 01</span>
-                <span class="welcome-rule r1" aria-hidden="true"></span>
-                <span class="welcome-rule r2" aria-hidden="true"></span>
-                <span class="welcome-rule r3" aria-hidden="true"></span>
-                <span class="welcome-hello">hello!</span>
-                <span class="welcome-spark s1" aria-hidden="true"></span>
-                <span class="welcome-spark s2" aria-hidden="true"></span>
-                <img class="welcome-diary" src="assets/mascot/empty-diary.png" alt="">
-                <button class="welcome-cat" id="welcomeCat" type="button" aria-label="摸摸猫">
-                  <img src="assets/mascot/avatar-black.png" alt="">
-                </button>
+                <div class="welcome-label-top">A MAKEUP JOURNAL · 2026</div>
+                <h1 id="welcomeTitle">一妆一页，<br><em>页页有记。</em></h1>
+                <div class="welcome-label-en">ONE LOOK ONE PAGE</div>
+                <div class="welcome-label-rule" aria-hidden="true"></div>
+                <p class="welcome-lede" id="welcomeLede">记录真正用到的每一件。</p>
+                <div class="welcome-edition">ROSE MILK · PAPER EDITION</div>
               </div>
             </div>
-            <div class="welcome-copy">
-              <p class="welcome-kicker" id="welcomeKicker">ONE LOOK, ONE PAGE</p>
-              <h1 id="welcomeTitle">一妆一页，<br><em>页页有记。</em></h1>
-              <p class="welcome-lede" id="welcomeLede">记录真正用到的每一件。</p>
-            </div>
+            <img class="welcome-diary" src="assets/mascot/empty-diary.png" alt="">
+            <button class="welcome-cat" id="welcomeCat" type="button" aria-label="摸摸猫">
+              <img src="assets/mascot/avatar-black.png" alt="">
+            </button>
+            <span class="welcome-spark s1" aria-hidden="true"></span>
+            <span class="welcome-spark s2" aria-hidden="true"></span>
+
+            <button class="welcome-cta" id="welcomeCta" type="button">
+              <span id="welcomeCtaText">翻开第一页</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
+            </button>
+            <p class="welcome-foot" id="welcomeFoot">一妆一页 · ONE LOOK ONE PAGE</p>
           </div>
-
-          <div class="welcome-spacer" aria-hidden="true"></div>
-
-          <button class="welcome-cta" id="welcomeCta" type="button">
-            <span id="welcomeCtaText">翻开第一页</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
-          </button>
-          <p class="welcome-foot" id="welcomeFoot">一妆一页 · ONE LOOK ONE PAGE</p>
         </div>
       </section>
 
@@ -2602,28 +2777,24 @@
       'search.eyebrow': '搜索', 'search.title': '搜索产品',
       'search.hint': '按使用次数显示常用产品', 'search.results': '找到 {count} 件',
       'search.empty': '没有找到产品', 'search.recent': '常用',
-      'shelf.title': '最近在用', 'shelf.sub': '按使用次数',
       'cats.eyebrow': '分类', 'cats.sheetHint': '点分类筛选；自定义分类可删除。'
     },
     en: {
       'search.eyebrow': 'Search', 'search.title': 'Search products',
       'search.hint': 'Sorted by use count', 'search.results': '{count} results',
       'search.empty': 'No products found', 'search.recent': 'Most used',
-      'shelf.title': 'Recently used', 'shelf.sub': 'By use count',
       'cats.eyebrow': 'Categories', 'cats.sheetHint': 'Tap a category to filter. Custom ones can be deleted.'
     },
     ja: {
       'search.eyebrow': '検索', 'search.title': '製品を検索',
       'search.hint': '使用回数順', 'search.results': '{count}件',
       'search.empty': '見つかりません', 'search.recent': 'よく使う',
-      'shelf.title': '最近使ったもの', 'shelf.sub': '使用回数順',
       'cats.eyebrow': 'カテゴリ', 'cats.sheetHint': 'カテゴリをタップして絞り込み。カスタムは削除できます。'
     },
     ko: {
       'search.eyebrow': '검색', 'search.title': '제품 검색',
       'search.hint': '사용 횟수순', 'search.results': '{count}개',
       'search.empty': '찾을 수 없어요', 'search.recent': '자주 사용',
-      'shelf.title': '최근 사용', 'shelf.sub': '사용 횟수순',
       'cats.eyebrow': '카테고리', 'cats.sheetHint': '카테고리를 눌러 필터링하세요. 직접 만든 카테고리는 삭제할 수 있어요.'
     }
   };
@@ -2812,7 +2983,6 @@
     document.documentElement.dataset.lang = LANG;
     document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
     document.title = t('app.title');
-    $('#appbarTagline').textContent = t('brand.tagline');
     $('#appearanceLabel').textContent = t('me.appearance');
     $('#languageLabel').textContent = t('me.language');
     $('#detailEdit').setAttribute('aria-label', t('detail.edit'));
@@ -2832,8 +3002,6 @@
     $('#catPanelHint').textContent = t('cats.sheetHint');
     $('#catInput').placeholder = t('cats.newPlaceholder');
     $('#catAdd').textContent = t('cats.add');
-    $('#recentShelfTitle').textContent = t('shelf.title');
-    $('#recentShelfSub').textContent = t('shelf.sub');
     renderToday();
     renderCalendar();
     renderRecent();
@@ -3257,14 +3425,41 @@
   }
 
   // ---------------- tabs ----------------
-  function switchTab(name) {
+  const PAGE_ORDER = ['today', 'products', 'stats', 'me'];
+  let pageTurnTimer = 0;
+  function switchTab(name, instant = false) {
+    if (!PAGE_ORDER.includes(name)) return;
+    const prev = state.tab;
+    if (prev === name) {
+      const screen = $(`.screen[data-screen="${name}"]`);
+      if (screen) screen.scrollTop = 0;
+      updateTabGlide();
+      if (screen) setupReveal(screen);
+      return;
+    }
+    const prevScreen = $(`.screen[data-screen="${prev}"]`);
+    const nextScreen = $(`.screen[data-screen="${name}"]`);
+    const forward = PAGE_ORDER.indexOf(name) > PAGE_ORDER.indexOf(prev);
+    clearTimeout(pageTurnTimer);
+    $$('.screen').forEach(s => s.classList.remove('page-in-left', 'page-in-right', 'page-out-left', 'page-out-right'));
+    if (prevScreen) prevScreen.classList.remove('active');
+    if (instant || !MOTION || !prevScreen || !nextScreen) {
+      if (nextScreen) nextScreen.classList.add('active');
+    } else {
+      prevScreen.classList.add(forward ? 'page-out-left' : 'page-out-right');
+      nextScreen.classList.add(forward ? 'page-in-right' : 'page-in-left');
+      void nextScreen.offsetWidth;
+      nextScreen.classList.add('active');
+      pageTurnTimer = setTimeout(() => {
+        prevScreen.classList.remove('page-out-left', 'page-out-right');
+        nextScreen.classList.remove('page-in-left', 'page-in-right');
+      }, 620);
+    }
     state.tab = name;
-    $$('.screen').forEach(s => s.classList.toggle('active', s.dataset.screen === name));
     $$('.tab[data-target]').forEach(t => t.classList.toggle('active', t.dataset.target === name));
-    const screen = $(`.screen[data-screen="${name}"]`);
-    if (screen) screen.scrollTop = 0;
+    if (nextScreen) nextScreen.scrollTop = 0;
     updateTabGlide();
-    if (screen) setupReveal(screen);
+    if (nextScreen) setupReveal(nextScreen);
   }
   $$('.tab[data-target]').forEach(btn => btn.addEventListener('click', () => {
     switchTab(btn.dataset.target);
@@ -3742,13 +3937,13 @@
   function renderCategoryPanel() {
     const list = $('#catList');
     if (!list) return;
-    const allRow = `<div class="cat-row">
+    const allRow = `<div class="cat-row" style="--i:0">
       <button class="cat-row-main" data-cat-select="全部">
         <span class="cat-row-name">${escapeHtml(t('common.all'))}</span>
         <span class="cat-row-count">${PRODUCTS.length}</span>
       </button>
     </div>`;
-    list.innerHTML = allRow + allCats().map(cat => {
+    list.innerHTML = allRow + allCats().map((cat, i) => {
       const count = PRODUCTS.filter(p => p.cat === cat).length;
       const custom = state.customCats.includes(cat);
       const countLabel = t(LANG === 'en' && count === 1 ? 'cats.inUseOne' : 'cats.inUse', { count });
@@ -3757,7 +3952,7 @@
              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"/></svg>
            </button>`
         : `<span class="cat-row-default">${escapeHtml(t('cats.default'))}</span>`;
-      return `<div class="cat-row">
+      return `<div class="cat-row" style="--i:${i + 1}">
         <button class="cat-row-main" data-cat-select="${escapeHtml(cat)}">
           <span class="cat-row-name">${escapeHtml(catLabel(cat))}</span>
           <span class="cat-row-count">${escapeHtml(countLabel)}</span>
@@ -3809,20 +4004,6 @@
     return `<span class="prod-art ${cls}" style="--pc:${escapeHtml(p.color || '#D9B99B')}" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pa-${icon}"/></svg></span>`;
   }
 
-  function renderRecentShelf() {
-    const box = $('#recentShelf');
-    if (!box) return;
-    const top = PRODUCTS.slice().sort((a, b) => b.uses - a.uses).slice(0, 4);
-    $('#recentShelfCard')?.classList.toggle('hidden', !top.length);
-    box.innerHTML = top.map(p => `
-      <button class="shelf-item" data-shelf-id="${p.id}">
-        ${productArt(p, 'shelf-art')}
-        <b>${escapeHtml(productShortName(p))}</b>
-        <span>${p.uses} ${escapeHtml(t('unit.times'))}</span>
-      </button>`).join('');
-    $$('#recentShelf [data-shelf-id]').forEach(btn => btn.addEventListener('click', () => openDetail(btn.dataset.shelfId)));
-  }
-
   function renderSearchResults() {
     const box = $('#searchResults');
     if (!box) return;
@@ -3839,8 +4020,8 @@
       </div>`;
       return;
     }
-    box.innerHTML = items.map(p => `
-      <button class="search-result" data-search-id="${p.id}">
+    box.innerHTML = items.map((p, i) => `
+      <button class="search-result" style="--i:${i}" data-search-id="${p.id}">
         ${productArt(p)}
         <span class="search-result-main">
           <b>${escapeHtml(productDisplayName(p))}</b>
@@ -3852,7 +4033,6 @@
   }
 
   function renderProducts() {
-    renderRecentShelf();
     let items = PRODUCTS.slice();
     if (state.filter === '吃灰') items = items.filter(isIdle);
     else if (state.filter !== '全部') items = items.filter(p => p.cat === state.filter);
@@ -3874,7 +4054,7 @@
       }
       return;
     }
-    $('#productList').innerHTML = items.map(p => {
+    $('#productList').innerHTML = items.map((p, i) => {
       const idle = isIdle(p);
       const badge = p.status === 'empty'
         ? `<em class="tag">${t('product.empty')}</em>`
@@ -3883,7 +4063,7 @@
       const dates = [];
       if (p.opened) dates.push(`${t('product.opened')} ${displayProductDate(p.opened)}`);
       if (expiry) dates.push(`${t('product.expires')} ${displayProductDate(expiry)}`);
-      return `<button class="product-card" data-id="${p.id}">
+      return `<button class="product-card" style="--i:${i}" data-id="${p.id}">
         ${productArt(p)}
         <span class="p-main">
           <span class="p-name">${escapeHtml(productDisplayName(p))}${badge}</span>
@@ -4295,10 +4475,10 @@
     const top = sorted.slice(0, 6);
     const topProduct = sorted[0];
     const topMax = top[0]?.uses || 1;
-    $('#rankList').innerHTML = top.map(p => {
+    $('#rankList').innerHTML = top.map((p, i) => {
       const w = p.uses / topMax * 100;
       return `
-      <div class="rank">
+      <div class="rank" style="--i:${i}">
         ${productArt(p, 'rank-art')}
         <span class="rank-name">${p.name}</span>
         <span class="rank-track"><span class="rank-fill" data-w="${w}" style="width:${MOTION ? 0 : w}%"></span></span>
@@ -4453,7 +4633,7 @@
 
   // 方便预览与分享：?tab=products / ?tab=stats / ?sheet=log / ?welcome=1
   const startTab = QUERY.get('tab');
-  if (['today', 'products', 'stats', 'me'].includes(startTab)) switchTab(startTab);
+  if (['today', 'products', 'stats', 'me'].includes(startTab)) switchTab(startTab, true);
   updateTabGlide();
   setupReveal($('.screen.active'));
   window.addEventListener('resize', updateTabGlide);
