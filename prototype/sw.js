@@ -1,21 +1,25 @@
 /* 一妆一页设计原型的最小 Service Worker：让预览可离线、可安装。
    正式 MVP 会用 vite-plugin-pwa / Workbox 生成。 */
 const CACHE_PREFIX = 'yizhuangyiye-preview-';
-const CACHE = CACHE_PREFIX + 'v30';
+const CACHE = CACHE_PREFIX + 'v32';
 const ASSETS = [
   './index.html',
   './manifest.webmanifest',
-  '../brand/icon-192.png',
-  '../brand/icon-512.png',
-  '../brand/apple-touch-icon-180.png',
-  '../brand/mascot/empty-diary.png',
-  '../brand/mascot/empty-notepad.png',
-  '../brand/mascot/empty-clipboard.png',
-  '../brand/mascot/mascot-bubble.png',
-  '../brand/mascot/avatar-black.png',
-  '../brand/mascot/avatar-camera.png',
-  '../brand/mascot/avatar-clock.png',
-  '../brand/mascot/avatar-cloud.png'
+  './assets/icon.svg',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/icon-512-maskable.png',
+  './assets/apple-touch-icon-180.png',
+  './assets/mascot/empty-diary.png',
+  './assets/mascot/empty-notepad.png',
+  './assets/mascot/empty-clipboard.png',
+  './assets/mascot/mascot-bubble.png',
+  './assets/mascot/avatar-black.png',
+  './assets/mascot/avatar-camera.png',
+  './assets/mascot/avatar-clock.png',
+  './assets/mascot/avatar-cloud.png',
+  './assets/mascot/cat-products.png',
+  './assets/mascot/cat-stats.png'
 ];
 
 self.addEventListener('install', event => {

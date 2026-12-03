@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
-<link rel="icon" type="image/svg+xml" href="../brand/icon.svg">
-<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>一妆一页 · One Look One Page</title>
 <script>
@@ -497,11 +497,22 @@
   .cat-row-name { flex: 1; font-size: 12px; font-weight: 500; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cat-row-count { font-size: 9.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .cat-row-default { font-size: 8px; color: var(--placeholder); letter-spacing: .06em; }
+  .cat-row-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left; }
+  .cat-row-main .cat-row-name { flex: 1; }
   .cat-del { width: 27px; height: 27px; border-radius: 8px; background: var(--soft); color: var(--muted); display: grid; place-items: center; flex: none; }
   .cat-del.blocked { opacity: .35; }
   .cat-inline { display: flex; gap: 8px; margin-top: 8px; }
   .cat-inline .form-input { flex: 1; height: 40px; }
   .product-list-card { padding: 4px 16px 0; margin: 10px 0 12px; }
+  .shelf-card { padding: 13px 16px 12px; margin: 10px 0 8px; }
+  .shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .shelf-head h2 { font-size: 14px; }
+  .shelf-head span { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+  .shelf-cat { width: 34px; height: 34px; object-fit: contain; transform: rotate(5deg); filter: drop-shadow(0 3px 5px rgba(90,35,45,.12)); flex: none; }
+  .recent-shelf { display: flex; gap: 8px; margin-top: 10px; }
+  .shelf-item { flex: 1; min-width: 0; background: var(--soft); border-radius: 14px; padding: 8px 5px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+  .shelf-item b { display: block; max-width: 100%; font-size: 9px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shelf-item span { font-size: 8px; color: var(--muted); }
   .product-list { display: flex; flex-direction: column; }
   .product-card {
     display: flex;
@@ -525,6 +536,24 @@
     font-size: 13px;
     font-weight: 600;
   }
+  .prod-art {
+    width: 40px; height: 40px;
+    border-radius: 13px;
+    flex: none;
+    display: grid; place-items: center;
+    overflow: hidden;
+    background: var(--accent-soft);
+    background: color-mix(in srgb, var(--pc, #D9B99B) 16%, var(--card));
+    border: 1px solid var(--accent-border);
+    border-color: color-mix(in srgb, var(--pc, #D9B99B) 28%, var(--line));
+    color: var(--accent-ink);
+  }
+  .prod-art svg { width: 22px; height: 22px; }
+  .prod-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shelf-art { width: 44px; height: 44px; border-radius: 14px; }
+  .shelf-art svg { width: 24px; height: 24px; }
+  .rank-art { width: 24px; height: 24px; border-radius: 8px; }
+  .rank-art svg { width: 14px; height: 14px; }
   .p-main { flex: 1; min-width: 0; }
   .p-name { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .p-dates { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
@@ -551,6 +580,7 @@
   .stats-section-head:first-of-type { margin-top: 14px; }
   .stats-section-head::before { content: ""; width: 3px; height: 13px; border-radius: 999px; background: var(--accent-deep); flex: none; }
   .stats-section-name { flex: none; font-size: 16px; font-weight: 600; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
+  .stats-section-cat { width: 34px; height: 34px; object-fit: contain; margin-left: auto; margin-top: -7px; transform: rotate(4deg); filter: drop-shadow(0 3px 5px rgba(90,35,45,.12)); }
   .year-inline-field { position: relative; display: inline-flex; align-items: center; flex: none; }
   .year-inline {
     appearance: none;
@@ -599,8 +629,8 @@
   .card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
   .card-head span { font-size: 10px; color: var(--muted); }
   .rank-list { display: flex; flex-direction: column; gap: 9px; }
-  .rank { display: flex; align-items: center; gap: 9px; }
-  .rank-name { width: 86px; flex: none; font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank { display: flex; align-items: center; gap: 8px; }
+  .rank-name { width: 68px; flex: none; font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rank-track { flex: 1; height: 7px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
   .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rank-a), var(--rank-b)); transition: width .55s var(--ease-out); }
   .rank-num { width: 20px; flex: none; text-align: right; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -904,10 +934,29 @@
     flex: none;
   }
   .sheet-foot > .primary { width: 100%; }
+  .sheet-search { display: flex; align-items: center; gap: 9px; height: 46px; background: var(--soft); border: 1px solid transparent; border-radius: 16px; padding: 0 14px; color: var(--muted); margin: 2px 0 4px; }
+  .sheet-search svg { width: 16px; height: 16px; flex: none; }
+  .sheet-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; color: var(--ink); }
+  .sheet-search input::placeholder { color: var(--placeholder); font-size: 13px; }
+  .sheet-search-hint { font-size: 9px; color: var(--muted); margin: 8px 2px 10px; }
+  .search-result-list { display: flex; flex-direction: column; }
+  .search-result { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; width: 100%; }
+  .search-result:last-child { border-bottom: 0; }
+  .search-result .prod-art { width: 42px; height: 42px; border-radius: 12px; }
+  .search-result .prod-art svg { width: 23px; height: 23px; }
+  .search-result-main { flex: 1; min-width: 0; }
+  .search-result-main b { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-result-main span { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-result-use { flex: none; font-size: 12px; font-weight: 600; color: var(--accent-deep); }
+  .search-empty { text-align: center; padding: 22px 12px 16px; }
+  .search-empty img { width: 82px; height: auto; display: block; margin: 0 auto 4px; }
+  .search-empty p { font-size: 11px; color: var(--muted); }
 
   /* detail */
   .detail-hero { display: flex; align-items: center; gap: 15px; padding: 2px 0 2px; }
   .detail-swatch { width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 22px; }
+  .detail-art { width: 64px; height: 64px; border-radius: 18px; }
+  .detail-art svg { width: 34px; height: 34px; }
   .detail-name { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
   .detail-meta { font-size: 11px; color: var(--muted); margin-top: 5px; }
   .detail-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
@@ -1364,25 +1413,10 @@
   [data-mode="dark"] .welcome-page-no { color: var(--accent); }
   .welcome-lede { font-size: 10.5px; line-height: 1.7; color: var(--muted); margin: 8px 0 0; max-width: 290px; }
 
-  .welcome-features {
-    margin: 18px 0 0;
-    background: var(--card);
-    border-radius: 20px;
-    padding: 6px 14px;
-    box-shadow: var(--shadow);
-  }
-  .welcome-feature { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .welcome-feature:last-child { border-bottom: 0; }
-  .welcome-feature-ic {
-    width: 28px; height: 28px; border-radius: 9px; background: var(--accent-soft);
-    color: var(--accent-ink); display: grid; place-items: center; flex: none;
-  }
-  .welcome-feature-ic svg { width: 15px; height: 15px; }
-  .welcome-feature b { display: block; font-size: 11.5px; font-weight: 600; }
-  .welcome-feature span { display: block; font-size: 9px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+  .welcome-spacer { flex: 1; min-height: 24px; }
 
   .welcome-cta {
-    width: 100%; height: 50px; border-radius: 16px; margin-top: 16px;
+    width: 100%; height: 50px; border-radius: 16px; margin-top: 0;
     background: var(--accent-deep); color: #fff; font-size: 15px; font-weight: 600;
     display: flex; align-items: center; justify-content: center; gap: 8px;
     box-shadow: 0 12px 24px -14px rgba(178,84,100,.6);
@@ -1419,7 +1453,7 @@
     .welcome-diary { width: 116px; }
     .welcome-cat { width: 58px; height: 58px; }
     .welcome-copy { padding-top: 20px; }
-    .welcome-features { margin-top: 14px; }
+    .welcome-spacer { min-height: 18px; }
   }
 
   html.motion-off *,
@@ -1448,9 +1482,25 @@
   }
   html.preview-390 .stage { display: block; padding: 0; place-items: start; background: var(--bg); }
   html.preview-390 .phone { width: 390px; height: 844px; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  @media (min-width: 521px) and (max-height: 920px) {
+    html:not(.preview-390):not(.preview-ios) .stage { padding: 10px; }
+    html:not(.preview-390):not(.preview-ios) .phone { zoom: .84; }
+  }
+  @media (min-width: 521px) and (max-height: 760px) {
+    html:not(.preview-390):not(.preview-ios) .stage { padding: 8px; }
+    html:not(.preview-390):not(.preview-ios) .phone { zoom: .76; }
+  }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="pa-bottle" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 7V4h4v3M14 4h3M10 11h4M10 14h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="pa-compact" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 8c2-2 6-3 8-1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="pa-palette" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/><circle cx="16" cy="11" r="1.2" fill="currentColor"/><circle cx="8" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="pa-lipstick" viewBox="0 0 24 24"><path d="M9 11h6v9H9z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 11V4c0-1 4-1 4 0v7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 15h4M10 18h4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></symbol>
+  <symbol id="pa-lens" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 9c2-2 5-2.5 7-1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="pa-brush" viewBox="0 0 24 24"><path d="M14 3l7 7-9 9-7-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 19l-2 3 4-1 4-4M13 6l4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
 <div class="stage">
   <div class="phone">
     <div class="app">
@@ -1475,7 +1525,7 @@
               <span id="heroWeekday">周三</span>
             </div>
             <button class="hero-cat" id="heroCat" type="button" aria-label="摸摸猫">
-              <img src="../brand/mascot/avatar-black.png" alt="">
+              <img src="assets/mascot/avatar-black.png" alt="">
             </button>
             <button class="primary" id="heroLog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1511,11 +1561,11 @@
         <section class="screen" data-screen="products">
           <h1 class="sr-only">产品</h1>
           <div class="product-actions">
-            <button class="head-btn" id="searchToggle" aria-label="搜索产品" aria-expanded="false" aria-controls="productSearchWrap">
+            <button class="head-btn" id="searchToggle" aria-label="搜索产品" aria-expanded="false" aria-controls="searchSheet">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
               <span id="searchBtnLabel">搜索</span>
             </button>
-            <button class="head-btn" id="catPanelToggle" aria-label="分类管理" aria-expanded="false" aria-controls="categoryPanel">
+            <button class="head-btn" id="catPanelToggle" aria-label="分类管理" aria-expanded="false" aria-controls="categorySheet">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M4 12h7M4 18h10"/><path d="M18 9v8M14 13h8"/></svg>
               <span id="catsBtnLabel">分类</span>
             </button>
@@ -1525,26 +1575,13 @@
             </button>
           </div>
 
-          <div class="search hidden" id="productSearchWrap">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-            <input id="productSearch" placeholder="搜索品牌、类型、型号或简写" autocomplete="off">
-          </div>
           <div class="filters" id="productFilters"></div>
-          <div class="cat-panel card hidden" id="categoryPanel">
-            <div class="cat-panel-head">
-              <div>
-                <div class="cat-panel-title" id="catPanelTitle">产品分类</div>
-                <div class="cat-panel-hint" id="catPanelHint">新建、查看或删除分类</div>
-              </div>
-              <button class="cat-close" id="catPanelClose" aria-label="关闭">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-              </button>
+          <div class="card shelf-card" id="recentShelfCard">
+            <div class="shelf-head">
+              <div><h2 id="recentShelfTitle">最近在用</h2><span id="recentShelfSub">按使用次数</span></div>
+              <img class="shelf-cat" src="assets/mascot/cat-products.png" alt="">
             </div>
-            <div class="cat-new-row">
-              <input class="form-input" id="catInput" placeholder="新分类名称" maxlength="12" autocomplete="off">
-              <button class="cat-add" id="catAdd" type="button">添加</button>
-            </div>
-            <div class="cat-list" id="catList"></div>
+            <div class="recent-shelf" id="recentShelf"></div>
           </div>
           <div class="card product-list-card">
             <div class="product-list" id="productList"></div>
@@ -1583,6 +1620,7 @@
 
           <div class="stats-section-head">
             <span class="stats-section-name" id="statsProductsTitle">产品使用次数统计</span>
+            <img class="stats-section-cat" src="assets/mascot/cat-stats.png" alt="">
           </div>
           <div class="card card-block">
             <div class="card-head"><span class="rank-head-title" id="statsProductsCard">产品</span><span id="statsUsageLabel">使用次数</span></div>
@@ -1618,13 +1656,13 @@
           <h1 class="sr-only">我的</h1>
           <div class="profile card">
             <button class="profile-avatar" id="profileAvatarBtn" type="button" aria-label="换一只猫">
-              <img id="profileAvatar" src="../brand/mascot/avatar-black.png" alt="">
+              <img id="profileAvatar" src="assets/mascot/avatar-black.png" alt="">
               <span class="avatar-spark" aria-hidden="true">✦</span>
             </button>
             <div class="profile-main">
               <h2><span class="brand-cn">一妆一页</span> <span class="brand-en">ONE LOOK · ONE PAGE</span></h2>
               <p class="brand-tag">一妆一页，页页有记。</p>
-              <p class="profile-sub" id="profileSub">把每一次妆容翻成一页。</p>
+              <p class="profile-sub" id="profileSub">记录真正用到的每一件。</p>
             </div>
           </div>
 
@@ -1887,6 +1925,50 @@
         </div>
       </div>
 
+      <!-- ============ SEARCH SHEET ============ -->
+      <div class="sheet" id="searchSheet" role="dialog" aria-modal="true" aria-labelledby="searchSheetTitle">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow" id="searchSheetEyebrow">搜索</div>
+            <h2 id="searchSheetTitle">搜索产品</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <input id="sheetSearchInput" placeholder="搜索品牌、类型、型号或简写" autocomplete="off">
+          </div>
+          <div class="sheet-search-hint" id="searchSheetHint">按使用次数显示常用产品</div>
+          <div id="searchResults" class="search-result-list"></div>
+        </div>
+      </div>
+
+      <!-- ============ CATEGORY SHEET ============ -->
+      <div class="sheet" id="categorySheet" role="dialog" aria-modal="true" aria-labelledby="catPanelTitle">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow" id="categorySheetEyebrow">分类</div>
+            <h2 id="catPanelTitle">产品分类</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <p class="sheet-hint" id="catPanelHint">新建、查看或筛选分类</p>
+          <div class="cat-new-row">
+            <input class="form-input" id="catInput" placeholder="新分类名称" maxlength="12" autocomplete="off">
+            <button class="cat-add" id="catAdd" type="button">添加</button>
+          </div>
+          <div class="cat-list" id="catList"></div>
+        </div>
+      </div>
+
       <div class="celebration" id="celebration" aria-hidden="true"></div>
 
       <!-- ============ WELCOME ============ -->
@@ -1917,39 +1999,20 @@
                 <span class="welcome-hello">hello!</span>
                 <span class="welcome-spark s1" aria-hidden="true"></span>
                 <span class="welcome-spark s2" aria-hidden="true"></span>
-                <img class="welcome-diary" src="../brand/mascot/empty-diary.png" alt="">
+                <img class="welcome-diary" src="assets/mascot/empty-diary.png" alt="">
                 <button class="welcome-cat" id="welcomeCat" type="button" aria-label="摸摸猫">
-                  <img src="../brand/mascot/avatar-black.png" alt="">
+                  <img src="assets/mascot/avatar-black.png" alt="">
                 </button>
               </div>
             </div>
             <div class="welcome-copy">
               <p class="welcome-kicker" id="welcomeKicker">ONE LOOK, ONE PAGE</p>
-              <h1 id="welcomeTitle">把每一次妆容，<br><em>翻成一页。</em></h1>
-              <p class="welcome-lede" id="welcomeLede">记录今天用了什么，也看得到哪些产品在慢慢变少。</p>
+              <h1 id="welcomeTitle">一妆一页，<br><em>页页有记。</em></h1>
+              <p class="welcome-lede" id="welcomeLede">记录真正用到的每一件。</p>
             </div>
           </div>
 
-          <div class="welcome-features">
-            <div class="welcome-feature">
-              <span class="welcome-feature-ic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19l3.4-.8L18.6 8a2.2 2.2 0 0 0-3.1-3.1L5.3 15.1 5 19z"/><path d="M13 6.7l4.3 4.3"/></svg>
-              </span>
-              <div><b id="welcomeF1">记一次妆容</b><span id="welcomeF1Sub">主题 + 品类，30 秒记完。</span></div>
-            </div>
-            <div class="welcome-feature">
-              <span class="welcome-feature-ic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="14.5" rx="4.2" ry="3.4"/><circle cx="6.2" cy="9" r="1.7"/><circle cx="9.6" cy="6.2" r="1.7"/><circle cx="14.4" cy="6.2" r="1.7"/><circle cx="17.8" cy="9" r="1.7"/></svg>
-              </span>
-              <div><b id="welcomeF2">看产品消耗</b><span id="welcomeF2Sub">次数、单次成本、空瓶和吃灰。</span></div>
-            </div>
-            <div class="welcome-feature">
-              <span class="welcome-feature-ic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-              </span>
-              <div><b id="welcomeF3">只存在本机</b><span id="welcomeF3Sub">不登录、不上传，先给自己用。</span></div>
-            </div>
-          </div>
+          <div class="welcome-spacer" aria-hidden="true"></div>
 
           <button class="welcome-cta" id="welcomeCta" type="button">
             <span id="welcomeCtaText">翻开第一页</span>
@@ -2489,14 +2552,8 @@
   const WELCOME_COPY = {
     zh: {
       'welcome.skip': '先看看',
-      'welcome.title': '把每一次妆容，<br><em>翻成一页。</em>',
-      'welcome.lede': '记录今天用了什么，也看得到哪些产品在慢慢变少。',
-      'welcome.f1': '记一次妆容',
-      'welcome.f1sub': '主题 + 品类，30 秒记完。',
-      'welcome.f2': '看产品消耗',
-      'welcome.f2sub': '次数、单次成本、空瓶和吃灰。',
-      'welcome.f3': '只存在本机',
-      'welcome.f3sub': '不登录、不上传，先给自己用。',
+      'welcome.title': '一妆一页，<br><em>页页有记。</em>',
+      'welcome.lede': '记录真正用到的每一件。',
       'welcome.cta': '翻开第一页',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '欢迎页',
@@ -2506,14 +2563,8 @@
     },
     en: {
       'welcome.skip': 'Skip',
-      'welcome.title': 'Every look,<br><em>a page.</em>',
-      'welcome.lede': 'A quiet place for what you actually wore, and what is slowly running out.',
-      'welcome.f1': 'Log a look',
-      'welcome.f1sub': 'Theme + category. Done in 30 seconds.',
-      'welcome.f2': 'See what you use',
-      'welcome.f2sub': 'Wears, cost per use, empties and idle products.',
-      'welcome.f3': 'Only on this device',
-      'welcome.f3sub': 'No account, no upload. Just for you.',
+      'welcome.title': 'One look,<br><em>one page.</em>',
+      'welcome.lede': 'A record of what you actually reach for.',
       'welcome.cta': 'Open the first page',
       'welcome.foot': 'ONE LOOK ONE PAGE',
       'welcome.replay': 'Welcome page',
@@ -2523,14 +2574,8 @@
     },
     ja: {
       'welcome.skip': 'あとで',
-      'welcome.title': 'メイクを、<br><em>一頁ずつ。</em>',
-      'welcome.lede': '今日使ったものと、少しずつ減っていく产品を記録。',
-      'welcome.f1': 'メイクを記録',
-      'welcome.f1sub': 'テーマ + カテゴリ、30秒で。',
-      'welcome.f2': '使用量を見る',
-      'welcome.f2sub': '回数、1回あたりのコスト、空瓶、放置。',
-      'welcome.f3': 'この端末だけに',
-      'welcome.f3sub': 'ログインなし、アップロードなし。',
+      'welcome.title': 'メイク一頁、<br><em>記録一頁。</em>',
+      'welcome.lede': '実際に使ったものを、一頁ずつ。',
       'welcome.cta': '最初のページを開く',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': 'ウェルカムページ',
@@ -2540,14 +2585,8 @@
     },
     ko: {
       'welcome.skip': '나중에',
-      'welcome.title': '메이크업을,<br><em>한 페이지씩.</em>',
-      'welcome.lede': '오늘 쓴 것과 천천히 줄어드는 제품을 기록해요.',
-      'welcome.f1': '메이크업 기록',
-      'welcome.f1sub': '테마 + 카테고리, 30초면 끝.',
-      'welcome.f2': '사용량 보기',
-      'welcome.f2sub': '횟수, 1회 비용, 공병, 방치.',
-      'welcome.f3': '이 기기에만',
-      'welcome.f3sub': '로그인 없이, 업로드 없이.',
+      'welcome.title': '메이크업 한 페이지,<br><em>기록 한 페이지.</em>',
+      'welcome.lede': '실제로 사용한 것들을 한 페이지씩.',
       'welcome.cta': '첫 페이지 열기',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '웰컴 페이지',
@@ -2557,6 +2596,38 @@
     }
   };
   Object.keys(WELCOME_COPY).forEach(lang => Object.assign(T[lang], WELCOME_COPY[lang]));
+
+  const SHEET_COPY = {
+    zh: {
+      'search.eyebrow': '搜索', 'search.title': '搜索产品',
+      'search.hint': '按使用次数显示常用产品', 'search.results': '找到 {count} 件',
+      'search.empty': '没有找到产品', 'search.recent': '常用',
+      'shelf.title': '最近在用', 'shelf.sub': '按使用次数',
+      'cats.eyebrow': '分类', 'cats.sheetHint': '点分类筛选；自定义分类可删除。'
+    },
+    en: {
+      'search.eyebrow': 'Search', 'search.title': 'Search products',
+      'search.hint': 'Sorted by use count', 'search.results': '{count} results',
+      'search.empty': 'No products found', 'search.recent': 'Most used',
+      'shelf.title': 'Recently used', 'shelf.sub': 'By use count',
+      'cats.eyebrow': 'Categories', 'cats.sheetHint': 'Tap a category to filter. Custom ones can be deleted.'
+    },
+    ja: {
+      'search.eyebrow': '検索', 'search.title': '製品を検索',
+      'search.hint': '使用回数順', 'search.results': '{count}件',
+      'search.empty': '見つかりません', 'search.recent': 'よく使う',
+      'shelf.title': '最近使ったもの', 'shelf.sub': '使用回数順',
+      'cats.eyebrow': 'カテゴリ', 'cats.sheetHint': 'カテゴリをタップして絞り込み。カスタムは削除できます。'
+    },
+    ko: {
+      'search.eyebrow': '검색', 'search.title': '제품 검색',
+      'search.hint': '사용 횟수순', 'search.results': '{count}개',
+      'search.empty': '찾을 수 없어요', 'search.recent': '자주 사용',
+      'shelf.title': '최근 사용', 'shelf.sub': '사용 횟수순',
+      'cats.eyebrow': '카테고리', 'cats.sheetHint': '카테고리를 눌러 필터링하세요. 직접 만든 카테고리는 삭제할 수 있어요.'
+    }
+  };
+  Object.keys(SHEET_COPY).forEach(lang => Object.assign(T[lang], SHEET_COPY[lang]));
 
   const STATIC_MAP = {
     '记录': 'tab.today',
@@ -2731,12 +2802,6 @@
     const title = $('#welcomeTitle');
     if (title) title.innerHTML = t('welcome.title');
     set('welcomeLede', 'welcome.lede');
-    set('welcomeF1', 'welcome.f1');
-    set('welcomeF1Sub', 'welcome.f1sub');
-    set('welcomeF2', 'welcome.f2');
-    set('welcomeF2Sub', 'welcome.f2sub');
-    set('welcomeF3', 'welcome.f3');
-    set('welcomeF3Sub', 'welcome.f3sub');
     set('welcomeCtaText', 'welcome.cta');
     set('welcomeFoot', 'welcome.foot');
     set('welcomeReplayTitle', 'welcome.replay');
@@ -2762,16 +2827,19 @@
     $('#newProduct').setAttribute('aria-label', t('products.add'));
     $('#catsBtnLabel').textContent = t('cats.short');
     $('#catPanelToggle').setAttribute('aria-label', t('cats.title'));
+    $('#categorySheetEyebrow').textContent = t('cats.eyebrow');
     $('#catPanelTitle').textContent = t('cats.title');
-    $('#catPanelHint').textContent = t('cats.hint');
+    $('#catPanelHint').textContent = t('cats.sheetHint');
     $('#catInput').placeholder = t('cats.newPlaceholder');
     $('#catAdd').textContent = t('cats.add');
+    $('#recentShelfTitle').textContent = t('shelf.title');
+    $('#recentShelfSub').textContent = t('shelf.sub');
     renderToday();
     renderCalendar();
     renderRecent();
     if (state.wearISO && $('#wearSheet').classList.contains('open')) renderWear(state.wearISO);
     renderFilters();
-    if (state.catPanelOpen) renderCategoryPanel();
+    renderCategoryPanel();
     renderProducts();
     renderStats();
     renderModePicker();
@@ -2787,8 +2855,11 @@
     $('#themeCustomInput').placeholder = t('theme.customPlaceholder');
     $('#themeCustomInput').setAttribute('aria-label', t('theme.customPlaceholder'));
     $('#saveLog').textContent = state.editingWearIndex != null ? t('log.saveEdit') : t('log.save');
-    $('#productSearch').placeholder = t('products.search');
-    $('#productSearch').setAttribute('aria-label', t('products.searchAria'));
+    $('#searchSheetEyebrow').textContent = t('search.eyebrow');
+    $('#searchSheetTitle').textContent = t('search.title');
+    $('#sheetSearchInput').placeholder = t('products.search');
+    $('#sheetSearchInput').setAttribute('aria-label', t('products.searchAria'));
+    renderSearchResults();
     $('#searchBtnLabel').textContent = t('products.searchBtn');
     $('#searchToggle').setAttribute('aria-label', t('products.searchAria'));
     $('#catInput').setAttribute('aria-label', t('cats.newPlaceholder'));
@@ -3166,7 +3237,7 @@
     } catch (e) { return 0; }
   })();
   function renderAvatar() {
-    const src = `../brand/mascot/${AVATARS[avatarIndex]}.png`;
+    const src = `assets/mascot/${AVATARS[avatarIndex]}.png`;
     const img = $('#profileAvatar');
     if (img) img.src = src;
     const hero = $('#heroCat img');
@@ -3521,7 +3592,7 @@
     const box = $('#recentList');
     if (!list.length) {
       box.innerHTML = `<div class="empty-state empty-state-compact">
-        <img class="empty-art" src="../brand/mascot/empty-diary.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="empty-art" src="assets/mascot/empty-diary.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <p>${escapeHtml(t('recent.empty'))}</p>
       </div>`;
       return;
@@ -3580,7 +3651,7 @@
         <div class="wear-card-title">${escapeHtml(w.title)}</div>
         <div class="wear-card-meta">${escapeHtml(wearMeta(w))}</div>
         ${w.note ? `<div class="wear-note">${escapeHtml(w.note)}</div>` : ''}
-        ${rows ? `<div class="wear-products">${rows}</div>` : `<div class="wear-empty wear-empty-art"><img class="empty-art is-small" src="../brand/mascot/mascot-bubble.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>${escapeHtml(t('wear.noProducts'))}</span></div>`}
+        ${rows ? `<div class="wear-products">${rows}</div>` : `<div class="wear-empty wear-empty-art"><img class="empty-art is-small" src="assets/mascot/mascot-bubble.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>${escapeHtml(t('wear.noProducts'))}</span></div>`}
       </div>`;
     }).join('');
 
@@ -3629,21 +3700,15 @@
     }));
   }
 
-  function setSearchOpen(open) {
-    state.searchOpen = open;
-    $('#productSearchWrap').classList.toggle('hidden', !open);
-    $('#searchToggle').classList.toggle('active', open);
-    $('#searchToggle').setAttribute('aria-expanded', String(open));
-    if (open) {
-      setCategoryPanel(false);
-      setTimeout(() => $('#productSearch').focus({ preventScroll: true }), 60);
-    } else {
-      state.query = '';
-      $('#productSearch').value = '';
-      renderProducts();
-    }
+  let searchSheetQuery = '';
+  function openSearchSheet() {
+    searchSheetQuery = '';
+    const input = $('#sheetSearchInput');
+    if (input) input.value = '';
+    renderSearchResults();
+    openSheet('#searchSheet');
   }
-  $('#searchToggle').addEventListener('click', () => setSearchOpen(!state.searchOpen));
+  $('#searchToggle').addEventListener('click', openSearchSheet);
 
   function addCustomCategory(raw) {
     const name = String(raw || '').trim().replace(/\s+/g, ' ').slice(0, 12);
@@ -3655,7 +3720,7 @@
     state.customCats.push(name);
     persistCustomCats();
     renderFilters();
-    if (state.catPanelOpen) renderCategoryPanel();
+    renderCategoryPanel();
     toast(t('cats.toast.added', { name }));
     return name;
   }
@@ -3677,7 +3742,13 @@
   function renderCategoryPanel() {
     const list = $('#catList');
     if (!list) return;
-    list.innerHTML = allCats().map(cat => {
+    const allRow = `<div class="cat-row">
+      <button class="cat-row-main" data-cat-select="全部">
+        <span class="cat-row-name">${escapeHtml(t('common.all'))}</span>
+        <span class="cat-row-count">${PRODUCTS.length}</span>
+      </button>
+    </div>`;
+    list.innerHTML = allRow + allCats().map(cat => {
       const count = PRODUCTS.filter(p => p.cat === cat).length;
       const custom = state.customCats.includes(cat);
       const countLabel = t(LANG === 'en' && count === 1 ? 'cats.inUseOne' : 'cats.inUse', { count });
@@ -3687,25 +3758,27 @@
            </button>`
         : `<span class="cat-row-default">${escapeHtml(t('cats.default'))}</span>`;
       return `<div class="cat-row">
-        <span class="cat-row-name">${escapeHtml(catLabel(cat))}</span>
-        <span class="cat-row-count">${escapeHtml(countLabel)}</span>
+        <button class="cat-row-main" data-cat-select="${escapeHtml(cat)}">
+          <span class="cat-row-name">${escapeHtml(catLabel(cat))}</span>
+          <span class="cat-row-count">${escapeHtml(countLabel)}</span>
+        </button>
         ${action}
       </div>`;
     }).join('');
+    $$('#catList [data-cat-select]').forEach(btn => btn.addEventListener('click', () => {
+      state.filter = btn.dataset.catSelect;
+      renderFilters();
+      renderProducts();
+      closeSheets();
+    }));
     $$('#catList [data-cat-del]').forEach(btn => btn.addEventListener('click', () => deleteCustomCategory(btn.dataset.catDel)));
   }
 
-  function setCategoryPanel(open) {
-    state.catPanelOpen = open;
-    if (open && state.searchOpen) setSearchOpen(false);
-    $('#categoryPanel').classList.toggle('hidden', !open);
-    $('#catPanelToggle').classList.toggle('active', open);
-    $('#catPanelToggle').setAttribute('aria-expanded', String(open));
-    if (open) renderCategoryPanel();
+  function openCategorySheet() {
+    renderCategoryPanel();
+    openSheet('#categorySheet');
   }
-
-  $('#catPanelToggle').addEventListener('click', () => setCategoryPanel(!state.catPanelOpen));
-  $('#catPanelClose').addEventListener('click', () => setCategoryPanel(false));
+  $('#catPanelToggle').addEventListener('click', openCategorySheet);
 
   function submitCategoryInput(input, done) {
     const name = addCustomCategory(input.value);
@@ -3728,27 +3801,74 @@
     return [p.brand, p.shade].filter(Boolean).join(' ') || p.name;
   }
 
+  function productArt(p, cls = '') {
+    if (p.photo) {
+      return `<span class="prod-art ${cls}"><img src="${escapeHtml(p.photo)}" alt=""></span>`;
+    }
+    const icon = { '底妆': 'bottle', '腮红': 'compact', '眼影': 'palette', '口红': 'lipstick', '美瞳': 'lens' }[p.cat] || 'brush';
+    return `<span class="prod-art ${cls}" style="--pc:${escapeHtml(p.color || '#D9B99B')}" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pa-${icon}"/></svg></span>`;
+  }
+
+  function renderRecentShelf() {
+    const box = $('#recentShelf');
+    if (!box) return;
+    const top = PRODUCTS.slice().sort((a, b) => b.uses - a.uses).slice(0, 4);
+    $('#recentShelfCard')?.classList.toggle('hidden', !top.length);
+    box.innerHTML = top.map(p => `
+      <button class="shelf-item" data-shelf-id="${p.id}">
+        ${productArt(p, 'shelf-art')}
+        <b>${escapeHtml(productShortName(p))}</b>
+        <span>${p.uses} ${escapeHtml(t('unit.times'))}</span>
+      </button>`).join('');
+    $$('#recentShelf [data-shelf-id]').forEach(btn => btn.addEventListener('click', () => openDetail(btn.dataset.shelfId)));
+  }
+
+  function renderSearchResults() {
+    const box = $('#searchResults');
+    if (!box) return;
+    const q = searchSheetQuery.trim().toLowerCase();
+    let items = PRODUCTS.slice().sort((a, b) => b.uses - a.uses);
+    if (q) items = items.filter(p => productText(p).includes(q));
+    else items = items.slice(0, 5);
+    const hint = $('#searchSheetHint');
+    if (hint) hint.textContent = q ? t('search.results', { count: items.length }) : t('search.recent');
+    if (!items.length) {
+      box.innerHTML = `<div class="search-empty">
+        <img src="assets/mascot/empty-clipboard.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <p>${escapeHtml(t('search.empty'))}</p>
+      </div>`;
+      return;
+    }
+    box.innerHTML = items.map(p => `
+      <button class="search-result" data-search-id="${p.id}">
+        ${productArt(p)}
+        <span class="search-result-main">
+          <b>${escapeHtml(productDisplayName(p))}</b>
+          <span>${escapeHtml([p.brand, catLabel(p.cat)].filter(Boolean).join(' · '))}</span>
+        </span>
+        <span class="search-result-use">${p.uses} ${escapeHtml(t('unit.times'))}</span>
+      </button>`).join('');
+    $$('#searchResults [data-search-id]').forEach(btn => btn.addEventListener('click', () => openDetail(btn.dataset.searchId)));
+  }
+
   function renderProducts() {
+    renderRecentShelf();
     let items = PRODUCTS.slice();
     if (state.filter === '吃灰') items = items.filter(isIdle);
     else if (state.filter !== '全部') items = items.filter(p => p.cat === state.filter);
-    if (state.query) {
-      const q = state.query.toLowerCase();
-      items = items.filter(p => productText(p).includes(q));
-    }
     items.sort((a, b) => b.uses - a.uses);
     if (!items.length) {
-      const cat = state.filter !== '全部' && state.filter !== '吃灰' && !state.query ? state.filter : null;
+      const cat = state.filter !== '全部' && state.filter !== '吃灰' ? state.filter : null;
       if (cat) {
         $('#productList').innerHTML = `<div class="empty-state">
-          <img class="empty-art" src="../brand/mascot/empty-notepad.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="empty-art" src="assets/mascot/empty-notepad.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <p>${escapeHtml(t('products.emptyCat', { cat: catLabel(cat) }))}</p>
           <button class="secondary" id="emptyAdd">${escapeHtml(t('products.add'))}</button>
         </div>`;
         $('#emptyAdd').addEventListener('click', () => openProductSheet(cat));
       } else {
         $('#productList').innerHTML = `<div class="empty-state empty-state-compact">
-          <img class="empty-art" src="../brand/mascot/empty-clipboard.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="empty-art" src="assets/mascot/empty-clipboard.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <p>${escapeHtml(t('products.none'))}</p>
         </div>`;
       }
@@ -3759,15 +3879,12 @@
       const badge = p.status === 'empty'
         ? `<em class="tag">${t('product.empty')}</em>`
         : (idle ? `<em class="tag idle">${t('product.idle90')}</em>` : '');
-      const visual = p.photo
-        ? `<img class="swatch swatch-photo" src="${escapeHtml(p.photo)}" alt="">`
-        : `<span class="swatch">${escapeHtml(p.name.slice(0, 1))}</span>`;
       const expiry = expiryLabel(p);
       const dates = [];
       if (p.opened) dates.push(`${t('product.opened')} ${displayProductDate(p.opened)}`);
       if (expiry) dates.push(`${t('product.expires')} ${displayProductDate(expiry)}`);
       return `<button class="product-card" data-id="${p.id}">
-        ${visual}
+        ${productArt(p)}
         <span class="p-main">
           <span class="p-name">${escapeHtml(productDisplayName(p))}${badge}</span>
           ${dates.length ? `<span class="p-dates">${escapeHtml(dates.join(' · '))}</span>` : ''}
@@ -3777,9 +3894,9 @@
     }).join('');
     $$('#productList .product-card').forEach(c => c.addEventListener('click', () => openDetail(c.dataset.id)));
   }
-  $('#productSearch').addEventListener('input', e => {
-    state.query = e.target.value.trim();
-    renderProducts();
+  $('#sheetSearchInput').addEventListener('input', e => {
+    searchSheetQuery = e.target.value;
+    renderSearchResults();
   });
   $('#newProduct').addEventListener('click', () => openProductSheet(state.filter !== '全部' && state.filter !== '吃灰' ? state.filter : null));
 
@@ -3829,7 +3946,7 @@
     state.customCats.push(value);
     persistCustomCats();
     renderFilters();
-    if (state.catPanelOpen) renderCategoryPanel();
+    renderCategoryPanel();
     return value;
   }
 
@@ -3964,8 +4081,6 @@
       editing.aliases = [...new Set([...oldAliases, name, brand, shade].filter(Boolean).map(value => value.toLowerCase()))];
       closeSheets();
       if (state.filter !== '全部' && state.filter !== cat) state.filter = '全部';
-      state.query = '';
-      $('#productSearch').value = '';
       renderFilters();
       renderProducts();
       renderStats();
@@ -3995,8 +4110,6 @@
     });
     closeSheets();
     if (state.filter !== '全部' && state.filter !== state.pendingCategory) state.filter = '全部';
-    state.query = '';
-    $('#productSearch').value = '';
     renderFilters();
     renderProducts();
     switchTab('products');
@@ -4039,9 +4152,7 @@
     const life = p.replacement || (expiry
       ? (p.pao ? `${p.pao}M · ${t('detail.expires', { date: expiry })}` : t('detail.expires', { date: expiry }))
       : t('detail.noLife'));
-    const detailVisual = p.photo
-      ? `<img class="detail-swatch swatch swatch-photo" src="${escapeHtml(p.photo)}" alt="">`
-      : `<span class="detail-swatch swatch">${escapeHtml(p.name.slice(0, 1))}</span>`;
+    const detailVisual = productArt(p, 'detail-swatch detail-art');
     $('#detailBody').innerHTML = `
       <div class="detail-hero">
         ${detailVisual}
@@ -4188,6 +4299,7 @@
       const w = p.uses / topMax * 100;
       return `
       <div class="rank">
+        ${productArt(p, 'rank-art')}
         <span class="rank-name">${p.name}</span>
         <span class="rank-track"><span class="rank-fill" data-w="${w}" style="width:${MOTION ? 0 : w}%"></span></span>
         <span class="rank-num">${p.uses}</span>
@@ -4347,6 +4459,8 @@
   window.addEventListener('resize', updateTabGlide);
   if (QUERY.get('sheet') === 'log') setTimeout(() => openLog(), 300);
   if (QUERY.get('sheet') === 'product') setTimeout(() => openProductSheet(), 300);
+  if (QUERY.get('sheet') === 'search') setTimeout(() => { switchTab('products'); openSearchSheet(); }, 300);
+  if (QUERY.get('sheet') === 'category') setTimeout(() => { switchTab('products'); openCategorySheet(); }, 300);
 
   const welcomeParam = QUERY.get('welcome');
   if (welcomeParam === '1') setTimeout(() => showWelcome(true), 320);
