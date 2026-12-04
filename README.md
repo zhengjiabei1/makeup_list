@@ -10,6 +10,8 @@
 
 这个项目最初是给一位 **J 人好朋友**做的：她习惯做计划，也认真记录每一次妆容和每一件产品。希望它真的能帮到她；也谢谢她提供设计灵感和基础数据。
 
+*This project was made for a dear J-type friend — someone who plans ahead and carefully records every look and every product. I hope it truly helps her, and I'm grateful to her for the design inspiration and the basic data.*
+
 ## 现在有什么
 
 | 文件 | 内容 |
