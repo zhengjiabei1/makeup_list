@@ -22,7 +22,9 @@
 | `docs/06-产品数据库调研.md` | 产品库/我的产品、可接入数据库、授权与推荐方案 |
 | `brand/` | Logo 标记、App 图标、横版 lockup、主屏幕 PNG |
 | `prototype/index.html` | 高保真可交互原型（单文件） |
-| `preview/` | 欢迎页、iPhone、浅色 / 深色、产品与语言预览 |
+| `poster.html` | 中文竖版 UI 展示海报（1600 × 2588） |
+| `poster-en.html` | 英文横屏 UI 展示海报（1920 × 1080） |
+| `preview/` | 欢迎页、iPhone、浅色 / 深色、产品与语言预览；`ui-poster.png` / `ui-poster-en.png` 是两张海报成图 |
 
 ### 名字
 
@@ -259,7 +261,11 @@ CHROME="/path/to/Google Chrome" node tests/prototype-motion.mjs
 ```bash
 cd ~/Desktop/化妆品app
 open prototype/index.html
+open poster.html
+open poster-en.html
 ```
+
+`poster.html` 是 1600px 宽的中文竖版海报；`poster-en.html` 是 1920×1080 的英文横屏版。成图分别在 `preview/ui-poster.png` 和 `preview/ui-poster-en.png`。
 
 手机上预览：
 
@@ -270,7 +276,7 @@ python3 -m http.server 4173
 
 然后访问 `http://你的Mac局域网IP:4173/prototype/`。
 
-> 不要只把 `prototype/` 目录单独起服务。猫咪、头像、App 图标都在 `../brand/`，只 serve `prototype/` 时这些图片会 404，欢迎页和「我的」头像就会空白。桌面直接双击 `prototype/index.html` 没问题；手机预览请从仓库根目录起服务。
+> 原型已经是自包含的：猫咪、头像、App 图标都在 `prototype/assets/`。桌面直接双击 `prototype/index.html` 没问题；海报会读取 `preview/` 里的截图，从仓库根目录起服务即可。
 
 预览参数：
 
