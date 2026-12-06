@@ -21,10 +21,11 @@
 | `docs/05-竞品调研.md` | 2026-12 竞品与开源社区调研、设计取舍 |
 | `docs/06-产品数据库调研.md` | 产品库/我的产品、可接入数据库、授权与推荐方案 |
 | `brand/` | Logo 标记、App 图标、横版 lockup、主屏幕 PNG |
-| `prototype/index.html` | 高保真可交互原型（单文件） |
+| `prototype/index.html` | 高保真可交互原型（奶油玫瑰版） |
+| `prototype-green/index.html` | 鼠尾草绿独立版本（Sage Milk） |
 | `poster.html` | 中文竖版 UI 展示海报（1600 × 2588） |
 | `poster-en.html` | 英文横屏 UI 展示海报（1920 × 1080） |
-| `preview/` | 欢迎页、iPhone、浅色 / 深色、产品与语言预览；`ui-poster.png` / `ui-poster-en.png` 是两张海报成图 |
+| `preview/` | 欢迎页、iPhone、浅色 / 深色、产品与语言预览；`green-*` 是绿色版，`ui-poster*.png` 是海报成图 |
 
 ### 名字
 
@@ -113,6 +114,25 @@ iPhone 预览（浅色）：
 点日历上有记录的日期，或点最近，会打开当天完整记录：
 
 ![妆容记录](preview/wear-detail.png)
+
+## 绿色版本 · Sage Milk
+
+另做了一版以鼠尾草绿为主的独立版本，入口在 `prototype-green/index.html`；原来的奶油玫瑰版 `prototype/index.html` 保持不变。布局、交互、数据和多语言都一样，只换整套色板、App 图标和 PWA 主题色。
+
+| 角色 | 浅色 | 深色 |
+| --- | --- | --- |
+| 页面底 | `#F7FBF7` | `#101813` |
+| 卡片 | `#FFFFFF` | `#19251D` |
+| 主文字 | `#35463A` | `#EDF6EF` |
+| 顶栏 / 底栏 | `#DDEBE0` | `#243328` |
+| 主绿 / 深绿 / 浅绿 | `#9CC8A6` / `#4F7A59` / `#EFF8F1` | `#9CC8A6` / `#6E9F7A` / `#223229` |
+| Hero | `#A8CDB2 → #7FAE8C` | `#5E8A67 → #3F6248` |
+
+![绿色欢迎页](preview/green-welcome.png)
+
+![绿色记录页](preview/green-today.png)
+
+> 绿色版是独立快照，方便单独分享；主原型仍是玫瑰版。换色集中在 `prototype-green/green.css`，绿色版也换了图标与 PWA 主题色。
 
 ## 欢迎页与动效
 
@@ -261,11 +281,12 @@ CHROME="/path/to/Google Chrome" node tests/prototype-motion.mjs
 ```bash
 cd ~/Desktop/化妆品app
 open prototype/index.html
+open prototype-green/index.html
 open poster.html
 open poster-en.html
 ```
 
-`poster.html` 是 1600px 宽的中文竖版海报；`poster-en.html` 是 1920×1080 的英文横屏版。成图分别在 `preview/ui-poster.png` 和 `preview/ui-poster-en.png`。
+`prototype/index.html` 是奶油玫瑰版，`prototype-green/index.html` 是鼠尾草绿版。`poster.html` 是 1600px 宽的中文竖版海报；`poster-en.html` 是 1920×1080 的英文横屏版。成图分别在 `preview/ui-poster.png` 和 `preview/ui-poster-en.png`。
 
 手机上预览：
 
@@ -276,7 +297,7 @@ python3 -m http.server 4173
 
 然后访问 `http://你的Mac局域网IP:4173/prototype/`。
 
-> 原型已经是自包含的：猫咪、头像、App 图标都在 `prototype/assets/`。桌面直接双击 `prototype/index.html` 没问题；海报会读取 `preview/` 里的截图，从仓库根目录起服务即可。
+> 两版原型都是自包含的：猫咪、头像、App 图标分别在 `prototype/assets/` 和 `prototype-green/assets/`。桌面直接双击 `prototype/index.html` 或 `prototype-green/index.html` 都没问题；海报会读取 `preview/` 里的截图，从仓库根目录起服务即可。
 
 预览参数：
 
