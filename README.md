@@ -295,7 +295,7 @@ cd ~/Desktop/化妆品app
 python3 -m http.server 4173
 ```
 
-然后访问 `http://你的Mac局域网IP:4173/prototype/`。
+然后访问 `http://你的Mac局域网IP:4173/prototype/`；绿色版把路径换成 `/prototype-green/` 即可。
 
 > 两版原型都是自包含的：猫咪、头像、App 图标分别在 `prototype/assets/` 和 `prototype-green/assets/`。桌面直接双击 `prototype/index.html` 或 `prototype-green/index.html` 都没问题；海报会读取 `preview/` 里的截图，从仓库根目录起服务即可。
 
