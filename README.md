@@ -25,6 +25,7 @@
 | `prototype-green/index.html` | 鼠尾草绿独立版本（Sage Milk） |
 | `poster.html` | 中文竖版 UI 展示海报（1600 × 2588） |
 | `poster-en.html` | 英文横屏 UI 展示海报（1920 × 1080） |
+| `poster-sage.html` | 绿色版中文竖版 UI 海报（1600 × 2588） |
 | `preview/` | 欢迎页、iPhone、浅色 / 深色、产品与语言预览；`green-*` 是绿色版，`ui-poster*.png` 是海报成图 |
 
 ### 名字
@@ -131,6 +132,8 @@ iPhone 预览（浅色）：
 ![绿色欢迎页](preview/green-welcome.png)
 
 ![绿色记录页](preview/green-today.png)
+
+绿色版海报：[poster-sage.html](poster-sage.html) · [PNG](preview/ui-poster-sage.png)。封面重新做成田野手帐：网格纸、压叶、J 印章和描边 01。
 
 > 绿色版是独立快照，方便单独分享；主原型仍是玫瑰版。换色集中在 `prototype-green/green.css`，绿色版也换了图标与 PWA 主题色。
 
@@ -284,9 +287,10 @@ open prototype/index.html
 open prototype-green/index.html
 open poster.html
 open poster-en.html
+open poster-sage.html
 ```
 
-`prototype/index.html` 是奶油玫瑰版，`prototype-green/index.html` 是鼠尾草绿版。`poster.html` 是 1600px 宽的中文竖版海报；`poster-en.html` 是 1920×1080 的英文横屏版。成图分别在 `preview/ui-poster.png` 和 `preview/ui-poster-en.png`。
+`prototype/index.html` 是奶油玫瑰版，`prototype-green/index.html` 是鼠尾草绿版。`poster.html` / `poster-sage.html` 是 1600px 宽的中文竖版海报；`poster-en.html` 是 1920×1080 的英文横屏版。成图分别在 `preview/ui-poster.png`、`preview/ui-poster-sage.png` 和 `preview/ui-poster-en.png`。
 
 手机上预览：
 
