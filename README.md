@@ -10,6 +10,14 @@
 
 这个项目最初是给一位 **J 人好朋友**做的：她习惯做计划，也认真记录每一次妆容和每一件产品。希望它真的能帮到她；也谢谢她提供设计灵感和基础数据。
 
+## 在线地址
+
+- 入口页：<https://zhengjiabei1.github.io/makeup_list/>
+- 玫瑰版：<https://zhengjiabei1.github.io/makeup_list/prototype/>
+- 绿色版：<https://zhengjiabei1.github.io/makeup_list/prototype-green/>
+
+两个版本地址独立，欢迎封面、PWA 图标、桌面名称和本地存储也各自分开：玫瑰版叫「一妆一页」，绿色版叫「一妆一页 绿」。
+
 ## 现在有什么
 
 | 文件 | 内容 |
@@ -137,7 +145,7 @@ iPhone 预览（浅色）：
 
 绿色版海报：[poster-sage.html](poster-sage.html) · [PNG](preview/ui-poster-sage.png)。封面是同款 B 版：底部横排宋体、月亮猫圆章、页镜小印章和窄腰封。
 
-> 绿色版是独立快照，方便单独分享；主原型仍是玫瑰版。换色集中在 `prototype-green/green.css`，绿色版也换了图标与 PWA 主题色。
+> 绿色版是独立快照，方便单独分享；主原型仍是玫瑰版。它有自己的浏览地址、封面、存储键和 PWA 名称：桌面图标显示为「一妆一页 绿」。换色集中在 `prototype-green/green.css`。
 
 ## 欢迎页与动效
 
@@ -277,6 +285,20 @@ iPhone 预览（浅色）：
 - 别名是一等公民：`w04`、`bm`、`唯姿` 都要能搜到。
 - 允许模糊：不知道色号、没有照片、简写重复，都不应该阻止保存。
 - 不做社交、不做电商、不做订阅。
+
+## App 图标
+
+新图标是一枚奶油圆镜：深玫 / 鼠尾草渐变底，镜面里是闭眼猫头和一颗小爱心，右上角一颗星子。它不依赖文字，缩到 48px 仍能读出猫头和圆镜。
+
+![App 图标](preview/app-icon.png)
+
+- `prototype/assets/icon.svg`：玫瑰版矢量源文件
+- `icon-192.png` / `icon-512.png`：Android / PWA 主屏幕图标
+- `icon-512-maskable.png`：Android 自适应图标，内容在 80% 安全区内
+- `apple-touch-icon-180.png`：iOS 主屏幕图标，无透明背景
+- 绿色版在 `prototype-green/assets/`，文件同名，色板换成鼠尾草绿
+
+新安装会直接读取新图标；已经装到桌面的旧版本如果还显示旧图标，需要删除后重新「添加到主屏幕」。
 
 ## 测试
 
