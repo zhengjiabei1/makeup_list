@@ -933,7 +933,7 @@
   .switch input:checked + span::after { transform: translateX(17px); }
   .switch input:focus-visible + span { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-  #themeChips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  #themeChips { flex-wrap: wrap; padding-bottom: 2px; }
   #themeChips::-webkit-scrollbar { display: none; }
   #themeChips .chip { flex: none; }
   .chip {
@@ -1935,6 +1935,74 @@
 }
 
 </style>
+<style id="product-history">
+/* product fields, notes, all records */
+.form-hint {
+  font-size: 10px;
+  line-height: 1.55;
+  color: var(--muted);
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 2px 0 12px;
+}
+.recent-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  height: 24px;
+  padding: 0 7px 0 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.recent-all svg { width: 11px; height: 11px; }
+.recent-head { align-items: center; }
+.history-body { padding: 2px 18px 16px; }
+.history-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 2px;
+  color: var(--muted);
+  font-size: 9.5px;
+}
+.history-month {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--accent-ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.history-month:first-child { border-top: 0; margin-top: 4px; }
+.history-month span { color: var(--muted); font-weight: 500; letter-spacing: 0; }
+.history-item .recent-products { max-width: 100%; }
+.log-note-input {
+  height: auto;
+  min-height: 58px;
+  padding: 10px 12px;
+  line-height: 1.55;
+  resize: none;
+}
+.selected-chip { max-width: 100%; }
+.selected-chip-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1989,12 +2057,15 @@
             </div>
             <div class="cal-weekdays" id="calWeekdays"></div>
             <div class="calendar-grid" id="calendarGrid"></div>
-            <div class="calendar-hint" id="calendarHint">点有记录的日子查看</div>
+            <div class="calendar-hint" id="calendarHint" hidden></div>
           </div>
 
           <div class="card recent-card">
             <div class="recent-head">
               <h2>最近</h2>
+              <button class="recent-all" id="recentAll" type="button"><span id="recentAllText">全部记录</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
             </div>
             <div class="recent-list" id="recentList"></div>
           </div>
@@ -2181,6 +2252,9 @@
             <input class="form-input" id="themeCustomInput" placeholder="输入自定义主题" maxlength="12" autocomplete="off">
           </div>
 
+          <div class="field-label" id="logNoteLabel">备注（可选）</div>
+          <textarea class="form-input log-note-input" id="logNoteInput" rows="2" maxlength="120" placeholder="记下今天的妆感、搭配或想法"></textarea>
+
           <div class="field-label" id="logProductsLabel">选择产品</div>
           <div class="log-selected" id="logSelected"></div>
           <div id="sheetGroups" class="log-groups"></div>
@@ -2237,6 +2311,21 @@
         </div>
       </div>
 
+      <!-- ============ ALL RECORDS SHEET ============ -->
+      <div class="sheet" id="historySheet" role="dialog" aria-modal="true" aria-label="全部记录">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow" id="historyEyebrow">所有时间</div>
+            <h2 id="historyTitle">全部记录</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body history-body" id="historyBody"></div>
+      </div>
+
       <!-- ============ ADD PRODUCT SHEET ============ -->
       <div class="sheet" id="productSheet" role="dialog" aria-modal="true" aria-label="添加产品">
         <div class="sheet-grab"></div>
@@ -2259,20 +2348,34 @@
               </span>
             </button>
             <div class="photo-copy">
-              <b>产品图片</b>
-              <span>正面包装、色号标签或试色都可以。图片只存在本机。</span>
+              <b id="photoTitle">产品图片</b>
+              <span id="photoHint">正面包装、色号标签或试色都可以。图片只存在本机。</span>
             </div>
           </div>
           <input type="file" id="photoInput" accept="image/*" aria-label="产品图片" hidden>
 
-          <div class="field-label" id="pBrandLabel">品牌名</div>
+          <div class="form-hint" id="pOptionalHint">品牌、类型、型号、色号都可以留空，之后随时能改。</div>
+
+          <div class="field-label" id="pBrandLabel">品牌</div>
           <input class="form-input" id="pBrandInput" placeholder="输入品牌名" maxlength="30" autocomplete="off">
 
-          <div class="field-label" id="pCatLabel">产品类别</div>
-          <input class="form-input" id="pCatInput" placeholder="输入类别，如底妆 / 口红" maxlength="12" autocomplete="off">
+          <div class="field-label" id="pTypeLabel">类型</div>
+          <input class="form-input" id="pTypeInput" placeholder="如粉底液 / 唇釉" maxlength="20" autocomplete="off">
 
-          <div class="field-label" id="pShadeLabel">型号 / 色号</div>
-          <input class="form-input" id="pShadeInput" placeholder="输入型号 / 色号" maxlength="40" autocomplete="off">
+          <div class="field-label" id="pModelLabel">型号</div>
+          <input class="form-input" id="pModelInput" placeholder="如小方瓶 / Fit Me" maxlength="30" autocomplete="off">
+
+          <div class="field-label" id="pShadeLabel">色号</div>
+          <input class="form-input" id="pShadeInput" placeholder="如 678 / 100" maxlength="30" autocomplete="off">
+
+          <div class="field-label" id="pCatLabel">产品类别</div>
+          <input class="form-input" id="pCatInput" placeholder="用于筛选和统计，可留空" maxlength="12" autocomplete="off">
+
+          <div class="field-label" id="pStatusLabel">状态</div>
+          <select class="form-select" id="pStatusInput">
+            <option value="active">在用</option>
+            <option value="empty">空瓶</option>
+          </select>
 
           <div class="field-label" id="pPriceLabel">购入价格</div>
           <input class="form-input" id="pPriceInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" autocomplete="off">
@@ -2472,35 +2575,36 @@
 <script>
   // ---------------- data ----------------
   const PRODUCTS = [
-    { id:'caitang', name:'彩棠', brand:'彩棠', shade:'持妆粉底', cat:'底妆', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09.01', pao:12, status:'active', aliases:['ct','彩棠'] },
-    { id:'pl', name:'PL', brand:'Passional Lover', shade:'蹭不掉', cat:'底妆', color:'#E3C6B0', uses:5, total:112, last:'10.01', price:169, opened:'2025.02.01', status:'active', aliases:['pl','粉底'] },
-    { id:'maybelline', name:'美宝莲', brand:'美宝莲', shade:'Fit Me', cat:'底妆', color:'#D8B79B', uses:1, total:9, last:'07.17', price:99, status:'active', aliases:['mbl','美宝莲'] },
-    { id:'maogp', name:'毛戈平', brand:'毛戈平', shade:'水奶油', cat:'底妆', color:'#E8CDB8', uses:3, total:3, last:'11.29', price:390, status:'active', aliases:['mgp','毛戈平'] },
-    { id:'clinique', name:'倩碧', brand:'倩碧', shade:'小雏菊05 裸杏色', cat:'腮红', color:'#D89A86', uses:6, total:6, last:'11.21', price:215, status:'active', aliases:['clinique','倩碧'] },
-    { id:'m02', name:'诗佩妮 M02', brand:'诗佩妮', shade:'M02 灰粉', cat:'腮红', color:'#C98F96', uses:9, total:9, last:'11.29', price:39, status:'active', aliases:['m02','诗佩妮'] },
-    { id:'qianyan', name:'千妍 S07', brand:'千妍', shade:'S07 杏色', cat:'腮红', color:'#E0A98F', uses:5, total:5, last:'08.04', price:59, status:'active', aliases:['qy','千妍'] },
-    { id:'w04', name:'W04', brand:'INTO YOU', shade:'W04 粉棕', cat:'眼影', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, opened:'2026.03.01', pao:24, status:'active', aliases:['w04','粉棕'] },
-    { id:'nyx', name:'NYX 牛仔', brand:'NYX', shade:'牛仔 16 色', cat:'眼影', color:'#6E7A8A', uses:4, total:8, last:'11.26', price:129, status:'active', aliases:['nyx','牛仔'] },
-    { id:'judydoll15', name:'橘朵 15', brand:'橘朵', shade:'15 星光盘', cat:'眼影', color:'#C98A62', uses:4, total:10, last:'11.09', price:49, status:'active', aliases:['jd15','橘朵15','橘朵'] },
-    { id:'s03', name:'花知晓 S03', brand:'花知晓', shade:'S03', cat:'口红', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, opened:'2026.05.01', pao:12, status:'active', aliases:['s03','花知晓s03','花知晓'] },
-    { id:'mac508', name:'MAC 508', brand:'MAC', shade:'508', cat:'口红', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, opened:'2026.10.01', pao:12, status:'active', aliases:['mac508','mac','508'] },
-    { id:'shu678', name:'植村秀 678', brand:'植村秀', shade:'678', cat:'口红', color:'#A34A4E', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀'] },
-    { id:'bm', name:'Blank Me 小源泉粉底液 Y1', brand:'Blank Me', shade:'小源泉粉底液 Y1', cat:'底妆', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blank me','blankme','bmy1','bm16','小源泉','小源泉粉底液'] },
-    { id:'r02', name:'半熟蜜桃 R02', brand:'花知晓', shade:'半熟蜜桃 R02', cat:'口红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃'] },
-    { id:'haichang', name:'海昌 黄', brand:'海昌', shade:'黄 日抛', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', replacement:'日抛', aliases:['海昌黄','海昌','美瞳'] },
-    { id:'yunluo', name:'云罗蓝', brand:'晶硕', shade:'云罗蓝 月抛', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', replacement:'月抛', aliases:['云罗蓝','云罗'] }
+    { id:'caitang', name:'彩棠 粉底液 小圆管持妆 100', brand:'彩棠', type:'粉底液', model:'小圆管持妆', shade:'100', cat:'底妆', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09.01', pao:12, status:'active', aliases:['ct','彩棠','小圆管','100'] },
+    { id:'pl', name:'Passional Lover 粉底液 看不见 01', brand:'Passional Lover', type:'粉底液', model:'看不见', shade:'01', cat:'底妆', color:'#E3C6B0', uses:5, total:112, last:'10.01', price:169, opened:'2025.02.01', status:'active', aliases:['pl','passional lover','看不见','01'] },
+    { id:'maybelline', name:'美宝莲 粉底液 Fit Me 110', brand:'美宝莲', type:'粉底液', model:'Fit Me', shade:'110', cat:'底妆', color:'#D8B79B', uses:1, total:9, last:'07.17', price:99, status:'active', aliases:['mbl','美宝莲','fit me','110'] },
+    { id:'maogp', name:'毛戈平 粉底液 水奶油 801', brand:'毛戈平', type:'粉底液', model:'水奶油', shade:'801', cat:'底妆', color:'#E8CDB8', uses:3, total:3, last:'11.29', price:390, status:'active', aliases:['mgp','毛戈平','水奶油','801'] },
+    { id:'clinique', name:'倩碧 腮红 小雏菊 05', brand:'倩碧', type:'腮红', model:'小雏菊', shade:'05', cat:'腮红', color:'#D89A86', uses:6, total:6, last:'11.21', price:215, status:'active', aliases:['clinique','倩碧','小雏菊','05'] },
+    { id:'m02', name:'诗佩妮 唇蜜 M02', brand:'诗佩妮', type:'唇蜜', model:'', shade:'M02', cat:'口红', color:'#C98F96', uses:9, total:9, last:'11.29', price:39, status:'active', aliases:['m02','诗佩妮','唇蜜'] },
+    { id:'qianyan', name:'千妍 腮红 S07', brand:'千妍', type:'腮红', model:'', shade:'S07', cat:'腮红', color:'#E0A98F', uses:5, total:5, last:'08.04', price:59, status:'active', aliases:['qy','千妍','s07'] },
+    { id:'w04', name:'INTOYOU 唇釉 空气唇泥 W04', brand:'INTOYOU', type:'唇釉', model:'空气唇泥', shade:'W04', cat:'口红', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, opened:'2026.03.01', pao:24, status:'active', aliases:['w04','intoyou','空气唇泥'] },
+    { id:'nyx', name:'NYX 眼影 牛仔盘 16色', brand:'NYX', type:'眼影', model:'牛仔盘', shade:'16色', cat:'眼影', color:'#6E7A8A', uses:4, total:8, last:'11.26', price:129, status:'active', aliases:['nyx','牛仔盘','16色','牛仔'] },
+    { id:'judydoll15', name:'橘朵 眼影 星光盘 15', brand:'橘朵', type:'眼影', model:'星光盘', shade:'15', cat:'眼影', color:'#C98A62', uses:4, total:10, last:'11.09', price:49, status:'active', aliases:['jd15','橘朵15','橘朵','星光盘'] },
+    { id:'s03', name:'花知晓 唇釉 S03', brand:'花知晓', type:'唇釉', model:'', shade:'S03', cat:'口红', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, opened:'2026.05.01', pao:12, status:'active', aliases:['s03','花知晓s03','花知晓'] },
+    { id:'mac508', name:'MAC 口红 水漾 508', brand:'MAC', type:'口红', model:'水漾', shade:'508', cat:'口红', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, opened:'2026.10.01', pao:12, status:'active', aliases:['mac508','mac','508','水漾'] },
+    { id:'shu678', name:'植村秀 粉底液 小方瓶 678', brand:'植村秀', type:'粉底液', model:'小方瓶', shade:'678', cat:'底妆', color:'#D3B49A', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀','小方瓶'] },
+    { id:'bm', name:'BlankMe 粉底液 小源泉 N1.5', brand:'BlankMe', type:'粉底液', model:'小源泉', shade:'N1.5', cat:'底妆', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blankme','blank me','小源泉','n1.5'] },
+    { id:'r02', name:'花知晓 腮红 半熟蜜桃', brand:'花知晓', type:'腮红', model:'', shade:'半熟蜜桃', cat:'腮红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃','花知晓'] },
+    { id:'haichang', name:'海昌 美瞳 斜阳棕', brand:'海昌', type:'美瞳', model:'', shade:'斜阳棕', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', aliases:['海昌','斜阳棕','美瞳'] },
+    { id:'yunluo', name:'晶硕 美瞳 云罗蓝', brand:'晶硕', type:'美瞳', model:'', shade:'云罗蓝', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', aliases:['云罗蓝','云罗','晶硕'] }
   ];
 
-  const THEMES = ['通勤','约会','派对','度假','拍摄'];
-  const THEME_ALIASES = { '聚会':'派对', '出游':'度假' };
+  const THEMES = ['通勤','日常','约会','派对','度假','拍摄','运动','看展','面试','居家','夜出'];
+  const THEME_ALIASES = { '聚会':'派对', '出游':'度假', '运动妆':'运动', '看展览':'看展' };
   const STATS_YEARS = {
     2025: { count: 62, months: [4,5,6,5,4,3,4,5,6,7,8,5] },
     2024: { count: 55, months: [3,4,5,4,5,3,3,4,5,6,7,6] },
     2023: { count: 68, months: [6,5,4,5,6,5,4,5,7,8,7,6] }
   };
   const THEME_KEYS = {
-    '通勤':'commute', '日常':'daily', '约会':'date',
-    '派对':'party', '聚会':'party', '度假':'trip', '出游':'trip', '拍摄':'photo'
+    '通勤':'commute', '日常':'daily', '约会':'date', '派对':'party', '聚会':'party',
+    '度假':'trip', '出游':'trip', '拍摄':'photo', '运动':'sport', '看展':'gallery',
+    '面试':'interview', '居家':'home', '夜出':'night'
   };
   const BASE_CATS = ['底妆', '腮红', '眼影', '口红', '美瞳', '其他'];
   // 沿用旧存储键，保证改名后本地数据不丢
@@ -2562,13 +2666,13 @@
     pendingPhotoSource: null,
     pendingCategory: '口红',
     wears: [
-      { iso:'2026-12-01', date:'12.01', weekday:'周二', title:'彩棠 · 倩碧 · Blank Me Y1', ids:['caitang','clinique','bm'], type:'makeup', theme:'通勤', note:'底妆薄一点，腮红只扫了颧骨。' },
-      { iso:'2026-11-29', date:'11.29', weekday:'周日', title:'植村秀678 · 毛戈平 · 半熟蜜桃R02', ids:['shu678','maogp','r02'], type:'makeup', theme:'半熟蜜桃', note:'想试试 678 和 R02 搭在一起。' },
-      { iso:'2026-11-26', date:'11.26', weekday:'周四', title:'Blank Me Y1 · 半熟蜜桃 R02 · NYX16', ids:['bm','nyx','r02'], type:'makeup', theme:'日常' },
+      { iso:'2026-12-01', date:'12.01', weekday:'周二', title:'彩棠 粉底液 小圆管持妆 100 · 倩碧 腮红 小雏菊 05 · BlankMe 粉底液 小源泉 N1.5', ids:['caitang','clinique','bm'], type:'makeup', theme:'通勤', note:'底妆薄一点，腮红只扫了颧骨。' },
+      { iso:'2026-11-29', date:'11.29', weekday:'周日', title:'植村秀 粉底液 小方瓶 678 · 毛戈平 粉底液 水奶油 801 · 花知晓 腮红 半熟蜜桃', ids:['shu678','maogp','r02'], type:'makeup', theme:'半熟蜜桃', note:'想试试 678 和 R02 搭在一起。' },
+      { iso:'2026-11-26', date:'11.26', weekday:'周四', title:'BlankMe 粉底液 小源泉 N1.5 · NYX 眼影 牛仔盘 16色 · 花知晓 腮红 半熟蜜桃', ids:['bm','nyx','r02'], type:'makeup', theme:'日常' },
       { iso:'2026-11-24', date:'11.24', weekday:'周二', title:'遮瑕', ids:[], type:'conceal', note:'只遮了痘印和黑眼圈。' },
-      { iso:'2026-11-21', date:'11.21', weekday:'周六', title:'银蓝 · 毛戈平 · MAC508 · 贝壳', ids:['maogp','mac508','haichang'], type:'makeup', theme:'银蓝' },
-      { iso:'2026-11-19', date:'11.19', weekday:'周四', title:'毛戈平 · 花知晓 JE03', ids:['maogp'], type:'makeup' },
-      { iso:'2026-11-17', date:'11.17', weekday:'周二', title:'植村秀678', ids:['shu678'], type:'makeup' }
+      { iso:'2026-11-21', date:'11.21', weekday:'周六', title:'毛戈平 粉底液 水奶油 801 · MAC 口红 水漾 508 · 海昌 美瞳 斜阳棕', ids:['maogp','mac508','haichang'], type:'makeup', theme:'银蓝' },
+      { iso:'2026-11-19', date:'11.19', weekday:'周四', title:'毛戈平 粉底液 水奶油 801', ids:['maogp'], type:'makeup' },
+      { iso:'2026-11-17', date:'11.17', weekday:'周二', title:'植村秀 粉底液 小方瓶 678', ids:['shu678'], type:'makeup' }
     ]
   };
 
@@ -2596,10 +2700,11 @@
       'today.btnLog': '记录今天的妆容', 'today.btnAgain': '再记一条',
       'today.productsCount': '{count} 件产品',
       'today.concealMeta': '局部妆容 · 不计入次数',
-      'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'calendar.count': '本月记录 {count} 天', 'recent.title': '最近', 'recent.empty': '还没有记录',
+      'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'calendar.count': '本月记录 {count} 天', 'recent.title': '最近', 'recent.all': '全部记录', 'recent.empty': '还没有记录',
+      'history.eyebrow': '所有时间', 'history.title': '全部记录', 'history.count': '{count} 条记录', 'history.empty': '还没有任何记录', 'history.monthCount': '{count} 条',
       'wear.eyebrow': '妆容记录', 'wear.noProducts': '没有产品明细', 'wear.again': '用这次的产品再记', 'wear.edit': '编辑记录', 'wear.deleted': '已删除',
       'products.eyebrow': '我的收藏', 'products.title': '产品', 'products.add': '添加产品',
-      'products.search': '搜索品牌、类型、型号或简写', 'products.searchAria': '搜索产品', 'products.searchBtn': '搜索',
+      'products.search': '搜索品牌、类型、型号、色号或别名', 'products.searchAria': '搜索产品', 'products.searchBtn': '搜索',
 'products.none': '没有找到产品', 'products.emptyCat': '「{cat}」里还没有产品',
       'cats.title': '产品分类', 'cats.short': '分类', 'cats.hint': '新建、查看或删除分类', 'cats.new': '新建分类', 'cats.newPlaceholder': '新分类名称', 'cats.add': '添加',
       'cats.default': '默认', 'cats.inUse': '（{count}）', 'cats.delete': '删除分类',
@@ -2607,7 +2712,7 @@
       'cats.toast.deleted': '已删除分类「{name}」', 'cats.toast.blocked': '这个分类里还有产品，先把它们移到别的分类',
       'filter.idle': '吃灰',
       'cat.底妆': '底妆', 'cat.腮红': '腮红', 'cat.眼影': '眼影', 'cat.口红': '口红', 'cat.美瞳': '美瞳', 'cat.其他': '其他',
-      'product.empty': '空瓶', 'product.idle90': '90 天未用', 'product.missingBrand': '品牌', 'product.missingType': '类型', 'product.missingShade': '色号', 'product.opened': '拆封', 'product.expires': '到期',
+      'product.untitled': '未命名产品', 'product.empty': '空瓶', 'product.idle90': '90 天未用', 'product.missingBrand': '品牌', 'product.missingType': '类型', 'product.missingShade': '色号', 'product.opened': '拆封', 'product.expires': '到期',
       'stats.eyebrow': '回顾', 'stats.title': '统计',
       'stats.year': '年份', 'stats.allYears': '所有年份',
       'stats.looksTitle': '化妆次数统计', 'stats.productsTitle': '产品使用次数统计',
@@ -2639,16 +2744,16 @@
       'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Safari 打开 → 分享 → 添加到主屏幕',
       'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari：文件 → 添加到程序坞', 'me.install.macChrome': 'Chrome：点地址栏的安装图标', 'me.install.android': 'Android', 'me.install.androidSteps': 'Chrome：右上角菜单 → 安装应用 / 添加到主屏幕',
       'mode.light': '浅色', 'mode.dark': '深色', 'mode.toast': '已切换到{mode}',
-      'log.theme': '妆容主题', 'log.products': '选择产品', 'log.none': '不选',
+      'log.theme': '妆容主题', 'log.products': '选择产品', 'log.none': '不选', 'log.noteLabel': '备注（可选）', 'log.notePlaceholder': '记下今天的妆感、搭配或想法',
       'log.save': '保存', 'log.saveEdit': '保存修改',
       'log.toast.saved': '已记录 · 本月第 {count} 次',
       'log.toast.pick': '先选至少一件产品', 'log.toast.updated': '记录已更新',
-      'theme.commute': '通勤', 'theme.daily': '日常', 'theme.date': '约会', 'theme.party': '派对', 'theme.trip': '度假', 'theme.photo': '拍摄', 'theme.other': '其他',
+      'theme.commute': '通勤', 'theme.daily': '日常', 'theme.date': '约会', 'theme.party': '派对', 'theme.trip': '度假', 'theme.photo': '拍摄', 'theme.sport': '运动', 'theme.gallery': '看展', 'theme.interview': '面试', 'theme.home': '居家', 'theme.night': '夜出', 'theme.other': '其他',
       'theme.customPlaceholder': '输入自定义主题',
       'recent.noTheme': '未标主题', 'recent.noProducts': '无产品', 'recent.conceal': '局部妆容',
       'detail.eyebrow': '产品详情', 'detail.title': '使用记录', 'detail.edit': '编辑', 'detail.delete': '删除产品',
       'detail.thisYear': '今年目前使用', 'detail.total': '累计使用', 'detail.cost': '单次成本',
-      'detail.last': '最近使用', 'detail.together': '最常一起用', 'detail.none': '还没有搭配记录',
+      'detail.fields': '类型 / 型号 / 色号', 'detail.last': '最近使用', 'detail.together': '最常一起用', 'detail.none': '还没有搭配记录',
       'detail.life': '保质期', 'detail.replacement': '抛期', 'detail.status': '状态',
       'detail.active': '在用', 'detail.empty': '空瓶', 'detail.price': '价格',
       'detail.unset': '未记录', 'detail.source': '资料来源',
@@ -2661,9 +2766,13 @@
       'add.photoTitle': '产品图片',
       'add.photoHint': '正面包装、色号标签或试色都可以。图片只存在本机。',
       'add.photoAction': '拍照 / 相册',
-      'add.brandLabel': '品牌名', 'add.brandPlaceholder': '选择品牌', 'add.otherBrand': '其他品牌…', 'add.customBrand': '输入品牌名',
-      'add.category': '产品类别', 'add.categoryPlaceholder': '输入类别，如底妆 / 口红', 'add.newCategoryOpt': '新建分类…',
-      'add.shadeLabel': '型号 / 色号', 'add.shadePlaceholder': '选择型号 / 色号', 'add.otherShade': '其他（手动输入）', 'add.customShade': '输入型号 / 色号', 'add.openedLabel': '拆封日期', 'add.expiresLabel': '限使用日期', 'add.priceLabel': '购入价格', 'add.usesLabel': '今年使用次数', 'add.totalLabel': '累计使用次数',
+      'add.optionalHint': '品牌、类型、型号、色号都可以留空，之后随时能改。',
+      'add.brandLabel': '品牌', 'add.brandPlaceholder': '选择品牌', 'add.otherBrand': '其他品牌…', 'add.customBrand': '输入品牌名',
+      'add.typeLabel': '类型', 'add.typePlaceholder': '如粉底液 / 唇釉',
+      'add.modelLabel': '型号', 'add.modelPlaceholder': '如小方瓶 / Fit Me',
+      'add.statusLabel': '状态', 'add.statusActive': '在用', 'add.statusEmpty': '空瓶',
+      'add.category': '产品类别', 'add.categoryPlaceholder': '用于筛选和统计，可留空', 'add.newCategoryOpt': '新建分类…',
+      'add.shadeLabel': '色号', 'add.shadePlaceholder': '选择色号', 'add.otherShade': '其他（手动输入）', 'add.customShade': '输入色号', 'add.openedLabel': '拆封日期', 'add.expiresLabel': '限使用日期', 'add.priceLabel': '购入价格', 'add.usesLabel': '今年使用次数', 'add.totalLabel': '累计使用次数',
       'add.preview': '将保存为', 'add.previewEmpty': '还没填品牌', 'add.lookupQuery': '输入产品名称',
       'add.barcodePlaceholder': '输入条码（EAN / UPC）', 'add.noBarcode': '这个条码没有记录。拍一张更快，或手动填写。',
       'add.searchToggle': '可选：从产品库搜索', 'add.customBrandAria': '自定义品牌名', 'add.customShadeAria': '自定义型号或色号', 'add.lookupAria': '按名称搜索产品', 'add.barcodeAria': '输入产品条码', 'add.searchToggleClose': '收起产品库搜索',
@@ -2694,10 +2803,11 @@
       'today.btnLog': "Log today's look", 'today.btnAgain': 'Log another',
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
-      'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'calendar.count': '{count} days logged', 'calendar.countOne': '1 day logged', 'recent.title': 'Recent', 'recent.empty': 'No looks yet',
+      'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'calendar.count': '{count} days logged', 'calendar.countOne': '1 day logged', 'recent.title': 'Recent', 'recent.all': 'All records', 'recent.empty': 'No looks yet',
+      'history.eyebrow': 'All time', 'history.title': 'All records', 'history.count': '{count} records', 'history.empty': 'No records yet', 'history.monthCount': '{count}',
       'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again', 'wear.edit': 'Edit record', 'wear.deleted': 'Deleted',
       'products.eyebrow': 'My collection', 'products.title': 'Products', 'products.add': 'Add product',
-      'products.search': 'Search brand, type, shade or alias', 'products.searchAria': 'Search products', 'products.searchBtn': 'Search',
+      'products.search': 'Search brand, type, model, shade or alias', 'products.searchAria': 'Search products', 'products.searchBtn': 'Search',
 'products.none': 'No products found', 'products.emptyCat': 'No products in {cat} yet',
       'cats.title': 'Product categories', 'cats.short': 'Category', 'cats.hint': 'Create, review, or delete categories', 'cats.new': 'New category', 'cats.newPlaceholder': 'New category name', 'cats.add': 'Add',
       'cats.default': 'Default', 'cats.inUse': '({count})', 'cats.inUseOne': '({count})', 'cats.delete': 'Delete category',
@@ -2705,7 +2815,7 @@
       'cats.toast.deleted': 'Deleted “{name}”', 'cats.toast.blocked': 'Move products out of this category first',
       'filter.idle': 'Unused',
       'cat.底妆': 'Base', 'cat.腮红': 'Blush', 'cat.眼影': 'Eyeshadow', 'cat.口红': 'Lip', 'cat.美瞳': 'Lenses', 'cat.其他': 'Other',
-      'product.empty': 'Empty', 'product.idle90': 'Unused 90d', 'product.missingBrand': 'Brand', 'product.missingType': 'Type', 'product.missingShade': 'Shade', 'product.opened': 'Opened', 'product.expires': 'Use by',
+      'product.untitled': 'Untitled product', 'product.empty': 'Empty', 'product.idle90': 'Unused 90d', 'product.missingBrand': 'Brand', 'product.missingType': 'Type', 'product.missingShade': 'Shade', 'product.opened': 'Opened', 'product.expires': 'Use by',
       'stats.eyebrow': 'Review', 'stats.title': 'Stats',
       'stats.year': 'Year', 'stats.allYears': 'All years',
       'stats.looksTitle': 'Makeup count', 'stats.productsTitle': 'Product usage',
@@ -2737,16 +2847,16 @@
       'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Open in Safari → Share → Add to Home Screen',
       'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari: File → Add to Dock', 'me.install.macChrome': 'Chrome: the install icon in the address bar', 'me.install.android': 'Android', 'me.install.androidSteps': 'Chrome: menu → Install app / Add to Home screen',
       'mode.light': 'Light', 'mode.dark': 'Dark', 'mode.toast': 'Switched to {mode}',
-      'log.theme': 'Look theme', 'log.products': 'Choose products', 'log.none': 'None',
+      'log.theme': 'Look theme', 'log.products': 'Choose products', 'log.none': 'None', 'log.noteLabel': 'Note (optional)', 'log.notePlaceholder': 'What did the look feel like?',
       'log.save': 'Save', 'log.saveEdit': 'Save changes',
       'log.toast.saved': 'Logged · #{count} this month',
       'log.toast.pick': 'Pick at least one product', 'log.toast.updated': 'Record updated',
-      'theme.commute': 'Commute', 'theme.daily': 'Everyday', 'theme.date': 'Date', 'theme.party': 'Party', 'theme.trip': 'Getaway', 'theme.photo': 'Shoot', 'theme.other': 'Other',
+      'theme.commute': 'Commute', 'theme.daily': 'Everyday', 'theme.date': 'Date', 'theme.party': 'Party', 'theme.trip': 'Getaway', 'theme.photo': 'Shoot', 'theme.sport': 'Sport', 'theme.gallery': 'Gallery', 'theme.interview': 'Interview', 'theme.home': 'At home', 'theme.night': 'Night out', 'theme.other': 'Other',
       'theme.customPlaceholder': 'Type a custom theme',
       'recent.noTheme': 'No theme', 'recent.noProducts': 'No products', 'recent.conceal': 'Spot makeup',
       'detail.eyebrow': 'Product detail', 'detail.title': 'Usage', 'detail.edit': 'Edit', 'detail.delete': 'Delete product',
       'detail.thisYear': 'This year so far', 'detail.total': 'All time', 'detail.cost': 'Cost / use',
-      'detail.last': 'Last used', 'detail.together': 'Used with', 'detail.none': 'No pairings yet',
+      'detail.fields': 'Type / model / shade', 'detail.last': 'Last used', 'detail.together': 'Used with', 'detail.none': 'No pairings yet',
       'detail.life': 'Shelf life', 'detail.replacement': 'Replacement', 'detail.status': 'Status',
       'detail.active': 'In use', 'detail.empty': 'Empty', 'detail.price': 'Price',
       'detail.unset': 'Not set', 'detail.source': 'Source',
@@ -2759,9 +2869,13 @@
       'add.photoTitle': 'Product photo',
       'add.photoHint': 'Front pack, shade label, or swatch. Stored on this device.',
       'add.photoAction': 'Camera / Gallery',
+      'add.optionalHint': 'Brand, type, model and shade are all optional — edit them anytime.',
       'add.brandLabel': 'Brand', 'add.brandPlaceholder': 'Choose a brand', 'add.otherBrand': 'Other brand…', 'add.customBrand': 'Enter brand name',
-      'add.category': 'Category', 'add.categoryPlaceholder': 'Type a category, e.g. Base / Lip', 'add.newCategoryOpt': 'New category…',
-      'add.shadeLabel': 'Model / shade', 'add.shadePlaceholder': 'Choose model / shade', 'add.otherShade': 'Other (enter manually)', 'add.customShade': 'Enter model / shade', 'add.openedLabel': 'Opened', 'add.expiresLabel': 'Use by', 'add.priceLabel': 'Purchase price', 'add.usesLabel': 'Uses this year', 'add.totalLabel': 'Total uses',
+      'add.typeLabel': 'Type', 'add.typePlaceholder': 'e.g. foundation / lip tint',
+      'add.modelLabel': 'Model', 'add.modelPlaceholder': 'e.g. Fit Me / 小方瓶',
+      'add.statusLabel': 'Status', 'add.statusActive': 'In use', 'add.statusEmpty': 'Empty',
+      'add.category': 'Category', 'add.categoryPlaceholder': 'Used for filters and stats; optional', 'add.newCategoryOpt': 'New category…',
+      'add.shadeLabel': 'Shade', 'add.shadePlaceholder': 'Choose shade', 'add.otherShade': 'Other (enter manually)', 'add.customShade': 'Enter shade', 'add.openedLabel': 'Opened', 'add.expiresLabel': 'Use by', 'add.priceLabel': 'Purchase price', 'add.usesLabel': 'Uses this year', 'add.totalLabel': 'Total uses',
       'add.preview': 'Will be saved as', 'add.previewEmpty': 'No brand yet', 'add.lookupQuery': 'Enter product name',
       'add.barcodePlaceholder': 'Enter barcode (EAN / UPC)', 'add.noBarcode': 'No record for this barcode. Take a photo or enter manually.',
       'add.searchToggle': 'Optional: search catalog', 'add.customBrandAria': 'Custom brand', 'add.customShadeAria': 'Custom shade', 'add.lookupAria': 'Search products by name', 'add.barcodeAria': 'Product barcode', 'add.searchToggleClose': 'Hide catalog search',
@@ -2792,7 +2906,8 @@
       'today.btnLog': '今日のメイクを記録', 'today.btnAgain': 'もう1件記録',
       'today.productsCount': '{count}アイテム',
       'today.concealMeta': '部分メイク · 回数対象外',
-      'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'calendar.count': '今月{count}日記録', 'recent.title': '最近', 'recent.empty': 'まだ記録がありません',
+      'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'calendar.count': '今月{count}日記録', 'recent.title': '最近', 'recent.all': 'すべての記録', 'recent.empty': 'まだ記録がありません',
+      'history.eyebrow': '全期間', 'history.title': 'すべての記録', 'history.count': '{count}件', 'history.empty': 'まだ記録がありません', 'history.monthCount': '{count}件',
       'wear.eyebrow': 'メイク記録', 'wear.noProducts': 'アイテム情報なし', 'wear.again': 'このメイクをもう一度', 'wear.edit': '記録を編集', 'wear.deleted': '削除済み',
       'products.eyebrow': 'マイコレクション', 'products.title': 'アイテム', 'products.add': 'アイテム追加',
       'products.search': 'ブランド・タイプ・色番・略称を検索', 'products.searchAria': '製品を検索', 'products.searchBtn': '検索',
@@ -2803,7 +2918,7 @@
       'cats.toast.deleted': '「{name}」を削除しました', 'cats.toast.blocked': 'このカテゴリにアイテムがあります。先に移動してください',
       'filter.idle': '放置気味',
       'cat.底妆': 'ベース', 'cat.腮红': 'チーク', 'cat.眼影': 'アイシャドウ', 'cat.口红': 'リップ', 'cat.美瞳': 'カラコン', 'cat.其他': 'その他',
-      'product.empty': '完使い', 'product.idle90': '90日未使用', 'product.missingBrand': 'ブランド', 'product.missingType': 'タイプ', 'product.missingShade': '色番', 'product.opened': '開封', 'product.expires': '期限',
+      'product.untitled': '名称未設定', 'product.empty': '完使い', 'product.idle90': '90日未使用', 'product.missingBrand': 'ブランド', 'product.missingType': 'タイプ', 'product.missingShade': '色番', 'product.opened': '開封', 'product.expires': '期限',
       'stats.eyebrow': '振り返り', 'stats.title': '統計',
       'stats.year': '年', 'stats.allYears': 'すべての年',
       'stats.looksTitle': 'メイク回数', 'stats.productsTitle': 'アイテム使用回数',
@@ -2835,16 +2950,16 @@
       'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Safariで開く → 共有 → ホーム画面に追加',
       'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari：ファイル → Dockに追加', 'me.install.macChrome': 'Chrome：アドレスバーのインストールアイコン', 'me.install.android': 'Android', 'me.install.androidSteps': 'Chrome：メニュー → アプリをインストール / ホーム画面に追加',
       'mode.light': 'ライト', 'mode.dark': 'ダーク', 'mode.toast': '{mode}に切り替えました',
-      'log.theme': 'メイクテーマ', 'log.products': 'アイテムを選択', 'log.none': '選択しない',
+      'log.theme': 'メイクテーマ', 'log.products': 'アイテムを選択', 'log.none': '選択しない', 'log.noteLabel': 'メモ（任意）', 'log.notePlaceholder': '今日の質感や組み合わせをメモ',
       'log.save': '保存', 'log.saveEdit': '変更を保存',
       'log.toast.saved': '記録しました · 今月{count}回目',
       'log.toast.pick': '製品を1つ以上選択', 'log.toast.updated': '記録を更新しました',
-      'theme.commute': '通勤', 'theme.daily': 'デイリー', 'theme.date': 'デート', 'theme.party': 'パーティー', 'theme.trip': '旅行', 'theme.photo': '撮影', 'theme.other': 'その他',
+      'theme.commute': '通勤', 'theme.daily': 'デイリー', 'theme.date': 'デート', 'theme.party': 'パーティー', 'theme.trip': '旅行', 'theme.photo': '撮影', 'theme.sport': 'スポーツ', 'theme.gallery': '美術館', 'theme.interview': '面接', 'theme.home': 'おうち', 'theme.night': '夜のお出かけ', 'theme.other': 'その他',
       'theme.customPlaceholder': 'テーマを入力',
       'recent.noTheme': 'テーマなし', 'recent.noProducts': 'アイテムなし', 'recent.conceal': '部分メイク',
       'detail.eyebrow': 'アイテム詳細', 'detail.title': '使用記録', 'detail.edit': '編集', 'detail.delete': 'アイテムを削除',
       'detail.thisYear': '今年これまで', 'detail.total': '累計', 'detail.cost': '1回あたりのコスト',
-      'detail.last': '最近使用', 'detail.together': 'よく一緒に使う', 'detail.none': '組み合わせ記録なし',
+      'detail.fields': 'タイプ・型番・色番', 'detail.last': '最近使用', 'detail.together': 'よく一緒に使う', 'detail.none': '組み合わせ記録なし',
       'detail.life': '使用期限', 'detail.replacement': '装用期間', 'detail.status': '状態',
       'detail.active': '使用中', 'detail.empty': '完使い', 'detail.price': '価格',
       'detail.unset': '未記録', 'detail.source': 'データ元',
@@ -2857,9 +2972,13 @@
       'add.photoTitle': 'アイテム写真',
       'add.photoHint': '正面パッケージ・色番ラベル・スウォッチ可。端末内のみ保存。',
       'add.photoAction': '撮影 / アルバム',
-      'add.brandLabel': 'ブランド名', 'add.brandPlaceholder': 'ブランドを選択', 'add.otherBrand': 'その他のブランド…', 'add.customBrand': 'ブランド名を入力',
-      'add.category': 'カテゴリ', 'add.categoryPlaceholder': 'カテゴリを入力（例：ベース / リップ）', 'add.newCategoryOpt': '新しいカテゴリ…',
-      'add.shadeLabel': '型番・色番', 'add.shadePlaceholder': '型番・色番を選択', 'add.otherShade': 'その他（手入力）', 'add.customShade': '型番・色番を入力', 'add.openedLabel': '開封日', 'add.expiresLabel': '使用期限', 'add.priceLabel': '購入価格', 'add.usesLabel': '今年の使用回数', 'add.totalLabel': '累計使用回数',
+      'add.optionalHint': 'ブランド・タイプ・型番・色番はすべて任意です。後からいつでも編集できます。',
+      'add.brandLabel': 'ブランド', 'add.brandPlaceholder': 'ブランドを選択', 'add.otherBrand': 'その他のブランド…', 'add.customBrand': 'ブランド名を入力',
+      'add.typeLabel': 'タイプ', 'add.typePlaceholder': '例：ファンデーション / リップ',
+      'add.modelLabel': '型番', 'add.modelPlaceholder': '例：Fit Me / 小方瓶',
+      'add.statusLabel': '状態', 'add.statusActive': '使用中', 'add.statusEmpty': '完使い',
+      'add.category': 'カテゴリ', 'add.categoryPlaceholder': '絞り込み・統計用（任意）', 'add.newCategoryOpt': '新しいカテゴリ…',
+      'add.shadeLabel': '色番', 'add.shadePlaceholder': '色番を選択', 'add.otherShade': 'その他（手入力）', 'add.customShade': '色番を入力', 'add.openedLabel': '開封日', 'add.expiresLabel': '使用期限', 'add.priceLabel': '購入価格', 'add.usesLabel': '今年の使用回数', 'add.totalLabel': '累計使用回数',
       'add.preview': '保存名', 'add.previewEmpty': 'ブランド未入力', 'add.lookupQuery': '商品名を入力',
       'add.barcodePlaceholder': 'バーコードを入力（EAN / UPC）', 'add.noBarcode': 'このバーコードの記録はありません。撮影するか手入力してください。',
       'add.searchToggle': '任意：カタログを検索', 'add.customBrandAria': 'カスタムブランド', 'add.customShadeAria': 'カスタム色番', 'add.lookupAria': '名前で製品を検索', 'add.barcodeAria': '製品バーコード', 'add.searchToggleClose': 'カタログ検索を閉じる',
@@ -2890,10 +3009,11 @@
       'today.btnLog': '오늘 메이크업 기록하기', 'today.btnAgain': '하나 더 기록하기',
       'today.productsCount': '{count}개 제품',
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
-      'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'calendar.count': '이번 달 {count}일 기록', 'recent.title': '최근', 'recent.empty': '아직 기록이 없어요',
+      'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'calendar.count': '이번 달 {count}일 기록', 'recent.title': '최근', 'recent.all': '전체 기록', 'recent.empty': '아직 기록이 없어요',
+      'history.eyebrow': '전체 기간', 'history.title': '전체 기록', 'history.count': '{count}개', 'history.empty': '아직 기록이 없어요', 'history.monthCount': '{count}개',
       'wear.eyebrow': '메이크업 기록', 'wear.noProducts': '제품 정보 없음', 'wear.again': '이 메이크업 다시 기록', 'wear.edit': '기록 수정', 'wear.deleted': '삭제됨',
       'products.eyebrow': '내 컬렉션', 'products.title': '제품', 'products.add': '제품 추가',
-      'products.search': '브랜드, 유형, 색상, 별칭 검색', 'products.searchAria': '제품 검색', 'products.searchBtn': '검색',
+      'products.search': '브랜드, 유형, 모델, 색상, 별칭 검색', 'products.searchAria': '제품 검색', 'products.searchBtn': '검색',
 'products.none': '제품을 찾지 못했어요', 'products.emptyCat': '{cat}에 아직 제품이 없어요',
       'cats.title': '제품 카테고리', 'cats.short': '카테고리', 'cats.hint': '만들기, 확인, 삭제', 'cats.new': '새 카테고리', 'cats.newPlaceholder': '새 카테고리 이름', 'cats.add': '추가',
       'cats.default': '기본', 'cats.inUse': '（{count}）', 'cats.delete': '카테고리 삭제',
@@ -2901,7 +3021,7 @@
       'cats.toast.deleted': '“{name}” 카테고리를 삭제했어요', 'cats.toast.blocked': '이 카테고리에 제품이 있어요. 먼저 옮겨 주세요',
       'filter.idle': '미사용',
       'cat.底妆': '베이스', 'cat.腮红': '블러셔', 'cat.眼影': '아이섀도', 'cat.口红': '립', 'cat.美瞳': '컬러렌즈', 'cat.其他': '기타',
-      'product.empty': '공병', 'product.idle90': '90일 미사용', 'product.missingBrand': '브랜드', 'product.missingType': '유형', 'product.missingShade': '색상', 'product.opened': '개봉', 'product.expires': '만료',
+      'product.untitled': '이름 없는 제품', 'product.empty': '공병', 'product.idle90': '90일 미사용', 'product.missingBrand': '브랜드', 'product.missingType': '유형', 'product.missingShade': '색상', 'product.opened': '개봉', 'product.expires': '만료',
       'stats.eyebrow': '돌아보기', 'stats.title': '통계',
       'stats.year': '연도', 'stats.allYears': '전체 연도',
       'stats.looksTitle': '메이크업 횟수', 'stats.productsTitle': '제품 사용 횟수',
@@ -2933,16 +3053,16 @@
       'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Safari에서 열기 → 공유 → 홈 화면에 추가',
       'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari: 파일 → Dock에 추가', 'me.install.macChrome': 'Chrome: 주소창의 설치 아이콘', 'me.install.android': 'Android', 'me.install.androidSteps': 'Chrome: 메뉴 → 앱 설치 / 홈 화면에 추가',
       'mode.light': '라이트', 'mode.dark': '다크', 'mode.toast': '{mode}(으)로 변경',
-      'log.theme': '메이크업 테마', 'log.products': '제품 선택', 'log.none': '선택 안 함',
+      'log.theme': '메이크업 테마', 'log.products': '제품 선택', 'log.none': '선택 안 함', 'log.noteLabel': '메모 (선택)', 'log.notePlaceholder': '오늘의 느낌이나 조합을 적어 보세요',
       'log.save': '저장', 'log.saveEdit': '수정 저장',
       'log.toast.saved': '기록 완료 · 이번 달 {count}번째',
       'log.toast.pick': '제품을 하나 이상 선택', 'log.toast.updated': '기록을 수정했어요',
-      'theme.commute': '출근', 'theme.daily': '데일리', 'theme.date': '데이트', 'theme.party': '파티', 'theme.trip': '휴가', 'theme.photo': '촬영', 'theme.other': '기타',
+      'theme.commute': '출근', 'theme.daily': '데일리', 'theme.date': '데이트', 'theme.party': '파티', 'theme.trip': '휴가', 'theme.photo': '촬영', 'theme.sport': '스포츠', 'theme.gallery': '전시', 'theme.interview': '면접', 'theme.home': '집', 'theme.night': '밤 외출', 'theme.other': '기타',
       'theme.customPlaceholder': '테마 직접 입력',
       'recent.noTheme': '테마 없음', 'recent.noProducts': '제품 없음', 'recent.conceal': '부분 메이크업',
       'detail.eyebrow': '제품 상세', 'detail.title': '사용 기록', 'detail.edit': '수정', 'detail.delete': '제품 삭제',
       'detail.thisYear': '올해 지금까지', 'detail.total': '누적', 'detail.cost': '1회 비용',
-      'detail.last': '최근 사용', 'detail.together': '함께 많이 쓴 제품', 'detail.none': '조합 기록 없음',
+      'detail.fields': '유형 / 모델 / 색상', 'detail.last': '최근 사용', 'detail.together': '함께 많이 쓴 제품', 'detail.none': '조합 기록 없음',
       'detail.life': '유통기한', 'detail.replacement': '교체 주기', 'detail.status': '상태',
       'detail.active': '사용 중', 'detail.empty': '공병', 'detail.price': '가격',
       'detail.unset': '미기록', 'detail.source': '출처',
@@ -2955,9 +3075,13 @@
       'add.photoTitle': '제품 사진',
       'add.photoHint': '정면 패키지, 색상 라벨, 스와치 가능. 기기에만 저장.',
       'add.photoAction': '촬영 / 앨범',
-      'add.brandLabel': '브랜드명', 'add.brandPlaceholder': '브랜드 선택', 'add.otherBrand': '다른 브랜드…', 'add.customBrand': '브랜드명 입력',
-      'add.category': '카테고리', 'add.categoryPlaceholder': '분류 입력 (예: 베이스 / 립)', 'add.newCategoryOpt': '새 카테고리…',
-      'add.shadeLabel': '모델 / 색상', 'add.shadePlaceholder': '모델 / 색상 선택', 'add.otherShade': '기타 (직접 입력)', 'add.customShade': '모델 / 색상 입력', 'add.openedLabel': '개봉일', 'add.expiresLabel': '사용 기한', 'add.priceLabel': '구매 가격', 'add.usesLabel': '올해 사용 횟수', 'add.totalLabel': '누적 사용 횟수',
+      'add.optionalHint': '브랜드, 유형, 모델, 색상은 모두 선택 사항이며 언제든 수정할 수 있습니다.',
+      'add.brandLabel': '브랜드', 'add.brandPlaceholder': '브랜드 선택', 'add.otherBrand': '다른 브랜드…', 'add.customBrand': '브랜드명 입력',
+      'add.typeLabel': '유형', 'add.typePlaceholder': '예: 파운데이션 / 립틴트',
+      'add.modelLabel': '모델', 'add.modelPlaceholder': '예: Fit Me / 小方瓶',
+      'add.statusLabel': '상태', 'add.statusActive': '사용 중', 'add.statusEmpty': '공병',
+      'add.category': '카테고리', 'add.categoryPlaceholder': '필터와 통계용 (선택)', 'add.newCategoryOpt': '새 카테고리…',
+      'add.shadeLabel': '색상', 'add.shadePlaceholder': '색상 선택', 'add.otherShade': '기타 (직접 입력)', 'add.customShade': '색상 입력', 'add.openedLabel': '개봉일', 'add.expiresLabel': '사용 기한', 'add.priceLabel': '구매 가격', 'add.usesLabel': '올해 사용 횟수', 'add.totalLabel': '누적 사용 횟수',
       'add.preview': '저장 이름', 'add.previewEmpty': '브랜드 없음', 'add.lookupQuery': '제품명 입력',
       'add.barcodePlaceholder': '바코드 입력 (EAN / UPC)', 'add.noBarcode': '이 바코드 기록이 없어요. 사진을 찍거나 직접 입력하세요.',
       'add.searchToggle': '선택: 카탈로그 검색', 'add.customBrandAria': '사용자 브랜드', 'add.customShadeAria': '사용자 색상', 'add.lookupAria': '이름으로 제품 검색', 'add.barcodeAria': '제품 바코드', 'add.searchToggleClose': '카탈로그 검색 닫기',
@@ -3300,10 +3424,32 @@
     $('#pCatInput').placeholder = t('add.categoryPlaceholder');
     $('#pShadeInput').setAttribute('aria-label', t('add.shadeLabel'));
     $('#photoInput').setAttribute('aria-label', t('add.photoTitle'));
+    $('#photoTitle').textContent = t('add.photoTitle');
+    $('#photoHint').textContent = t('add.photoHint');
     $('#pShadeInput').placeholder = t('add.customShade');
     $('#pBrandLabel').textContent = t('add.brandLabel');
     $('#pCatLabel').textContent = t('add.category');
     $('#pShadeLabel').textContent = t('add.shadeLabel');
+    $('#pOptionalHint').textContent = t('add.optionalHint');
+    $('#pTypeLabel').textContent = t('add.typeLabel');
+    $('#pTypeInput').setAttribute('aria-label', t('add.typeLabel'));
+    $('#pTypeInput').placeholder = t('add.typePlaceholder');
+    $('#pModelLabel').textContent = t('add.modelLabel');
+    $('#pModelInput').setAttribute('aria-label', t('add.modelLabel'));
+    $('#pModelInput').placeholder = t('add.modelPlaceholder');
+    $('#pStatusLabel').textContent = t('add.statusLabel');
+    const statusSelect = $('#pStatusInput');
+    if (statusSelect && statusSelect.options.length >= 2) {
+      statusSelect.options[0].textContent = t('add.statusActive');
+      statusSelect.options[1].textContent = t('add.statusEmpty');
+    }
+    $('#logNoteLabel').textContent = t('log.noteLabel');
+    $('#logNoteInput').setAttribute('aria-label', t('log.noteLabel'));
+    $('#logNoteInput').placeholder = t('log.notePlaceholder');
+    $('#recentAllText').textContent = t('recent.all');
+    $('#historyEyebrow').textContent = t('history.eyebrow');
+    $('#historyTitle').textContent = t('history.title');
+    $('#historySheet').setAttribute('aria-label', t('history.title'));
     $('#pPriceLabel').textContent = t('add.priceLabel');
     $('#pUsesLabel').textContent = t('add.usesLabel');
     $('#pTotalLabel').textContent = t('add.totalLabel');
@@ -3784,6 +3930,7 @@
     state.theme = null;
     state.editingWearIndex = null;
     $('#themeCustomInput').value = '';
+    $('#logNoteInput').value = '';
     $('#saveLog').textContent = t('log.save');
     openSheet('#logSheet');
   }
@@ -3797,6 +3944,7 @@
     state.theme = inChips ? normalized : (w.theme ? '__other__' : null);
     state.editingWearIndex = index;
     $('#themeCustomInput').value = inChips ? '' : (w.theme || '');
+    $('#logNoteInput').value = w.note || '';
     $('#saveLog').textContent = t('log.saveEdit');
     openSheet('#logSheet');
   }
@@ -3831,7 +3979,7 @@
     const ids = [...state.selected].map(byId).filter(Boolean);
     box.innerHTML = ids.map(p => {
       const xIcon = `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
-      return `<span class="selected-chip">${escapeHtml(p.name)}<button data-remove-log="${escapeHtml(p.id)}" aria-label="${escapeHtml(t('common.remove'))}" type="button">${xIcon}</button></span>`;
+      return `<span class="selected-chip"><span class="selected-chip-label">${escapeHtml(productDisplayName(p))}</span><button data-remove-log="${escapeHtml(p.id)}" aria-label="${escapeHtml(t('common.remove'))}" type="button">${xIcon}</button></span>`;
     }).join('');
     $$('#logSelected [data-remove-log]').forEach(btn => btn.addEventListener('click', () => {
       state.selected.delete(btn.dataset.removeLog);
@@ -3849,7 +3997,7 @@
         <div class="select-field">
           <select class="form-select ${selected ? '' : 'is-empty'}" id="logCat-${i}" data-log-cat="${escapeHtml(cat)}">
             <option value="">${escapeHtml(t('log.none'))}</option>
-            ${items.map(p => `<option value="${escapeHtml(p.id)}"${selected?.id === p.id ? ' selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}
+            ${items.map(p => `<option value="${escapeHtml(p.id)}"${selected?.id === p.id ? ' selected' : ''}>${escapeHtml(productDisplayName(p))}</option>`).join('')}
           </select>
           <svg class="select-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
@@ -3866,7 +4014,7 @@
   }
 
   function productText(p) {
-    return [p.name, p.brand, p.cat, catLabel(p.cat), p.shade, ...(p.aliases || [])].join(' ').toLowerCase();
+    return [p.name, p.brand, p.type, p.model, p.shade, p.cat, catLabel(p.cat), ...(p.aliases || [])].join(' ').toLowerCase();
   }
   function saveLog() {
     const editingIndex = state.editingWearIndex;
@@ -3877,6 +4025,7 @@
     const selectedTheme = state.theme === '__other__'
       ? ($('#themeCustomInput').value.trim() || t('theme.other'))
       : (state.theme || null);
+    const note = $('#logNoteInput').value.trim();
     if (editingWear) {
       const oldIds = new Set(editingWear.ids || []);
       const newIds = new Set(ids);
@@ -3901,6 +4050,7 @@
       const deletedNames = (editingWear.deletedProducts || []).map(d => d.name);
       editingWear.title = [...names, ...deletedNames].join(' · ') || t('recent.conceal');
       editingWear.theme = selectedTheme;
+      editingWear.note = note || null;
       editingWear.type = ids.length ? 'makeup' : 'conceal';
       state.editingWearIndex = null;
       $('#saveLog').textContent = t('log.save');
@@ -3920,6 +4070,7 @@
       ids,
       type: 'makeup',
       theme: selectedTheme,
+      note: note || null,
       isNew: true
     });
     ids.forEach(id => {
@@ -4004,9 +4155,14 @@
       const d = parseISO(w.iso);
       return d.getFullYear() === y && d.getMonth() === m;
     }).length;
-    $('#calendarHint').textContent = count
-      ? t(count === 1 && LANG === 'en' ? 'calendar.countOne' : 'calendar.count', { count })
-      : t('calendar.hint');
+    const hintEl = $('#calendarHint');
+    if (count) {
+      hintEl.textContent = t(count === 1 && LANG === 'en' ? 'calendar.countOne' : 'calendar.count', { count });
+      hintEl.hidden = false;
+    } else {
+      hintEl.textContent = '';
+      hintEl.hidden = true;
+    }
   }
 
   function shiftCalendar(delta) {
@@ -4076,6 +4232,58 @@
     if (btn) openWear(btn.dataset.wearIso);
   });
 
+  function historyItem(w) {
+    const d = parseISO(w.iso);
+    const theme = themeLabel(w.theme) || (w.type === 'conceal' ? t('recent.conceal') : t('recent.noTheme'));
+    const countValue = wearProductCount(w);
+    const count = countValue ? t('today.productsCount', { count: countValue }) : t('recent.noProducts');
+    return `<button class="recent-item history-item" data-history-iso="${w.iso}" type="button">
+      <span class="recent-date"><b>${escapeHtml(dateText(d))}</b><small>${escapeHtml(weekdayText(d))}</small></span>
+      <span class="recent-main">
+        <span class="recent-top"><b>${escapeHtml(theme)}</b><small>${escapeHtml(count)}</small></span>
+        <span class="recent-products">${escapeHtml(w.title || t('recent.noProducts'))}</span>
+      </span>
+      <svg class="recent-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>`;
+  }
+
+  function renderHistory() {
+    const body = $('#historyBody');
+    if (!body) return;
+    const list = state.wears.slice().sort((a, b) => b.iso.localeCompare(a.iso));
+    if (!list.length) {
+      body.innerHTML = `<div class="empty-state empty-state-compact">
+        <img class="empty-art" src="assets/mascot/empty-diary.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <p>${escapeHtml(t('history.empty'))}</p>
+      </div>`;
+      return;
+    }
+    const groups = new Map();
+    list.forEach(w => {
+      const key = w.iso.slice(0, 7);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(w);
+    });
+    body.innerHTML = [...groups.entries()].map(([key, items]) => {
+        const label = monthLabel(parseISO(key + '-01'));
+        return `<div class="history-month"><span>${escapeHtml(label)}</span><span>${escapeHtml(t('history.monthCount', { count: items.length }))}</span></div>` +
+          items.map(historyItem).join('');
+      }).join('');
+  }
+
+  $('#recentAll').addEventListener('click', () => {
+    renderHistory();
+    openSheet('#historySheet');
+  });
+
+  $('#historyBody').addEventListener('click', e => {
+    const btn = e.target.closest('[data-history-iso]');
+    if (!btn) return;
+    const iso = btn.dataset.historyIso;
+    closeSheets();
+    setTimeout(() => openWear(iso), 220);
+  });
+
   // ---------------- wear detail ----------------
   function renderWear(iso) {
     const wears = state.wears.filter(w => w.iso === iso);
@@ -4090,7 +4298,7 @@
           ? `<img class="swatch swatch-photo" src="${escapeHtml(p.photo)}" alt="">`
           : `<span class="swatch">${escapeHtml(p.name.slice(0, 1))}</span>`;
         return `<div class="wear-product">${mark}
-          <div><b>${escapeHtml(p.name)}${p.shade ? ' · ' + escapeHtml(p.shade) : ''}</b><small>${escapeHtml(p.brand || '')}${p.brand ? ' · ' : ''}${escapeHtml(catLabel(p.cat))}</small></div>
+          <div><b>${escapeHtml(productDisplayName(p))}</b><small>${escapeHtml(p.brand || '')}${p.brand ? ' · ' : ''}${escapeHtml(catLabel(p.cat))}</small></div>
         </div>`;
       }).join('');
       const deletedRows = (w.deletedProducts || []).map(d => `
@@ -4249,14 +4457,15 @@
     if (e.key === 'Enter') { e.preventDefault(); submitCategoryInput($('#catInput')); }
   });
   function productDisplayName(p) {
-    const brand = (p.brand || '').trim() || t('product.missingBrand');
-    const type = p.cat ? catLabel(p.cat) : t('product.missingType');
-    const shade = (p.shade || '').trim() || t('product.missingShade');
-    return [brand, type, shade].join(' ');
+    const parts = [p.brand, p.type, p.model, p.shade]
+      .map(value => String(value || '').trim())
+      .filter(Boolean);
+    return parts.join(' ') || String(p.name || '').trim() || t('product.untitled');
   }
 
   function productShortName(p) {
-    return [p.brand, p.shade].filter(Boolean).join(' ') || p.name;
+    return [p.brand, p.model, p.shade].map(value => String(value || '').trim()).filter(Boolean).join(' ')
+      || String(p.name || '').trim() || t('product.untitled');
   }
 
   function productArt(p, cls = '') {
@@ -4354,6 +4563,14 @@
     return ($('#pBrandInput')?.value || '').trim();
   }
 
+  function getTypeValue() {
+    return ($('#pTypeInput')?.value || '').trim();
+  }
+
+  function getModelValue() {
+    return ($('#pModelInput')?.value || '').trim();
+  }
+
   function getShadeValue() {
     return ($('#pShadeInput')?.value || '').trim();
   }
@@ -4416,8 +4633,11 @@
     state.pendingPhotoSource = null;
     state.pendingCategory = '其他';
     $('#pBrandInput').value = '';
-    $('#pCatInput').value = '';
+    $('#pTypeInput').value = '';
+    $('#pModelInput').value = '';
     $('#pShadeInput').value = '';
+    $('#pCatInput').value = '';
+    $('#pStatusInput').value = 'active';
     $('#pPriceInput').value = '';
     $('#pUsesInput').value = '';
     $('#pTotalInput').value = '';
@@ -4446,8 +4666,11 @@
     setProductSheetMode('edit');
     state.pendingCategory = p.cat;
     $('#pBrandInput').value = p.brand || '';
-    $('#pCatInput').value = p.cat ? catLabel(p.cat) : '';
+    $('#pTypeInput').value = p.type || '';
+    $('#pModelInput').value = p.model || '';
     $('#pShadeInput').value = p.shade || '';
+    $('#pCatInput').value = p.cat ? catLabel(p.cat) : '';
+    $('#pStatusInput').value = p.status === 'empty' ? 'empty' : 'active';
     $('#pPriceInput').value = p.price ? String(p.price) : '';
     $('#pUsesInput').value = String(p.uses || 0);
     $('#pTotalInput').value = String(p.total || 0);
@@ -4498,14 +4721,17 @@
     const brand = getBrandValue();
     const cat = resolveCategory($('#pCatInput').value);
     state.pendingCategory = cat;
+    const type = getTypeValue();
+    const model = getModelValue();
     const shade = getShadeValue();
+    const status = $('#pStatusInput').value === 'empty' ? 'empty' : 'active';
     const openedInput = $('#pOpenedInput').value;
     const expiresInput = $('#pExpiresInput').value;
     if (openedInput && expiresInput && expiresInput < openedInput) {
       toast(t('add.toast.dateOrder'));
       return;
     }
-    const name = [brand, shade].filter(Boolean).join(' ') || catLabel(cat);
+    const name = [brand, type, model, shade].filter(Boolean).join(' ') || t('product.untitled');
     const priceValue = Number($('#pPriceInput').value);
     const price = Number.isFinite(priceValue) && priceValue > 0 ? priceValue : null;
     const usesValue = Math.max(0, parseInt($('#pUsesInput').value, 10) || 0);
@@ -4513,19 +4739,26 @@
     const editing = state.editingProductId ? byId(state.editingProductId) : null;
     if (editing) {
       const oldAliases = editing.aliases || [];
+      const wasEmpty = editing.status === 'empty';
       Object.assign(editing, {
-        name, brand, shade, cat, price,
+        name, brand, type, model, shade, cat, price, status,
+        emptyAt: status === 'empty' ? (wasEmpty ? editing.emptyAt : '12.2') : null,
         uses: usesValue, total: totalValue,
         opened: fromDateInput(openedInput),
         expires: fromDateInput(expiresInput),
         photo: state.pendingPhoto || null,
         photoSource: state.pendingPhotoSource || null
       });
-      editing.aliases = [...new Set([...oldAliases, name, brand, shade].filter(Boolean).map(value => value.toLowerCase()))];
+      editing.aliases = [...new Set([...oldAliases, name, brand, type, model, shade].filter(Boolean).map(value => value.toLowerCase()))];
+      state.wears.forEach(w => {
+        if (!Array.isArray(w.ids) || !w.ids.includes(editing.id)) return;
+        w.title = [...w.ids.map(byId).filter(Boolean).map(x => x.name), ...(w.deletedProducts || []).map(d => d.name)].join(' · ') || t('recent.conceal');
+      });
       closeSheets();
       if (state.filter !== '全部' && state.filter !== cat) state.filter = '全部';
       renderFilters();
       renderProducts();
+      renderRecent();
       renderStats();
       switchTab('products');
       toast(t('add.toast.updated', { name }));
@@ -4538,16 +4771,19 @@
       id,
       name,
       brand,
+      type,
+      model,
       shade,
       cat,
       price,
+      status,
+      emptyAt: status === 'empty' ? '12.2' : null,
       uses: usesValue,
       total: totalValue,
       opened: fromDateInput(openedInput),
       expires: fromDateInput(expiresInput),
       last: '',
-      status: 'active',
-      aliases: [...new Set([name, brand, shade].filter(Boolean).map(value => value.toLowerCase()))],
+      aliases: [...new Set([name, brand, type, model, shade].filter(Boolean).map(value => value.toLowerCase()))],
       photo: state.pendingPhoto || null,
       photoSource: state.pendingPhotoSource || null
     });
@@ -4600,8 +4836,8 @@
       <div class="detail-hero">
         ${detailVisual}
         <div>
-          <div class="detail-name">${escapeHtml(p.name)}</div>
-          <div class="detail-meta">${escapeHtml(p.brand || t('detail.noBrand'))} · ${escapeHtml(catLabel(p.cat))}${p.shade ? ' · ' + escapeHtml(p.shade) : ''}</div>
+          <div class="detail-name">${escapeHtml(productDisplayName(p))}</div>
+          <div class="detail-meta">${escapeHtml([p.brand, catLabel(p.cat)].filter(Boolean).join(' · ') || t('detail.noBrand'))}</div>
           <div class="detail-meta" style="margin-top:3px">${p.status === 'empty' ? t('detail.empty') : t('detail.active')}${p.opened ? ' · ' + t('detail.opened', { date: displayProductDate(p.opened) }) : ''}${expiry ? ' · ' + t('detail.expires', { date: displayProductDate(expiry) }) : ''}</div>
         </div>
       </div>
@@ -4611,6 +4847,7 @@
         <div class="dstat"><b>¥${perUse}</b><span>${t('detail.cost')}</span></div>
       </div>
       <div style="margin-top:18px">
+        <div class="detail-row"><span>${t('detail.fields')}</span><b>${escapeHtml([p.type, p.model, p.shade].filter(Boolean).join(' · ') || '—')}</b></div>
         <div class="detail-row"><span>${t('detail.last')}</span><b>${p.last || '—'}</b></div>
         <div class="detail-row"><span>${t('detail.together')}</span><b>${together.length ? together.join(' · ') : t('detail.none')}</b></div>
         <div class="detail-row"><span>${p.replacement ? t('detail.replacement') : t('detail.life')}</span><b>${life}</b></div>
@@ -4634,14 +4871,14 @@
   $('#detailDelete').addEventListener('click', () => {
     const p = state.detailId ? byId(state.detailId) : null;
     if (!p) return;
-    $('#deleteProductBody').textContent = t('detail.deleteBody', { name: p.name });
+    $('#deleteProductBody').textContent = t('detail.deleteBody', { name: productDisplayName(p) });
     openSheet('#deleteProductSheet');
   });
   $('#confirmDeleteProduct').addEventListener('click', () => {
     const p = state.detailId ? byId(state.detailId) : null;
     if (!p) return;
-    const name = p.name;
-    const snapshot = { id: p.id, name: p.name, brand: p.brand, shade: p.shade, cat: p.cat };
+    const name = productDisplayName(p);
+    const snapshot = { id: p.id, name: productDisplayName(p), brand: p.brand, type: p.type, model: p.model, shade: p.shade, cat: p.cat };
     PRODUCTS.splice(PRODUCTS.indexOf(p), 1);
     state.wears.forEach(w => {
       if (!Array.isArray(w.ids) || !w.ids.includes(p.id)) return;
@@ -4684,7 +4921,7 @@
     p.emptyAt = '12.2';
     closeSheets();
     renderProducts();
-    toast(t('detail.toast.empty', { name: p.name, count: p.total }));
+    toast(t('detail.toast.empty', { name: productDisplayName(p), count: p.total }));
   });
 
   // ---------------- stats ----------------

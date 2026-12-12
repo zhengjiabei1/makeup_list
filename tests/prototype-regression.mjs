@@ -65,9 +65,32 @@ setTimeout(async () => {
   await wait(40);
   ok('all-years count', document.getElementById('statYear').textContent === '255', document.getElementById('statYear').textContent);
   const legend = document.getElementById('legend').textContent;
-  ok('category legend uses product counts and percentages', legend.includes('底妆 5') && legend.includes('%'), legend.replace(/\\s+/g, ' '));
+  ok('category legend uses product counts and percentages', legend.includes('底妆 6') && legend.includes('%'), legend.replace(/\\s+/g, ' '));
   ok('category insight uses owned products', document.getElementById('insight').textContent.includes('占拥有产品'));
   ok('four sections, no report numbers or rules', document.querySelectorAll('.stats-section-no, .stats-rule').length === 0 && document.querySelectorAll('.stats-section-head').length === 4);
+
+  // 5. All records, the calendar hint, notes, and the optional product fields.
+  document.querySelector('[data-target="today"]').click();
+  await wait(80);
+  document.getElementById('recentAll').click();
+  await wait(80);
+  ok('all records lists every look', document.querySelectorAll('#historyBody .history-item').length === state.wears.length, 'items=' + document.querySelectorAll('#historyBody .history-item').length + ' wears=' + state.wears.length);
+  closeSheets();
+  await wait(30);
+  ok('calendar hint has no instruction', !(document.getElementById('calendarHint').textContent || '').includes('点有记录'));
+  openLogForEdit(0);
+  await wait(80);
+  document.getElementById('logNoteInput').value = '测试备注';
+  document.getElementById('saveLog').click();
+  await wait(160);
+  ok('record note editable', state.wears[0].note === '测试备注', state.wears[0].note);
+  openEditProduct('caitang');
+  await wait(80);
+  ok('product type and model are prefilled', document.getElementById('pTypeInput').value === '粉底液' && document.getElementById('pModelInput').value === '小圆管持妆', document.getElementById('pTypeInput').value + ' / ' + document.getElementById('pModelInput').value);
+  document.getElementById('pModelInput').value = '小圆管持妆 TEST';
+  document.getElementById('saveProduct').click();
+  await wait(220);
+  ok('product fields editable', byId('caitang').model === '小圆管持妆 TEST', byId('caitang').name);
 
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;
