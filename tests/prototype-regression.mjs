@@ -30,7 +30,7 @@ setTimeout(async () => {
   const beforeLast = byId('bm').last;
   openLogForEdit(3);
   await wait(80);
-  const baseSelect = [...document.querySelectorAll('#sheetGroups [data-log-cat]')].find(select => select.dataset.logCat === '底妆');
+  const baseSelect = [...document.querySelectorAll('#sheetGroups [data-log-cat]')].find(select => select.dataset.logCat === '粉底');
   baseSelect.value = 'bm';
   baseSelect.dispatchEvent(new Event('change', { bubbles: true }));
   await wait(20);
@@ -65,7 +65,7 @@ setTimeout(async () => {
   await wait(40);
   ok('all-years count', document.getElementById('statYear').textContent === '255', document.getElementById('statYear').textContent);
   const legend = document.getElementById('legend').textContent;
-  ok('category legend uses product counts and percentages', legend.includes('底妆 6') && legend.includes('%'), legend.replace(/\\s+/g, ' '));
+  ok('category legend uses product counts and percentages', legend.includes('粉底 6') && legend.includes('%'), legend.replace(/\\s+/g, ' '));
   ok('category insight uses owned products', document.getElementById('insight').textContent.includes('占拥有产品'));
   ok('four sections, no report numbers or rules', document.querySelectorAll('.stats-section-no, .stats-rule').length === 0 && document.querySelectorAll('.stats-section-head').length === 4);
 

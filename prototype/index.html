@@ -2672,20 +2672,20 @@
 <script>
   // ---------------- data ----------------
   const PRODUCTS = [
-    { id:'caitang', name:'彩棠 粉底液 小圆管持妆 100', brand:'彩棠', type:'粉底液', model:'小圆管持妆', shade:'100', cat:'底妆', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09.01', pao:12, status:'active', aliases:['ct','彩棠','小圆管','100'] },
-    { id:'pl', name:'Passional Lover 粉底液 看不见 01', brand:'Passional Lover', type:'粉底液', model:'看不见', shade:'01', cat:'底妆', color:'#E3C6B0', uses:5, total:112, last:'10.01', price:169, opened:'2025.02.01', status:'active', aliases:['pl','passional lover','看不见','01'] },
-    { id:'maybelline', name:'美宝莲 粉底液 Fit Me 110', brand:'美宝莲', type:'粉底液', model:'Fit Me', shade:'110', cat:'底妆', color:'#D8B79B', uses:1, total:9, last:'07.17', price:99, status:'active', aliases:['mbl','美宝莲','fit me','110'] },
-    { id:'maogp', name:'毛戈平 粉底液 水奶油 801', brand:'毛戈平', type:'粉底液', model:'水奶油', shade:'801', cat:'底妆', color:'#E8CDB8', uses:3, total:3, last:'11.29', price:390, status:'active', aliases:['mgp','毛戈平','水奶油','801'] },
+    { id:'caitang', name:'彩棠 粉底液 小圆管持妆 100', brand:'彩棠', type:'粉底液', model:'小圆管持妆', shade:'100', cat:'粉底', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09.01', pao:12, status:'active', aliases:['ct','彩棠','小圆管','100'] },
+    { id:'pl', name:'Passional Lover 粉底液 看不见 01', brand:'Passional Lover', type:'粉底液', model:'看不见', shade:'01', cat:'粉底', color:'#E3C6B0', uses:5, total:112, last:'10.01', price:169, opened:'2025.02.01', status:'active', aliases:['pl','passional lover','看不见','01'] },
+    { id:'maybelline', name:'美宝莲 粉底液 Fit Me 110', brand:'美宝莲', type:'粉底液', model:'Fit Me', shade:'110', cat:'粉底', color:'#D8B79B', uses:1, total:9, last:'07.17', price:99, status:'active', aliases:['mbl','美宝莲','fit me','110'] },
+    { id:'maogp', name:'毛戈平 粉底液 水奶油 801', brand:'毛戈平', type:'粉底液', model:'水奶油', shade:'801', cat:'粉底', color:'#E8CDB8', uses:3, total:3, last:'11.29', price:390, status:'active', aliases:['mgp','毛戈平','水奶油','801'] },
     { id:'clinique', name:'倩碧 腮红 小雏菊 05', brand:'倩碧', type:'腮红', model:'小雏菊', shade:'05', cat:'腮红', color:'#D89A86', uses:6, total:6, last:'11.21', price:215, status:'active', aliases:['clinique','倩碧','小雏菊','05'] },
-    { id:'m02', name:'诗佩妮 唇蜜 M02', brand:'诗佩妮', type:'唇蜜', model:'', shade:'M02', cat:'口红', color:'#C98F96', uses:9, total:9, last:'11.29', price:39, status:'active', aliases:['m02','诗佩妮','唇蜜'] },
+    { id:'m02', name:'诗佩妮 唇蜜 M02', brand:'诗佩妮', type:'唇蜜', model:'', shade:'M02', cat:'唇彩', color:'#C98F96', uses:9, total:9, last:'11.29', price:39, status:'active', aliases:['m02','诗佩妮','唇蜜'] },
     { id:'qianyan', name:'千妍 腮红 S07', brand:'千妍', type:'腮红', model:'', shade:'S07', cat:'腮红', color:'#E0A98F', uses:5, total:5, last:'08.04', price:59, status:'active', aliases:['qy','千妍','s07'] },
-    { id:'w04', name:'INTOYOU 唇釉 空气唇泥 W04', brand:'INTOYOU', type:'唇釉', model:'空气唇泥', shade:'W04', cat:'口红', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, opened:'2026.03.01', pao:24, status:'active', aliases:['w04','intoyou','空气唇泥'] },
+    { id:'w04', name:'INTOYOU 唇釉 空气唇泥 W04', brand:'INTOYOU', type:'唇釉', model:'空气唇泥', shade:'W04', cat:'唇彩', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, opened:'2026.03.01', pao:24, status:'active', aliases:['w04','intoyou','空气唇泥'] },
     { id:'nyx', name:'NYX 眼影 牛仔盘 16色', brand:'NYX', type:'眼影', model:'牛仔盘', shade:'16色', cat:'眼影', color:'#6E7A8A', uses:4, total:8, last:'11.26', price:129, status:'active', aliases:['nyx','牛仔盘','16色','牛仔'] },
     { id:'judydoll15', name:'橘朵 眼影 星光盘 15', brand:'橘朵', type:'眼影', model:'星光盘', shade:'15', cat:'眼影', color:'#C98A62', uses:4, total:10, last:'11.09', price:49, status:'active', aliases:['jd15','橘朵15','橘朵','星光盘'] },
-    { id:'s03', name:'花知晓 唇釉 S03', brand:'花知晓', type:'唇釉', model:'', shade:'S03', cat:'口红', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, opened:'2026.05.01', pao:12, status:'active', aliases:['s03','花知晓s03','花知晓'] },
-    { id:'mac508', name:'MAC 口红 水漾 508', brand:'MAC', type:'口红', model:'水漾', shade:'508', cat:'口红', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, opened:'2026.10.01', pao:12, status:'active', aliases:['mac508','mac','508','水漾'] },
-    { id:'shu678', name:'植村秀 粉底液 小方瓶 678', brand:'植村秀', type:'粉底液', model:'小方瓶', shade:'678', cat:'底妆', color:'#D3B49A', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀','小方瓶'] },
-    { id:'bm', name:'BlankMe 粉底液 小源泉 N1.5', brand:'BlankMe', type:'粉底液', model:'小源泉', shade:'N1.5', cat:'底妆', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blankme','blank me','小源泉','n1.5'] },
+    { id:'s03', name:'花知晓 唇釉 S03', brand:'花知晓', type:'唇釉', model:'', shade:'S03', cat:'唇彩', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, opened:'2026.05.01', pao:12, status:'active', aliases:['s03','花知晓s03','花知晓'] },
+    { id:'mac508', name:'MAC 口红 水漾 508', brand:'MAC', type:'口红', model:'水漾', shade:'508', cat:'唇彩', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, opened:'2026.10.01', pao:12, status:'active', aliases:['mac508','mac','508','水漾'] },
+    { id:'shu678', name:'植村秀 粉底液 小方瓶 678', brand:'植村秀', type:'粉底液', model:'小方瓶', shade:'678', cat:'粉底', color:'#D3B49A', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀','小方瓶'] },
+    { id:'bm', name:'BlankMe 粉底液 小源泉 N1.5', brand:'BlankMe', type:'粉底液', model:'小源泉', shade:'N1.5', cat:'粉底', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blankme','blank me','小源泉','n1.5'] },
     { id:'r02', name:'花知晓 腮红 半熟蜜桃', brand:'花知晓', type:'腮红', model:'', shade:'半熟蜜桃', cat:'腮红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃','花知晓'] },
     { id:'haichang', name:'海昌 美瞳 斜阳棕', brand:'海昌', type:'美瞳', model:'', shade:'斜阳棕', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', aliases:['海昌','斜阳棕','美瞳'] },
     { id:'yunluo', name:'晶硕 美瞳 云罗蓝', brand:'晶硕', type:'美瞳', model:'', shade:'云罗蓝', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', aliases:['云罗蓝','云罗','晶硕'] }
@@ -2703,7 +2703,7 @@
     '度假':'trip', '出游':'trip', '拍摄':'photo', '运动':'sport', '看展':'gallery',
     '面试':'interview', '居家':'home', '夜出':'night'
   };
-  const BASE_CATS = ['底妆', '腮红', '眼影', '口红', '美瞳', '其他'];
+  const BASE_CATS = ['美瞳', '妆前', '粉底', '气垫', '遮瑕', '提亮', '修容', '眉毛', '眼影', '眼线', '睫毛', '腮红', '唇彩', '其他'];
   // 沿用旧存储键，保证改名后本地数据不丢
   const CUSTOM_CATS_KEY = 'sishi-custom-cats';
 
@@ -2791,7 +2791,7 @@
     editingProductId: null,
     pendingPhoto: null,
     pendingPhotoSource: null,
-    pendingCategory: '口红',
+    pendingCategory: '其他',
     wears: [
       { iso:'2026-12-01', date:'12.01', weekday:'周二', title:'彩棠 粉底液 小圆管持妆 100 · 倩碧 腮红 小雏菊 05 · BlankMe 粉底液 小源泉 N1.5', ids:['caitang','clinique','bm'], type:'makeup', theme:'通勤', note:'底妆薄一点，腮红只扫了颧骨。' },
       { iso:'2026-11-29', date:'11.29', weekday:'周日', title:'植村秀 粉底液 小方瓶 678 · 毛戈平 粉底液 水奶油 801 · 花知晓 腮红 半熟蜜桃', ids:['shu678','maogp','r02'], type:'makeup', theme:'半熟蜜桃', note:'想试试 678 和 R02 搭在一起。' },
@@ -2838,7 +2838,7 @@
       'cats.toast.added': '已新建分类「{name}」', 'cats.toast.exists': '这个分类已经有了', 'cats.toast.empty': '先填分类名称',
       'cats.toast.deleted': '已删除分类「{name}」', 'cats.toast.blocked': '这个分类里还有产品，先把它们移到别的分类',
       'filter.idle': '吃灰',
-      'cat.底妆': '底妆', 'cat.腮红': '腮红', 'cat.眼影': '眼影', 'cat.口红': '口红', 'cat.美瞳': '美瞳', 'cat.其他': '其他',
+      'cat.美瞳': '美瞳', 'cat.妆前': '妆前', 'cat.粉底': '粉底', 'cat.气垫': '气垫', 'cat.遮瑕': '遮瑕', 'cat.提亮': '提亮', 'cat.修容': '修容', 'cat.眉毛': '眉毛', 'cat.眼影': '眼影', 'cat.眼线': '眼线', 'cat.睫毛': '睫毛', 'cat.腮红': '腮红', 'cat.唇彩': '唇彩', 'cat.其他': '其他',
       'product.untitled': '未命名产品', 'product.empty': '空瓶', 'product.idle90': '90 天未用', 'product.missingBrand': '品牌', 'product.missingType': '类型', 'product.missingShade': '色号', 'product.opened': '拆封', 'product.expires': '到期',
       'stats.eyebrow': '回顾', 'stats.title': '统计',
       'stats.year': '年份', 'stats.allYears': '所有年份',
@@ -2943,7 +2943,7 @@
       'cats.toast.added': 'Created “{name}”', 'cats.toast.exists': 'That category already exists', 'cats.toast.empty': 'Enter a category name',
       'cats.toast.deleted': 'Deleted “{name}”', 'cats.toast.blocked': 'Move products out of this category first',
       'filter.idle': 'Unused',
-      'cat.底妆': 'Base', 'cat.腮红': 'Blush', 'cat.眼影': 'Eyeshadow', 'cat.口红': 'Lip', 'cat.美瞳': 'Lenses', 'cat.其他': 'Other',
+      'cat.美瞳': 'Lenses', 'cat.妆前': 'Primer', 'cat.粉底': 'Foundation', 'cat.气垫': 'Cushion', 'cat.遮瑕': 'Concealer', 'cat.提亮': 'Brightening', 'cat.修容': 'Contour', 'cat.眉毛': 'Brows', 'cat.眼影': 'Eyeshadow', 'cat.眼线': 'Eyeliner', 'cat.睫毛': 'Lashes', 'cat.腮红': 'Blush', 'cat.唇彩': 'Lip color', 'cat.其他': 'Other',
       'product.untitled': 'Untitled product', 'product.empty': 'Empty', 'product.idle90': 'Unused 90d', 'product.missingBrand': 'Brand', 'product.missingType': 'Type', 'product.missingShade': 'Shade', 'product.opened': 'Opened', 'product.expires': 'Use by',
       'stats.eyebrow': 'Review', 'stats.title': 'Stats',
       'stats.year': 'Year', 'stats.allYears': 'All years',
@@ -3048,7 +3048,7 @@
       'cats.toast.added': '「{name}」を追加しました', 'cats.toast.exists': 'そのカテゴリはすでにあります', 'cats.toast.empty': 'カテゴリ名を入力してください',
       'cats.toast.deleted': '「{name}」を削除しました', 'cats.toast.blocked': 'このカテゴリにアイテムがあります。先に移動してください',
       'filter.idle': '放置気味',
-      'cat.底妆': 'ベース', 'cat.腮红': 'チーク', 'cat.眼影': 'アイシャドウ', 'cat.口红': 'リップ', 'cat.美瞳': 'カラコン', 'cat.其他': 'その他',
+      'cat.美瞳': 'カラコン', 'cat.妆前': '化粧下地', 'cat.粉底': 'ファンデーション', 'cat.气垫': 'クッション', 'cat.遮瑕': 'コンシーラー', 'cat.提亮': 'ブライトニング', 'cat.修容': 'シェーディング', 'cat.眉毛': '眉', 'cat.眼影': 'アイシャドウ', 'cat.眼线': 'アイライナー', 'cat.睫毛': 'まつげ', 'cat.腮红': 'チーク', 'cat.唇彩': 'リップ', 'cat.其他': 'その他',
       'product.untitled': '名称未設定', 'product.empty': '完使い', 'product.idle90': '90日未使用', 'product.missingBrand': 'ブランド', 'product.missingType': 'タイプ', 'product.missingShade': '色番', 'product.opened': '開封', 'product.expires': '期限',
       'stats.eyebrow': '振り返り', 'stats.title': '統計',
       'stats.year': '年', 'stats.allYears': 'すべての年',
@@ -3153,7 +3153,7 @@
       'cats.toast.added': '“{name}” 카테고리를 만들었어요', 'cats.toast.exists': '이미 있는 카테고리예요', 'cats.toast.empty': '카테고리 이름을 입력하세요',
       'cats.toast.deleted': '“{name}” 카테고리를 삭제했어요', 'cats.toast.blocked': '이 카테고리에 제품이 있어요. 먼저 옮겨 주세요',
       'filter.idle': '미사용',
-      'cat.底妆': '베이스', 'cat.腮红': '블러셔', 'cat.眼影': '아이섀도', 'cat.口红': '립', 'cat.美瞳': '컬러렌즈', 'cat.其他': '기타',
+      'cat.美瞳': '컬러렌즈', 'cat.妆前': '프라이머', 'cat.粉底': '파운데이션', 'cat.气垫': '쿠션', 'cat.遮瑕': '컨실러', 'cat.提亮': '브라이트닝', 'cat.修容': '컨투어링', 'cat.眉毛': '브로우', 'cat.眼影': '아이섀도', 'cat.眼线': '아이라이너', 'cat.睫毛': '래시', 'cat.腮红': '블러셔', 'cat.唇彩': '립', 'cat.其他': '기타',
       'product.untitled': '이름 없는 제품', 'product.empty': '공병', 'product.idle90': '90일 미사용', 'product.missingBrand': '브랜드', 'product.missingType': '유형', 'product.missingShade': '색상', 'product.opened': '개봉', 'product.expires': '만료',
       'stats.eyebrow': '돌아보기', 'stats.title': '통계',
       'stats.year': '연도', 'stats.allYears': '전체 연도',
@@ -3333,8 +3333,7 @@
     '妆容记录': 'wear.eyebrow',
     '用这次的产品再记': 'wear.again',
     '我的收藏': 'products.eyebrow',
-    '底妆': 'cat.底妆', '腮红': 'cat.腮红', '眼影': 'cat.眼影',
-    '口红': 'cat.口红', '美瞳': 'cat.美瞳', '其他': 'cat.其他',
+    '美瞳': 'cat.美瞳', '妆前': 'cat.妆前', '粉底': 'cat.粉底', '气垫': 'cat.气垫', '遮瑕': 'cat.遮瑕', '提亮': 'cat.提亮', '修容': 'cat.修容', '眉毛': 'cat.眉毛', '眼影': 'cat.眼影', '眼线': 'cat.眼线', '睫毛': 'cat.睫毛', '腮红': 'cat.腮红', '唇彩': 'cat.唇彩', '其他': 'cat.其他',
     '吃灰': 'filter.idle',
     '回顾': 'stats.eyebrow',
     '类别占比': 'stats.categories',
@@ -4697,7 +4696,7 @@
     if (p.photo) {
       return `<span class="prod-art ${cls}"><img src="${escapeHtml(p.photo)}" alt=""></span>`;
     }
-    const icon = { '底妆': 'bottle', '腮红': 'compact', '眼影': 'palette', '口红': 'lipstick', '美瞳': 'lens' }[p.cat] || 'brush';
+    const icon = { '美瞳': 'lens', '妆前': 'bottle', '粉底': 'bottle', '气垫': 'compact', '遮瑕': 'compact', '提亮': 'compact', '修容': 'brush', '眉毛': 'brush', '眼影': 'palette', '眼线': 'brush', '睫毛': 'brush', '腮红': 'compact', '唇彩': 'lipstick', '其他': 'brush' }[p.cat] || 'brush';
     return `<span class="prod-art ${cls}" style="--pc:${escapeHtml(p.color || '#D9B99B')}" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pa-${icon}"/></svg></span>`;
   }
 
