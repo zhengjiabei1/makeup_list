@@ -2196,6 +2196,41 @@
 .b-cover .b-cta svg { width: 16px; height: 16px; }
 
 </style>
+<style id="peach-buttons">
+/* Peach primary buttons, matching the Today hero card */
+:root {
+  --btn-peach: linear-gradient(145deg, #F5B6BD 0%, #E699A3 100%);
+  --btn-peach-solid: #EAA1AA;
+  --btn-peach-ink: #4A3A3F;
+  --btn-peach-border: rgba(178, 84, 100, .18);
+}
+[data-mode="dark"] {
+  --btn-peach: linear-gradient(145deg, #F2B0B7 0%, #DF8C98 100%);
+  --btn-peach-solid: #E49AA4;
+  --btn-peach-ink: #3E2A2F;
+  --btn-peach-border: rgba(255, 255, 255, .18);
+}
+.head-btn.primary,
+.primary,
+.chip-filter.active,
+.mode-option.active,
+.lang-option.active,
+.chip.active,
+.welcome-cta,
+.b-cover .b-cta {
+  background: var(--btn-peach) !important;
+  color: var(--btn-peach-ink) !important;
+  border-color: var(--btn-peach-border) !important;
+}
+/* The Today hero's white button is the reference, not a peach button */
+.hero .primary {
+  background: #FFFFFF !important;
+  color: #8B4050 !important;
+  border-color: rgba(122, 63, 73, .16) !important;
+}
+.switch input:checked + span { background: var(--btn-peach-solid) !important; }
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>

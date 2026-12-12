@@ -88,6 +88,8 @@
 | 主粉 / 深粉 / 浅粉 | `#F2A7B0` / `#B25464` / `#FFF1F1` | `#F2A7B0` / `#B45A6B` / `#3A252A` |
 | Hero | `#F5B6BD → #E699A3` | `#B25464 → #8E3E4E` |
 
+主按钮统一用 Today Hero 的蜜桃粉渐变（`#F5B6BD → #E699A3`）配深墨字；`#B25464` 深粉只保留给文字强调、图表和装饰点。
+
 Logo 仍是上一版「一页纸 + 一枚小圆镜」占位；新方向最后再定。
 
 中文界面与字标使用 Microsoft YaHei（微软雅黑），系统没有该字体时回退到 PingFang SC / Noto Sans SC；英文名和英文小字用 Avenir Next / Helvetica Neue，避免全大写时字面太挤。标题用暖墨色，不用纯黑。
