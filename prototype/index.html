@@ -2081,13 +2081,16 @@
 
 </style>
 <style id="b-cover">
-/* B cover: vertical title, brand page-mark, quiet paper */
+/* B cover: vertical serif title, a tipped-in cat diary, quiet field-notes paper */
 .welcome-cover.b-cover {
+  --cover-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Iowan Old Style", Georgia, serif;
+  --cover-art-w: 186px;
   display: block;
   padding: 0;
   border-radius: 18px;
   background:
-    radial-gradient(110% 80% at 82% 0%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(115% 78% at 86% 0%, rgba(255, 255, 255, .76), rgba(255, 255, 255, 0) 58%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 5%, transparent) .55px, transparent .8px) 0 0 / 11px 11px,
     linear-gradient(165deg, var(--bg), var(--soft));
   border: 1px solid rgba(255, 255, 255, .82);
   box-shadow: 0 18px 34px -24px rgba(30, 40, 32, .35), inset 0 0 0 1px rgba(255, 255, 255, .2);
@@ -2095,79 +2098,206 @@
 }
 [data-mode="dark"] .welcome-cover.b-cover {
   background:
-    radial-gradient(110% 80% at 82% 0%, rgba(156, 200, 166, .08), rgba(156, 200, 166, 0) 60%),
+    radial-gradient(115% 78% at 86% 0%, rgba(156, 200, 166, .08), rgba(156, 200, 166, 0) 58%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 6%, transparent) .55px, transparent .8px) 0 0 / 11px 11px,
     linear-gradient(165deg, var(--bg), var(--soft));
   border-color: rgba(255, 255, 255, .08);
   box-shadow: 0 18px 34px -24px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .03);
 }
 .b-cover .b-frame {
   position: absolute;
-  inset: 12px;
+  inset: 11px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  opacity: .72;
+  border-radius: 11px;
+  opacity: .82;
   pointer-events: none;
   z-index: 1;
 }
+.b-cover .b-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  opacity: .45;
+}
+.b-cover .b-meta {
+  position: absolute;
+  left: 31px;
+  right: 31px;
+  top: 42px;
+  z-index: 4;
+  height: 1px;
+  background: var(--line);
+}
+.b-cover .b-meta::before,
+.b-cover .b-meta::after {
+  content: "";
+  position: absolute;
+  top: -2.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.b-cover .b-meta::before { left: 0; background: var(--accent); }
+.b-cover .b-meta::after { right: 0; border: 1px solid var(--accent-border); }
+.b-cover .b-still {
+  position: absolute;
+  left: 24px;
+  top: 90px;
+  width: var(--cover-art-w);
+  z-index: 3;
+  transform: rotate(-3.2deg);
+  transform-origin: 50% 12%;
+}
+.b-cover .b-art {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 18px rgba(90, 35, 45, .17)) sepia(.05) saturate(.97);
+}
+[data-mode="dark"] .b-cover .b-art {
+  filter: drop-shadow(0 22px 20px rgba(0, 0, 0, .45)) brightness(.8) saturate(.9);
+}
+.b-cover .b-tape {
+  position: absolute;
+  left: 54%;
+  top: 30px;
+  width: 72px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-6deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .13) 0 4px, rgba(255, 255, 255, 0) 4px 6px),
+    color-mix(in srgb, var(--accent) 48%, transparent);
+  clip-path: polygon(2% 0, 98% 0, 100% 18%, 97% 34%, 100% 50%, 97% 66%, 100% 82%, 98% 100%, 2% 100%, 0 82%, 3% 66%, 0 50%, 3% 34%, 0 18%);
+  box-shadow: 0 1px 3px rgba(90, 35, 45, .08);
+  z-index: 2;
+}
 .b-cover .b-title-block {
   position: absolute;
-  right: 36px;
-  top: 48px;
+  right: 31px;
+  top: 92px;
   text-align: right;
-  z-index: 3;
+  z-index: 4;
+}
+.b-cover .b-title-block::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 3px;
+  width: 1px;
+  height: 238px;
+  background: linear-gradient(180deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
 }
 .b-cover .b-title-block h1 {
   margin: 0;
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Iowan Old Style", Georgia, serif;
-  font-size: 48px;
-  line-height: 1.15;
+  font-family: var(--cover-serif);
+  font-size: 47px;
+  line-height: 1.12;
   font-weight: 500;
   letter-spacing: .16em;
   color: var(--ink);
   writing-mode: vertical-rl;
 }
+.b-cover .b-title-block::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 16px 0 0 auto;
+  background: var(--line);
+}
 .b-cover .b-en {
   font-family: var(--font-en);
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 600;
   letter-spacing: .14em;
   color: var(--accent-deep);
-  margin-top: 13px;
+  margin-top: 14px;
   text-transform: lowercase;
   white-space: nowrap;
 }
 [data-mode="dark"] .b-cover .b-en { color: var(--accent); }
 .b-cover .b-seal {
   position: absolute;
-  left: 30px;
-  bottom: 96px;
-  width: 46px;
-  height: 46px;
+  left: 33px;
+  bottom: 98px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: transparent;
   border: 1px solid var(--accent-border);
   color: var(--accent-deep);
   display: grid;
   place-items: center;
-  opacity: .86;
+  opacity: .9;
   z-index: 4;
 }
-.b-cover .b-seal svg { width: 24px; height: 24px; display: block; }
+.b-cover .b-seal svg { width: 25px; height: 25px; display: block; }
 [data-mode="dark"] .b-cover .b-seal { border-color: var(--line); color: var(--accent); }
+.b-cover .b-num {
+  position: absolute;
+  left: 50%;
+  bottom: 146px;
+  transform: translateX(-50%);
+  font-family: var(--cover-serif);
+  font-size: 166px;
+  line-height: .8;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--accent-deep);
+  opacity: .045;
+  pointer-events: none;
+  z-index: 1;
+}
+[data-mode="dark"] .b-cover .b-num { color: var(--accent); opacity: .07; }
+.b-cover .b-swatches {
+  position: absolute;
+  right: 31px;
+  bottom: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  z-index: 4;
+}
+.b-cover .b-dots { display: flex; gap: 7px; }
+.b-cover .b-dots i {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: block;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 2px 4px rgba(90, 35, 45, .08);
+}
+.b-cover .b-dots i:nth-child(1) { background: var(--accent); }
+.b-cover .b-dots i:nth-child(2) { background: color-mix(in srgb, var(--accent-deep) 70%, var(--accent)); }
+.b-cover .b-dots i:nth-child(3) { background: var(--bar-pink); box-shadow: inset 0 0 0 1px var(--accent-border), 0 2px 4px rgba(90, 35, 45, .06); }
 .b-cover .b-bottom {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: calc(74px + env(safe-area-inset-bottom));
-  padding: 0 22px env(safe-area-inset-bottom);
-  background: var(--cream);
+  height: calc(82px + env(safe-area-inset-bottom));
+  padding: 0 24px env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--cream) 86%, var(--bg));
   border-top: 1px solid var(--accent-border);
   display: flex;
   align-items: center;
   z-index: 5;
 }
 [data-mode="dark"] .b-cover .b-bottom { background: var(--card); }
+.b-cover .b-bottom::before,
+.b-cover .b-bottom::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+.b-cover .b-bottom::before { left: 24px; }
+.b-cover .b-bottom::after { right: 24px; }
 .b-cover .b-cta {
   width: 100%;
   height: 100%;
@@ -2184,11 +2314,20 @@
   justify-content: center;
   gap: 8px;
   box-shadow: none;
+  position: relative;
+  z-index: 5;
 }
 .b-cover .b-cta::after { display: none; }
 .b-cover .b-cta svg { width: 15px; height: 15px; }
 .b-cover .b-cta:active { opacity: .55; }
-
+@media (max-height: 730px) {
+  .b-cover .b-still { width: 168px; top: 82px; }
+  .b-cover .b-title-block { top: 84px; }
+  .b-cover .b-title-block h1 { font-size: 43px; }
+  .b-cover .b-seal { bottom: 88px; }
+  .b-cover .b-num { font-size: 142px; bottom: 134px; }
+  .b-cover .b-swatches { bottom: 94px; }
+}
 </style>
 <style id="peach-buttons">
 /* Peach primary buttons, matching the Today hero card */
@@ -2771,6 +2910,11 @@
 
           <div class="welcome-cover b-cover" id="welcomeHero">
             <span class="b-frame" aria-hidden="true"></span>
+            <div class="b-meta" aria-hidden="true"></div>
+            <div class="b-still">
+              <span class="b-tape" aria-hidden="true"></span>
+              <img class="b-art" src="assets/mascot/cover-diary.png" alt="" aria-hidden="true">
+            </div>
             <div class="b-title-block">
               <h1 id="welcomeTitle">一妆一页</h1>
               <div class="b-en">one look, one page</div>
@@ -2782,12 +2926,17 @@
                 <circle cx="31.5" cy="39" r="7" stroke="currentColor" stroke-width="3.4"/>
               </svg>
             </span>
+            <span class="b-num" aria-hidden="true">01</span>
+            <div class="b-swatches" aria-hidden="true">
+              <span class="b-dots"><i></i><i></i><i></i></span>
+            </div>
             <div class="b-bottom">
               <button class="welcome-cta b-cta" id="welcomeCta" type="button">
                 <span id="welcomeCtaText">翻开一页</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
               </button>
             </div>
+          </div>
           </div>
         </div>
       </section>
