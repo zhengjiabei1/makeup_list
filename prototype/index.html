@@ -498,7 +498,7 @@
     margin-bottom: 12px;
   }
   .search input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; color: var(--ink); min-width: 0; }
-  .search input::placeholder { color: var(--placeholder); font-size: 16px; }
+  .search input::placeholder { color: var(--muted); font-size: 13px; }
   .filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
   .chip-filter {
@@ -1043,7 +1043,7 @@
   .form-input:focus { border-color: var(--accent); }
   .form-input, .form-select, .sheet-search input, .year-inline { font-family: var(--font-ui); }
   .form-input, .form-select, .sheet-search input { font-size: 16px; font-weight: 400; letter-spacing: 0; }
-  .form-input::placeholder, .sheet-search input::placeholder { color: var(--placeholder); font-size: 16px; opacity: 1; }
+  .form-input::placeholder, .sheet-search input::placeholder { color: var(--muted); font-size: 13px; opacity: 1; }
   .form-input[type="number"] { font-variant-numeric: tabular-nums; }
   .form-input[type="date"] { font-family: var(--font-ui); font-size: 16px; font-weight: 400; font-variant-numeric: tabular-nums; }
   .form-input[type="date"]::-webkit-datetime-edit,
@@ -1058,8 +1058,8 @@
     font-weight: 400;
     color: var(--ink);
   }
-  .form-input[type="date"].is-empty { color: var(--placeholder); }
-  .form-input[type="date"].is-empty::-webkit-datetime-edit { color: var(--placeholder); }
+  .form-input[type="date"].is-empty { color: var(--muted); font-size: 13px; }
+  .form-input[type="date"].is-empty::-webkit-datetime-edit { color: var(--muted); font-size: 13px; }
   .form-input[type="date"]::-webkit-calendar-picker-indicator { opacity: .45; cursor: pointer; }
   [data-mode="dark"] .form-input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .55; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1078,7 +1078,7 @@
     color: var(--ink);
   }
   .form-select:focus { border-color: var(--accent); }
-  .form-select.is-empty { color: var(--placeholder); }
+  .form-select.is-empty { color: var(--muted); font-size: 13px; }
   .select-chev { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
   .form-input.sub-field { margin-top: 8px; }
   .product-preview {
@@ -2646,7 +2646,7 @@
             <input class="form-input" id="themeCustomInput" placeholder="输入自定义主题" maxlength="12" autocomplete="off">
           </div>
 
-          <div class="field-label" id="logNoteLabel">备注（可选）</div>
+          <div class="field-label" id="logNoteLabel">备注</div>
           <textarea class="form-input log-note-input" id="logNoteInput" rows="2" maxlength="120" placeholder="记下今天的妆感、搭配或想法"></textarea>
 
           <div class="field-label" id="logProductsLabel">选择产品</div>
@@ -2748,8 +2748,6 @@
           </div>
           <input type="file" id="photoInput" accept="image/*" aria-label="产品图片" hidden>
 
-          <div class="form-hint" id="pOptionalHint">品牌、类型、型号、色号都可以留空，之后随时能改。</div>
-
           <div class="field-label" id="pBrandLabel">品牌</div>
           <input class="form-input" id="pBrandInput" aria-labelledby="pBrandLabel" placeholder="输入品牌名" maxlength="30" autocomplete="off">
 
@@ -2761,9 +2759,6 @@
 
           <div class="field-label" id="pShadeLabel">色号</div>
           <input class="form-input" id="pShadeInput" aria-labelledby="pShadeLabel" placeholder="如 678 / 100" maxlength="30" autocomplete="off">
-
-          <div class="field-label" id="pCatLabel">产品类别</div>
-          <input class="form-input" id="pCatInput" aria-labelledby="pCatLabel" placeholder="用于筛选和统计，可留空" maxlength="12" autocomplete="off">
 
           <div class="field-label" id="pStatusLabel">状态</div>
           <div class="select-field">
@@ -3200,7 +3195,7 @@
       'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Safari 打开 → 分享 → 添加到主屏幕',
       'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari：文件 → 添加到程序坞', 'me.install.macChrome': 'Chrome：点地址栏的安装图标', 'me.install.android': 'Android', 'me.install.androidSteps': 'Chrome：右上角菜单 → 安装应用 / 添加到主屏幕',
       'mode.light': '浅色', 'mode.dark': '深色', 'mode.toast': '已切换到{mode}',
-      'log.theme': '妆容主题', 'log.products': '选择产品', 'log.none': '不选', 'log.noteLabel': '备注（可选）', 'log.notePlaceholder': '记下今天的妆感、搭配或想法',
+      'log.theme': '妆容主题', 'log.products': '选择产品', 'log.none': '不选', 'log.noteLabel': '备注', 'log.notePlaceholder': '记下今天的妆感、搭配或想法',
       'log.save': '保存', 'log.saveEdit': '保存修改',
       'log.toast.saved': '已记录 · 本月第 {count} 次',
       'log.toast.pick': '先选至少一件产品', 'log.toast.updated': '记录已更新',
@@ -3222,12 +3217,10 @@
       'add.photoTitle': '产品图片',
       'add.photoHint': '正面包装、色号标签或试色都可以。图片只存在本机。',
       'add.photoAction': '拍照 / 相册',
-      'add.optionalHint': '品牌、类型、型号、色号都可以留空，之后随时能改。',
       'add.brandLabel': '品牌', 'add.brandPlaceholder': '选择品牌', 'add.otherBrand': '其他品牌…', 'add.customBrand': '输入品牌名',
       'add.typeLabel': '类型', 'add.typePlaceholder': '如粉底液 / 唇釉',
       'add.modelLabel': '型号', 'add.modelPlaceholder': '如小方瓶 / Fit Me',
       'add.statusLabel': '状态', 'add.statusActive': '在用', 'add.statusEmpty': '空瓶',
-      'add.category': '产品类别', 'add.categoryPlaceholder': '用于筛选和统计，可留空', 'add.newCategoryOpt': '新建分类…',
       'add.shadeLabel': '色号', 'add.shadePlaceholder': '选择色号', 'add.otherShade': '其他（手动输入）', 'add.customShade': '输入色号', 'add.openedLabel': '拆封日期', 'add.expiresLabel': '限使用日期', 'add.priceLabel': '购入价格', 'add.usesLabel': '今年使用次数', 'add.totalLabel': '累计使用次数',
       'add.preview': '将保存为', 'add.previewEmpty': '还没填品牌', 'add.lookupQuery': '输入产品名称',
       'add.barcodePlaceholder': '输入条码（EAN / UPC）', 'add.noBarcode': '这个条码没有记录。拍一张更快，或手动填写。',
@@ -3305,7 +3298,7 @@
       'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Open in Safari → Share → Add to Home Screen',
       'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari: File → Add to Dock', 'me.install.macChrome': 'Chrome: the install icon in the address bar', 'me.install.android': 'Android', 'me.install.androidSteps': 'Chrome: menu → Install app / Add to Home screen',
       'mode.light': 'Light', 'mode.dark': 'Dark', 'mode.toast': 'Switched to {mode}',
-      'log.theme': 'Look theme', 'log.products': 'Choose products', 'log.none': 'None', 'log.noteLabel': 'Note (optional)', 'log.notePlaceholder': 'What did the look feel like?',
+      'log.theme': 'Look theme', 'log.products': 'Choose products', 'log.none': 'None', 'log.noteLabel': 'Note', 'log.notePlaceholder': 'What did the look feel like?',
       'log.save': 'Save', 'log.saveEdit': 'Save changes',
       'log.toast.saved': 'Logged · #{count} this month',
       'log.toast.pick': 'Pick at least one product', 'log.toast.updated': 'Record updated',
@@ -3327,12 +3320,10 @@
       'add.photoTitle': 'Product photo',
       'add.photoHint': 'Front pack, shade label, or swatch. Stored on this device.',
       'add.photoAction': 'Camera / Gallery',
-      'add.optionalHint': 'Brand, type, model and shade are all optional — edit them anytime.',
       'add.brandLabel': 'Brand', 'add.brandPlaceholder': 'Choose a brand', 'add.otherBrand': 'Other brand…', 'add.customBrand': 'Enter brand name',
       'add.typeLabel': 'Type', 'add.typePlaceholder': 'e.g. foundation / lip tint',
       'add.modelLabel': 'Model', 'add.modelPlaceholder': 'e.g. Fit Me / 小方瓶',
       'add.statusLabel': 'Status', 'add.statusActive': 'In use', 'add.statusEmpty': 'Empty',
-      'add.category': 'Category', 'add.categoryPlaceholder': 'Used for filters and stats; optional', 'add.newCategoryOpt': 'New category…',
       'add.shadeLabel': 'Shade', 'add.shadePlaceholder': 'Choose shade', 'add.otherShade': 'Other (enter manually)', 'add.customShade': 'Enter shade', 'add.openedLabel': 'Opened', 'add.expiresLabel': 'Use by', 'add.priceLabel': 'Purchase price', 'add.usesLabel': 'Uses this year', 'add.totalLabel': 'Total uses',
       'add.preview': 'Will be saved as', 'add.previewEmpty': 'No brand yet', 'add.lookupQuery': 'Enter product name',
       'add.barcodePlaceholder': 'Enter barcode (EAN / UPC)', 'add.noBarcode': 'No record for this barcode. Take a photo or enter manually.',
@@ -3410,7 +3401,7 @@
       'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Safariで開く → 共有 → ホーム画面に追加',
       'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari：ファイル → Dockに追加', 'me.install.macChrome': 'Chrome：アドレスバーのインストールアイコン', 'me.install.android': 'Android', 'me.install.androidSteps': 'Chrome：メニュー → アプリをインストール / ホーム画面に追加',
       'mode.light': 'ライト', 'mode.dark': 'ダーク', 'mode.toast': '{mode}に切り替えました',
-      'log.theme': 'メイクテーマ', 'log.products': 'アイテムを選択', 'log.none': '選択しない', 'log.noteLabel': 'メモ（任意）', 'log.notePlaceholder': '今日の質感や組み合わせをメモ',
+      'log.theme': 'メイクテーマ', 'log.products': 'アイテムを選択', 'log.none': '選択しない', 'log.noteLabel': 'メモ', 'log.notePlaceholder': '今日の質感や組み合わせをメモ',
       'log.save': '保存', 'log.saveEdit': '変更を保存',
       'log.toast.saved': '記録しました · 今月{count}回目',
       'log.toast.pick': '製品を1つ以上選択', 'log.toast.updated': '記録を更新しました',
@@ -3432,12 +3423,10 @@
       'add.photoTitle': 'アイテム写真',
       'add.photoHint': '正面パッケージ・色番ラベル・スウォッチ可。端末内のみ保存。',
       'add.photoAction': '撮影 / アルバム',
-      'add.optionalHint': 'ブランド・タイプ・型番・色番はすべて任意です。後からいつでも編集できます。',
       'add.brandLabel': 'ブランド', 'add.brandPlaceholder': 'ブランドを選択', 'add.otherBrand': 'その他のブランド…', 'add.customBrand': 'ブランド名を入力',
       'add.typeLabel': 'タイプ', 'add.typePlaceholder': '例：ファンデーション / リップ',
       'add.modelLabel': '型番', 'add.modelPlaceholder': '例：Fit Me / 小方瓶',
       'add.statusLabel': '状態', 'add.statusActive': '使用中', 'add.statusEmpty': '完使い',
-      'add.category': 'カテゴリ', 'add.categoryPlaceholder': '絞り込み・統計用（任意）', 'add.newCategoryOpt': '新しいカテゴリ…',
       'add.shadeLabel': '色番', 'add.shadePlaceholder': '色番を選択', 'add.otherShade': 'その他（手入力）', 'add.customShade': '色番を入力', 'add.openedLabel': '開封日', 'add.expiresLabel': '使用期限', 'add.priceLabel': '購入価格', 'add.usesLabel': '今年の使用回数', 'add.totalLabel': '累計使用回数',
       'add.preview': '保存名', 'add.previewEmpty': 'ブランド未入力', 'add.lookupQuery': '商品名を入力',
       'add.barcodePlaceholder': 'バーコードを入力（EAN / UPC）', 'add.noBarcode': 'このバーコードの記録はありません。撮影するか手入力してください。',
@@ -3515,7 +3504,7 @@
       'me.install.ios': 'iPhone / iPad', 'me.install.iosSteps': 'Safari에서 열기 → 공유 → 홈 화면에 추가',
       'me.install.mac': 'Mac', 'me.install.macSafari': 'Safari: 파일 → Dock에 추가', 'me.install.macChrome': 'Chrome: 주소창의 설치 아이콘', 'me.install.android': 'Android', 'me.install.androidSteps': 'Chrome: 메뉴 → 앱 설치 / 홈 화면에 추가',
       'mode.light': '라이트', 'mode.dark': '다크', 'mode.toast': '{mode}(으)로 변경',
-      'log.theme': '메이크업 테마', 'log.products': '제품 선택', 'log.none': '선택 안 함', 'log.noteLabel': '메모 (선택)', 'log.notePlaceholder': '오늘의 느낌이나 조합을 적어 보세요',
+      'log.theme': '메이크업 테마', 'log.products': '제품 선택', 'log.none': '선택 안 함', 'log.noteLabel': '메모', 'log.notePlaceholder': '오늘의 느낌이나 조합을 적어 보세요',
       'log.save': '저장', 'log.saveEdit': '수정 저장',
       'log.toast.saved': '기록 완료 · 이번 달 {count}번째',
       'log.toast.pick': '제품을 하나 이상 선택', 'log.toast.updated': '기록을 수정했어요',
@@ -3537,12 +3526,10 @@
       'add.photoTitle': '제품 사진',
       'add.photoHint': '정면 패키지, 색상 라벨, 스와치 가능. 기기에만 저장.',
       'add.photoAction': '촬영 / 앨범',
-      'add.optionalHint': '브랜드, 유형, 모델, 색상은 모두 선택 사항이며 언제든 수정할 수 있습니다.',
       'add.brandLabel': '브랜드', 'add.brandPlaceholder': '브랜드 선택', 'add.otherBrand': '다른 브랜드…', 'add.customBrand': '브랜드명 입력',
       'add.typeLabel': '유형', 'add.typePlaceholder': '예: 파운데이션 / 립틴트',
       'add.modelLabel': '모델', 'add.modelPlaceholder': '예: Fit Me / 小方瓶',
       'add.statusLabel': '상태', 'add.statusActive': '사용 중', 'add.statusEmpty': '공병',
-      'add.category': '카테고리', 'add.categoryPlaceholder': '필터와 통계용 (선택)', 'add.newCategoryOpt': '새 카테고리…',
       'add.shadeLabel': '색상', 'add.shadePlaceholder': '색상 선택', 'add.otherShade': '기타 (직접 입력)', 'add.customShade': '색상 입력', 'add.openedLabel': '개봉일', 'add.expiresLabel': '사용 기한', 'add.priceLabel': '구매 가격', 'add.usesLabel': '올해 사용 횟수', 'add.totalLabel': '누적 사용 횟수',
       'add.preview': '저장 이름', 'add.previewEmpty': '브랜드 없음', 'add.lookupQuery': '제품명 입력',
       'add.barcodePlaceholder': '바코드 입력 (EAN / UPC)', 'add.noBarcode': '이 바코드 기록이 없어요. 사진을 찍거나 직접 입력하세요.',
@@ -3886,17 +3873,13 @@
     $('#catInput').setAttribute('aria-label', t('cats.newPlaceholder'));
     $('#pBrandInput').setAttribute('aria-label', t('add.brandLabel'));
     $('#pBrandInput').placeholder = t('add.customBrand');
-    $('#pCatInput').setAttribute('aria-label', t('add.category'));
-    $('#pCatInput').placeholder = t('add.categoryPlaceholder');
     $('#pShadeInput').setAttribute('aria-label', t('add.shadeLabel'));
     $('#photoInput').setAttribute('aria-label', t('add.photoTitle'));
     $('#photoTitle').textContent = t('add.photoTitle');
     $('#photoHint').textContent = t('add.photoHint');
     $('#pShadeInput').placeholder = t('add.customShade');
     $('#pBrandLabel').textContent = t('add.brandLabel');
-    $('#pCatLabel').textContent = t('add.category');
     $('#pShadeLabel').textContent = t('add.shadeLabel');
-    $('#pOptionalHint').textContent = t('add.optionalHint');
     $('#pTypeLabel').textContent = t('add.typeLabel');
     $('#pTypeInput').setAttribute('aria-label', t('add.typeLabel'));
     $('#pTypeInput').placeholder = t('add.typePlaceholder');
@@ -5202,7 +5185,6 @@
     $('#pTypeInput').value = '';
     $('#pModelInput').value = '';
     $('#pShadeInput').value = '';
-    $('#pCatInput').value = '';
     $('#pStatusInput').value = 'active';
     $('#pPriceInput').value = '';
     $('#pUsesInput').value = '';
@@ -5220,7 +5202,6 @@
     resetProductForm();
     if (presetCategory && allCats().includes(presetCategory)) {
       state.pendingCategory = presetCategory;
-      $('#pCatInput').value = catLabel(presetCategory);
     }
     openSheet('#productSheet');
   }
@@ -5236,7 +5217,6 @@
     $('#pTypeInput').value = p.type || '';
     $('#pModelInput').value = p.model || '';
     $('#pShadeInput').value = p.shade || '';
-    $('#pCatInput').value = p.cat ? catLabel(p.cat) : '';
     $('#pStatusInput').value = p.status === 'empty' ? 'empty' : 'active';
     $('#pPriceInput').value = p.price ? String(p.price) : '';
     $('#pUsesInput').value = String(p.uses || 0);
@@ -5294,8 +5274,7 @@
 
   $('#saveProduct').addEventListener('click', () => {
     const brand = getBrandValue();
-    const cat = resolveCategory($('#pCatInput').value);
-    state.pendingCategory = cat;
+    const cat = state.pendingCategory || '其他';
     const type = getTypeValue();
     const model = getModelValue();
     const shade = getShadeValue();

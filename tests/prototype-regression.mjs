@@ -95,13 +95,18 @@ setTimeout(async () => {
   const uiFont = getComputedStyle(document.body).fontFamily;
   ok('form select uses the app font', statusFont === uiFont, statusFont);
 
-  const formIds = ['pBrandInput', 'pTypeInput', 'pModelInput', 'pShadeInput', 'pCatInput', 'pStatusInput', 'pPriceInput', 'pUsesInput', 'pTotalInput', 'pOpenedInput', 'pExpiresInput'];
+  const formIds = ['pBrandInput', 'pTypeInput', 'pModelInput', 'pShadeInput', 'pStatusInput', 'pPriceInput', 'pUsesInput', 'pTotalInput', 'pOpenedInput', 'pExpiresInput'];
   const formStyles = formIds.map(id => getComputedStyle(document.getElementById(id)));
   const families = [...new Set(formStyles.map(cs => cs.fontFamily))];
   const sizes = [...new Set(formStyles.map(cs => cs.fontSize))];
   ok('product form uses one font', families.length === 1 && families[0] === uiFont, families.join(' / '));
   ok('product form uses one size', sizes.length === 1 && sizes[0] === '16px', sizes.join(' / '));
   ok('status select has its chevron', !!document.querySelector('#productSheet .select-chev'));
+  ok('product category field removed', !document.getElementById('pCatInput') && !document.getElementById('pCatLabel'));
+  ok('optional product hint removed', !document.getElementById('pOptionalHint'));
+  ok('note label has no optional copy', !document.getElementById('logNoteLabel').textContent.includes('可选'));
+  const placeholderSize = getComputedStyle(document.getElementById('pBrandInput'), '::placeholder').fontSize;
+  ok('form placeholders are small', placeholderSize === '13px', placeholderSize);
 
   openProductSheet();
   await wait(60);
@@ -111,6 +116,15 @@ setTimeout(async () => {
   emptyDate.dispatchEvent(new Event('input', { bubbles: true }));
   ok('date placeholder syncs with value', datesEmpty && !emptyDate.classList.contains('is-empty'), 'empty=' + datesEmpty + ' filled=' + !emptyDate.classList.contains('is-empty'));
   closeSheets();
+
+  openProductSheet();
+  await wait(60);
+  document.getElementById('pBrandInput').value = 'TEST';
+  document.getElementById('pTypeInput').value = '粉底液';
+  document.getElementById('saveProduct').click();
+  await wait(220);
+  const added = PRODUCTS.find(p => p.brand === 'TEST');
+  ok('new product saves in the default category', !!added && added.cat === '其他', added ? added.cat : 'missing');
 
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;
