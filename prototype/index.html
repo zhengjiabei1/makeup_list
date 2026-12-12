@@ -2339,43 +2339,46 @@
 <style id="desktop">
 /* Desktop / large tablet: a wide journal surface instead of a phone mockup */
 @media (min-width: 900px) {
-  body { background: var(--stage-bg); }
-  .stage { padding: 20px 22px 0; }
-  html:not(.preview-390):not(.preview-ios) .phone { zoom: 1; }
-  .phone {
+  html:not(.preview-390):not(.preview-ios) body { background: var(--stage-bg); }
+  html:not(.preview-390):not(.preview-ios) .stage { padding: 20px 22px 0; }
+  html:not(.preview-390):not(.preview-ios) .phone {
+    zoom: 1;
     width: min(1100px, calc(100vw - 44px));
     height: calc(100dvh - 20px);
     border: 0;
     border-radius: 28px 28px 0 0;
     box-shadow: 0 30px 80px -34px rgba(30, 25, 22, .42), 0 0 0 1px rgba(255, 255, 255, .35) inset;
   }
-  .app { border-radius: 28px 28px 0 0; }
-  .appbar { height: 74px; padding: 0 32px; }
-  .appbar::after { left: 32px; right: 32px; }
-  .screen { padding: 0 32px 120px; }
+  html:not(.preview-390):not(.preview-ios) .app { border-radius: 28px 28px 0 0; }
+  html:not(.preview-390):not(.preview-ios) .appbar {
+    height: calc(74px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 32px 0;
+  }
+  html:not(.preview-390):not(.preview-ios) .appbar::after { left: 32px; right: 32px; }
+  html:not(.preview-390):not(.preview-ios) .screen { padding: 0 32px 120px; }
 
-  .screen[data-screen="today"] {
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] {
     display: grid;
     grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr);
     gap: 18px;
     align-content: start;
   }
-  .screen[data-screen="today"] .hero { grid-column: 1 / -1; margin-top: 16px; }
-  .screen[data-screen="today"] .hero .primary { width: min(480px, 100%); }
-  .screen[data-screen="today"] .calendar-card { margin-top: 0; }
-  .screen[data-screen="today"] .recent-card { margin-top: 0; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .hero { grid-column: 1 / -1; margin-top: 16px; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .hero .primary { width: min(480px, 100%); }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .calendar-card { margin-top: 0; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .recent-card { margin-top: 0; }
 
-  .screen[data-screen="products"] .product-list {
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="products"] .product-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 26px;
   }
-  .product-list-card { padding: 4px 20px 0; }
+  html:not(.preview-390):not(.preview-ios) .product-list-card { padding: 4px 20px 0; }
 
-  .screen[data-screen="stats"] > * { max-width: 920px; margin-left: auto; margin-right: auto; }
-  .screen[data-screen="me"] > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="stats"] > * { max-width: 920px; margin-left: auto; margin-right: auto; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="me"] > * { max-width: 760px; margin-left: auto; margin-right: auto; }
 
-  .tabbar {
+  html:not(.preview-390):not(.preview-ios) .tabbar {
     left: 0;
     right: 0;
     width: min(620px, calc(100% - 64px));
@@ -2383,15 +2386,15 @@
     border-radius: 22px 22px 0 0;
     box-shadow: none;
   }
-  .sheet {
+  html:not(.preview-390):not(.preview-ios) .sheet {
     left: 50%;
     right: auto;
     width: min(620px, calc(100% - 56px));
     transform: translate(-50%, 103%);
   }
-  .sheet.open { transform: translate(-50%, 0); }
-  .welcome { background: var(--bg); }
-  .welcome-page {
+  html:not(.preview-390):not(.preview-ios) .sheet.open { transform: translate(-50%, 0); }
+  html:not(.preview-390):not(.preview-ios) .welcome { background: var(--bg); }
+  html:not(.preview-390):not(.preview-ios) .welcome-page {
     max-width: 520px;
     height: calc(100% - 40px);
     min-height: 0;
@@ -2401,6 +2404,7 @@
   }
 }
 </style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4069,11 +4073,13 @@
   function setAppInert(on) {
     const targets = [$('.appbar'), $('.screens'), $('.tabbar'), ...$$('.sheet')].filter(Boolean);
     targets.forEach(el => {
-      if ('inert' in el) el.inert = on;
+      const keepSheetInert = el.classList.contains('sheet') && !el.classList.contains('open');
+      const inert = on || keepSheetInert;
+      if ('inert' in el) el.inert = inert;
       else {
-        if (on) el.setAttribute('aria-hidden', 'true');
+        if (inert) el.setAttribute('aria-hidden', 'true');
         else el.removeAttribute('aria-hidden');
-        el.style.pointerEvents = on ? 'none' : '';
+        el.style.pointerEvents = inert ? 'none' : '';
       }
     });
   }
@@ -4236,18 +4242,21 @@
       let startY = 0;
       let dy = 0;
       let active = false;
+      let dragX = '0%';
       grab.addEventListener('pointerdown', event => {
         if (!sheet.classList.contains('open')) return;
         active = true;
         startY = event.clientY;
         dy = 0;
+        const desktop = window.matchMedia('(min-width: 900px)').matches && !document.documentElement.classList.contains('preview-390') && !document.documentElement.classList.contains('preview-ios');
+        dragX = desktop ? '-50%' : '0%';
         try { grab.setPointerCapture(event.pointerId); } catch (e) {}
         sheet.style.transition = 'none';
       });
       grab.addEventListener('pointermove', event => {
         if (!active) return;
         dy = Math.max(0, event.clientY - startY);
-        sheet.style.transform = `translateY(${dy}px)`;
+        sheet.style.transform = `translate(${dragX}, ${dy}px)`;
       });
       const finish = () => {
         if (!active) return;
@@ -4425,7 +4434,7 @@
   function openSheet(id) {
     const sheet = $(id);
     if (!sheet) return;
-    if (!sheet.classList.contains('open')) sheetReturnFocus = document.activeElement;
+    if (!sheet.classList.contains('open') && !document.activeElement?.closest?.('.sheet')) sheetReturnFocus = document.activeElement;
     closeSheets(false);
     sheet.classList.add('open');
     sheet.setAttribute('aria-hidden', 'false');

@@ -25,6 +25,7 @@ setTimeout(async () => {
   ok('page turn starts', document.querySelector('#welcomePage').classList.contains('turning'));
   await wait(1100);
   ok('welcome closes after page turn', welcome.hidden, welcome.className);
+  ok('closed sheets stay inert after welcome', document.querySelector('#logSheet').inert === true, String(document.querySelector('#logSheet').inert));
 
   // 3. The replay option is gone, but skip still works.
   document.querySelector('[data-target="me"]').click();

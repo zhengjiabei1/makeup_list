@@ -43,8 +43,10 @@ const dir = mkdtempSync(join(tmpdir(), 'one-look-desktop-'));
 const file = join(dir, 'desktop-layout.html');
 writeFileSync(file, source.replace('</body>', testBlock + '</body>'));
 
+const profile = mkdtempSync(join(tmpdir(), 'chrome-desktop-'));
 const result = spawnSync(chrome, [
   '--headless=new',
+  '--user-data-dir=' + profile,
   '--disable-gpu',
   '--allow-file-access-from-files',
   '--window-size=1440,1000',
