@@ -1676,6 +1676,265 @@
     html:not(.preview-390):not(.preview-ios) .phone { zoom: .76; }
   }
 </style>
+<style id="compact-cover">
+/* ── Compact mirror welcome cover ─────────────────────────────── */
+.welcome-cover.compact {
+  --cover-cream: #FFF9F7;
+  --cover-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Iowan Old Style", Georgia, serif;
+  padding: 16px 18px 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(90% 70% at 85% 0%, rgba(255, 255, 255, .72), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) .6px, transparent .6px) 0 0 / 9px 9px,
+    linear-gradient(165deg, var(--bg), var(--soft));
+  border: 1px solid rgba(255, 255, 255, .82);
+  box-shadow: 0 18px 34px -24px rgba(30, 40, 32, .35), inset 0 0 0 1px rgba(255, 255, 255, .2);
+  overflow: hidden;
+}
+
+[data-mode="dark"] .welcome-cover.compact {
+  background:
+    radial-gradient(90% 70% at 85% 0%, rgba(156, 200, 166, .08), rgba(156, 200, 166, 0) 60%),
+    radial-gradient(color-mix(in srgb, var(--ink) 8%, transparent) .6px, transparent .6px) 0 0 / 9px 9px,
+    linear-gradient(165deg, var(--bg), var(--soft));
+  border-color: rgba(255, 255, 255, .08);
+  box-shadow: 0 18px 34px -24px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .03);
+}
+
+.welcome-cover.compact .welcome-paper-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(310px, 94%);
+  max-width: none;
+  margin: 8px auto 0;
+  align-self: center;
+  aspect-ratio: 1;
+  animation: welcome-float 5.2s ease-in-out infinite;
+}
+
+.welcome-cover.compact .welcome-paper {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 26px 30px 30px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--accent-deep), color-mix(in srgb, var(--accent-deep) 72%, #2A1E21));
+  color: var(--cover-cream);
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 26px 48px -28px rgba(30, 40, 32, .55), inset 0 0 0 1px rgba(255, 255, 255, .18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  transform: rotate(-.6deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(var(--px, 0px), var(--py, 0px), 0);
+}
+
+.welcome-cover.compact .welcome-paper::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.welcome-cover.compact .welcome-paper::after {
+  content: "";
+  position: absolute;
+  left: 34px;
+  top: 22px;
+  width: 106px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .18);
+  transform: rotate(-32deg);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.welcome-cover.compact .welcome-paper > * {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-cover.compact .welcome-label-top {
+  font-family: var(--font-en);
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  color: rgba(255, 249, 247, .78);
+  margin: 0 0 11px;
+}
+
+.welcome-cover.compact .welcome-paper h1 {
+  font-family: var(--cover-serif);
+  font-size: 34px;
+  line-height: 1.16;
+  letter-spacing: .04em;
+  font-weight: 600;
+  color: var(--cover-cream);
+  margin: 0;
+}
+
+.welcome-cover.compact .welcome-paper h1 em {
+  font-style: normal;
+  color: color-mix(in srgb, var(--cover-cream) 76%, var(--accent));
+}
+
+.welcome-cover.compact .welcome-label-en {
+  font-family: var(--font-en);
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  color: rgba(255, 249, 247, .7);
+  margin-top: 9px;
+}
+
+.welcome-cover.compact .welcome-label-rule {
+  width: 26px;
+  height: 1px;
+  background: rgba(255, 249, 247, .55);
+  margin: 12px auto 0;
+  opacity: 1;
+}
+
+.welcome-cover.compact .welcome-paper .welcome-lede {
+  font-size: 9.5px;
+  line-height: 1.7;
+  color: rgba(255, 249, 247, .82);
+  max-width: 200px;
+  margin: 9px auto 0;
+}
+
+.welcome-cover.compact .welcome-paper-wrap .welcome-cat {
+  position: absolute;
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: -30px;
+  width: 70px;
+  height: 70px;
+  padding: 5px;
+  transform: translateX(-50%) rotate(4deg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 8px 16px -8px rgba(20, 40, 28, .3);
+  z-index: 4;
+}
+
+.welcome-cover.compact .welcome-paper-wrap .welcome-cat img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.welcome-cover.compact .welcome-paper-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 54px;
+  height: 8px;
+  border-radius: 0 0 6px 6px;
+  background: var(--accent-deep);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.welcome-cover.compact .welcome-tagline {
+  position: relative;
+  z-index: 2;
+  margin-top: 100px;
+  text-align: center;
+  font-family: var(--font-en);
+  font-size: 6.5px;
+  letter-spacing: .28em;
+  color: var(--muted);
+}
+
+.welcome-cover.compact .welcome-tagline::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 1px;
+  margin: 0 auto 11px;
+  background: var(--accent);
+  opacity: .7;
+}
+
+.welcome-cover.compact .welcome-obi {
+  position: relative;
+  z-index: 5;
+  min-height: 270px;
+  margin: auto -18px 0;
+  padding: 20px 22px calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(160deg, var(--accent-deep), color-mix(in srgb, var(--accent-deep) 72%, #2A1E21));
+  color: var(--cover-cream);
+}
+
+.welcome-cover.compact .welcome-obi-vol {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-en);
+  font-size: 5.5px;
+  letter-spacing: .17em;
+  color: rgba(255, 249, 247, .68);
+}
+
+.welcome-cover.compact .welcome-obi-sub {
+  font-family: var(--cover-serif);
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--cover-cream);
+  margin: 12px 0 0;
+}
+
+.welcome-cover.compact .welcome-obi-sub em {
+  font-style: normal;
+  margin-left: .16em;
+  color: color-mix(in srgb, var(--cover-cream) 72%, var(--accent));
+}
+
+.welcome-cover.compact .welcome-obi .welcome-cta {
+  width: 100%;
+  height: 46px;
+  margin: 14px 0 0;
+  border-radius: 999px;
+  background: var(--cover-cream);
+  color: var(--accent-deep);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .35);
+}
+
+.welcome-cover.compact .welcome-obi .welcome-cta svg {
+  width: 15px;
+  height: 15px;
+}
+
+.welcome-cover.compact .welcome-foot {
+  margin: 9px 0 0;
+  text-align: center;
+  font-family: var(--font-en);
+  font-size: 6px;
+  letter-spacing: .16em;
+  color: rgba(255, 249, 247, .62);
+  opacity: 1;
+}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2153,7 +2412,7 @@
         <div class="welcome-glow welcome-glow-a" aria-hidden="true"></div>
         <div class="welcome-glow welcome-glow-b" aria-hidden="true"></div>
         <div class="welcome-page" id="welcomePage" tabindex="-1">
-          <div class="welcome-spine" aria-hidden="true"><span>一妆一页</span></div>
+          <div class="welcome-spine" aria-hidden="true"><span>ROSE MILK · 01</span></div>
           <div class="welcome-edge" aria-hidden="true"></div>
           <header class="welcome-top">
             <div class="welcome-brand">
@@ -2166,33 +2425,31 @@
             <button class="welcome-skip" id="welcomeSkip" type="button">先看看</button>
           </header>
 
-          <div class="welcome-cover" id="welcomeHero">
-            <span class="welcome-cover-frame" aria-hidden="true"></span>
-            <span class="welcome-cover-ribbon" aria-hidden="true"></span>
-            <span class="welcome-cover-no" aria-hidden="true">01</span>
+          <div class="welcome-cover compact" id="welcomeHero">
             <div class="welcome-paper-wrap">
               <div class="welcome-paper" id="welcomePaper">
-                <span class="welcome-tape" aria-hidden="true"></span>
                 <div class="welcome-label-top">A MAKEUP JOURNAL · 2026</div>
                 <h1 id="welcomeTitle">一妆一页，<br><em>页页有记。</em></h1>
                 <div class="welcome-label-en">ONE LOOK ONE PAGE</div>
                 <div class="welcome-label-rule" aria-hidden="true"></div>
                 <p class="welcome-lede" id="welcomeLede">记录真正用到的每一件。</p>
-                <div class="welcome-edition">ROSE MILK · PAPER EDITION</div>
               </div>
+              <button class="welcome-cat" id="welcomeCat" type="button" aria-label="摸摸猫">
+                <img src="assets/mascot/avatar-black.png" alt="">
+              </button>
             </div>
-            <img class="welcome-diary" src="assets/mascot/empty-diary.png" alt="">
-            <button class="welcome-cat" id="welcomeCat" type="button" aria-label="摸摸猫">
-              <img src="assets/mascot/avatar-black.png" alt="">
-            </button>
             <span class="welcome-spark s1" aria-hidden="true"></span>
             <span class="welcome-spark s2" aria-hidden="true"></span>
-
-            <button class="welcome-cta" id="welcomeCta" type="button">
-              <span id="welcomeCtaText">翻开第一页</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
-            </button>
-            <p class="welcome-foot" id="welcomeFoot">一妆一页 · ONE LOOK ONE PAGE</p>
+            <div class="welcome-tagline">A PAGE FOR EVERY LOOK</div>
+            <div class="welcome-obi">
+              <div class="welcome-obi-vol"><span>ROSE MILK · VOL. 01</span><span>2026</span></div>
+              <p class="welcome-obi-sub"><span id="welcomeObiA">一枚镜子，</span><em id="welcomeObiB">一页自己。</em></p>
+              <button class="welcome-cta" id="welcomeCta" type="button">
+                <span id="welcomeCtaText">翻开第一页</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
+              </button>
+              <p class="welcome-foot" id="welcomeFoot">一妆一页 · ONE LOOK ONE PAGE</p>
+            </div>
           </div>
         </div>
       </section>
@@ -2730,6 +2987,7 @@
       'welcome.title': '一妆一页，<br><em>页页有记。</em>',
       'welcome.lede': '记录真正用到的每一件。',
       'welcome.cta': '翻开第一页',
+      'welcome.obiA': '一枚镜子，', 'welcome.obiB': '一页自己。',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '欢迎页',
       'welcome.replaySub': '再看一次开场',
@@ -2741,6 +2999,7 @@
       'welcome.title': 'One look,<br><em>one page.</em>',
       'welcome.lede': 'A record of what you actually reach for.',
       'welcome.cta': 'Open the first page',
+      'welcome.obiA': 'One mirror,', 'welcome.obiB': 'one page of you.',
       'welcome.foot': 'ONE LOOK ONE PAGE',
       'welcome.replay': 'Welcome page',
       'welcome.replaySub': 'See the opening again',
@@ -2752,6 +3011,7 @@
       'welcome.title': 'メイク一頁、<br><em>記録一頁。</em>',
       'welcome.lede': '実際に使ったものを、一頁ずつ。',
       'welcome.cta': '最初のページを開く',
+      'welcome.obiA': 'ひとつの鏡、', 'welcome.obiB': 'ひとつのページ。',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': 'ウェルカムページ',
       'welcome.replaySub': 'オープニングをもう一度',
@@ -2763,6 +3023,7 @@
       'welcome.title': '메이크업 한 페이지,<br><em>기록 한 페이지.</em>',
       'welcome.lede': '실제로 사용한 것들을 한 페이지씩.',
       'welcome.cta': '첫 페이지 열기',
+      'welcome.obiA': '거울 하나,', 'welcome.obiB': '나의 한 페이지.',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '웰컴 페이지',
       'welcome.replaySub': '오프닝 다시 보기',
@@ -2974,6 +3235,8 @@
     if (title) title.innerHTML = t('welcome.title');
     set('welcomeLede', 'welcome.lede');
     set('welcomeCtaText', 'welcome.cta');
+    set('welcomeObiA', 'welcome.obiA');
+    set('welcomeObiB', 'welcome.obiB');
     set('welcomeFoot', 'welcome.foot');
     set('welcomeReplayTitle', 'welcome.replay');
     set('welcomeReplaySub', 'welcome.replaySub');
