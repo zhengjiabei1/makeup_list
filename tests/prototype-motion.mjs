@@ -26,21 +26,30 @@ setTimeout(async () => {
   await wait(1100);
   ok('welcome closes after page turn', welcome.hidden, welcome.className);
 
-  // 3. Replay from Me and skip.
+  // 3. The replay option is gone, but skip still works.
   document.querySelector('[data-target="me"]').click();
   await wait(120);
-  document.querySelector('#welcomeBtn').click();
-  await wait(600);
-  ok('welcome can be replayed', !welcome.hidden && welcome.classList.contains('show'), welcome.className);
+  ok('welcome replay option removed', !document.querySelector('#welcomeBtn'));
+  await window.showWelcome(true);
+  await wait(300);
   document.querySelector('#welcomeSkip').click();
   await wait(500);
   ok('skip closes welcome', welcome.hidden);
 
-  // 4. Avatar cycles.
-  const before = document.querySelector('#profileAvatar').getAttribute('src');
+  // 4. Profile sheet: selectable avatar, editable name and signature.
   document.querySelector('#profileAvatarBtn').click();
-  const after = document.querySelector('#profileAvatar').getAttribute('src');
-  ok('avatar cycles', before !== after, before.split('/').pop() + ' -> ' + after.split('/').pop());
+  await wait(120);
+  ok('profile sheet opens', document.querySelector('#profileSheet').classList.contains('open'));
+  ok('profile fields prefilled', document.querySelector('#profileNameInput').value === '小页' && document.querySelector('#profileBioInput').value === 'one look, one page.');
+  document.querySelector('#profileNameInput').value = '小页测试';
+  document.querySelector('#profileBioInput').value = 'one look, one page.';
+  document.querySelector('[data-avatar="avatar-camera"]').click();
+  await wait(30);
+  ok('avatar is selectable', document.querySelector('[data-avatar="avatar-camera"]').classList.contains('active'));
+  ok('avatar upload is available', !!document.querySelector('#avatarUpload') && !!document.querySelector('#avatarInput'));
+  document.querySelector('#saveProfile').click();
+  await wait(150);
+  ok('profile saved', document.querySelector('#profileName').textContent === '小页测试' && document.querySelector('#profileSub').textContent === 'one look, one page.' && document.querySelector('#profileAvatar').getAttribute('src').includes('avatar-camera'));
 
   // 5. Hero cat reacts.
   document.querySelector('[data-target="today"]').click();
