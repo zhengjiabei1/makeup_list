@@ -2109,33 +2109,20 @@
   pointer-events: none;
   z-index: 1;
 }
-.b-cover .b-logo-art {
-  position: absolute;
-  left: -78px;
-  top: 104px;
-  width: 330px;
-  height: 330px;
-  color: var(--accent-deep);
-  opacity: .22;
-  transform: rotate(-9deg);
-  pointer-events: none;
-  z-index: 0;
-}
-[data-mode="dark"] .b-cover .b-logo-art { color: var(--accent); opacity: .24; }
 .b-cover .b-title-block {
   position: absolute;
-  right: 34px;
-  top: 50px;
+  right: 36px;
+  top: 48px;
   text-align: right;
   z-index: 3;
 }
 .b-cover .b-title-block h1 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 46px;
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: .12em;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Iowan Old Style", Georgia, serif;
+  font-size: 48px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: .16em;
   color: var(--ink);
   writing-mode: vertical-rl;
 }
@@ -2152,48 +2139,55 @@
 [data-mode="dark"] .b-cover .b-en { color: var(--accent); }
 .b-cover .b-seal {
   position: absolute;
-  left: 24px;
-  bottom: 98px;
-  width: 54px;
-  height: 54px;
+  left: 30px;
+  bottom: 96px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: var(--cream);
-  border: 1px solid var(--line);
+  background: transparent;
+  border: 1px solid var(--accent-border);
   color: var(--accent-deep);
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 18px -10px rgba(30, 40, 32, .28), inset 0 0 0 1px rgba(255, 255, 255, .7);
+  opacity: .86;
   z-index: 4;
 }
-.b-cover .b-seal svg { width: 28px; height: 28px; display: block; }
-[data-mode="dark"] .b-cover .b-seal { background: var(--card); border-color: var(--line); color: var(--accent); }
+.b-cover .b-seal svg { width: 24px; height: 24px; display: block; }
+[data-mode="dark"] .b-cover .b-seal { border-color: var(--line); color: var(--accent); }
 .b-cover .b-bottom {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 14px 22px calc(16px + env(safe-area-inset-bottom));
+  height: calc(74px + env(safe-area-inset-bottom));
+  padding: 0 22px env(safe-area-inset-bottom);
   background: var(--cream);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
   z-index: 5;
 }
 [data-mode="dark"] .b-cover .b-bottom { background: var(--card); }
 .b-cover .b-cta {
   width: 100%;
-  height: 46px;
+  height: 100%;
   margin: 0;
-  border-radius: 999px;
-  background: var(--accent-deep);
-  color: #fff;
-  font-size: 15px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13.5px;
   font-weight: 600;
+  letter-spacing: .18em;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 12px 22px -14px rgba(79, 122, 89, .55);
+  box-shadow: none;
 }
-.b-cover .b-cta svg { width: 16px; height: 16px; }
+.b-cover .b-cta::after { display: none; }
+.b-cover .b-cta svg { width: 15px; height: 15px; }
+.b-cover .b-cta:active { opacity: .55; }
 
 </style>
 <style id="peach-buttons">
@@ -2216,8 +2210,7 @@
 .mode-option.active,
 .lang-option.active,
 .chip.active,
-.welcome-cta,
-.b-cover .b-cta {
+.welcome-cta:not(.b-cta) {
   background: var(--btn-peach) !important;
   color: var(--btn-peach-ink) !important;
   border-color: var(--btn-peach-border) !important;
@@ -2778,11 +2771,6 @@
 
           <div class="welcome-cover b-cover" id="welcomeHero">
             <span class="b-frame" aria-hidden="true"></span>
-            <svg class="b-logo-art" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M20 9h18l10 10v35a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>
-              <path d="M38 9v10h10" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>
-              <circle cx="31.5" cy="39" r="7" stroke="currentColor" stroke-width=".9"/>
-            </svg>
             <div class="b-title-block">
               <h1 id="welcomeTitle">一妆一页</h1>
               <div class="b-en">one look, one page</div>
@@ -2800,7 +2788,6 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
               </button>
             </div>
-          </div>
           </div>
         </div>
       </section>
