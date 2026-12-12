@@ -2080,6 +2080,122 @@
 }
 
 </style>
+<style id="b-cover">
+/* B cover: vertical title, brand page-mark, quiet paper */
+.welcome-cover.b-cover {
+  display: block;
+  padding: 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(110% 80% at 82% 0%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(165deg, var(--bg), var(--soft));
+  border: 1px solid rgba(255, 255, 255, .82);
+  box-shadow: 0 18px 34px -24px rgba(30, 40, 32, .35), inset 0 0 0 1px rgba(255, 255, 255, .2);
+  overflow: hidden;
+}
+[data-mode="dark"] .welcome-cover.b-cover {
+  background:
+    radial-gradient(110% 80% at 82% 0%, rgba(156, 200, 166, .08), rgba(156, 200, 166, 0) 60%),
+    linear-gradient(165deg, var(--bg), var(--soft));
+  border-color: rgba(255, 255, 255, .08);
+  box-shadow: 0 18px 34px -24px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .03);
+}
+.b-cover .b-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  opacity: .72;
+  pointer-events: none;
+  z-index: 1;
+}
+.b-cover .b-logo-art {
+  position: absolute;
+  left: -78px;
+  top: 104px;
+  width: 330px;
+  height: 330px;
+  color: var(--accent-deep);
+  opacity: .22;
+  transform: rotate(-9deg);
+  pointer-events: none;
+  z-index: 0;
+}
+[data-mode="dark"] .b-cover .b-logo-art { color: var(--accent); opacity: .24; }
+.b-cover .b-title-block {
+  position: absolute;
+  right: 34px;
+  top: 50px;
+  text-align: right;
+  z-index: 3;
+}
+.b-cover .b-title-block h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--ink);
+  writing-mode: vertical-rl;
+}
+.b-cover .b-en {
+  font-family: var(--font-en);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--accent-deep);
+  margin-top: 13px;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+[data-mode="dark"] .b-cover .b-en { color: var(--accent); }
+.b-cover .b-seal {
+  position: absolute;
+  left: 24px;
+  bottom: 98px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  color: var(--accent-deep);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px -10px rgba(30, 40, 32, .28), inset 0 0 0 1px rgba(255, 255, 255, .7);
+  z-index: 4;
+}
+.b-cover .b-seal svg { width: 28px; height: 28px; display: block; }
+[data-mode="dark"] .b-cover .b-seal { background: var(--card); border-color: var(--line); color: var(--accent); }
+.b-cover .b-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 22px calc(16px + env(safe-area-inset-bottom));
+  background: var(--cream);
+  border-top: 1px solid var(--line);
+  z-index: 5;
+}
+[data-mode="dark"] .b-cover .b-bottom { background: var(--card); }
+.b-cover .b-cta {
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--accent-deep);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 12px 22px -14px rgba(79, 122, 89, .55);
+}
+.b-cover .b-cta svg { width: 16px; height: 16px; }
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2625,31 +2741,31 @@
             <button class="welcome-skip" id="welcomeSkip" type="button">先看看</button>
           </header>
 
-          <div class="welcome-cover compact" id="welcomeHero">
-            <div class="welcome-paper-wrap">
-              <div class="welcome-paper" id="welcomePaper">
-                <div class="welcome-label-top">A MAKEUP JOURNAL · 2026</div>
-                <h1 id="welcomeTitle">一妆一页，<br><em>页页有记。</em></h1>
-                <div class="welcome-label-en">ONE LOOK ONE PAGE</div>
-                <div class="welcome-label-rule" aria-hidden="true"></div>
-                <p class="welcome-lede" id="welcomeLede">记录真正用到的每一件。</p>
-              </div>
-              <button class="welcome-cat" id="welcomeCat" type="button" aria-label="摸摸猫">
-                <img src="assets/mascot/avatar-black.png" alt="">
-              </button>
+          <div class="welcome-cover b-cover" id="welcomeHero">
+            <span class="b-frame" aria-hidden="true"></span>
+            <svg class="b-logo-art" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M20 9h18l10 10v35a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>
+              <path d="M38 9v10h10" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>
+              <circle cx="31.5" cy="39" r="7" stroke="currentColor" stroke-width=".9"/>
+            </svg>
+            <div class="b-title-block">
+              <h1 id="welcomeTitle">一妆一页</h1>
+              <div class="b-en">one look, one page</div>
             </div>
-            <span class="welcome-spark s1" aria-hidden="true"></span>
-            <span class="welcome-spark s2" aria-hidden="true"></span>
-            <div class="welcome-tagline">A PAGE FOR EVERY LOOK</div>
-            <div class="welcome-obi">
-              <div class="welcome-obi-vol"><span>ROSE MILK · VOL. 01</span><span>2026</span></div>
-              <p class="welcome-obi-sub"><span id="welcomeObiA">一枚镜子，</span><em id="welcomeObiB">一页自己。</em></p>
-              <button class="welcome-cta" id="welcomeCta" type="button">
-                <span id="welcomeCtaText">翻开第一页</span>
+            <span class="b-seal" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M20 9h18l10 10v35a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M38 9v10h10" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+                <circle cx="31.5" cy="39" r="7" stroke="currentColor" stroke-width="3.4"/>
+              </svg>
+            </span>
+            <div class="b-bottom">
+              <button class="welcome-cta b-cta" id="welcomeCta" type="button">
+                <span id="welcomeCtaText">翻开一页</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
               </button>
-              <p class="welcome-foot" id="welcomeFoot">一妆一页 · ONE LOOK ONE PAGE</p>
             </div>
+          </div>
           </div>
         </div>
       </section>
@@ -3245,7 +3361,7 @@
       'welcome.skip': '先看看',
       'welcome.title': '一妆一页，<br><em>页页有记。</em>',
       'welcome.lede': '记录真正用到的每一件。',
-      'welcome.cta': '翻开第一页',
+      'welcome.cta': '翻开一页',
       'welcome.obiA': '一枚镜子，', 'welcome.obiB': '一页自己。',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '欢迎页',
@@ -3257,7 +3373,7 @@
       'welcome.skip': 'Skip',
       'welcome.title': 'One look,<br><em>one page.</em>',
       'welcome.lede': 'A record of what you actually reach for.',
-      'welcome.cta': 'Open the first page',
+      'welcome.cta': 'Open a page',
       'welcome.obiA': 'One mirror,', 'welcome.obiB': 'one page of you.',
       'welcome.foot': 'ONE LOOK ONE PAGE',
       'welcome.replay': 'Welcome page',
@@ -3269,7 +3385,7 @@
       'welcome.skip': 'あとで',
       'welcome.title': 'メイク一頁、<br><em>記録一頁。</em>',
       'welcome.lede': '実際に使ったものを、一頁ずつ。',
-      'welcome.cta': '最初のページを開く',
+      'welcome.cta': 'ページを開く',
       'welcome.obiA': 'ひとつの鏡、', 'welcome.obiB': 'ひとつのページ。',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': 'ウェルカムページ',
@@ -3281,7 +3397,7 @@
       'welcome.skip': '나중에',
       'welcome.title': '메이크업 한 페이지,<br><em>기록 한 페이지.</em>',
       'welcome.lede': '실제로 사용한 것들을 한 페이지씩.',
-      'welcome.cta': '첫 페이지 열기',
+      'welcome.cta': '페이지 열기',
       'welcome.obiA': '거울 하나,', 'welcome.obiB': '나의 한 페이지.',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '웰컴 페이지',
@@ -3489,8 +3605,6 @@
   function renderWelcome() {
     const set = (id, key) => { const el = $('#' + id); if (el) el.textContent = t(key); };
     set('welcomeSkip', 'welcome.skip');
-    const title = $('#welcomeTitle');
-    if (title) title.innerHTML = t('welcome.title');
     set('welcomeLede', 'welcome.lede');
     set('welcomeCtaText', 'welcome.cta');
     set('welcomeObiA', 'welcome.obiA');
