@@ -1045,6 +1045,31 @@
   .form-input, .form-select, .sheet-search input { font-size: 16px; font-weight: 400; letter-spacing: 0; }
   .form-input::placeholder, .sheet-search input::placeholder { color: var(--muted); font-size: 13px; opacity: 1; }
   .form-input[type="number"] { font-variant-numeric: tabular-nums; }
+  .date-field { position: relative; height: 44px; }
+  .date-field .date-input {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; z-index: 2; cursor: pointer;
+  }
+  .date-display {
+    position: relative; z-index: 1;
+    height: 44px; padding: 0 42px 0 12px;
+    border: 1px solid transparent; border-radius: 13px;
+    background: var(--soft);
+    display: flex; align-items: center;
+    font-family: var(--font-ui); font-size: 16px; font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .date-display.is-empty { color: var(--muted); font-size: 13px; }
+  .date-field:focus-within .date-display { border-color: var(--accent); }
+  .date-pick {
+    position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+    z-index: 3; width: 28px; height: 28px; border-radius: 8px;
+    display: grid; place-items: center; color: var(--muted);
+  }
+  .date-pick svg { width: 15px; height: 15px; display: block; }
+  .date-pick:active { background: var(--accent-soft); }
   .form-input[type="date"] { font-family: var(--font-ui); font-size: 16px; font-weight: 400; font-variant-numeric: tabular-nums; }
   .form-input[type="date"]::-webkit-datetime-edit,
   .form-input[type="date"]::-webkit-datetime-edit-fields-wrapper,
@@ -2786,11 +2811,23 @@
           <div class="form-grid date-grid">
             <div>
               <div class="field-label" id="pOpenedLabel">拆封日期</div>
-              <input class="form-input" type="date" id="pOpenedInput" aria-labelledby="pOpenedLabel">
+              <div class="date-field">
+                <input class="form-input date-input" type="date" id="pOpenedInput" aria-labelledby="pOpenedLabel">
+                <span class="date-display is-empty" id="pOpenedInputDisplay" aria-hidden="true">年 / 月 / 日</span>
+                <button class="date-pick" type="button" data-date-for="pOpenedInput" aria-label="选择日期">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+                </button>
+              </div>
             </div>
             <div>
               <div class="field-label" id="pExpiresLabel">限使用日期</div>
-              <input class="form-input" type="date" id="pExpiresInput" aria-labelledby="pExpiresLabel">
+              <div class="date-field">
+                <input class="form-input date-input" type="date" id="pExpiresInput" aria-labelledby="pExpiresLabel">
+                <span class="date-display is-empty" id="pExpiresInputDisplay" aria-hidden="true">年 / 月 / 日</span>
+                <button class="date-pick" type="button" data-date-for="pExpiresInput" aria-label="选择日期">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -3221,7 +3258,7 @@
       'add.typeLabel': '类型', 'add.typePlaceholder': '如粉底液 / 唇釉',
       'add.modelLabel': '型号', 'add.modelPlaceholder': '如小方瓶 / Fit Me',
       'add.statusLabel': '状态', 'add.statusActive': '在用', 'add.statusEmpty': '空瓶',
-      'add.shadeLabel': '色号', 'add.shadePlaceholder': '选择色号', 'add.otherShade': '其他（手动输入）', 'add.customShade': '输入色号', 'add.openedLabel': '拆封日期', 'add.expiresLabel': '限使用日期', 'add.priceLabel': '购入价格', 'add.usesLabel': '今年使用次数', 'add.totalLabel': '累计使用次数',
+      'add.shadeLabel': '色号', 'add.shadePlaceholder': '选择色号', 'add.otherShade': '其他（手动输入）', 'add.customShade': '输入色号', 'add.openedLabel': '拆封日期', 'add.expiresLabel': '限使用日期', 'add.datePlaceholder': '年 / 月 / 日', 'add.datePicker': '选择日期', 'add.priceLabel': '购入价格', 'add.usesLabel': '今年使用次数', 'add.totalLabel': '累计使用次数',
       'add.preview': '将保存为', 'add.previewEmpty': '还没填品牌', 'add.lookupQuery': '输入产品名称',
       'add.barcodePlaceholder': '输入条码（EAN / UPC）', 'add.noBarcode': '这个条码没有记录。拍一张更快，或手动填写。',
       'add.searchToggle': '可选：从产品库搜索', 'add.customBrandAria': '自定义品牌名', 'add.customShadeAria': '自定义型号或色号', 'add.lookupAria': '按名称搜索产品', 'add.barcodeAria': '输入产品条码', 'add.searchToggleClose': '收起产品库搜索',
@@ -3324,7 +3361,7 @@
       'add.typeLabel': 'Type', 'add.typePlaceholder': 'e.g. foundation / lip tint',
       'add.modelLabel': 'Model', 'add.modelPlaceholder': 'e.g. Fit Me / 小方瓶',
       'add.statusLabel': 'Status', 'add.statusActive': 'In use', 'add.statusEmpty': 'Empty',
-      'add.shadeLabel': 'Shade', 'add.shadePlaceholder': 'Choose shade', 'add.otherShade': 'Other (enter manually)', 'add.customShade': 'Enter shade', 'add.openedLabel': 'Opened', 'add.expiresLabel': 'Use by', 'add.priceLabel': 'Purchase price', 'add.usesLabel': 'Uses this year', 'add.totalLabel': 'Total uses',
+      'add.shadeLabel': 'Shade', 'add.shadePlaceholder': 'Choose shade', 'add.otherShade': 'Other (enter manually)', 'add.customShade': 'Enter shade', 'add.openedLabel': 'Opened', 'add.expiresLabel': 'Use by', 'add.datePlaceholder': 'YYYY.MM.DD', 'add.datePicker': 'Choose date', 'add.priceLabel': 'Purchase price', 'add.usesLabel': 'Uses this year', 'add.totalLabel': 'Total uses',
       'add.preview': 'Will be saved as', 'add.previewEmpty': 'No brand yet', 'add.lookupQuery': 'Enter product name',
       'add.barcodePlaceholder': 'Enter barcode (EAN / UPC)', 'add.noBarcode': 'No record for this barcode. Take a photo or enter manually.',
       'add.searchToggle': 'Optional: search catalog', 'add.customBrandAria': 'Custom brand', 'add.customShadeAria': 'Custom shade', 'add.lookupAria': 'Search products by name', 'add.barcodeAria': 'Product barcode', 'add.searchToggleClose': 'Hide catalog search',
@@ -3427,7 +3464,7 @@
       'add.typeLabel': 'タイプ', 'add.typePlaceholder': '例：ファンデーション / リップ',
       'add.modelLabel': '型番', 'add.modelPlaceholder': '例：Fit Me / 小方瓶',
       'add.statusLabel': '状態', 'add.statusActive': '使用中', 'add.statusEmpty': '完使い',
-      'add.shadeLabel': '色番', 'add.shadePlaceholder': '色番を選択', 'add.otherShade': 'その他（手入力）', 'add.customShade': '色番を入力', 'add.openedLabel': '開封日', 'add.expiresLabel': '使用期限', 'add.priceLabel': '購入価格', 'add.usesLabel': '今年の使用回数', 'add.totalLabel': '累計使用回数',
+      'add.shadeLabel': '色番', 'add.shadePlaceholder': '色番を選択', 'add.otherShade': 'その他（手入力）', 'add.customShade': '色番を入力', 'add.openedLabel': '開封日', 'add.expiresLabel': '使用期限', 'add.datePlaceholder': '年 / 月 / 日', 'add.datePicker': '日付を選択', 'add.priceLabel': '購入価格', 'add.usesLabel': '今年の使用回数', 'add.totalLabel': '累計使用回数',
       'add.preview': '保存名', 'add.previewEmpty': 'ブランド未入力', 'add.lookupQuery': '商品名を入力',
       'add.barcodePlaceholder': 'バーコードを入力（EAN / UPC）', 'add.noBarcode': 'このバーコードの記録はありません。撮影するか手入力してください。',
       'add.searchToggle': '任意：カタログを検索', 'add.customBrandAria': 'カスタムブランド', 'add.customShadeAria': 'カスタム色番', 'add.lookupAria': '名前で製品を検索', 'add.barcodeAria': '製品バーコード', 'add.searchToggleClose': 'カタログ検索を閉じる',
@@ -3530,7 +3567,7 @@
       'add.typeLabel': '유형', 'add.typePlaceholder': '예: 파운데이션 / 립틴트',
       'add.modelLabel': '모델', 'add.modelPlaceholder': '예: Fit Me / 小方瓶',
       'add.statusLabel': '상태', 'add.statusActive': '사용 중', 'add.statusEmpty': '공병',
-      'add.shadeLabel': '색상', 'add.shadePlaceholder': '색상 선택', 'add.otherShade': '기타 (직접 입력)', 'add.customShade': '색상 입력', 'add.openedLabel': '개봉일', 'add.expiresLabel': '사용 기한', 'add.priceLabel': '구매 가격', 'add.usesLabel': '올해 사용 횟수', 'add.totalLabel': '누적 사용 횟수',
+      'add.shadeLabel': '색상', 'add.shadePlaceholder': '색상 선택', 'add.otherShade': '기타 (직접 입력)', 'add.customShade': '색상 입력', 'add.openedLabel': '개봉일', 'add.expiresLabel': '사용 기한', 'add.datePlaceholder': '년 / 월 / 일', 'add.datePicker': '날짜 선택', 'add.priceLabel': '구매 가격', 'add.usesLabel': '올해 사용 횟수', 'add.totalLabel': '누적 사용 횟수',
       'add.preview': '저장 이름', 'add.previewEmpty': '브랜드 없음', 'add.lookupQuery': '제품명 입력',
       'add.barcodePlaceholder': '바코드 입력 (EAN / UPC)', 'add.noBarcode': '이 바코드 기록이 없어요. 사진을 찍거나 직접 입력하세요.',
       'add.searchToggle': '선택: 카탈로그 검색', 'add.customBrandAria': '사용자 브랜드', 'add.customShadeAria': '사용자 색상', 'add.lookupAria': '이름으로 제품 검색', 'add.barcodeAria': '제품 바코드', 'add.searchToggleClose': '카탈로그 검색 닫기',
@@ -3909,6 +3946,8 @@
     $('#pPriceInput').setAttribute('aria-label', t('add.priceLabel'));
     $('#pOpenedInput').setAttribute('aria-label', t('add.openedLabel'));
     $('#pExpiresInput').setAttribute('aria-label', t('add.expiresLabel'));
+    document.querySelectorAll('.date-pick').forEach(btn => btn.setAttribute('aria-label', t('add.datePicker')));
+    syncProductDateFields();
     captureTextNodes();
     applyStaticText();
     $('#statUnit').textContent = t('stats.looks');
@@ -5172,7 +5211,14 @@
   function syncProductDateFields() {
     ['pOpenedInput', 'pExpiresInput'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.classList.toggle('is-empty', !el.value);
+      if (!el) return;
+      const empty = !el.value;
+      el.classList.toggle('is-empty', empty);
+      const display = document.getElementById(id + 'Display');
+      if (display) {
+        display.classList.toggle('is-empty', empty);
+        display.textContent = empty ? t('add.datePlaceholder') : el.value.replace(/-/g, '.');
+      }
     });
   }
 
@@ -5270,6 +5316,16 @@
     if (!el) return;
     el.addEventListener('input', syncProductDateFields);
     el.addEventListener('change', syncProductDateFields);
+  });
+  document.querySelectorAll('.date-pick').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.dateFor);
+      if (!input) return;
+      if (typeof input.showPicker === 'function') {
+        try { input.showPicker(); return; } catch (e) {}
+      }
+      input.focus();
+    });
   });
 
   $('#saveProduct').addEventListener('click', () => {

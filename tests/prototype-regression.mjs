@@ -95,7 +95,7 @@ setTimeout(async () => {
   const uiFont = getComputedStyle(document.body).fontFamily;
   ok('form select uses the app font', statusFont === uiFont, statusFont);
 
-  const formIds = ['pBrandInput', 'pTypeInput', 'pModelInput', 'pShadeInput', 'pStatusInput', 'pPriceInput', 'pUsesInput', 'pTotalInput', 'pOpenedInput', 'pExpiresInput'];
+  const formIds = ['pBrandInput', 'pTypeInput', 'pModelInput', 'pShadeInput', 'pStatusInput', 'pPriceInput', 'pUsesInput', 'pTotalInput'];
   const formStyles = formIds.map(id => getComputedStyle(document.getElementById(id)));
   const families = [...new Set(formStyles.map(cs => cs.fontFamily))];
   const sizes = [...new Set(formStyles.map(cs => cs.fontSize))];
@@ -115,6 +115,9 @@ setTimeout(async () => {
   emptyDate.value = '2026-12-01';
   emptyDate.dispatchEvent(new Event('input', { bubbles: true }));
   ok('date placeholder syncs with value', datesEmpty && !emptyDate.classList.contains('is-empty'), 'empty=' + datesEmpty + ' filled=' + !emptyDate.classList.contains('is-empty'));
+  const dateDisplay = document.getElementById('pOpenedInputDisplay');
+  ok('date display uses the app font', getComputedStyle(dateDisplay).fontFamily === uiFont, getComputedStyle(dateDisplay).fontFamily);
+  ok('date display follows the value', dateDisplay.textContent === '2026.12.01', dateDisplay.textContent);
   closeSheets();
 
   openProductSheet();
