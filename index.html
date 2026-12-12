@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF9F7">
+<title>一妆一页 · One Look One Page</title>
+<style>
+  :root {
+    --ink: #4A3A3F;
+    --muted: #7E6E74;
+    --bg: #FFF9F7;
+    --line: #F1E3E4;
+    --rose: #B25464;
+    --sage: #4F7A59;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    padding: 34px 20px 28px;
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(60% 50% at 8% 4%, rgba(242, 167, 176, .2), rgba(242, 167, 176, 0) 70%),
+      radial-gradient(55% 45% at 96% 88%, rgba(156, 200, 166, .18), rgba(156, 200, 166, 0) 70%),
+      var(--bg);
+    display: grid;
+    place-items: center;
+  }
+  .wrap { width: min(820px, 100%); text-align: center; }
+  .eyebrow {
+    font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .26em;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 14px 0 0;
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    font-size: clamp(44px, 8vw, 60px);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: .1em;
+  }
+  .en {
+    margin-top: 10px;
+    font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    color: var(--rose);
+  }
+  .lede { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+  .editions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .edition {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 16px 14px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, .58);
+    box-shadow: 0 18px 38px -30px rgba(90, 35, 45, .35);
+    color: inherit;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .edition:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -30px rgba(90, 35, 45, .42); }
+  .edition:active { transform: translateY(0); }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .edition img {
+    width: min(230px, 100%);
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 16px 30px -24px rgba(90, 35, 45, .45);
+  }
+  .open {
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--rose);
+  }
+  .sage .open { color: var(--sage); }
+  .open span { margin-left: 4px; }
+  .note { margin: 26px 0 0; font-size: 11px; color: var(--muted); }
+  .tip { margin: 8px 0 0; font-size: 10px; color: var(--muted); opacity: .8; }
+  @media (max-width: 620px) {
+    body { padding-top: 26px; }
+    .editions { grid-template-columns: 1fr; max-width: 350px; margin-left: auto; margin-right: auto; }
+    .edition img { width: min(250px, 100%); }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">A LOCAL-FIRST MAKEUP JOURNAL</div>
+  <h1>一妆一页</h1>
+  <div class="en">ONE LOOK, ONE PAGE</div>
+  <p class="lede">一本只存在你手机里的化妆手帐。</p>
+
+  <div class="editions">
+    <a class="edition rose" href="prototype/index.html">
+      <span class="tag">玫瑰版 · ROSE MILK</span>
+      <img src="preview/welcome.png" alt="玫瑰版封面">
+      <span class="open">打开玫瑰版 <span>→</span></span>
+    </a>
+    <a class="edition sage" href="prototype-green/index.html">
+      <span class="tag">绿色版 · SAGE MILK</span>
+      <img src="preview/green-welcome.png" alt="绿色版封面">
+      <span class="open">打开绿色版 <span>→</span></span>
+    </a>
+  </div>
+
+  <p class="note">无需登录 · 记录只保存在你自己的浏览器里</p>
+  <p class="tip">iPhone：Safari 打开后，分享 → 添加到主屏幕</p>
+</main>
+</body>
+</html>
