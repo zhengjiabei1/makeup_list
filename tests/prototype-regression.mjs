@@ -91,6 +91,9 @@ setTimeout(async () => {
   document.getElementById('saveProduct').click();
   await wait(220);
   ok('product fields editable', byId('caitang').model === '小圆管持妆 TEST', byId('caitang').name);
+  const statusFont = getComputedStyle(document.getElementById('pStatusInput')).fontFamily;
+  const uiFont = getComputedStyle(document.body).fontFamily;
+  ok('form select uses the app font', statusFont === uiFont, statusFont);
 
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;
