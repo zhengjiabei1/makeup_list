@@ -2081,10 +2081,10 @@
 
 </style>
 <style id="b-cover">
-/* B cover: vertical serif title, a tipped-in cat diary, quiet field-notes paper */
+/* B cover: a tipped-in cat diary with a bottom serif title */
 .welcome-cover.b-cover {
   --cover-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Iowan Old Style", Georgia, serif;
-  --cover-art-w: 186px;
+  --cover-art-w: 210px;
   display: block;
   padding: 0;
   border-radius: 18px;
@@ -2121,33 +2121,13 @@
   border-radius: 7px;
   opacity: .45;
 }
-.b-cover .b-meta {
-  position: absolute;
-  left: 31px;
-  right: 31px;
-  top: 42px;
-  z-index: 4;
-  height: 1px;
-  background: var(--line);
-}
-.b-cover .b-meta::before,
-.b-cover .b-meta::after {
-  content: "";
-  position: absolute;
-  top: -2.5px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-.b-cover .b-meta::before { left: 0; background: var(--accent); }
-.b-cover .b-meta::after { right: 0; border: 1px solid var(--accent-border); }
 .b-cover .b-still {
   position: absolute;
-  left: 24px;
-  top: 90px;
+  left: 50%;
+  top: 70px;
   width: var(--cover-art-w);
   z-index: 3;
-  transform: rotate(-3.2deg);
+  transform: translateX(-50%) rotate(-3.2deg);
   transform-origin: 50% 12%;
 }
 .b-cover .b-art {
@@ -2175,55 +2155,48 @@
 }
 .b-cover .b-title-block {
   position: absolute;
+  left: 31px;
   right: 31px;
-  top: 92px;
-  text-align: right;
+  bottom: 108px;
+  text-align: center;
   z-index: 4;
 }
 .b-cover .b-title-block::before {
   content: "";
-  position: absolute;
-  left: -19px;
-  top: 3px;
-  width: 1px;
-  height: 238px;
-  background: linear-gradient(180deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin: 0 auto 16px;
+  background: var(--accent-border);
 }
 .b-cover .b-title-block h1 {
   margin: 0;
   font-family: var(--cover-serif);
-  font-size: 47px;
+  font-size: 58px;
   line-height: 1.12;
   font-weight: 500;
-  letter-spacing: .16em;
+  letter-spacing: .12em;
+  padding-left: .12em;
   color: var(--ink);
-  writing-mode: vertical-rl;
-}
-.b-cover .b-title-block::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 1px;
-  margin: 16px 0 0 auto;
-  background: var(--line);
+  writing-mode: horizontal-tb;
 }
 .b-cover .b-en {
   font-family: var(--font-en);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: .14em;
+  letter-spacing: .22em;
   color: var(--accent-deep);
-  margin-top: 14px;
-  text-transform: lowercase;
+  margin-top: 12px;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 [data-mode="dark"] .b-cover .b-en { color: var(--accent); }
 .b-cover .b-seal {
   position: absolute;
-  left: 33px;
-  bottom: 98px;
-  width: 48px;
-  height: 48px;
+  left: 50%;
+  bottom: 266px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: transparent;
   border: 1px solid var(--accent-border);
@@ -2232,46 +2205,10 @@
   place-items: center;
   opacity: .9;
   z-index: 4;
-}
-.b-cover .b-seal svg { width: 25px; height: 25px; display: block; }
-[data-mode="dark"] .b-cover .b-seal { border-color: var(--line); color: var(--accent); }
-.b-cover .b-num {
-  position: absolute;
-  left: 50%;
-  bottom: 146px;
   transform: translateX(-50%);
-  font-family: var(--cover-serif);
-  font-size: 166px;
-  line-height: .8;
-  font-weight: 500;
-  letter-spacing: .01em;
-  color: var(--accent-deep);
-  opacity: .045;
-  pointer-events: none;
-  z-index: 1;
 }
-[data-mode="dark"] .b-cover .b-num { color: var(--accent); opacity: .07; }
-.b-cover .b-swatches {
-  position: absolute;
-  right: 31px;
-  bottom: 104px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 9px;
-  z-index: 4;
-}
-.b-cover .b-dots { display: flex; gap: 7px; }
-.b-cover .b-dots i {
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  display: block;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 2px 4px rgba(90, 35, 45, .08);
-}
-.b-cover .b-dots i:nth-child(1) { background: var(--accent); }
-.b-cover .b-dots i:nth-child(2) { background: color-mix(in srgb, var(--accent-deep) 70%, var(--accent)); }
-.b-cover .b-dots i:nth-child(3) { background: var(--bar-pink); box-shadow: inset 0 0 0 1px var(--accent-border), 0 2px 4px rgba(90, 35, 45, .06); }
+.b-cover .b-seal svg { width: 24px; height: 24px; display: block; }
+[data-mode="dark"] .b-cover .b-seal { border-color: var(--line); color: var(--accent); }
 .b-cover .b-bottom {
   position: absolute;
   left: 0;
@@ -2321,12 +2258,10 @@
 .b-cover .b-cta svg { width: 15px; height: 15px; }
 .b-cover .b-cta:active { opacity: .55; }
 @media (max-height: 730px) {
-  .b-cover .b-still { width: 168px; top: 82px; }
-  .b-cover .b-title-block { top: 84px; }
-  .b-cover .b-title-block h1 { font-size: 43px; }
-  .b-cover .b-seal { bottom: 88px; }
-  .b-cover .b-num { font-size: 142px; bottom: 134px; }
-  .b-cover .b-swatches { bottom: 94px; }
+  .b-cover .b-still { width: 188px; top: 62px; }
+  .b-cover .b-title-block { bottom: 96px; }
+  .b-cover .b-title-block h1 { font-size: 50px; }
+  .b-cover .b-seal { bottom: 206px; }
 }
 </style>
 <style id="peach-buttons">
@@ -2910,7 +2845,6 @@
 
           <div class="welcome-cover b-cover" id="welcomeHero">
             <span class="b-frame" aria-hidden="true"></span>
-            <div class="b-meta" aria-hidden="true"></div>
             <div class="b-still">
               <span class="b-tape" aria-hidden="true"></span>
               <img class="b-art" src="assets/mascot/cover-diary.png" alt="" aria-hidden="true">
@@ -2926,10 +2860,6 @@
                 <circle cx="31.5" cy="39" r="7" stroke="currentColor" stroke-width="3.4"/>
               </svg>
             </span>
-            <span class="b-num" aria-hidden="true">01</span>
-            <div class="b-swatches" aria-hidden="true">
-              <span class="b-dots"><i></i><i></i><i></i></span>
-            </div>
             <div class="b-bottom">
               <button class="welcome-cta b-cta" id="welcomeCta" type="button">
                 <span id="welcomeCtaText">翻开一页</span>

@@ -135,13 +135,13 @@ iPhone 预览（浅色）：
 
 ![绿色记录页](preview/green-today.png)
 
-绿色版海报：[poster-sage.html](poster-sage.html) · [PNG](preview/ui-poster-sage.png)。封面是同款 B 版：竖排宋体、纸胶带手帐、页镜小印章和窄腰封。
+绿色版海报：[poster-sage.html](poster-sage.html) · [PNG](preview/ui-poster-sage.png)。封面是同款 B 版：底部横排宋体、纸胶带手帐、页镜小印章和窄腰封。
 
 > 绿色版是独立快照，方便单独分享；主原型仍是玫瑰版。换色集中在 `prototype-green/green.css`，绿色版也换了图标与 PWA 主题色。
 
 ## 欢迎页与动效
 
-首次打开是一张浅纸 B 版封面：左边一本用纸胶带贴住的猫咪手帐插画，右边竖排宋体「一妆一页」和「one look, one page」，下方一枚页镜小印章与三枚色调圆点，底部窄腰封只写「翻开一页」。点「翻开一页」或向左滑，封面翻过去就是今天的记录；「先看看」会跳过。绿色版同款，手帐插画调成鼠尾草绿。
+首次打开是一张浅纸 B 版封面：上方一本用纸胶带贴住的猫咪手帐插画，底部横排宋体「一妆一页」和一行 `ONE LOOK, ONE PAGE`，标题上方一枚页镜小印章，底部窄腰封只写「翻开一页」。没有 01、tones 或配色小圆点。点「翻开一页」或向左滑，封面翻过去就是今天的记录；「先看看」会跳过。绿色版同款，手帐插画调成鼠尾草绿。
 
 ![欢迎页](preview/welcome.png)
 
