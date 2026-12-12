@@ -283,9 +283,10 @@ iPhone 预览（浅色）：
 ```bash
 node tests/prototype-regression.mjs
 node tests/prototype-motion.mjs
+node tests/desktop-layout.mjs
 ```
 
-`prototype-regression.mjs` 覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块。`prototype-motion.mjs` 覆盖欢迎页、翻页关闭、欢迎入口删除、资料编辑、头像选择/上传入口、Hero 猫猫、ripple、弹层下拉关闭、Tab 滑片和统计入场。默认使用本机 Chrome；其他路径可这样指定：
+`prototype-regression.mjs` 覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块，也检查添加产品表单的字体、字号、状态下拉箭头和日期占位态。`prototype-motion.mjs` 覆盖欢迎页、翻页关闭、欢迎入口删除、资料编辑、头像选择/上传入口、Hero 猫猫、ripple、弹层下拉关闭、Tab 滑片和统计入场。`desktop-layout.mjs` 检查桌面宽版、今日双栏、产品双列、关闭弹层不可见和无横向溢出。默认使用本机 Chrome；其他路径可这样指定：
 
 ```bash
 CHROME="/path/to/Google Chrome" node tests/prototype-regression.mjs
@@ -315,6 +316,10 @@ python3 -m http.server 4173
 然后访问 `http://你的Mac局域网IP:4173/prototype/`；绿色版把路径换成 `/prototype-green/` 即可。
 
 > 两版原型都是自包含的：猫咪、头像、App 图标分别在 `prototype/assets/` 和 `prototype-green/assets/`。桌面直接双击 `prototype/index.html` 或 `prototype-green/index.html` 都没问题；海报会读取 `preview/` 里的截图，从仓库根目录起服务即可。
+
+桌面 ≥900px 会自动切成宽版：去掉手机边框，今日页日历和最近记录双栏，产品页双列，底部导航收成居中的 dock；≤520px 保持全屏手机版，中间尺寸保留手机框预览。添加产品里的文本框、下拉、数字和日期统一用 16px 应用字体，占位色和下拉箭头一致。
+
+![桌面版 Today](preview/desktop-today.png)
 
 预览参数：
 

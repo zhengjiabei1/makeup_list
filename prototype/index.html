@@ -498,7 +498,7 @@
     margin-bottom: 12px;
   }
   .search input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; color: var(--ink); min-width: 0; }
-  .search input::placeholder { color: var(--placeholder); font-size: 14px; }
+  .search input::placeholder { color: var(--placeholder); font-size: 16px; }
   .filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
   .chip-filter {
@@ -888,13 +888,15 @@
     background: var(--bg);
     border-radius: 28px 28px 0 0;
     transform: translateY(103%);
-    transition: transform .32s cubic-bezier(.22,.9,.25,1);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .32s cubic-bezier(.22,.9,.25,1), opacity .24s ease;
     z-index: 40;
     display: flex;
     flex-direction: column;
     box-shadow: 0 -16px 50px rgba(30,25,22,.18);
   }
-  .sheet.open { transform: translateY(0); }
+  .sheet.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .sheet-grab { width: 36px; height: 4px; border-radius: 99px; background: var(--line); margin: 8px auto 0; flex: none; }
   .sheet-head {
     display: flex;
@@ -972,7 +974,6 @@
   .sheet-search { display: flex; align-items: center; gap: 9px; height: 46px; background: var(--soft); border: 1px solid transparent; border-radius: 16px; padding: 0 14px; color: var(--muted); margin: 2px 0 4px; }
   .sheet-search svg { width: 16px; height: 16px; flex: none; }
   .sheet-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; color: var(--ink); }
-  .sheet-search input::placeholder { color: var(--placeholder); font-size: 14px; }
   .sheet-search-hint { font-size: 10px; color: var(--muted); margin: 8px 2px 10px; }
   .search-result-list { display: flex; flex-direction: column; }
   .search-result { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; width: 100%; animation: row-in .3s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 24ms); }
@@ -1040,7 +1041,27 @@
     color: var(--ink);
   }
   .form-input:focus { border-color: var(--accent); }
-  .form-input::placeholder { color: var(--placeholder); font-size: 13px; }
+  .form-input, .form-select, .sheet-search input, .year-inline { font-family: var(--font-ui); }
+  .form-input, .form-select, .sheet-search input { font-size: 16px; font-weight: 400; letter-spacing: 0; }
+  .form-input::placeholder, .sheet-search input::placeholder { color: var(--placeholder); font-size: 16px; opacity: 1; }
+  .form-input[type="number"] { font-variant-numeric: tabular-nums; }
+  .form-input[type="date"] { font-family: var(--font-ui); font-size: 16px; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .form-input[type="date"]::-webkit-datetime-edit,
+  .form-input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+  .form-input[type="date"]::-webkit-datetime-edit-text,
+  .form-input[type="date"]::-webkit-datetime-edit-month-field,
+  .form-input[type="date"]::-webkit-datetime-edit-day-field,
+  .form-input[type="date"]::-webkit-datetime-edit-year-field,
+  .form-input[type="date"]::-webkit-date-and-time-value {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .form-input[type="date"].is-empty { color: var(--placeholder); }
+  .form-input[type="date"].is-empty::-webkit-datetime-edit { color: var(--placeholder); }
+  .form-input[type="date"]::-webkit-calendar-picker-indicator { opacity: .45; cursor: pointer; }
+  [data-mode="dark"] .form-input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .55; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .select-field { position: relative; }
   .form-select {
@@ -1656,6 +1677,9 @@
     .appbar-tagline { display: none; }
     .head-btn { padding: 0 8px; font-size: 11px; }
     .head-actions { gap: 4px; }
+  }
+  @media (max-width: 380px) {
+    .form-grid.date-grid { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -2312,6 +2336,71 @@
 .switch input:checked + span { background: var(--btn-peach-solid) !important; }
 
 </style>
+<style id="desktop">
+/* Desktop / large tablet: a wide journal surface instead of a phone mockup */
+@media (min-width: 900px) {
+  body { background: var(--stage-bg); }
+  .stage { padding: 20px 22px 0; }
+  html:not(.preview-390):not(.preview-ios) .phone { zoom: 1; }
+  .phone {
+    width: min(1100px, calc(100vw - 44px));
+    height: calc(100dvh - 20px);
+    border: 0;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 30px 80px -34px rgba(30, 25, 22, .42), 0 0 0 1px rgba(255, 255, 255, .35) inset;
+  }
+  .app { border-radius: 28px 28px 0 0; }
+  .appbar { height: 74px; padding: 0 32px; }
+  .appbar::after { left: 32px; right: 32px; }
+  .screen { padding: 0 32px 120px; }
+
+  .screen[data-screen="today"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr);
+    gap: 18px;
+    align-content: start;
+  }
+  .screen[data-screen="today"] .hero { grid-column: 1 / -1; margin-top: 16px; }
+  .screen[data-screen="today"] .hero .primary { width: min(480px, 100%); }
+  .screen[data-screen="today"] .calendar-card { margin-top: 0; }
+  .screen[data-screen="today"] .recent-card { margin-top: 0; }
+
+  .screen[data-screen="products"] .product-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 26px;
+  }
+  .product-list-card { padding: 4px 20px 0; }
+
+  .screen[data-screen="stats"] > * { max-width: 920px; margin-left: auto; margin-right: auto; }
+  .screen[data-screen="me"] > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+  .tabbar {
+    left: 0;
+    right: 0;
+    width: min(620px, calc(100% - 64px));
+    margin: 0 auto;
+    border-radius: 22px 22px 0 0;
+    box-shadow: none;
+  }
+  .sheet {
+    left: 50%;
+    right: auto;
+    width: min(620px, calc(100% - 56px));
+    transform: translate(-50%, 103%);
+  }
+  .sheet.open { transform: translate(-50%, 0); }
+  .welcome { background: var(--bg); }
+  .welcome-page {
+    max-width: 520px;
+    height: calc(100% - 40px);
+    min-height: 0;
+    margin: 20px auto;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px -42px rgba(30, 25, 22, .4);
+  }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2539,7 +2628,7 @@
       <div class="scrim" id="scrim"></div>
 
       <!-- ============ LOG SHEET ============ -->
-      <div class="sheet" id="logSheet" role="dialog" aria-modal="true" aria-label="记录妆容">
+      <div class="sheet" aria-hidden="true" inert id="logSheet" role="dialog" aria-modal="true" aria-label="记录妆容">
         <div class="sheet-grab"></div>
         <div class="sheet-head log-sheet-head">
           <button class="close" data-close aria-label="关闭">
@@ -2566,7 +2655,7 @@
       </div>
 
       <!-- ============ DETAIL SHEET ============ -->
-      <div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-label="产品详情">
+      <div class="sheet" aria-hidden="true" inert id="detailSheet" role="dialog" aria-modal="true" aria-label="产品详情">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
@@ -2595,7 +2684,7 @@
       </div>
 
       <!-- ============ WEAR DETAIL SHEET ============ -->
-      <div class="sheet" id="wearSheet" role="dialog" aria-modal="true" aria-label="妆容记录">
+      <div class="sheet" aria-hidden="true" inert id="wearSheet" role="dialog" aria-modal="true" aria-label="妆容记录">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
@@ -2613,7 +2702,7 @@
       </div>
 
       <!-- ============ ALL RECORDS SHEET ============ -->
-      <div class="sheet" id="historySheet" role="dialog" aria-modal="true" aria-label="全部记录">
+      <div class="sheet" aria-hidden="true" inert id="historySheet" role="dialog" aria-modal="true" aria-label="全部记录">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
@@ -2628,7 +2717,7 @@
       </div>
 
       <!-- ============ ADD PRODUCT SHEET ============ -->
-      <div class="sheet" id="productSheet" role="dialog" aria-modal="true" aria-label="添加产品">
+      <div class="sheet" aria-hidden="true" inert id="productSheet" role="dialog" aria-modal="true" aria-label="添加产品">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
@@ -2658,48 +2747,51 @@
           <div class="form-hint" id="pOptionalHint">品牌、类型、型号、色号都可以留空，之后随时能改。</div>
 
           <div class="field-label" id="pBrandLabel">品牌</div>
-          <input class="form-input" id="pBrandInput" placeholder="输入品牌名" maxlength="30" autocomplete="off">
+          <input class="form-input" id="pBrandInput" aria-labelledby="pBrandLabel" placeholder="输入品牌名" maxlength="30" autocomplete="off">
 
           <div class="field-label" id="pTypeLabel">类型</div>
-          <input class="form-input" id="pTypeInput" placeholder="如粉底液 / 唇釉" maxlength="20" autocomplete="off">
+          <input class="form-input" id="pTypeInput" aria-labelledby="pTypeLabel" placeholder="如粉底液 / 唇釉" maxlength="20" autocomplete="off">
 
           <div class="field-label" id="pModelLabel">型号</div>
-          <input class="form-input" id="pModelInput" placeholder="如小方瓶 / Fit Me" maxlength="30" autocomplete="off">
+          <input class="form-input" id="pModelInput" aria-labelledby="pModelLabel" placeholder="如小方瓶 / Fit Me" maxlength="30" autocomplete="off">
 
           <div class="field-label" id="pShadeLabel">色号</div>
-          <input class="form-input" id="pShadeInput" placeholder="如 678 / 100" maxlength="30" autocomplete="off">
+          <input class="form-input" id="pShadeInput" aria-labelledby="pShadeLabel" placeholder="如 678 / 100" maxlength="30" autocomplete="off">
 
           <div class="field-label" id="pCatLabel">产品类别</div>
-          <input class="form-input" id="pCatInput" placeholder="用于筛选和统计，可留空" maxlength="12" autocomplete="off">
+          <input class="form-input" id="pCatInput" aria-labelledby="pCatLabel" placeholder="用于筛选和统计，可留空" maxlength="12" autocomplete="off">
 
           <div class="field-label" id="pStatusLabel">状态</div>
-          <select class="form-select" id="pStatusInput">
-            <option value="active">在用</option>
-            <option value="empty">空瓶</option>
-          </select>
+          <div class="select-field">
+            <select class="form-select" id="pStatusInput" aria-labelledby="pStatusLabel">
+              <option value="active">在用</option>
+              <option value="empty">空瓶</option>
+            </select>
+            <svg class="select-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
 
           <div class="field-label" id="pPriceLabel">购入价格</div>
-          <input class="form-input" id="pPriceInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" autocomplete="off">
+          <input class="form-input" id="pPriceInput" aria-labelledby="pPriceLabel" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" autocomplete="off">
 
           <div class="form-grid">
             <div>
               <div class="field-label" id="pUsesLabel">今年使用次数</div>
-              <input class="form-input" id="pUsesInput" type="number" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off">
+              <input class="form-input" id="pUsesInput" aria-labelledby="pUsesLabel" type="number" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off">
             </div>
             <div>
               <div class="field-label" id="pTotalLabel">累计使用次数</div>
-              <input class="form-input" id="pTotalInput" type="number" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off">
+              <input class="form-input" id="pTotalInput" aria-labelledby="pTotalLabel" type="number" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off">
             </div>
           </div>
 
-          <div class="form-grid">
+          <div class="form-grid date-grid">
             <div>
               <div class="field-label" id="pOpenedLabel">拆封日期</div>
-              <input class="form-input" type="date" id="pOpenedInput">
+              <input class="form-input" type="date" id="pOpenedInput" aria-labelledby="pOpenedLabel">
             </div>
             <div>
               <div class="field-label" id="pExpiresLabel">限使用日期</div>
-              <input class="form-input" type="date" id="pExpiresInput">
+              <input class="form-input" type="date" id="pExpiresInput" aria-labelledby="pExpiresLabel">
             </div>
           </div>
         </div>
@@ -2709,7 +2801,7 @@
       </div>
 
       <!-- ============ PROFILE SHEET ============ -->
-      <div class="sheet" id="profileSheet" role="dialog" aria-modal="true" aria-label="编辑个人信息">
+      <div class="sheet" aria-hidden="true" inert id="profileSheet" role="dialog" aria-modal="true" aria-label="编辑个人信息">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
@@ -2726,10 +2818,10 @@
           <input type="file" id="avatarInput" accept="image/*" aria-label="上传头像" hidden>
 
           <div class="field-label" id="profileNameLabel">昵称</div>
-          <input class="form-input" id="profileNameInput" maxlength="20" placeholder="小页" autocomplete="off">
+          <input class="form-input" id="profileNameInput" aria-labelledby="profileNameLabel" maxlength="20" placeholder="小页" autocomplete="off">
 
           <div class="field-label" id="profileBioLabel">个性签名</div>
-          <textarea class="form-input profile-bio-input" id="profileBioInput" rows="2" maxlength="60" placeholder="one look, one page."></textarea>
+          <textarea class="form-input profile-bio-input" id="profileBioInput" aria-labelledby="profileBioLabel" rows="2" maxlength="60" placeholder="one look, one page."></textarea>
         </div>
         <div class="sheet-foot">
           <button class="primary" id="saveProfile">保存</button>
@@ -2737,7 +2829,7 @@
       </div>
 
       <!-- ============ REMINDERS SHEET ============ -->
-      <div class="sheet" id="remindSheet" role="dialog" aria-modal="true" aria-label="提醒">
+      <div class="sheet" aria-hidden="true" inert id="remindSheet" role="dialog" aria-modal="true" aria-label="提醒">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
@@ -2771,7 +2863,7 @@
       </div>
 
       <!-- ============ DELETE PRODUCT SHEET ============ -->
-      <div class="sheet" id="deleteProductSheet" role="dialog" aria-modal="true" aria-label="删除产品">
+      <div class="sheet" aria-hidden="true" inert id="deleteProductSheet" role="dialog" aria-modal="true" aria-label="删除产品">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
@@ -2794,7 +2886,7 @@
       </div>
 
       <!-- ============ SEARCH SHEET ============ -->
-      <div class="sheet" id="searchSheet" role="dialog" aria-modal="true" aria-labelledby="searchSheetTitle">
+      <div class="sheet" aria-hidden="true" inert id="searchSheet" role="dialog" aria-modal="true" aria-labelledby="searchSheetTitle">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
@@ -2808,7 +2900,7 @@
         <div class="sheet-body">
           <div class="sheet-search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-            <input id="sheetSearchInput" placeholder="搜索品牌、类型、型号或简写" autocomplete="off">
+            <input id="sheetSearchInput" aria-labelledby="searchSheetTitle" placeholder="搜索品牌、类型、型号或简写" autocomplete="off">
           </div>
           <div class="sheet-search-hint" id="searchSheetHint">按使用次数显示常用产品</div>
           <div id="searchResults" class="search-result-list"></div>
@@ -2816,7 +2908,7 @@
       </div>
 
       <!-- ============ CATEGORY SHEET ============ -->
-      <div class="sheet" id="categorySheet" role="dialog" aria-modal="true" aria-labelledby="catPanelTitle">
+      <div class="sheet" aria-hidden="true" inert id="categorySheet" role="dialog" aria-modal="true" aria-labelledby="catPanelTitle">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
@@ -4336,6 +4428,8 @@
     if (!sheet.classList.contains('open')) sheetReturnFocus = document.activeElement;
     closeSheets(false);
     sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+    sheet.removeAttribute('inert');
     $('#scrim').classList.add('open');
     if (id === '#logSheet') {
       renderThemeChips();
@@ -4351,7 +4445,11 @@
   }
   function closeSheets(restoreFocus = true) {
     const wasOpen = $$('.sheet.open').length > 0;
-    $$('.sheet').forEach(s => s.classList.remove('open'));
+    $$('.sheet').forEach(s => {
+      s.classList.remove('open');
+      s.setAttribute('aria-hidden', 'true');
+      s.setAttribute('inert', '');
+    });
     $('#scrim').classList.remove('open');
     if (restoreFocus) {
       if (wasOpen && sheetReturnFocus && document.contains(sheetReturnFocus)) {
@@ -5079,6 +5177,13 @@
     $('#saveProduct').textContent = t(editing ? 'add.saveEdit' : 'add.save');
   }
 
+  function syncProductDateFields() {
+    ['pOpenedInput', 'pExpiresInput'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('is-empty', !el.value);
+    });
+  }
+
   function resetProductForm() {
     state.editingProductId = null;
     state.pendingPhoto = null;
@@ -5095,6 +5200,7 @@
     $('#pTotalInput').value = '';
     $('#pOpenedInput').value = '';
     $('#pExpiresInput').value = '';
+    syncProductDateFields();
     $('#photoPreview').src = '';
     $('#photoPreview').classList.add('hidden');
     $('#photoPlaceholder').classList.remove('hidden');
@@ -5128,6 +5234,7 @@
     $('#pTotalInput').value = String(p.total || 0);
     $('#pOpenedInput').value = toDateInput(p.opened);
     $('#pExpiresInput').value = toDateInput(p.expires || expiryLabel(p));
+    syncProductDateFields();
     if (p.photo) setPendingPhoto(p.photo, p.photoSource || 'user');
     openSheet('#productSheet');
   }
@@ -5167,6 +5274,13 @@
     };
     reader.readAsDataURL(file);
     e.target.value = '';
+  });
+
+  ['pOpenedInput', 'pExpiresInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', syncProductDateFields);
+    el.addEventListener('change', syncProductDateFields);
   });
 
   $('#saveProduct').addEventListener('click', () => {
