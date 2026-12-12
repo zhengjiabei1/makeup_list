@@ -2081,13 +2081,12 @@
 
 </style>
 <style id="b-cover">
-/* B cover: a tipped-in cat diary with a bottom serif title */
+/* B cover: a printed moon-cat medallion on a clothbound book cover */
 .welcome-cover.b-cover {
   --cover-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Iowan Old Style", Georgia, serif;
-  --cover-art-w: 210px;
   display: block;
   padding: 0;
-  border-radius: 18px;
+  border-radius: 6px;
   background:
     radial-gradient(115% 78% at 86% 0%, rgba(255, 255, 255, .76), rgba(255, 255, 255, 0) 58%),
     radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 5%, transparent) .55px, transparent .8px) 0 0 / 11px 11px,
@@ -2106,9 +2105,9 @@
 }
 .b-cover .b-frame {
   position: absolute;
-  inset: 11px;
+  inset: 10px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 3px;
   opacity: .82;
   pointer-events: none;
   z-index: 1;
@@ -2118,41 +2117,53 @@
   position: absolute;
   inset: 5px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 2px;
   opacity: .45;
 }
-.b-cover .b-still {
+.b-cover .b-medallion {
   position: absolute;
   left: 50%;
-  top: 70px;
-  width: var(--cover-art-w);
+  top: 86px;
+  width: 292px;
+  height: 292px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--accent-border);
+  display: grid;
+  place-items: center;
   z-index: 3;
-  transform: translateX(-50%) rotate(-3.2deg);
-  transform-origin: 50% 12%;
 }
-.b-cover .b-art {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 20px 18px rgba(90, 35, 45, .17)) sepia(.05) saturate(.97);
-}
-[data-mode="dark"] .b-cover .b-art {
-  filter: drop-shadow(0 22px 20px rgba(0, 0, 0, .45)) brightness(.8) saturate(.9);
-}
-.b-cover .b-tape {
+.b-cover .b-medallion::before {
+  content: "";
   position: absolute;
-  left: 54%;
-  top: 30px;
-  width: 72px;
-  height: 20px;
-  transform: translateX(-50%) rotate(-6deg);
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, .13) 0 4px, rgba(255, 255, 255, 0) 4px 6px),
-    color-mix(in srgb, var(--accent) 48%, transparent);
-  clip-path: polygon(2% 0, 98% 0, 100% 18%, 97% 34%, 100% 50%, 97% 66%, 100% 82%, 98% 100%, 2% 100%, 0 82%, 3% 66%, 0 50%, 3% 34%, 0 18%);
-  box-shadow: 0 1px 3px rgba(90, 35, 45, .08);
-  z-index: 2;
+  inset: 9px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  opacity: .8;
 }
+.b-cover .b-medallion::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  opacity: .55;
+}
+.b-cover .b-medallion .b-art {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  display: block;
+  filter: none;
+}
+[data-mode="dark"] .b-cover .b-medallion {
+  background: #FFFBF8;
+  border-color: rgba(255, 255, 255, .2);
+  box-shadow: 0 22px 40px -24px rgba(0, 0, 0, .6);
+}
+[data-mode="dark"] .b-cover .b-medallion::before { border-color: rgba(74, 58, 63, .14); }
+[data-mode="dark"] .b-cover .b-medallion::after { border-color: rgba(255, 255, 255, .22); }
 .b-cover .b-title-block {
   position: absolute;
   left: 31px;
@@ -2178,7 +2189,6 @@
   letter-spacing: .12em;
   padding-left: .12em;
   color: var(--ink);
-  writing-mode: horizontal-tb;
 }
 .b-cover .b-en {
   font-family: var(--font-en);
@@ -2195,8 +2205,8 @@
   position: absolute;
   left: 50%;
   bottom: 266px;
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: transparent;
   border: 1px solid var(--accent-border);
@@ -2207,7 +2217,7 @@
   z-index: 4;
   transform: translateX(-50%);
 }
-.b-cover .b-seal svg { width: 24px; height: 24px; display: block; }
+.b-cover .b-seal svg { width: 22px; height: 22px; display: block; }
 [data-mode="dark"] .b-cover .b-seal { border-color: var(--line); color: var(--accent); }
 .b-cover .b-bottom {
   position: absolute;
@@ -2258,12 +2268,14 @@
 .b-cover .b-cta svg { width: 15px; height: 15px; }
 .b-cover .b-cta:active { opacity: .55; }
 @media (max-height: 730px) {
-  .b-cover .b-still { width: 188px; top: 62px; }
+  .b-cover .b-medallion { width: 250px; height: 250px; top: 70px; }
+  .b-cover .b-seal { bottom: 220px; width: 38px; height: 38px; }
+  .b-cover .b-seal svg { width: 20px; height: 20px; }
   .b-cover .b-title-block { bottom: 96px; }
   .b-cover .b-title-block h1 { font-size: 50px; }
-  .b-cover .b-seal { bottom: 206px; }
 }
 </style>
+
 <style id="peach-buttons">
 /* Peach primary buttons, matching the Today hero card */
 :root {
@@ -2845,13 +2857,8 @@
 
           <div class="welcome-cover b-cover" id="welcomeHero">
             <span class="b-frame" aria-hidden="true"></span>
-            <div class="b-still">
-              <span class="b-tape" aria-hidden="true"></span>
-              <img class="b-art" src="assets/mascot/cover-diary.png" alt="" aria-hidden="true">
-            </div>
-            <div class="b-title-block">
-              <h1 id="welcomeTitle">一妆一页</h1>
-              <div class="b-en">one look, one page</div>
+            <div class="b-medallion">
+              <img class="b-art" src="assets/mascot/cover-moon-cat.png" alt="" aria-hidden="true">
             </div>
             <span class="b-seal" aria-hidden="true">
               <svg viewBox="0 0 64 64" fill="none">
@@ -2860,12 +2867,17 @@
                 <circle cx="31.5" cy="39" r="7" stroke="currentColor" stroke-width="3.4"/>
               </svg>
             </span>
+            <div class="b-title-block">
+              <h1 id="welcomeTitle">一妆一页</h1>
+              <div class="b-en">one look, one page</div>
+            </div>
             <div class="b-bottom">
               <button class="welcome-cta b-cta" id="welcomeCta" type="button">
                 <span id="welcomeCtaText">翻开一页</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M9 12h6M9 15.5h4"/></svg>
               </button>
             </div>
+          </div>
           </div>
           </div>
         </div>
