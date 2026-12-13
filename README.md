@@ -314,6 +314,37 @@ iPhone 预览（浅色）：
 - 静态 GitHub Pages 没有服务端推送，所以这是 10 秒级的近实时更新；要做到真正的即时推送，需要额外的后端 / SSE / WebSocket。
 - 页面内容、样式和交互可以这样更新；**桌面图标、名称和启动图由手机系统缓存，不保证自动变化**。换过图标后，最稳妥的是删掉旧图标，再重新「添加到主屏幕」。
 
+## Netlify 纯静态部署
+
+和 PawDays 一样，只托管静态文件，不需要服务器。
+
+```bash
+node scripts/build-netlify.mjs
+```
+
+会生成 `dist/`：
+
+- `dist/index.html`：入口页
+- `dist/prototype/`：玫瑰版
+- `dist/prototype-green/`：绿色版
+- `dist/_headers`：`version.json` / `sw.js` 的缓存头
+
+部署方式二选一：
+
+1. **Netlify Drop**：把 `dist` 文件夹拖到 <https://app.netlify.com/drop>，或上传根目录的 `makeup-journal-netlify.zip`。未登录的 Drop 是临时站点，登录并认领后才是长期地址。
+2. **连 GitHub**：Netlify 里导入仓库，`netlify.toml` 已写好构建命令 `node scripts/build-netlify.mjs` 和发布目录 `dist`。
+
+一个站点会得到：
+
+- `/` 入口页
+- `/prototype/` 玫瑰版
+- `/prototype-green/` 绿色版
+
+如果想让两个版本有完全独立的域名/存储空间，可以分别把 `dist/prototype` 和 `dist/prototype-green` 各拖成一个 Netlify 站点。
+
+> 纯静态 Netlify 不会提供服务器推送；更新仍靠当前每 10 秒检查 `version.json` 的近实时机制。  
+> 换到 Netlify 域名后，浏览器本地数据不会从 GitHub Pages 自动迁移；最好确定最终地址后再开始记录。
+
 ## 测试
 
 ```bash
