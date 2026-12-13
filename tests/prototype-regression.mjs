@@ -102,6 +102,10 @@ setTimeout(async () => {
   ok('product form uses one font', families.length === 1 && families[0] === uiFont, families.join(' / '));
   ok('product form uses one size', sizes.length === 1 && sizes[0] === '16px', sizes.join(' / '));
   ok('status select has its chevron', !!document.querySelector('#productSheet .select-chev'));
+  const statusDisplay = document.getElementById('pStatusDisplay');
+  ok('status display uses the app font', getComputedStyle(statusDisplay).fontFamily === uiFont, getComputedStyle(statusDisplay).fontFamily);
+  ok('status display mirrors the select', statusDisplay.textContent === document.getElementById('pStatusInput').options[document.getElementById('pStatusInput').selectedIndex].textContent, statusDisplay.textContent);
+  ok('PWA update banner is present', !!document.getElementById('updateBanner') && document.getElementById('updateBanner').hidden && !!document.getElementById('updateNow'));
   ok('product category field removed', !document.getElementById('pCatInput') && !document.getElementById('pCatLabel'));
   ok('optional product hint removed', !document.getElementById('pOptionalHint'));
   ok('note label has no optional copy', !document.getElementById('logNoteLabel').textContent.includes('可选'));

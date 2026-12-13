@@ -618,18 +618,22 @@
   .stats-section-cat { width: 34px; height: 34px; object-fit: contain; margin-left: auto; margin-top: -7px; transform: rotate(4deg); filter: drop-shadow(0 3px 5px rgba(90,35,45,.12)); }
   .year-inline-field { position: relative; display: inline-flex; align-items: center; flex: none; }
   .year-inline {
+    position: absolute; inset: 0; width: 100%; height: 100%;
     appearance: none;
     -webkit-appearance: none;
-    height: 22px;
-    padding: 0 15px 0 0;
-    border: 0;
-    background: transparent;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .year-inline-display {
+    font-family: var(--font-ui);
     font-size: 16px;
     font-weight: 600;
-    letter-spacing: 0;
     color: var(--accent-ink);
-    outline: 0;
+    padding-right: 15px;
+    pointer-events: none;
   }
+  .year-inline-field:focus-within .year-inline-display { color: var(--accent-deep); }
   .year-inline:focus { color: var(--accent-deep); }
   .year-inline-chev { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--accent-ink); pointer-events: none; }
   .rank-head-title { font-size: 12px !important; font-weight: 600 !important; color: var(--ink-2) !important; }
@@ -1088,7 +1092,23 @@
   .form-input[type="date"]::-webkit-calendar-picker-indicator { opacity: .45; cursor: pointer; }
   [data-mode="dark"] .form-input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .55; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .select-field { position: relative; }
+  .select-field { position: relative; height: 44px; }
+  .select-field .form-select {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; z-index: 2; cursor: pointer;
+  }
+  .select-display {
+    height: 44px; padding: 0 38px 0 12px;
+    border: 1px solid transparent; border-radius: 13px;
+    background: var(--soft);
+    display: flex; align-items: center;
+    font-family: var(--font-ui); font-size: 16px; font-weight: 400;
+    color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  .select-display.is-empty { color: var(--muted); font-size: 13px; }
+  .select-field:focus-within .select-display { border-color: var(--accent); }
   .form-select {
     width: 100%;
     height: 44px;
@@ -1104,7 +1124,7 @@
   }
   .form-select:focus { border-color: var(--accent); }
   .form-select.is-empty { color: var(--muted); font-size: 13px; }
-  .select-chev { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .select-chev { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; z-index: 3; }
   .form-input.sub-field { margin-top: 8px; }
   .product-preview {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -1238,6 +1258,37 @@
     box-shadow: 0 10px 24px rgba(30,25,22,.25);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .update-banner {
+    position: absolute;
+    left: 50%;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - 32px);
+    padding: 7px 8px 7px 14px;
+    border-radius: 999px;
+    background: var(--toast-bg);
+    color: var(--toast-ink);
+    box-shadow: 0 12px 28px rgba(30, 25, 22, .22);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .update-banner[hidden] { display: none; }
+  .update-banner span { overflow: hidden; text-overflow: ellipsis; }
+  .update-banner button {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--accent-deep);
+    font-size: 11.5px;
+    font-weight: 600;
+    flex: none;
+  }
+  [data-mode="dark"] .update-banner button { color: var(--accent); }
 
   /* ---------- motion + welcome ---------- */
   .motion-ready .screen > [data-reveal] {
@@ -2538,6 +2589,7 @@
                   <option value="2023" data-year>2023年</option>
                   <option value="all">所有年份</option>
                 </select>
+                <span class="year-inline-display" id="statsYearDisplay">2026年</span>
                 <svg class="year-inline-chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
               </span>
               <div class="stat-pair">
@@ -2791,6 +2843,7 @@
               <option value="active">在用</option>
               <option value="empty">空瓶</option>
             </select>
+            <span class="select-display" id="pStatusDisplay">在用</span>
             <svg class="select-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
 
@@ -3014,6 +3067,10 @@
       </section>
 
       <div class="toast" id="toast"></div>
+      <div class="update-banner" id="updateBanner" role="status" hidden>
+        <span id="updateReadyText">新版本已准备好</span>
+        <button id="updateNow" type="button">更新</button>
+      </div>
     </div>
     <div class="ios-status" aria-hidden="true">
       <span class="ios-time">9:41</span>
@@ -3597,6 +3654,7 @@
       'welcome.title': '一妆一页，<br><em>页页有记。</em>',
       'welcome.lede': '记录真正用到的每一件。',
       'welcome.cta': '翻开一页',
+      'update.ready': '新版本已准备好', 'update.action': '更新',
       'welcome.obiA': '一枚镜子，', 'welcome.obiB': '一页自己。',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '欢迎页',
@@ -3609,6 +3667,7 @@
       'welcome.title': 'One look,<br><em>one page.</em>',
       'welcome.lede': 'A record of what you actually reach for.',
       'welcome.cta': 'Open a page',
+      'update.ready': 'A new version is ready', 'update.action': 'Update',
       'welcome.obiA': 'One mirror,', 'welcome.obiB': 'one page of you.',
       'welcome.foot': 'ONE LOOK ONE PAGE',
       'welcome.replay': 'Welcome page',
@@ -3621,6 +3680,7 @@
       'welcome.title': 'メイク一頁、<br><em>記録一頁。</em>',
       'welcome.lede': '実際に使ったものを、一頁ずつ。',
       'welcome.cta': 'ページを開く',
+      'update.ready': '新しいバージョンがあります', 'update.action': '更新',
       'welcome.obiA': 'ひとつの鏡、', 'welcome.obiB': 'ひとつのページ。',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': 'ウェルカムページ',
@@ -3633,6 +3693,7 @@
       'welcome.title': '메이크업 한 페이지,<br><em>기록 한 페이지.</em>',
       'welcome.lede': '실제로 사용한 것들을 한 페이지씩.',
       'welcome.cta': '페이지 열기',
+      'update.ready': '새 버전이 준비됐어요', 'update.action': '업데이트',
       'welcome.obiA': '거울 하나,', 'welcome.obiB': '나의 한 페이지.',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '웰컴 페이지',
@@ -3852,6 +3913,10 @@
     document.documentElement.dataset.lang = LANG;
     document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
     document.title = t('app.title');
+    const updateReadyText = $('#updateReadyText');
+    if (updateReadyText) updateReadyText.textContent = t('update.ready');
+    const updateNowButton = $('#updateNow');
+    if (updateNowButton) updateNowButton.textContent = t('update.action');
     $('#appearanceLabel').textContent = t('me.appearance');
     $('#languageLabel').textContent = t('me.language');
     $('#detailEdit').setAttribute('aria-label', t('detail.edit'));
@@ -3947,6 +4012,7 @@
     $('#pOpenedInput').setAttribute('aria-label', t('add.openedLabel'));
     $('#pExpiresInput').setAttribute('aria-label', t('add.expiresLabel'));
     document.querySelectorAll('.date-pick').forEach(btn => btn.setAttribute('aria-label', t('add.datePicker')));
+    syncProductStatusDisplay();
     syncProductDateFields();
     captureTextNodes();
     applyStaticText();
@@ -4580,6 +4646,7 @@
             <option value="">${escapeHtml(t('log.none'))}</option>
             ${items.map(p => `<option value="${escapeHtml(p.id)}"${selected?.id === p.id ? ' selected' : ''}>${escapeHtml(productDisplayName(p))}</option>`).join('')}
           </select>
+          <span class="select-display ${selected ? '' : 'is-empty'}">${selected ? escapeHtml(productDisplayName(selected)) : escapeHtml(t('log.none'))}</span>
           <svg class="select-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
       </div>`;
@@ -4589,6 +4656,11 @@
       PRODUCTS.filter(p => p.cat === cat && state.selected.has(p.id)).forEach(p => state.selected.delete(p.id));
       if (select.value) state.selected.add(select.value);
       select.classList.toggle('is-empty', !select.value);
+      const display = select.parentElement.querySelector('.select-display');
+      if (display) {
+        display.textContent = select.value ? select.options[select.selectedIndex].textContent : t('log.none');
+        display.classList.toggle('is-empty', !select.value);
+      }
       renderLogSelected();
     }));
     renderLogSelected();
@@ -5208,6 +5280,14 @@
     $('#saveProduct').textContent = t(editing ? 'add.saveEdit' : 'add.save');
   }
 
+  function syncProductStatusDisplay() {
+    const select = document.getElementById('pStatusInput');
+    const display = document.getElementById('pStatusDisplay');
+    if (!select || !display) return;
+    const option = select.options[select.selectedIndex];
+    display.textContent = option ? option.textContent : '';
+  }
+
   function syncProductDateFields() {
     ['pOpenedInput', 'pExpiresInput'].forEach(id => {
       const el = document.getElementById(id);
@@ -5232,6 +5312,7 @@
     $('#pModelInput').value = '';
     $('#pShadeInput').value = '';
     $('#pStatusInput').value = 'active';
+    syncProductStatusDisplay();
     $('#pPriceInput').value = '';
     $('#pUsesInput').value = '';
     $('#pTotalInput').value = '';
@@ -5264,6 +5345,7 @@
     $('#pModelInput').value = p.model || '';
     $('#pShadeInput').value = p.shade || '';
     $('#pStatusInput').value = p.status === 'empty' ? 'empty' : 'active';
+    syncProductStatusDisplay();
     $('#pPriceInput').value = p.price ? String(p.price) : '';
     $('#pUsesInput').value = String(p.uses || 0);
     $('#pTotalInput').value = String(p.total || 0);
@@ -5311,6 +5393,7 @@
     e.target.value = '';
   });
 
+  $('#pStatusInput')?.addEventListener('change', syncProductStatusDisplay);
   ['pOpenedInput', 'pExpiresInput'].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -5664,10 +5747,18 @@
     }
     $('#insight').innerHTML = `<ul class="insight-list">${items.map(item => `<li><span class="insight-k">${item.k}</span><span>${item.v}</span></li>`).join('')}</ul>`;
   }
+  function syncStatsYearDisplay() {
+    const select = document.getElementById('statsYear');
+    const display = document.getElementById('statsYearDisplay');
+    if (!select || !display) return;
+    const option = select.options[select.selectedIndex];
+    display.textContent = option ? option.textContent : '';
+  }
   $('#statsYear').addEventListener('change', e => {
     const raw = e.target.value;
     state.statsYear = raw === 'all' ? 'all' : Number(raw);
     if (state.statsYear !== 'all' && state.statsYear !== 2026 && !STATS_YEARS[state.statsYear]) return;
+    syncStatsYearDisplay();
     renderStats();
   });
 
@@ -5744,6 +5835,7 @@
   const startTab = QUERY.get('tab');
   if (['today', 'products', 'stats', 'me'].includes(startTab)) switchTab(startTab, true);
   updateTabGlide();
+  syncStatsYearDisplay();
   setupReveal($('.screen.active'));
   window.addEventListener('resize', updateTabGlide);
   if (QUERY.get('sheet') === 'log') setTimeout(() => openLog(), 300);
@@ -5755,11 +5847,48 @@
   if (welcomeParam === '1') setTimeout(() => showWelcome(true), 320);
   else if (welcomeParam !== '0' && !welcomeSeen()) showWelcome(false, true);
 
-  // 原型也支持安装/离线；file:// 下不注册
+  // 原型也支持安装/离线；file:// 下不注册。
+  // 安装到桌面后，页面内容通过 SW 更新；有新 SW 时给一个明确的更新入口。
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    let swRegistration = null;
+    let updateTimer = 0;
+    const showUpdateBanner = () => {
+      if (!hadController) return;
+      const banner = $('#updateBanner');
+      if (banner) banner.hidden = false;
+    };
+    $('#updateNow')?.addEventListener('click', () => {
+      const banner = $('#updateBanner');
+      if (banner) banner.hidden = true;
+      swRegistration?.waiting?.postMessage({ type: 'SKIP_WAITING' });
+      setTimeout(() => location.reload(), 80);
     });
+    const checkUpdate = () => swRegistration?.update?.().catch(() => {});
+    window.addEventListener('load', async () => {
+      try {
+        const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+        swRegistration = reg;
+        if (reg.waiting && hadController) showUpdateBanner();
+        reg.addEventListener('updatefound', () => {
+          const worker = reg.installing;
+          worker?.addEventListener('statechange', () => {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) showUpdateBanner();
+          });
+        });
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (hadController) showUpdateBanner();
+        });
+        checkUpdate();
+        updateTimer = window.setInterval(checkUpdate, 30 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) checkUpdate();
+        });
+        window.addEventListener('focus', checkUpdate);
+        window.addEventListener('online', checkUpdate);
+      } catch (e) {}
+    });
+    window.addEventListener('pagehide', () => clearInterval(updateTimer), { once: true });
   }
 </script>
 </body>
