@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-1">
+<meta name="app-version" content="2026.12.13-2">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -3088,6 +3088,20 @@
 
 <script>
   // ---------------- data ----------------
+  const PRODUCTS_KEY = 'sishi-products';
+  const WEARS_KEY = 'sishi-wears';
+  const PROGRESS_KEY = 'sishi-progress';
+  function loadStore(key, fallback = null) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (e) { return fallback; }
+  }
+  function loadArray(key) {
+    const data = loadStore(key);
+    return Array.isArray(data) ? data : null;
+  }
   const PRODUCTS = [
     { id:'caitang', name:'彩棠 粉底液 小圆管持妆 100', brand:'彩棠', type:'粉底液', model:'小圆管持妆', shade:'100', cat:'粉底', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09.01', pao:12, status:'active', aliases:['ct','彩棠','小圆管','100'] },
     { id:'pl', name:'Passional Lover 粉底液 看不见 01', brand:'Passional Lover', type:'粉底液', model:'看不见', shade:'01', cat:'粉底', color:'#E3C6B0', uses:5, total:112, last:'10.01', price:169, opened:'2025.02.01', status:'active', aliases:['pl','passional lover','看不见','01'] },
@@ -3107,6 +3121,11 @@
     { id:'haichang', name:'海昌 美瞳 斜阳棕', brand:'海昌', type:'美瞳', model:'', shade:'斜阳棕', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', aliases:['海昌','斜阳棕','美瞳'] },
     { id:'yunluo', name:'晶硕 美瞳 云罗蓝', brand:'晶硕', type:'美瞳', model:'', shade:'云罗蓝', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', aliases:['云罗蓝','云罗','晶硕'] }
   ];
+
+  const savedProducts = loadArray(PRODUCTS_KEY);
+  if (savedProducts) {
+    PRODUCTS.splice(0, PRODUCTS.length, ...savedProducts.filter(p => p && typeof p === 'object' && typeof p.id === 'string'));
+  }
 
   const THEMES = ['通勤','日常','约会','派对','度假','拍摄','运动','看展','面试','居家','夜出'];
   const THEME_ALIASES = { '聚会':'派对', '出游':'度假', '运动妆':'运动', '看展览':'看展' };
@@ -3219,6 +3238,30 @@
       { iso:'2026-11-17', date:'11.17', weekday:'周二', title:'植村秀 粉底液 小方瓶 678', ids:['shu678'], type:'makeup' }
     ]
   };
+
+  const savedWears = loadArray(WEARS_KEY);
+  if (savedWears) {
+    state.wears = savedWears.filter(w => w && typeof w === 'object' && typeof w.iso === 'string');
+  }
+  const savedProgress = loadStore(PROGRESS_KEY);
+  if (savedProgress && typeof savedProgress === 'object') {
+    if (Number.isFinite(savedProgress.monthCount)) state.monthCount = savedProgress.monthCount;
+    if (Number.isFinite(savedProgress.yearCount)) state.yearCount = savedProgress.yearCount;
+    if (typeof savedProgress.todayLogged === 'boolean') state.todayLogged = savedProgress.todayLogged;
+  }
+
+  function persistProducts() {
+    try { localStorage.setItem(PRODUCTS_KEY, JSON.stringify(PRODUCTS)); }
+    catch (e) { try { toast(t('storage.full')); } catch (_) {} }
+  }
+  function persistWears() {
+    try { localStorage.setItem(WEARS_KEY, JSON.stringify(state.wears)); }
+    catch (e) { try { toast(t('storage.full')); } catch (_) {} }
+  }
+  function persistProgress() {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ monthCount: state.monthCount, yearCount: state.yearCount, todayLogged: state.todayLogged })); }
+    catch (e) { try { toast(t('storage.full')); } catch (_) {} }
+  }
 
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -3656,6 +3699,7 @@
       'welcome.lede': '记录真正用到的每一件。',
       'welcome.cta': '翻开一页',
       'update.ready': '新版本已准备好', 'update.action': '更新',
+      'storage.full': '本地存储空间不足，换一张小一点的图片试试。',
       'welcome.obiA': '一枚镜子，', 'welcome.obiB': '一页自己。',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '欢迎页',
@@ -3669,6 +3713,7 @@
       'welcome.lede': 'A record of what you actually reach for.',
       'welcome.cta': 'Open a page',
       'update.ready': 'A new version is ready', 'update.action': 'Update',
+      'storage.full': 'Local storage is full. Try a smaller photo.',
       'welcome.obiA': 'One mirror,', 'welcome.obiB': 'one page of you.',
       'welcome.foot': 'ONE LOOK ONE PAGE',
       'welcome.replay': 'Welcome page',
@@ -3682,6 +3727,7 @@
       'welcome.lede': '実際に使ったものを、一頁ずつ。',
       'welcome.cta': 'ページを開く',
       'update.ready': '新しいバージョンがあります', 'update.action': '更新',
+      'storage.full': 'ローカル保存の空きが不足しています。小さい画像で試してください。',
       'welcome.obiA': 'ひとつの鏡、', 'welcome.obiB': 'ひとつのページ。',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': 'ウェルカムページ',
@@ -3695,6 +3741,7 @@
       'welcome.lede': '실제로 사용한 것들을 한 페이지씩.',
       'welcome.cta': '페이지 열기',
       'update.ready': '새 버전이 준비됐어요', 'update.action': '업데이트',
+      'storage.full': '로컬 저장 공간이 부족해요. 더 작은 사진으로 시도해 주세요.',
       'welcome.obiA': '거울 하나,', 'welcome.obiB': '나의 한 페이지.',
       'welcome.foot': '一妆一页 · ONE LOOK ONE PAGE',
       'welcome.replay': '웰컴 페이지',
@@ -4750,6 +4797,9 @@
       renderProducts();
       renderStats();
       switchTab('today');
+      persistWears();
+      persistProducts();
+      persistProgress();
       toast(t('log.toast.updated'));
       return;
     }
@@ -4780,6 +4830,9 @@
     renderProducts();
     renderStats();
     switchTab('today');
+    persistWears();
+    persistProducts();
+    persistProgress();
     toast(t('log.toast.saved', { count: state.monthCount }));
     celebrate();
   }
@@ -5483,6 +5536,8 @@
         if (!Array.isArray(w.ids) || !w.ids.includes(editing.id)) return;
         w.title = [...w.ids.map(byId).filter(Boolean).map(x => x.name), ...(w.deletedProducts || []).map(d => d.name)].join(' · ') || t('recent.conceal');
       });
+      persistProducts();
+      persistWears();
       closeSheets();
       if (state.filter !== '全部' && state.filter !== cat) state.filter = '全部';
       renderFilters();
@@ -5516,6 +5571,7 @@
       photo: state.pendingPhoto || null,
       photoSource: state.pendingPhotoSource || null
     });
+    persistProducts();
     closeSheets();
     if (state.filter !== '全部' && state.filter !== state.pendingCategory) state.filter = '全部';
     renderFilters();
@@ -5622,6 +5678,8 @@
     state.selected.delete(p.id);
     if (state.editingProductId === p.id) state.editingProductId = null;
     state.detailId = null;
+    persistProducts();
+    persistWears();
     closeSheets();
     if (state.filter !== '全部' && state.filter !== '吃灰' && !PRODUCTS.some(x => x.cat === state.filter)) state.filter = '全部';
     renderFilters();
@@ -5648,6 +5706,7 @@
     if (!p || p.status === 'empty') return;
     p.status = 'empty';
     p.emptyAt = '12.2';
+    persistProducts();
     closeSheets();
     renderProducts();
     toast(t('detail.toast.empty', { name: productDisplayName(p), count: p.total }));

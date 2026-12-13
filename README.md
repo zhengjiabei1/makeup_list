@@ -16,7 +16,7 @@
 - 玫瑰版：<https://zhengjiabei1.github.io/makeup_list/prototype/>
 - 绿色版：<https://zhengjiabei1.github.io/makeup_list/prototype-green/>
 
-两个版本地址独立，欢迎封面、PWA 图标、桌面名称和本地存储也各自分开：玫瑰版叫「一妆一页」，绿色版叫「一妆一页 绿」。
+两个版本地址独立，欢迎封面、PWA 图标和本地存储也各自分开；两个桌面图标都叫「一妆一页」，用玫瑰 / 鼠尾草配色区分。
 
 ## 现在有什么
 
@@ -145,7 +145,7 @@ iPhone 预览（浅色）：
 
 绿色版海报：[poster-sage.html](poster-sage.html) · [PNG](preview/ui-poster-sage.png)。封面是同款 B 版：底部横排宋体、月亮猫圆章、页镜小印章和窄腰封。
 
-> 绿色版是独立快照，方便单独分享；主原型仍是玫瑰版。它有自己的浏览地址、封面、存储键和 PWA 名称：桌面图标显示为「一妆一页 绿」。换色集中在 `prototype-green/green.css`。
+> 绿色版是独立快照，方便单独分享；主原型仍是玫瑰版。它有自己的浏览地址、封面、存储键和配色；桌面图标也叫「一妆一页」，不再加「绿」后缀。换色集中在 `prototype-green/green.css`。
 
 ## 欢迎页与动效
 
@@ -300,6 +300,12 @@ iPhone 预览（浅色）：
 
 新安装会直接读取新图标；已经装到桌面的旧版本如果还显示旧图标，需要删除后重新「添加到主屏幕」。
 
+## 数据保存
+
+产品、使用记录和使用次数会写进浏览器的 `localStorage`：玫瑰版用 `sishi-products` / `sishi-wears` / `sishi-progress`，绿色版用 `sishi-sage-*`。刷新、关掉再打开、已安装的 PWA 重新启动，都会读回上次保存的数据。
+
+照片会压缩成 JPEG 后一起存本地；如果本地空间不足，会提示换一张小一点的图。清除浏览器数据、卸载 PWA 或换浏览器仍会丢数据，目前没有云同步。
+
 ## PWA 更新
 
 - 打开期间每 10 秒检查一次 `version.json`，回到前台 / 切回页面时也会立即检查。
@@ -315,9 +321,10 @@ node tests/prototype-regression.mjs
 node tests/prototype-motion.mjs
 node tests/desktop-layout.mjs
 node tests/update-contract.mjs
+node tests/persistence.mjs
 ```
 
-`prototype-regression.mjs` 覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块，也检查添加产品表单的字体、字号、状态下拉箭头和日期占位态。`prototype-motion.mjs` 覆盖欢迎页、翻页关闭、欢迎入口删除、资料编辑、头像选择/上传入口、Hero 猫猫、ripple、弹层下拉关闭、Tab 滑片和统计入场。`desktop-layout.mjs` 检查桌面宽版、今日双栏、产品双列、关闭弹层不可见和无横向溢出。`update-contract.mjs` 检查 `version.json` 与 HTML meta 一致，避免更新检测进入重载循环。默认使用本机 Chrome；其他路径可这样指定：
+`prototype-regression.mjs` 覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块，也检查添加产品表单的字体、字号、状态下拉箭头和日期占位态。`prototype-motion.mjs` 覆盖欢迎页、翻页关闭、欢迎入口删除、资料编辑、头像选择/上传入口、Hero 猫猫、ripple、弹层下拉关闭、Tab 滑片和统计入场。`desktop-layout.mjs` 检查桌面宽版、今日双栏、产品双列、关闭弹层不可见和无横向溢出。`update-contract.mjs` 检查 `version.json` 与 HTML meta 一致，避免更新检测进入重载循环。`persistence.mjs` 会添加一个产品、一条记录，刷新后检查它们还在。默认使用本机 Chrome；其他路径可这样指定：
 
 ```bash
 CHROME="/path/to/Google Chrome" node tests/prototype-regression.mjs
