@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-2">
+<meta name="app-version" content="2026.12.13-3">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -5579,8 +5579,14 @@
     switchTab('products');
     toast(t('add.toast.saved', { name }));
     setTimeout(() => {
+      const screen = document.querySelector('.screen[data-screen="products"]');
       const el = document.querySelector(`#productList [data-id="${id}"]`);
-      if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (!screen || !el) return;
+      // 只滚 App 内的页面，别让 scrollIntoView 连 body / phone 一起滚，避免手机上整页跳。
+      const screenRect = screen.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const top = Math.max(0, screen.scrollTop + elRect.top - screenRect.top - (screen.clientHeight - elRect.height) / 2);
+      screen.scrollTo({ top, behavior: MOTION ? 'smooth' : 'auto' });
     }, 80);
   });
 

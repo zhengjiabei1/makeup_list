@@ -132,6 +132,9 @@ setTimeout(async () => {
   await wait(220);
   const added = PRODUCTS.find(p => p.brand === 'TEST');
   ok('new product saves in the default category', !!added && added.cat === '其他', added ? added.cat : 'missing');
+  const pageRoot = document.scrollingElement;
+  ok('saving a product does not scroll the page', (pageRoot.scrollTop || 0) === 0 && (pageRoot.scrollLeft || 0) === 0, (pageRoot.scrollTop || 0) + ' / ' + (pageRoot.scrollLeft || 0));
+  ok('saving a product does not widen the page', document.documentElement.scrollWidth <= window.innerWidth + 1, document.documentElement.scrollWidth + ' / ' + window.innerWidth);
 
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;

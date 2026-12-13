@@ -44,6 +44,8 @@ const testBlock = `
   ok('product list renders the saved item', document.getElementById('productList').textContent.includes('PERSIST-TEST'));
   ok('added look survives reload', state.wears.some(w => w.note === 'PERSIST-WEAR'), 'wears=' + state.wears.length);
   ok('saved looks include the new note', savedWears.some(w => w.note === 'PERSIST-WEAR'), 'savedWears=' + savedWears.length);
+  ok('mobile layout has no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth + 1, document.documentElement.scrollWidth + ' / ' + window.innerWidth);
+  ok('reload leaves the page at the origin', window.scrollX === 0 && window.scrollY === 0, window.scrollX + ' / ' + window.scrollY);
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;
   document.title = 'TESTS ' + passed + '/' + out.length;
