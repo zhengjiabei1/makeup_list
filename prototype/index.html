@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
+<meta name="app-version" content="2026.12.13-1">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -4204,6 +4205,7 @@
       welcome.classList.remove('show', 'leaving', 'revealing');
       $('#welcomePage')?.classList.remove('turning');
       setAppInert(false);
+      applyPendingUpdateSoon();
       return;
     }
     welcome.classList.add('leaving');
@@ -4212,6 +4214,7 @@
       welcome.classList.remove('show', 'leaving', 'revealing');
       $('#welcomePage')?.classList.remove('turning');
       setAppInert(false);
+      applyPendingUpdateSoon();
       ($('.tab.active') || $('#heroLog'))?.focus?.({ preventScroll: true });
     }, 420);
   }
@@ -4519,6 +4522,38 @@
 
   // ---------------- sheets ----------------
   let sheetReturnFocus = null;
+  let appUpdatePending = false;
+  let appUpdateReloading = false;
+  let swRegistration = null;
+  function canReloadForUpdate() {
+    const welcome = $('#welcome');
+    const welcomeOpen = welcome && !welcome.hidden && welcome.classList.contains('show');
+    const interacted = navigator.userActivation && navigator.userActivation.hasBeenActive;
+    // 只有还没操作过、也没有弹层时才静默更新；一旦用户点过任何东西就走更新条，避免覆盖输入。
+    return !document.querySelector('.sheet.open') && !welcomeOpen && !interacted;
+  }
+  function reloadForUpdate() {
+    if (appUpdateReloading) return;
+    appUpdateReloading = true;
+    appUpdatePending = false;
+    const banner = $('#updateBanner');
+    if (banner) banner.hidden = true;
+    swRegistration?.waiting?.postMessage({ type: 'SKIP_WAITING' });
+    setTimeout(() => location.reload(), 80);
+  }
+  function showUpdateBanner() {
+    appUpdatePending = true;
+    const banner = $('#updateBanner');
+    if (banner) banner.hidden = false;
+  }
+  function applyPendingUpdateSoon() {
+    if (!appUpdatePending) return;
+    setTimeout(() => {
+      if (!appUpdateReloading && canReloadForUpdate()) reloadForUpdate();
+    }, 220);
+  }
+  $('#updateNow')?.addEventListener('click', reloadForUpdate);
+
   function openSheet(id) {
     const sheet = $(id);
     if (!sheet) return;
@@ -4554,6 +4589,7 @@
       }
       sheetReturnFocus = null;
     }
+    applyPendingUpdateSoon();
   }
   $('#scrim').addEventListener('click', () => closeSheets());
   $$('[data-close]').forEach(b => b.addEventListener('click', () => closeSheets()));
@@ -5851,19 +5887,7 @@
   // 安装到桌面后，页面内容通过 SW 更新；有新 SW 时给一个明确的更新入口。
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const hadController = !!navigator.serviceWorker.controller;
-    let swRegistration = null;
     let updateTimer = 0;
-    const showUpdateBanner = () => {
-      if (!hadController) return;
-      const banner = $('#updateBanner');
-      if (banner) banner.hidden = false;
-    };
-    $('#updateNow')?.addEventListener('click', () => {
-      const banner = $('#updateBanner');
-      if (banner) banner.hidden = true;
-      swRegistration?.waiting?.postMessage({ type: 'SKIP_WAITING' });
-      setTimeout(() => location.reload(), 80);
-    });
     const checkUpdate = () => swRegistration?.update?.().catch(() => {});
     window.addEventListener('load', async () => {
       try {
@@ -5890,6 +5914,30 @@
     });
     window.addEventListener('pagehide', () => clearInterval(updateTimer), { once: true });
   }
+
+  // 近实时：每 10 秒看一次版本文件；可见 / 回到前台时立刻检查。
+  // version.json 与 meta[name="app-version"] 必须同步更新。
+  const APP_VERSION = document.querySelector('meta[name="app-version"]')?.content || '';
+  let versionTimer = 0;
+  async function checkAppVersion() {
+    if (!APP_VERSION || !location.protocol.startsWith('http')) return;
+    if (document.visibilityState === 'hidden') return;
+    try {
+      const response = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (data.version && data.version !== APP_VERSION) {
+        if (canReloadForUpdate()) reloadForUpdate();
+        else showUpdateBanner();
+      }
+    } catch (e) {}
+  }
+  versionTimer = window.setInterval(checkAppVersion, 10000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAppVersion(); });
+  window.addEventListener('focus', checkAppVersion);
+  window.addEventListener('online', checkAppVersion);
+  setTimeout(checkAppVersion, 2000);
+  window.addEventListener('pagehide', () => clearInterval(versionTimer), { once: true });
 </script>
 </body>
 </html>

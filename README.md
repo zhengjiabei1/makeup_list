@@ -302,8 +302,10 @@ iPhone 预览（浅色）：
 
 ## PWA 更新
 
-- 已安装的版本下次启动时会先走网络取新的 `index.html`，Service Worker 也会检查 `sw.js` 更新。
-- 打开期间检测到新版本时，底部会出现「新版本已准备好 / 更新」；点一下就重载到新版，不会在填写表单时静默刷新。
+- 打开期间每 10 秒检查一次 `version.json`，回到前台 / 切回页面时也会立即检查。
+- 没有任何操作、也没有打开弹层时，检测到新版本会自动重载；只要用户点过页面或正在填表，就只在底部显示「新版本已准备好 / 更新」，点了才重载，避免丢掉正在填的内容。
+- 已安装的 PWA 下次启动会优先取新的 `index.html` 和 `sw.js`。
+- 静态 GitHub Pages 没有服务端推送，所以这是 10 秒级的近实时更新；要做到真正的即时推送，需要额外的后端 / SSE / WebSocket。
 - 页面内容、样式和交互可以这样更新；**桌面图标、名称和启动图由手机系统缓存，不保证自动变化**。换过图标后，最稳妥的是删掉旧图标，再重新「添加到主屏幕」。
 
 ## 测试
@@ -312,9 +314,10 @@ iPhone 预览（浅色）：
 node tests/prototype-regression.mjs
 node tests/prototype-motion.mjs
 node tests/desktop-layout.mjs
+node tests/update-contract.mjs
 ```
 
-`prototype-regression.mjs` 覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块，也检查添加产品表单的字体、字号、状态下拉箭头和日期占位态。`prototype-motion.mjs` 覆盖欢迎页、翻页关闭、欢迎入口删除、资料编辑、头像选择/上传入口、Hero 猫猫、ripple、弹层下拉关闭、Tab 滑片和统计入场。`desktop-layout.mjs` 检查桌面宽版、今日双栏、产品双列、关闭弹层不可见和无横向溢出。默认使用本机 Chrome；其他路径可这样指定：
+`prototype-regression.mjs` 覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块，也检查添加产品表单的字体、字号、状态下拉箭头和日期占位态。`prototype-motion.mjs` 覆盖欢迎页、翻页关闭、欢迎入口删除、资料编辑、头像选择/上传入口、Hero 猫猫、ripple、弹层下拉关闭、Tab 滑片和统计入场。`desktop-layout.mjs` 检查桌面宽版、今日双栏、产品双列、关闭弹层不可见和无横向溢出。`update-contract.mjs` 检查 `version.json` 与 HTML meta 一致，避免更新检测进入重载循环。默认使用本机 Chrome；其他路径可这样指定：
 
 ```bash
 CHROME="/path/to/Google Chrome" node tests/prototype-regression.mjs
