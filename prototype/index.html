@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-3">
+<meta name="app-version" content="2026.12.13-4">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -484,6 +484,30 @@
   .empty-state-compact .empty-art { width: 82px; margin-bottom: 3px; }
   .empty-art.is-small { width: 40px; margin: 0; flex: none; }
   .wear-empty-art { display: flex; align-items: center; gap: 8px; }
+
+  /* desktop today overview */
+  .desktop-today-overview { display: none; }
+  .overview-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .overview-eyebrow { font-family: var(--font-en); font-size: 8px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 5px; }
+  .overview-head h2 { font-size: 18px; line-height: 1.2; }
+  .overview-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; padding: 4px 2px; }
+  .overview-body { display: grid; grid-template-columns: .78fr 1.22fr; gap: 18px; align-items: stretch; }
+  .overview-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .overview-stat { background: var(--soft); border-radius: 18px; padding: 14px 14px 12px; min-width: 0; }
+  .overview-stat b { display: block; font-family: var(--font-display); font-size: 28px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .overview-stat span { display: block; margin-top: 8px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .overview-top { min-width: 0; padding: 0 2px; }
+  .overview-top-title { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted); margin: 0 0 3px; }
+  .overview-product { width: 100%; display: flex; align-items: center; gap: 11px; padding: 8px 2px; border-bottom: 1px solid var(--line); text-align: left; }
+  .overview-product:last-child { border-bottom: 0; }
+  .overview-product:active { opacity: .65; }
+  .overview-product .prod-art { width: 34px; height: 34px; border-radius: 11px; flex: none; }
+  .overview-product .prod-art svg { width: 18px; height: 18px; }
+  .overview-product-main { flex: 1; min-width: 0; }
+  .overview-product-name { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .overview-product-sub { display: block; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .overview-product-use { flex: none; font-size: 12px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; }
+  .overview-empty { font-size: 12px; color: var(--muted); padding: 14px 0; }
 
   /* products */
   .search {
@@ -976,6 +1000,7 @@
     flex: none;
   }
   .sheet-foot > .primary { width: 100%; }
+  #clearHistory[hidden] { display: none; }
   .sheet-search { display: flex; align-items: center; gap: 9px; height: 46px; background: var(--soft); border: 1px solid transparent; border-radius: 16px; padding: 0 14px; color: var(--muted); margin: 2px 0 4px; }
   .sheet-search svg { width: 16px; height: 16px; flex: none; }
   .sheet-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; color: var(--ink); }
@@ -2437,6 +2462,7 @@
   html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] {
     display: grid;
     grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr);
+    grid-auto-rows: max-content;
     gap: 18px;
     align-content: start;
   }
@@ -2469,6 +2495,11 @@
     width: min(620px, calc(100% - 56px));
     transform: translate(-50%, 103%);
   }
+  html:not(.preview-390):not(.preview-ios) .desktop-today-overview { display: block; grid-column: 1 / -1; padding: 18px 22px 16px; margin-top: 0; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .calendar-card { padding: 14px 14px 12px; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .cal-day { width: 36px; height: 36px; font-size: 15px; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .cal-weekdays span { font-size: 12px; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .calendar-title { font-size: 20px; }
   html:not(.preview-390):not(.preview-ios) .sheet.open { transform: translate(-50%, 0); }
   html:not(.preview-390):not(.preview-ios) .welcome { background: var(--bg); }
   html:not(.preview-390):not(.preview-ios) .welcome-page {
@@ -2548,6 +2579,8 @@
             </div>
             <div class="recent-list" id="recentList"></div>
           </div>
+
+          <div class="card desktop-today-overview" id="desktopOverview"></div>
         </section>
 
         <!-- ================= PRODUCTS ================= -->
@@ -2796,6 +2829,32 @@
           </button>
         </div>
         <div class="sheet-body history-body" id="historyBody"></div>
+        <div class="sheet-foot">
+          <button class="secondary danger" id="clearHistory" type="button">清除全部记录</button>
+        </div>
+      </div>
+
+      <!-- ============ CLEAR HISTORY ============ -->
+      <div class="sheet" aria-hidden="true" inert id="clearHistorySheet" role="dialog" aria-modal="true" aria-labelledby="clearHistoryTitle">
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow" id="clearHistoryEyebrow">清除记录</div>
+            <h2 id="clearHistoryTitle">清除全部记录？</h2>
+          </div>
+          <button class="close" data-close aria-label="关闭">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body">
+          <p class="sheet-hint" id="clearHistoryBody">所有时间的记录会清空，产品的使用次数和统计也会归零；产品列表保留。此操作无法撤销。</p>
+        </div>
+        <div class="sheet-foot">
+          <div class="detail-actions">
+            <button class="secondary" data-close id="clearHistoryCancel">取消</button>
+            <button class="primary" id="confirmClearHistory">清除</button>
+          </div>
+        </div>
       </div>
 
       <!-- ============ ADD PRODUCT SHEET ============ -->
@@ -3208,6 +3267,7 @@
     tab: 'today',
     profile: loadProfile(),
     todayLogged: false,
+    historyCleared: false,
     monthCount: 0,
     yearCount: 70,
     statsYear: 2026,
@@ -3248,6 +3308,10 @@
     if (Number.isFinite(savedProgress.monthCount)) state.monthCount = savedProgress.monthCount;
     if (Number.isFinite(savedProgress.yearCount)) state.yearCount = savedProgress.yearCount;
     if (typeof savedProgress.todayLogged === 'boolean') state.todayLogged = savedProgress.todayLogged;
+    if (savedProgress.cleared === true) {
+      state.historyCleared = true;
+      Object.keys(STATS_YEARS).forEach(y => { STATS_YEARS[y] = { count: 0, months: Array(12).fill(0) }; });
+    }
   }
 
   function persistProducts() {
@@ -3259,7 +3323,7 @@
     catch (e) { try { toast(t('storage.full')); } catch (_) {} }
   }
   function persistProgress() {
-    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ monthCount: state.monthCount, yearCount: state.yearCount, todayLogged: state.todayLogged })); }
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ monthCount: state.monthCount, yearCount: state.yearCount, todayLogged: state.todayLogged, cleared: state.historyCleared })); }
     catch (e) { try { toast(t('storage.full')); } catch (_) {} }
   }
 
@@ -3283,12 +3347,14 @@
       'brand.tagline': '一妆一页，页页有记。',
       'tab.today': '记录', 'tab.products': '产品', 'tab.stats': '统计', 'tab.me': '我的',
       'common.all': '全部', 'common.empty': '空瓶', 'common.today': '今天', 'common.remove': '移除',
-      'unit.times': '次', 'unit.items': '件',
+      'unit.times': '次', 'unit.items': '件', 'unit.days': '天',
+      'today.overview': '本月速览', 'today.overviewTitle': '这个月的页', 'today.monthDays': '本月记录', 'today.yearUses': '今年次数', 'today.active': '在用产品', 'today.top': '常用产品', 'today.seeStats': '看统计', 'today.noProducts': '还没有产品',
       'today.btnLog': '记录今天的妆容', 'today.btnAgain': '再记一条',
       'today.productsCount': '{count} 件产品',
       'today.concealMeta': '局部妆容 · 不计入次数',
       'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'calendar.count': '本月记录 {count} 天', 'recent.title': '最近', 'recent.all': '全部记录', 'recent.empty': '还没有记录',
       'history.eyebrow': '所有时间', 'history.title': '全部记录', 'history.count': '{count} 条记录', 'history.empty': '还没有任何记录', 'history.monthCount': '{count} 条',
+      'history.clear': '清除全部记录', 'history.clearEyebrow': '清除记录', 'history.clearTitle': '清除全部记录？', 'history.clearBody': '所有时间的记录会清空，产品的使用次数和统计也会归零；产品列表保留。此操作无法撤销。', 'history.clearCancel': '取消', 'history.clearConfirm': '清除', 'history.cleared': '已清除全部记录',
       'wear.eyebrow': '妆容记录', 'wear.noProducts': '没有产品明细', 'wear.again': '用这次的产品再记', 'wear.edit': '编辑记录', 'wear.deleted': '已删除',
       'products.eyebrow': '我的收藏', 'products.title': '产品', 'products.add': '添加产品',
       'products.search': '搜索品牌、类型、型号、色号或别名', 'products.searchAria': '搜索产品', 'products.searchBtn': '搜索',
@@ -3386,12 +3452,14 @@
       'brand.tagline': 'A page for every look.',
       'tab.today': 'Log', 'tab.products': 'Products', 'tab.stats': 'Stats', 'tab.me': 'Me',
       'common.all': 'All', 'common.empty': 'Empty', 'common.today': 'Today', 'common.remove': 'Remove',
-      'unit.times': ' uses', 'unit.items': 'items',
+      'unit.times': ' uses', 'unit.items': 'items', 'unit.days': 'days',
+      'today.overview': 'This month', 'today.overviewTitle': 'This month at a glance', 'today.monthDays': 'Looks this month', 'today.yearUses': 'Uses this year', 'today.active': 'In use', 'today.top': 'Most reached for', 'today.seeStats': 'Stats', 'today.noProducts': 'No products yet',
       'today.btnLog': "Log today's look", 'today.btnAgain': 'Log another',
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
       'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'calendar.count': '{count} days logged', 'calendar.countOne': '1 day logged', 'recent.title': 'Recent', 'recent.all': 'All records', 'recent.empty': 'No looks yet',
       'history.eyebrow': 'All time', 'history.title': 'All records', 'history.count': '{count} records', 'history.empty': 'No records yet', 'history.monthCount': '{count}',
+      'history.clear': 'Clear all records', 'history.clearEyebrow': 'Clear history', 'history.clearTitle': 'Clear all records?', 'history.clearBody': 'Every record across all time will be removed, and product usage counts and stats will reset to zero. Products stay. This cannot be undone.', 'history.clearCancel': 'Cancel', 'history.clearConfirm': 'Clear', 'history.cleared': 'All records cleared',
       'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again', 'wear.edit': 'Edit record', 'wear.deleted': 'Deleted',
       'products.eyebrow': 'My collection', 'products.title': 'Products', 'products.add': 'Add product',
       'products.search': 'Search brand, type, model, shade or alias', 'products.searchAria': 'Search products', 'products.searchBtn': 'Search',
@@ -3489,12 +3557,14 @@
       'brand.tagline': 'メイク一頁、記録一頁。',
       'tab.today': '記録', 'tab.products': 'アイテム', 'tab.stats': '統計', 'tab.me': 'マイ',
       'common.all': 'すべて', 'common.empty': '完使い', 'common.today': '今日', 'common.remove': '削除',
-      'unit.times': '回', 'unit.items': '点',
+      'unit.times': '回', 'unit.items': '点', 'unit.days': '日',
+      'today.overview': '今月のまとめ', 'today.overviewTitle': '今月のページ', 'today.monthDays': '今月の記録', 'today.yearUses': '今年の回数', 'today.active': '使用中', 'today.top': 'よく使うもの', 'today.seeStats': '統計を見る', 'today.noProducts': 'まだ製品がありません',
       'today.btnLog': '今日のメイクを記録', 'today.btnAgain': 'もう1件記録',
       'today.productsCount': '{count}アイテム',
       'today.concealMeta': '部分メイク · 回数対象外',
       'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'calendar.count': '今月{count}日記録', 'recent.title': '最近', 'recent.all': 'すべての記録', 'recent.empty': 'まだ記録がありません',
       'history.eyebrow': '全期間', 'history.title': 'すべての記録', 'history.count': '{count}件', 'history.empty': 'まだ記録がありません', 'history.monthCount': '{count}件',
+      'history.clear': 'すべての記録を削除', 'history.clearEyebrow': '記録を削除', 'history.clearTitle': 'すべての記録を削除しますか？', 'history.clearBody': '全期間の記録を削除し、製品の使用回数と統計もゼロに戻します。製品一覧は残ります。元に戻せません。', 'history.clearCancel': 'キャンセル', 'history.clearConfirm': '削除', 'history.cleared': 'すべての記録を削除しました',
       'wear.eyebrow': 'メイク記録', 'wear.noProducts': 'アイテム情報なし', 'wear.again': 'このメイクをもう一度', 'wear.edit': '記録を編集', 'wear.deleted': '削除済み',
       'products.eyebrow': 'マイコレクション', 'products.title': 'アイテム', 'products.add': 'アイテム追加',
       'products.search': 'ブランド・タイプ・色番・略称を検索', 'products.searchAria': '製品を検索', 'products.searchBtn': '検索',
@@ -3592,12 +3662,14 @@
       'brand.tagline': '메이크업 한 페이지, 기록 한 페이지.',
       'tab.today': '기록', 'tab.products': '제품', 'tab.stats': '통계', 'tab.me': '내 정보',
       'common.all': '전체', 'common.empty': '공병', 'common.today': '오늘', 'common.remove': '삭제',
-      'unit.times': '회', 'unit.items': '개',
+      'unit.times': '회', 'unit.items': '개', 'unit.days': '일',
+      'today.overview': '이번 달 요약', 'today.overviewTitle': '이번 달의 페이지', 'today.monthDays': '이번 달 기록', 'today.yearUses': '올해 횟수', 'today.active': '사용 중', 'today.top': '자주 쓰는 제품', 'today.seeStats': '통계 보기', 'today.noProducts': '아직 제품이 없어요',
       'today.btnLog': '오늘 메이크업 기록하기', 'today.btnAgain': '하나 더 기록하기',
       'today.productsCount': '{count}개 제품',
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
       'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'calendar.count': '이번 달 {count}일 기록', 'recent.title': '최근', 'recent.all': '전체 기록', 'recent.empty': '아직 기록이 없어요',
       'history.eyebrow': '전체 기간', 'history.title': '전체 기록', 'history.count': '{count}개', 'history.empty': '아직 기록이 없어요', 'history.monthCount': '{count}개',
+      'history.clear': '전체 기록 삭제', 'history.clearEyebrow': '기록 삭제', 'history.clearTitle': '전체 기록을 삭제할까요?', 'history.clearBody': '모든 기간의 기록을 지우고 제품 사용 횟수와 통계도 0으로 돌립니다. 제품 목록은 남습니다. 되돌릴 수 없어요.', 'history.clearCancel': '취소', 'history.clearConfirm': '삭제', 'history.cleared': '전체 기록을 삭제했어요',
       'wear.eyebrow': '메이크업 기록', 'wear.noProducts': '제품 정보 없음', 'wear.again': '이 메이크업 다시 기록', 'wear.edit': '기록 수정', 'wear.deleted': '삭제됨',
       'products.eyebrow': '내 컬렉션', 'products.title': '제품', 'products.add': '제품 추가',
       'products.search': '브랜드, 유형, 모델, 색상, 별칭 검색', 'products.searchAria': '제품 검색', 'products.searchBtn': '검색',
@@ -4049,6 +4121,12 @@
     $('#historyEyebrow').textContent = t('history.eyebrow');
     $('#historyTitle').textContent = t('history.title');
     $('#historySheet').setAttribute('aria-label', t('history.title'));
+    $('#clearHistory').textContent = t('history.clear');
+    $('#clearHistoryEyebrow').textContent = t('history.clearEyebrow');
+    $('#clearHistoryTitle').textContent = t('history.clearTitle');
+    $('#clearHistoryBody').textContent = t('history.clearBody');
+    $('#clearHistoryCancel').textContent = t('history.clearCancel');
+    $('#confirmClearHistory').textContent = t('history.clearConfirm');
     $('#pPriceLabel').textContent = t('add.priceLabel');
     $('#pUsesLabel').textContent = t('add.usesLabel');
     $('#pTotalLabel').textContent = t('add.totalLabel');
@@ -4560,6 +4638,7 @@
     if (nextScreen) nextScreen.scrollTop = 0;
     updateTabGlide();
     if (nextScreen) setupReveal(nextScreen);
+    if (name === 'today') renderDesktopOverview();
   }
   $$('.tab[data-target]').forEach(btn => btn.addEventListener('click', () => {
     switchTab(btn.dataset.target);
@@ -4844,6 +4923,46 @@
     $('#heroDate').textContent = dateStampText(day);
     $('#heroWeekday').textContent = weekdayText(day);
     $('#heroBtnText').textContent = state.todayLogged ? t('today.btnAgain') : t('today.btnLog');
+    renderDesktopOverview();
+  }
+
+  function renderDesktopOverview() {
+    const box = $('#desktopOverview');
+    if (!box) return;
+    const monthDays = new Set(state.wears.filter(w => {
+      const d = parseISO(w.iso);
+      return d.getFullYear() === 2026 && d.getMonth() === 11;
+    }).map(w => w.iso)).size;
+    const active = PRODUCTS.filter(p => p.status !== 'empty').length;
+    const top = PRODUCTS.slice().sort((a, b) => (b.uses || 0) - (a.uses || 0)).slice(0, 3);
+    box.innerHTML = `
+      <div class="overview-head">
+        <div>
+          <div class="overview-eyebrow">${escapeHtml(t('today.overview'))}</div>
+          <h2>${escapeHtml(t('today.overviewTitle'))}</h2>
+        </div>
+        <button class="overview-link" type="button" data-overview-stats>${escapeHtml(t('today.seeStats'))} <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="overview-body">
+        <div class="overview-stats">
+          <div class="overview-stat"><b>${monthDays}</b><span>${escapeHtml(t('today.monthDays'))}</span></div>
+          <div class="overview-stat"><b>${state.yearCount}</b><span>${escapeHtml(t('today.yearUses'))}</span></div>
+          <div class="overview-stat"><b>${active}</b><span>${escapeHtml(t('today.active'))}</span></div>
+        </div>
+        <div class="overview-top">
+          <div class="overview-top-title">${escapeHtml(t('today.top'))}</div>
+          ${top.length ? top.map(p => `<button class="overview-product" type="button" data-overview-product="${escapeHtml(p.id)}">
+            ${productArt(p)}
+            <span class="overview-product-main">
+              <span class="overview-product-name">${escapeHtml(productShortName(p))}</span>
+              <span class="overview-product-sub">${escapeHtml([p.brand, catLabel(p.cat)].filter(Boolean).join(' · '))}</span>
+            </span>
+            <span class="overview-product-use">${p.uses} ${escapeHtml(t('unit.times'))}</span>
+          </button>`).join('') : `<div class="overview-empty">${escapeHtml(t('today.noProducts'))}</div>`}
+        </div>
+      </div>`;
+    box.querySelector('[data-overview-stats]')?.addEventListener('click', () => switchTab('stats'));
+    box.querySelectorAll('[data-overview-product]').forEach(btn => btn.addEventListener('click', () => openDetail(btn.dataset.overviewProduct)));
   }
 
   // ---------------- calendar ----------------
@@ -4944,7 +5063,8 @@
   }
 
   function renderRecent() {
-    const list = state.wears.slice(0, 3);
+    const wide = window.matchMedia && window.matchMedia('(min-width: 900px)').matches && !document.documentElement.classList.contains('preview-390') && !document.documentElement.classList.contains('preview-ios');
+    const list = state.wears.slice(0, wide ? 4 : 3);
     const box = $('#recentList');
     if (!list.length) {
       box.innerHTML = `<div class="empty-state empty-state-compact">
@@ -4989,9 +5109,39 @@
     </button>`;
   }
 
+  function clearAllHistory() {
+    state.wears = [];
+    state.monthCount = 0;
+    state.yearCount = 0;
+    state.todayLogged = false;
+    state.historyCleared = true;
+    state.editingWearIndex = null;
+    state.wearISO = null;
+    state.selected = new Set();
+    PRODUCTS.forEach(p => { p.uses = 0; p.total = 0; p.last = ''; });
+    Object.keys(STATS_YEARS).forEach(y => { STATS_YEARS[y] = { count: 0, months: Array(12).fill(0) }; });
+    persistWears();
+    persistProducts();
+    persistProgress();
+    closeSheets();
+    renderToday();
+    renderCalendar();
+    renderRecent();
+    renderProducts();
+    renderStats();
+    toast(t('history.cleared'));
+  }
+  $('#clearHistory')?.addEventListener('click', () => {
+    if (!state.wears.length) return;
+    openSheet('#clearHistorySheet');
+  });
+  $('#confirmClearHistory')?.addEventListener('click', clearAllHistory);
+
   function renderHistory() {
     const body = $('#historyBody');
     if (!body) return;
+    const clearBtn = $('#clearHistory');
+    if (clearBtn) clearBtn.hidden = !state.wears.length;
     const list = state.wears.slice().sort((a, b) => b.iso.localeCompare(a.iso));
     if (!list.length) {
       body.innerHTML = `<div class="empty-state empty-state-compact">
@@ -5722,7 +5872,8 @@
   function renderStats() {
     const allYears = state.statsYear === 'all';
     const year = allYears ? null : (STATS_YEARS[state.statsYear] ? state.statsYear : 2026);
-    const currentData = { count: state.yearCount, months: [6, 5, 3, 3, 4, 6, 4, 5, 6, 10, 18, state.monthCount] };
+    const currentMonths = state.historyCleared ? Array.from({ length: 12 }, (_, i) => i === 11 ? state.monthCount : 0) : [6, 5, 3, 3, 4, 6, 4, 5, 6, 10, 18, state.monthCount];
+    const currentData = { count: state.yearCount, months: currentMonths };
     const allData = [currentData, STATS_YEARS[2025], STATS_YEARS[2024], STATS_YEARS[2023]];
     const yearData = allYears
       ? {

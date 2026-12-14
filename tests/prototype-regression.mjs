@@ -136,6 +136,18 @@ setTimeout(async () => {
   ok('saving a product does not scroll the page', (pageRoot.scrollTop || 0) === 0 && (pageRoot.scrollLeft || 0) === 0, (pageRoot.scrollTop || 0) + ' / ' + (pageRoot.scrollLeft || 0));
   ok('saving a product does not widen the page', document.documentElement.scrollWidth <= window.innerWidth + 1, document.documentElement.scrollWidth + ' / ' + window.innerWidth);
 
+  document.getElementById('recentAll').click();
+  await wait(80);
+  document.getElementById('clearHistory').click();
+  await wait(80);
+  ok('clear history asks for confirmation', document.querySelector('#clearHistorySheet').classList.contains('open'));
+  document.getElementById('confirmClearHistory').click();
+  await wait(160);
+  ok('clear history empties every record and product count', state.wears.length === 0 && PRODUCTS.every(p => p.uses === 0 && p.total === 0), 'wears=' + state.wears.length);
+  ok('clear history resets every year count', state.yearCount === 0 && state.monthCount === 0 && Object.values(STATS_YEARS).every(y => y.count === 0), state.yearCount + ' / ' + state.monthCount);
+  const emptyWears = localStorage.getItem('sishi-sage-wears') || localStorage.getItem('sishi-wears');
+  ok('clear history persists empty records', emptyWears === '[]', String(emptyWears));
+
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;
   document.title = 'TESTS ' + passed + '/' + out.length;

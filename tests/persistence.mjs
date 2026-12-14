@@ -13,8 +13,8 @@ const testBlock = `
 <script>
 (async () => {
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-  const first = sessionStorage.getItem('persistence-test') !== '1';
-  if (first) {
+  const stage = sessionStorage.getItem('persistence-test') || '0';
+  if (stage === '0') {
     sessionStorage.setItem('persistence-test', '1');
     ['sishi-products', 'sishi-wears', 'sishi-progress'].forEach(k => localStorage.removeItem(k));
     await wait(700);
@@ -34,18 +34,44 @@ const testBlock = `
     return;
   }
   await wait(800);
-  const out = [];
+  const out = JSON.parse(sessionStorage.getItem('persistence-out') || '[]');
   const ok = (name, condition, extra) => out.push((condition ? 'PASS ' : 'FAIL ') + name + (extra ? ' :: ' + extra : ''));
-  const saved = JSON.parse(localStorage.getItem('sishi-products') || '[]');
-  const savedWears = JSON.parse(localStorage.getItem('sishi-wears') || '[]');
-  const product = PRODUCTS.find(p => p.brand === 'PERSIST-TEST');
-  ok('added product survives reload', !!product && product.cat === '其他', product ? product.name : 'missing');
-  ok('saved products include the new item', saved.some(p => p.brand === 'PERSIST-TEST'), 'saved=' + saved.length);
-  ok('product list renders the saved item', document.getElementById('productList').textContent.includes('PERSIST-TEST'));
-  ok('added look survives reload', state.wears.some(w => w.note === 'PERSIST-WEAR'), 'wears=' + state.wears.length);
-  ok('saved looks include the new note', savedWears.some(w => w.note === 'PERSIST-WEAR'), 'savedWears=' + savedWears.length);
-  ok('mobile layout has no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth + 1, document.documentElement.scrollWidth + ' / ' + window.innerWidth);
-  ok('reload leaves the page at the origin', window.scrollX === 0 && window.scrollY === 0, window.scrollX + ' / ' + window.scrollY);
+  if (stage === '1') {
+    const saved = JSON.parse(localStorage.getItem('sishi-products') || '[]');
+    const savedWears = JSON.parse(localStorage.getItem('sishi-wears') || '[]');
+    const product = PRODUCTS.find(p => p.brand === 'PERSIST-TEST');
+    ok('added product survives reload', !!product && product.cat === '其他', product ? product.name : 'missing');
+    ok('saved products include the new item', saved.some(p => p.brand === 'PERSIST-TEST'), 'saved=' + saved.length);
+    ok('product list renders the saved item', document.getElementById('productList').textContent.includes('PERSIST-TEST'));
+    ok('added look survives reload', state.wears.some(w => w.note === 'PERSIST-WEAR'), 'wears=' + state.wears.length);
+    ok('saved looks include the new note', savedWears.some(w => w.note === 'PERSIST-WEAR'), 'savedWears=' + savedWears.length);
+    ok('mobile layout has no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth + 1, document.documentElement.scrollWidth + ' / ' + window.innerWidth);
+    ok('reload leaves the page at the origin', window.scrollX === 0 && window.scrollY === 0, window.scrollX + ' / ' + window.scrollY);
+    sessionStorage.setItem('persistence-out', JSON.stringify(out));
+    document.getElementById('recentAll').click();
+    await wait(80);
+    document.getElementById('clearHistory').click();
+    await wait(80);
+    document.getElementById('confirmClearHistory').click();
+    await wait(240);
+    sessionStorage.setItem('persistence-test', '2');
+    location.reload();
+    return;
+  }
+  const clearedWears = JSON.parse(localStorage.getItem('sishi-wears') || 'null');
+  const clearedProducts = JSON.parse(localStorage.getItem('sishi-products') || '[]');
+  const clearedProgress = JSON.parse(localStorage.getItem('sishi-progress') || '{}');
+  const clearedProduct = PRODUCTS.find(p => p.brand === 'PERSIST-TEST');
+  ok('cleared history survives reload', Array.isArray(clearedWears) && clearedWears.length === 0 && state.wears.length === 0, 'stored=' + (Array.isArray(clearedWears) ? clearedWears.length : 'null') + ' state=' + state.wears.length);
+  ok('cleared history resets product usage', !!clearedProduct && clearedProduct.uses === 0 && clearedProduct.total === 0, clearedProduct ? clearedProduct.uses + '/' + clearedProduct.total : 'missing');
+  ok('cleared history keeps the product list', clearedProducts.some(p => p.brand === 'PERSIST-TEST'), 'saved=' + clearedProducts.length);
+  ok('cleared progress is stored', clearedProgress.cleared === true && clearedProgress.monthCount === 0 && clearedProgress.yearCount === 0, JSON.stringify(clearedProgress));
+  state.statsYear = 2026;
+  renderStats();
+  ok('cleared stats show zero for this year', document.getElementById('statYear').textContent === '0' && [...document.querySelectorAll('#bars .bar')].every(b => b.dataset.h === '3'), document.getElementById('statYear').textContent);
+  state.statsYear = 'all';
+  renderStats();
+  ok('cleared stats show zero for all time', document.getElementById('statYear').textContent === '0' && [...document.querySelectorAll('#bars .bar')].every(b => b.dataset.h === '3'), document.getElementById('statYear').textContent);
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;
   document.title = 'TESTS ' + passed + '/' + out.length;
@@ -63,7 +89,7 @@ const result = spawnSync(chrome, [
   '--disable-gpu',
   '--allow-file-access-from-files',
   '--window-size=390,844',
-  '--virtual-time-budget=8000',
+  '--virtual-time-budget=12000',
   '--dump-dom',
   pathToFileURL(file).href + '?lang=zh&mode=light&tab=products&welcome=0&motion=0'
 ], { encoding: 'utf8' });
