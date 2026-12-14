@@ -128,13 +128,31 @@ setTimeout(async () => {
   await wait(60);
   document.getElementById('pBrandInput').value = 'TEST';
   document.getElementById('pTypeInput').value = '粉底液';
+  document.getElementById('pUsesInput').value = '999';
+  document.getElementById('pTotalInput').value = '999';
   document.getElementById('saveProduct').click();
   await wait(220);
   const added = PRODUCTS.find(p => p.brand === 'TEST');
   ok('new product saves in the default category', !!added && added.cat === '其他', added ? added.cat : 'missing');
+  ok('new product updates the stats ranking', document.getElementById('rankList').textContent.includes('TEST') && document.querySelector('#rankList .rank:first-child .rank-num')?.textContent === '999', document.querySelector('#rankList .rank:first-child .rank-num')?.textContent);
+  const otherCount = PRODUCTS.filter(p => p.cat === '其他').length;
+  ok('new product updates category stats', document.getElementById('legend').textContent.includes('其他 ' + otherCount), document.getElementById('legend').textContent.replace(/\s+/g, ' '));
   const pageRoot = document.scrollingElement;
   ok('saving a product does not scroll the page', (pageRoot.scrollTop || 0) === 0 && (pageRoot.scrollLeft || 0) === 0, (pageRoot.scrollTop || 0) + ' / ' + (pageRoot.scrollLeft || 0));
   ok('saving a product does not widen the page', document.documentElement.scrollWidth <= window.innerWidth + 1, document.documentElement.scrollWidth + ' / ' + window.innerWidth);
+
+  openLog([added.id]);
+  await wait(80);
+  document.getElementById('saveLog').click();
+  await wait(180);
+  ok('saving a look updates the stats page', state.yearCount === 71 && state.monthCount === 1 && document.getElementById('statYear').textContent === '256' && document.querySelector('#rankList .rank:first-child .rank-num')?.textContent === '1000', state.yearCount + ' / ' + state.monthCount + ' / ' + document.getElementById('statYear').textContent + ' / ' + document.querySelector('#rankList .rank:first-child .rank-num')?.textContent);
+  const emptyBefore = PRODUCTS.filter(p => p.status === 'empty').length;
+  openDetail(added.id);
+  await wait(60);
+  ok('stats empty count comes from products', document.getElementById('statEmptyCount').textContent === String(emptyBefore), document.getElementById('statEmptyCount').textContent + ' vs ' + emptyBefore);
+  document.getElementById('detailEmpty').click();
+  await wait(140);
+  ok('marking a product empty updates the stats page', byId(added.id).status === 'empty' && document.getElementById('statEmptyCount').textContent === String(emptyBefore + 1), document.getElementById('statEmptyCount').textContent + ' vs ' + (emptyBefore + 1));
 
   document.getElementById('recentAll').click();
   await wait(80);
@@ -147,6 +165,7 @@ setTimeout(async () => {
   ok('clear history resets every year count', state.yearCount === 0 && state.monthCount === 0 && Object.values(STATS_YEARS).every(y => y.count === 0), state.yearCount + ' / ' + state.monthCount);
   const emptyWears = localStorage.getItem('sishi-sage-wears') || localStorage.getItem('sishi-wears');
   ok('clear history persists empty records', emptyWears === '[]', String(emptyWears));
+  ok('clear history keeps product stats in sync', document.getElementById('statEmptyCount').textContent === String(emptyBefore + 1) && document.querySelector('#rankList .rank:first-child .rank-num')?.textContent === '0', document.getElementById('statEmptyCount').textContent + ' / ' + document.querySelector('#rankList .rank:first-child .rank-num')?.textContent);
 
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;

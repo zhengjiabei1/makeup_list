@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-4">
+<meta name="app-version" content="2026.12.13-5">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -2660,7 +2660,7 @@
             </div>
             <div class="card mini-card">
               <div class="mini-label" id="statsEmptyLabel">空瓶</div>
-              <div class="mini-num">9<small>件</small></div>
+              <div class="mini-num"><span id="statEmptyCount">9</span><small id="statEmptyUnit">件</small></div>
               <div class="mini-note" id="statsEmptySince">2023 年至今</div>
             </div>
           </div>
@@ -5726,6 +5726,7 @@
     if (state.filter !== '全部' && state.filter !== state.pendingCategory) state.filter = '全部';
     renderFilters();
     renderProducts();
+    renderStats();
     switchTab('products');
     toast(t('add.toast.saved', { name }));
     setTimeout(() => {
@@ -5865,6 +5866,8 @@
     persistProducts();
     closeSheets();
     renderProducts();
+    renderStats();
+    renderToday();
     toast(t('detail.toast.empty', { name: productDisplayName(p), count: p.total }));
   });
 
@@ -5884,6 +5887,8 @@
     const yearCount = yearData.count;
     const values = yearData.months;
     $('#statYear').textContent = yearCount;
+    $('#statEmptyCount').textContent = PRODUCTS.filter(p => p.status === 'empty').length;
+    $('#statEmptyUnit').textContent = t('unit.items');
     const countCard = $('.stat-count');
     if (countCard && MOTION) {
       countCard.classList.remove('pop');
