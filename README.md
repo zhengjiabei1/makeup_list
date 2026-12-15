@@ -34,7 +34,8 @@
 | `poster.html` | 中文竖版 UI 展示海报（1600 × 2588） |
 | `poster-en.html` | 英文横屏 UI 展示海报（1920 × 1080） |
 | `poster-sage.html` | 绿色版中文竖版 UI 海报（1600 × 2588） |
-| `preview/` | 欢迎页、iPhone、浅色 / 深色、产品与语言预览；`green-*` 是绿色版，`ui-poster*.png` 是海报成图 |
+| `poster-xhs.html` | 小红书封面（1080 × 1440，粉色版宣传图） |
+| `preview/` | 欢迎页、iPhone、浅色 / 深色、产品与语言预览；`green-*` 是绿色版，`ui-poster*.png` 是海报成图，`xiaohongshu-cover.png` 是小红书封面成图 |
 
 ### 名字
 
@@ -170,6 +171,14 @@ iPhone 预览（浅色）：
 中文 / English / 日本語 / 한국어。在「我的 → 语言」切换；默认跟随浏览器语言，手动选择会记住。
 
 ![四种语言](preview/languages.png)
+
+### 小红书封面
+
+粉色版宣传图，1080 × 1440，可直接作为小红书封面：
+
+![小红书封面](preview/xiaohongshu-cover.png)
+
+源文件为 `poster-xhs.html`。
 
 - 界面文案、日期、星期、按钮、空状态都会跟着切换
 - 产品名、妆容标题、备注属于用户内容，保持原样
@@ -377,7 +386,7 @@ open poster-en.html
 open poster-sage.html
 ```
 
-`prototype/index.html` 是奶油玫瑰版，`prototype-green/index.html` 是鼠尾草绿版。`poster.html` / `poster-sage.html` 是 1600px 宽的中文竖版海报；`poster-en.html` 是 1920×1080 的英文横屏版。成图分别在 `preview/ui-poster.png`、`preview/ui-poster-sage.png` 和 `preview/ui-poster-en.png`。
+`prototype/index.html` 是奶油玫瑰版，`prototype-green/index.html` 是鼠尾草绿版。`poster.html` / `poster-sage.html` 是 1600px 宽的中文竖版海报；`poster-en.html` 是 1920×1080 的英文横屏版；`poster-xhs.html` 是 1080×1440 的小红书封面源文件。成图分别在 `preview/ui-poster.png`、`preview/ui-poster-sage.png` 和 `preview/ui-poster-en.png`。
 
 手机上预览：
 
