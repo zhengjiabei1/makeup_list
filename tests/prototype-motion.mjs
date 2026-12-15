@@ -27,15 +27,17 @@ setTimeout(async () => {
   ok('welcome closes after page turn', welcome.hidden, welcome.className);
   ok('closed sheets stay inert after welcome', document.querySelector('#logSheet').inert === true, String(document.querySelector('#logSheet').inert));
 
-  // 3. The replay option is gone, but skip still works.
+  // 3. The replay option is gone; the cover top-right is Exit.
   document.querySelector('[data-target="me"]').click();
   await wait(120);
   ok('welcome replay option removed', !document.querySelector('#welcomeBtn'));
   await window.showWelcome(true);
   await wait(300);
-  document.querySelector('#welcomeSkip').click();
-  await wait(500);
-  ok('skip closes welcome', welcome.hidden);
+  const exitBtn = document.querySelector('#welcomeExit');
+  ok('cover top-right is Exit', !!exitBtn && exitBtn.textContent === '退出' && !document.querySelector('#welcomeSkip'));
+  hideWelcome(true);
+  await wait(60);
+  ok('welcome closes cleanly after replay', welcome.hidden);
 
   // 4. Profile sheet: selectable avatar, editable name and signature.
   document.querySelector('#profileAvatarBtn').click();

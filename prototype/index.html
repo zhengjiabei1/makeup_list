@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-6">
+<meta name="app-version" content="2026.12.13-7">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -1490,8 +1490,8 @@
   .welcome-mark img { padding: 4px; }
   .welcome-brand-text b { display: block; font-size: 16px; font-weight: 600; letter-spacing: .08em; line-height: 1; }
   .welcome-brand-text span { display: block; font-family: var(--font-en); font-size: 8px; font-weight: 600; letter-spacing: .18em; color: var(--muted); margin-top: 4px; }
-  .welcome-skip { font-size: 11.5px; color: var(--muted); padding: 8px 0 8px 10px; flex: none; }
-  .welcome-skip:active { opacity: .6; }
+  .welcome-exit { font-size: 11.5px; color: var(--muted); padding: 8px 0 8px 10px; flex: none; }
+  .welcome-exit:active { opacity: .6; }
 
   .welcome-hero { position: relative; padding-top: 6px; }
   .welcome-paper-wrap {
@@ -3064,7 +3064,7 @@
                 <span>ONE LOOK · ONE PAGE</span>
               </span>
             </div>
-            <button class="welcome-skip" id="welcomeSkip" type="button">先看看</button>
+            <button class="welcome-exit" id="welcomeExit" type="button">退出</button>
           </header>
 
           <div class="welcome-cover b-cover" id="welcomeHero">
@@ -3731,7 +3731,7 @@
 
   const WELCOME_COPY = {
     zh: {
-      'welcome.skip': '先看看',
+      'welcome.exit': '退出',
       'welcome.title': '一妆一页，<br><em>页页有记。</em>',
       'welcome.lede': '记录真正用到的每一件。',
       'welcome.cta': '翻开一页',
@@ -3745,7 +3745,7 @@
       'me.avatarToast': '换了一只猫。'
     },
     en: {
-      'welcome.skip': 'Skip',
+      'welcome.exit': 'Exit',
       'welcome.title': 'One look,<br><em>one page.</em>',
       'welcome.lede': 'A record of what you actually reach for.',
       'welcome.cta': 'Open a page',
@@ -3759,7 +3759,7 @@
       'me.avatarToast': 'A new cat, same page.'
     },
     ja: {
-      'welcome.skip': 'あとで',
+      'welcome.exit': '終了',
       'welcome.title': 'メイク一頁、<br><em>記録一頁。</em>',
       'welcome.lede': '実際に使ったものを、一頁ずつ。',
       'welcome.cta': 'ページを開く',
@@ -3773,7 +3773,7 @@
       'me.avatarToast': '別の猫にしました。'
     },
     ko: {
-      'welcome.skip': '나중에',
+      'welcome.exit': '나가기',
       'welcome.title': '메이크업 한 페이지,<br><em>기록 한 페이지.</em>',
       'welcome.lede': '실제로 사용한 것들을 한 페이지씩.',
       'welcome.cta': '페이지 열기',
@@ -3984,7 +3984,7 @@
 
   function renderWelcome() {
     const set = (id, key) => { const el = $('#' + id); if (el) el.textContent = t(key); };
-    set('welcomeSkip', 'welcome.skip');
+    set('welcomeExit', 'welcome.exit');
     set('welcomeLede', 'welcome.lede');
     set('welcomeCtaText', 'welcome.cta');
     set('welcomeObiA', 'welcome.obiA');
@@ -4222,7 +4222,7 @@
   // Pointer ripple + press feedback on the controls people touch most.
   document.addEventListener('pointerdown', event => {
     if (!MOTION) return;
-    const el = event.target.closest('.primary, .head-btn, .chip, .cal-day, .cal-nav, .cal-today, .product-card, .recent-item, .menu-item, .mode-option, .lang-option, .close, .cat-add, .cat-del, .wear-edit, .selected-chip button, .tab, .welcome-cta, .welcome-skip');
+    const el = event.target.closest('.primary, .head-btn, .chip, .cal-day, .cal-nav, .cal-today, .product-card, .recent-item, .menu-item, .mode-option, .lang-option, .close, .cat-add, .cat-del, .wear-edit, .selected-chip button, .tab, .welcome-cta, .welcome-exit');
     if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
     el.classList.add('ripple-host');
     if (!el.classList.contains('tab')) el.classList.add('pressable');
@@ -4310,7 +4310,15 @@
   }
 
   function initWelcome() {
-    $('#welcomeSkip')?.addEventListener('click', () => hideWelcome(!MOTION));
+    $('#welcomeExit')?.addEventListener('click', () => {
+      haptic(8);
+      try { window.close(); } catch (e) {}
+      setTimeout(() => {
+        if (document.visibilityState === 'hidden') return;
+        if (history.length > 1) { history.back(); return; }
+        location.href = '../index.html';
+      }, 180);
+    });
     $('#welcomeCta')?.addEventListener('click', () => {
       if (!MOTION) { hideWelcome(true); return; }
       $('#welcomePage')?.classList.add('turning');

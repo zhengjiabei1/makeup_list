@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#D48996"/>
-      <stop offset="1" stop-color="#8F3E4F"/>
+      <stop offset="0" stop-color="#EFC1CD"/>
+      <stop offset="1" stop-color="#D88FA2"/>
     </linearGradient>
     <radialGradient id="glow" cx=".18" cy=".12" r=".8">
-      <stop offset="0" stop-color="#FFD5D9" stop-opacity=".5"/>
-      <stop offset=".55" stop-color="#FFD5D9" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#FFD5D9" stop-opacity="0"/>
+      <stop offset="0" stop-color="#FFF7F4" stop-opacity=".72"/>
+      <stop offset=".55" stop-color="#FFF7F4" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#FFF7F4" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="vignette" cx=".5" cy=".46" r=".72">
-      <stop offset=".62" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000000" stop-opacity=".2"/>
+      <stop offset=".62" stop-color="#9C4A5D" stop-opacity="0"/>
+      <stop offset="1" stop-color="#9C4A5D" stop-opacity=".18"/>
     </radialGradient>
     <linearGradient id="rim" x1=".12" y1=".1" x2=".88" y2=".92">
-      <stop offset="0" stop-color="#FCE0E7"/>
-      <stop offset=".55" stop-color="#F4C6D4"/>
-      <stop offset="1" stop-color="#E5A7BA"/>
+      <stop offset="0" stop-color="#FFF3F5"/>
+      <stop offset=".55" stop-color="#F8D8E0"/>
+      <stop offset="1" stop-color="#ECBCCA"/>
     </linearGradient>
     <linearGradient id="mirror" x1=".2" y1=".08" x2=".8" y2=".95">
       <stop offset="0" stop-color="#F4F6F5"/>
@@ -41,7 +41,7 @@
   <rect width="1024" height="1024" fill="url(#vignette)"/>
 
   <!-- quiet background sparkles -->
-  <g fill="#FFF6EE" opacity=".26">
+  <g fill="#FFFFFF" opacity=".5">
     <path d="M196 186 L204 208 L226 216 L204 224 L196 246 L188 224 L166 216 L188 208 Z"/>
     <path d="M840 792 L846 810 L864 816 L846 822 L840 840 L834 822 L816 816 L834 810 Z"/>
     <circle cx="228" cy="790" r="7"/>
@@ -54,9 +54,9 @@
 
     <!-- compact base: cat-ear silhouette + round mirrored body -->
     <g filter="url(#drop)">
-      <path d="M676 432 C706 374 764 352 804 388 C842 422 832 486 808 548 L760 612 Z" fill="url(#rim)" stroke="#D999AD" stroke-width="10" stroke-linejoin="round"/>
-      <circle cx="584" cy="656" r="246" fill="url(#rim)" stroke="#D999AD" stroke-width="10"/>
-      <circle cx="584" cy="656" r="202" fill="#F8D8E1"/>
+      <path d="M676 432 C706 374 764 352 804 388 C842 422 832 486 808 548 L760 612 Z" fill="url(#rim)" stroke="#D9A0B0" stroke-width="10" stroke-linejoin="round"/>
+      <circle cx="584" cy="656" r="246" fill="url(#rim)" stroke="#D9A0B0" stroke-width="10"/>
+      <circle cx="584" cy="656" r="202" fill="#FBE7EC"/>
       <circle cx="584" cy="656" r="184" fill="url(#mirror)" stroke="#B8C4C0" stroke-width="8"/>
       <!-- mirror sheen and reflection -->
       <path d="M446 590 C474 536 528 508 582 508" fill="none" stroke="#FFFFFF" stroke-opacity=".46" stroke-width="14" stroke-linecap="round"/>
@@ -85,7 +85,7 @@
 
     <!-- heart + sparkle -->
     <g filter="url(#drop)">
-      <path d="M785 302 C750 278 724 254 724 224 C724 199 744 182 766 184 C778 185 787 193 790 204 C794 193 804 184 818 184 C842 184 858 202 856 226 C854 254 827 280 785 302 Z" fill="#FAD2DC" transform="rotate(8 790 244)"/>
+      <path d="M785 302 C750 278 724 254 724 224 C724 199 744 182 766 184 C778 185 787 193 790 204 C794 193 804 184 818 184 C842 184 858 202 856 226 C854 254 827 280 785 302 Z" fill="#FFF8F4" transform="rotate(8 790 244)"/>
       <path d="M824 326 L830 344 L848 350 L830 356 L824 374 L818 356 L800 350 L818 344 Z" fill="#333438"/>
     </g>
   </g>
