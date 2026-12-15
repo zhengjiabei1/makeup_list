@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-5">
+<meta name="app-version" content="2026.12.13-6">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -484,30 +484,6 @@
   .empty-state-compact .empty-art { width: 82px; margin-bottom: 3px; }
   .empty-art.is-small { width: 40px; margin: 0; flex: none; }
   .wear-empty-art { display: flex; align-items: center; gap: 8px; }
-
-  /* desktop today overview */
-  .desktop-today-overview { display: none; }
-  .overview-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .overview-eyebrow { font-family: var(--font-en); font-size: 8px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 5px; }
-  .overview-head h2 { font-size: 18px; line-height: 1.2; }
-  .overview-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; padding: 4px 2px; }
-  .overview-body { display: grid; grid-template-columns: .78fr 1.22fr; gap: 18px; align-items: stretch; }
-  .overview-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .overview-stat { background: var(--soft); border-radius: 18px; padding: 14px 14px 12px; min-width: 0; }
-  .overview-stat b { display: block; font-family: var(--font-display); font-size: 28px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
-  .overview-stat span { display: block; margin-top: 8px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .overview-top { min-width: 0; padding: 0 2px; }
-  .overview-top-title { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted); margin: 0 0 3px; }
-  .overview-product { width: 100%; display: flex; align-items: center; gap: 11px; padding: 8px 2px; border-bottom: 1px solid var(--line); text-align: left; }
-  .overview-product:last-child { border-bottom: 0; }
-  .overview-product:active { opacity: .65; }
-  .overview-product .prod-art { width: 34px; height: 34px; border-radius: 11px; flex: none; }
-  .overview-product .prod-art svg { width: 18px; height: 18px; }
-  .overview-product-main { flex: 1; min-width: 0; }
-  .overview-product-name { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .overview-product-sub { display: block; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
-  .overview-product-use { flex: none; font-size: 12px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; }
-  .overview-empty { font-size: 12px; color: var(--muted); padding: 14px 0; }
 
   /* products */
   .search {
@@ -2461,12 +2437,12 @@
 
   html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] {
     display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr);
+    grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: max-content;
     gap: 18px;
     align-content: start;
   }
-  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .hero { grid-column: 1 / -1; margin-top: 16px; }
+  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .hero { margin-top: 16px; }
   html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .hero .primary { width: min(480px, 100%); }
   html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .calendar-card { margin-top: 0; }
   html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .recent-card { margin-top: 0; }
@@ -2495,11 +2471,6 @@
     width: min(620px, calc(100% - 56px));
     transform: translate(-50%, 103%);
   }
-  html:not(.preview-390):not(.preview-ios) .desktop-today-overview { display: block; grid-column: 1 / -1; padding: 18px 22px 16px; margin-top: 0; }
-  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .calendar-card { padding: 14px 14px 12px; }
-  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .cal-day { width: 36px; height: 36px; font-size: 15px; }
-  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .cal-weekdays span { font-size: 12px; }
-  html:not(.preview-390):not(.preview-ios) .screen[data-screen="today"] .calendar-title { font-size: 20px; }
   html:not(.preview-390):not(.preview-ios) .sheet.open { transform: translate(-50%, 0); }
   html:not(.preview-390):not(.preview-ios) .welcome { background: var(--bg); }
   html:not(.preview-390):not(.preview-ios) .welcome-page {
@@ -2579,8 +2550,6 @@
             </div>
             <div class="recent-list" id="recentList"></div>
           </div>
-
-          <div class="card desktop-today-overview" id="desktopOverview"></div>
         </section>
 
         <!-- ================= PRODUCTS ================= -->
@@ -3347,8 +3316,7 @@
       'brand.tagline': '一妆一页，页页有记。',
       'tab.today': '记录', 'tab.products': '产品', 'tab.stats': '统计', 'tab.me': '我的',
       'common.all': '全部', 'common.empty': '空瓶', 'common.today': '今天', 'common.remove': '移除',
-      'unit.times': '次', 'unit.items': '件', 'unit.days': '天',
-      'today.overview': '本月速览', 'today.overviewTitle': '这个月的页', 'today.monthDays': '本月记录', 'today.yearUses': '今年次数', 'today.active': '在用产品', 'today.top': '常用产品', 'today.seeStats': '看统计', 'today.noProducts': '还没有产品',
+      'unit.times': '次', 'unit.items': '件',
       'today.btnLog': '记录今天的妆容', 'today.btnAgain': '再记一条',
       'today.productsCount': '{count} 件产品',
       'today.concealMeta': '局部妆容 · 不计入次数',
@@ -3452,8 +3420,7 @@
       'brand.tagline': 'A page for every look.',
       'tab.today': 'Log', 'tab.products': 'Products', 'tab.stats': 'Stats', 'tab.me': 'Me',
       'common.all': 'All', 'common.empty': 'Empty', 'common.today': 'Today', 'common.remove': 'Remove',
-      'unit.times': ' uses', 'unit.items': 'items', 'unit.days': 'days',
-      'today.overview': 'This month', 'today.overviewTitle': 'This month at a glance', 'today.monthDays': 'Looks this month', 'today.yearUses': 'Uses this year', 'today.active': 'In use', 'today.top': 'Most reached for', 'today.seeStats': 'Stats', 'today.noProducts': 'No products yet',
+      'unit.times': ' uses', 'unit.items': 'items',
       'today.btnLog': "Log today's look", 'today.btnAgain': 'Log another',
       'today.productsCount': '{count} products',
       'today.concealMeta': 'Spot makeup · not counted',
@@ -3557,8 +3524,7 @@
       'brand.tagline': 'メイク一頁、記録一頁。',
       'tab.today': '記録', 'tab.products': 'アイテム', 'tab.stats': '統計', 'tab.me': 'マイ',
       'common.all': 'すべて', 'common.empty': '完使い', 'common.today': '今日', 'common.remove': '削除',
-      'unit.times': '回', 'unit.items': '点', 'unit.days': '日',
-      'today.overview': '今月のまとめ', 'today.overviewTitle': '今月のページ', 'today.monthDays': '今月の記録', 'today.yearUses': '今年の回数', 'today.active': '使用中', 'today.top': 'よく使うもの', 'today.seeStats': '統計を見る', 'today.noProducts': 'まだ製品がありません',
+      'unit.times': '回', 'unit.items': '点',
       'today.btnLog': '今日のメイクを記録', 'today.btnAgain': 'もう1件記録',
       'today.productsCount': '{count}アイテム',
       'today.concealMeta': '部分メイク · 回数対象外',
@@ -3662,8 +3628,7 @@
       'brand.tagline': '메이크업 한 페이지, 기록 한 페이지.',
       'tab.today': '기록', 'tab.products': '제품', 'tab.stats': '통계', 'tab.me': '내 정보',
       'common.all': '전체', 'common.empty': '공병', 'common.today': '오늘', 'common.remove': '삭제',
-      'unit.times': '회', 'unit.items': '개', 'unit.days': '일',
-      'today.overview': '이번 달 요약', 'today.overviewTitle': '이번 달의 페이지', 'today.monthDays': '이번 달 기록', 'today.yearUses': '올해 횟수', 'today.active': '사용 중', 'today.top': '자주 쓰는 제품', 'today.seeStats': '통계 보기', 'today.noProducts': '아직 제품이 없어요',
+      'unit.times': '회', 'unit.items': '개',
       'today.btnLog': '오늘 메이크업 기록하기', 'today.btnAgain': '하나 더 기록하기',
       'today.productsCount': '{count}개 제품',
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
@@ -4638,7 +4603,6 @@
     if (nextScreen) nextScreen.scrollTop = 0;
     updateTabGlide();
     if (nextScreen) setupReveal(nextScreen);
-    if (name === 'today') renderDesktopOverview();
   }
   $$('.tab[data-target]').forEach(btn => btn.addEventListener('click', () => {
     switchTab(btn.dataset.target);
@@ -4923,46 +4887,6 @@
     $('#heroDate').textContent = dateStampText(day);
     $('#heroWeekday').textContent = weekdayText(day);
     $('#heroBtnText').textContent = state.todayLogged ? t('today.btnAgain') : t('today.btnLog');
-    renderDesktopOverview();
-  }
-
-  function renderDesktopOverview() {
-    const box = $('#desktopOverview');
-    if (!box) return;
-    const monthDays = new Set(state.wears.filter(w => {
-      const d = parseISO(w.iso);
-      return d.getFullYear() === 2026 && d.getMonth() === 11;
-    }).map(w => w.iso)).size;
-    const active = PRODUCTS.filter(p => p.status !== 'empty').length;
-    const top = PRODUCTS.slice().sort((a, b) => (b.uses || 0) - (a.uses || 0)).slice(0, 3);
-    box.innerHTML = `
-      <div class="overview-head">
-        <div>
-          <div class="overview-eyebrow">${escapeHtml(t('today.overview'))}</div>
-          <h2>${escapeHtml(t('today.overviewTitle'))}</h2>
-        </div>
-        <button class="overview-link" type="button" data-overview-stats>${escapeHtml(t('today.seeStats'))} <span aria-hidden="true">→</span></button>
-      </div>
-      <div class="overview-body">
-        <div class="overview-stats">
-          <div class="overview-stat"><b>${monthDays}</b><span>${escapeHtml(t('today.monthDays'))}</span></div>
-          <div class="overview-stat"><b>${state.yearCount}</b><span>${escapeHtml(t('today.yearUses'))}</span></div>
-          <div class="overview-stat"><b>${active}</b><span>${escapeHtml(t('today.active'))}</span></div>
-        </div>
-        <div class="overview-top">
-          <div class="overview-top-title">${escapeHtml(t('today.top'))}</div>
-          ${top.length ? top.map(p => `<button class="overview-product" type="button" data-overview-product="${escapeHtml(p.id)}">
-            ${productArt(p)}
-            <span class="overview-product-main">
-              <span class="overview-product-name">${escapeHtml(productShortName(p))}</span>
-              <span class="overview-product-sub">${escapeHtml([p.brand, catLabel(p.cat)].filter(Boolean).join(' · '))}</span>
-            </span>
-            <span class="overview-product-use">${p.uses} ${escapeHtml(t('unit.times'))}</span>
-          </button>`).join('') : `<div class="overview-empty">${escapeHtml(t('today.noProducts'))}</div>`}
-        </div>
-      </div>`;
-    box.querySelector('[data-overview-stats]')?.addEventListener('click', () => switchTab('stats'));
-    box.querySelectorAll('[data-overview-product]').forEach(btn => btn.addEventListener('click', () => openDetail(btn.dataset.overviewProduct)));
   }
 
   // ---------------- calendar ----------------
@@ -5063,8 +4987,7 @@
   }
 
   function renderRecent() {
-    const wide = window.matchMedia && window.matchMedia('(min-width: 900px)').matches && !document.documentElement.classList.contains('preview-390') && !document.documentElement.classList.contains('preview-ios');
-    const list = state.wears.slice(0, wide ? 4 : 3);
+    const list = state.wears.slice(0, 3);
     const box = $('#recentList');
     if (!list.length) {
       box.innerHTML = `<div class="empty-state empty-state-compact">

@@ -20,15 +20,15 @@ setTimeout(async () => {
   const tabbar = document.querySelector('.tabbar');
   const calendar = document.querySelector('.calendar-card');
   const recent = document.querySelector('.recent-card');
+  const hero = document.querySelector('.screen[data-screen="today"] .hero');
   const sheet = document.querySelector('#logSheet');
   const p = rect(phone), t = rect(tabbar);
   ok('wide desktop surface', p.width > 900, 'width=' + Math.round(p.width));
-  ok('today reads as two columns', Math.abs(rect(calendar).top - rect(recent).top) < 4 && rect(calendar).left < rect(recent).left, 'calendar=' + Math.round(rect(calendar).left) + ' recent=' + Math.round(rect(recent).left));
+  ok('today stacks hero, calendar and recent in three rows', Math.abs(rect(hero).left - rect(calendar).left) < 4 && Math.abs(rect(calendar).left - rect(recent).left) < 4 && rect(hero).bottom <= rect(calendar).top + 1 && rect(calendar).bottom <= rect(recent).top + 1, 'hero=' + Math.round(rect(hero).top) + ' calendar=' + Math.round(rect(calendar).top) + ' recent=' + Math.round(rect(recent).top));
   ok('closed sheets are invisible', getComputedStyle(sheet).opacity === '0' && getComputedStyle(sheet).pointerEvents === 'none', getComputedStyle(sheet).opacity + ' / ' + getComputedStyle(sheet).pointerEvents);
   ok('tabbar is centered', Math.abs((t.left + t.width / 2) - (p.left + p.width / 2)) < 2, Math.round(t.left + t.width / 2) + ' vs ' + Math.round(p.left + p.width / 2));
-  const overview = document.getElementById('desktopOverview');
-  ok('desktop today has the overview card', !!overview && getComputedStyle(overview).display !== 'none' && rect(overview).width > 900, overview ? Math.round(rect(overview).width) + 'px' : 'missing');
-  ok('desktop recent shows four rows', document.querySelectorAll('#recentList .recent-item').length === 4, String(document.querySelectorAll('#recentList .recent-item').length));
+  ok('desktop today has no overview card', !document.getElementById('desktopOverview'));
+  ok('desktop recent shows three rows', document.querySelectorAll('#recentList .recent-item').length === 3, String(document.querySelectorAll('#recentList .recent-item').length));
 
   document.querySelector('[data-target="products"]').click();
   await wait(140);
