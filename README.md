@@ -42,7 +42,7 @@ python3 -m http.server 4173
 - `http://localhost:4173/`：入口页
 - `http://localhost:4173/prototype/`：应用
 
-常用预览参数：`?tab=today|products|stats|me`、`?lang=zh|en|ja|ko`、`?mode=light|dark`、`?welcome=1|0`、`?preview=390`、`?motion=0`。
+常用预览参数：`?tab=today|products|stats|me`、`?lang=zh|en|ja|ko`、`?mode=light|dark`、`?welcome=1|0`、`?preview=390`、`?motion=0`。默认每次打开都会显示封面页；`?welcome=0` 可跳过，`?welcome=1` 强制显示。
 
 ## 测试
 
@@ -94,7 +94,7 @@ node scripts/build-netlify.mjs
 | 自定义分类 | `sishi-custom-cats` |
 | 提醒 | `sishi-reminders` |
 | 个人资料/头像 | `sishi-profile` / `sishi-avatar` |
-| 语言/外观/欢迎页 | `sishi-lang` / `sishi-mode` / `sishi-welcomed` |
+| 语言/外观 | `sishi-lang` / `sishi-mode` |
 
 「我的 → 数据 → 导出备份」会下载 `one-look-one-page-backup-YYYYMMDD-HHMM.json`，包含产品、记录、进度、自定义分类、个人资料、提醒和设置。目前只支持导出，不支持导入恢复。
 

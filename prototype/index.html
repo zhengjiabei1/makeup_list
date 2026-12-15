@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-10">
+<meta name="app-version" content="2026.12.13-11">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -3223,7 +3223,7 @@
   const TODAY_MD = `${pad2(TODAY_MONTH + 1)}.${pad2(TODAY_DAY)}`;
   const TODAY_SHORT = `${TODAY_MONTH + 1}.${TODAY_DAY}`;
   const APP_ID = "one-look-one-page";
-  const ALL_DATA_KEYS = ["sishi-products", "sishi-wears", "sishi-progress", "sishi-custom-cats", "sishi-reminders", "sishi-avatar", "sishi-profile", "sishi-lang", "sishi-mode", "sishi-welcomed"];
+  const ALL_DATA_KEYS = ["sishi-products", "sishi-wears", "sishi-progress", "sishi-custom-cats", "sishi-reminders", "sishi-avatar", "sishi-profile", "sishi-lang", "sishi-mode"];
   function loadStore(key, fallback = null) {
     try {
       const raw = localStorage.getItem(key);
@@ -4426,15 +4426,8 @@
     haptic(5);
   }, { passive: true });
 
-  // Welcome page: first-run, replay, page turn, paper tilt.
-  const WELCOME_KEY = 'sishi-welcomed';
+  // Welcome page: shown on every launch, page turn, paper tilt.
   let welcomeTimer = 0;
-  function welcomeSeen() {
-    try { return localStorage.getItem(WELCOME_KEY) === '1'; } catch (e) { return false; }
-  }
-  function markWelcomed() {
-    try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
-  }
   function setAppInert(on) {
     const targets = [$('.appbar'), $('.screens'), $('.tabbar'), ...$$('.sheet')].filter(Boolean);
     targets.forEach(el => {
@@ -4453,9 +4446,9 @@
     const sheetOpen = !!$('.sheet.open');
     setAppInert(welcomeOpen || sheetOpen);
   }
-  function showWelcome(force = false, instant = false) {
+  function showWelcome(instant = false) {
     const welcome = $('#welcome');
-    if (!welcome || (!force && welcomeSeen())) return;
+    if (!welcome) return;
     clearTimeout(welcomeTimer);
     closeSheets(false);
     welcome.hidden = false;
@@ -4479,7 +4472,6 @@
   function hideWelcome(immediate = false) {
     const welcome = $('#welcome');
     if (!welcome || welcome.hidden) return;
-    markWelcomed();
     clearTimeout(welcomeTimer);
     if (immediate || !MOTION) {
       welcome.hidden = true;
@@ -6458,8 +6450,8 @@
   if (QUERY.get('sheet') === 'category') setTimeout(() => { switchTab('products'); openCategorySheet(); }, 300);
 
   const welcomeParam = QUERY.get('welcome');
-  if (welcomeParam === '1') setTimeout(() => showWelcome(true), 320);
-  else if (welcomeParam !== '0' && !welcomeSeen()) showWelcome(false, true);
+  if (welcomeParam === '1') setTimeout(() => showWelcome(false), 320);
+  else if (welcomeParam !== '0') showWelcome(true);
 
   // 原型也支持安装/离线；file:// 下不注册。
   // 安装到桌面后，页面内容通过 SW 更新；有新 SW 时给一个明确的更新入口。
