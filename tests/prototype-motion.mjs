@@ -1,4 +1,4 @@
-import { runEditionTests } from './editions.mjs';
+import { runPageTest } from './run-page-test.mjs';
 
 const testBlock = `
 <pre id="testout" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#000;font:10px monospace;padding:8px;margin:0;white-space:pre-wrap"></pre>
@@ -50,7 +50,10 @@ setTimeout(async () => {
   document.querySelector('[data-target="today"]').click();
   await wait(120);
   document.querySelector('#heroCat').click();
-  ok('hero cat reacts', document.querySelector('#heroCat').classList.contains('wiggle') && document.querySelectorAll('#heroCat .hero-cat-float').length === 1);
+  ok('hero cat reacts with a heart burst', document.querySelector('#heroCat').classList.contains('wiggle') && document.querySelectorAll('#heroCat .hero-cat-float').length === 3);
+  const heroCard = document.querySelector('.screen[data-screen="today"] .hero');
+  heroCard.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: 120, clientY: 120, pointerType: 'mouse' }));
+  ok('hero card reacts to pointer tilt', heroCard.classList.contains('tilting') && heroCard.style.getPropertyValue('--ry') !== '', heroCard.style.getPropertyValue('--ry'));
 
   // 6. Ripple appears on press.
   const add = document.querySelector('#newProduct');
@@ -84,7 +87,7 @@ setTimeout(async () => {
 }, 700);
 <\/script>`;
 
-runEditionTests({
+runPageTest({
   fileName: 'prototype-motion',
   testBlock,
   query: 'lang=zh&mode=light&welcome=1&motion=1',

@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-9">
+<meta name="app-version" content="2026.12.13-10">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -670,10 +670,10 @@
   .card-head span { font-size: 11px; color: var(--muted); }
   .rank-list { display: flex; flex-direction: column; gap: 9px; }
   .rank { display: flex; align-items: center; gap: 8px; animation: row-in .3s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 26ms); }
-  .rank-name { width: 68px; flex: none; font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rank-track { flex: 1; height: 7px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
+  .rank-name { flex: 1; min-width: 0; font-size: 12px; font-weight: 500; line-height: 1.4; white-space: normal; overflow: visible; word-break: break-word; }
+  .rank-track { width: 58px; flex: none; height: 6px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
   .rank-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rank-a), var(--rank-b)); transition: width .55s var(--ease-out); }
-  .rank-num { width: 20px; flex: none; text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rank-num { min-width: 20px; flex: none; text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; margin-top: 12px; }
   .mini-card { padding: 14px; }
   .mini-label { font-size: 11px; color: var(--muted); font-weight: 500; }
@@ -2376,18 +2376,9 @@
   z-index: 5;
   transition: opacity .18s ease, transform .18s ease;
 }
-[data-palette="green"] .b-cover .b-cta {
-  background: linear-gradient(145deg, #B7D8BF 0%, #8FBF9C 100%);
-  color: #233A2A;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 20px -14px rgba(53, 96, 62, .45);
-}
 [data-mode="dark"] .b-cover .b-cta {
   background: linear-gradient(145deg, #F2B0B7 0%, #DF8C98 100%);
   color: #3E2A2F;
-}
-[data-mode="dark"][data-palette="green"] .b-cover .b-cta {
-  background: linear-gradient(145deg, #9CC8A6 0%, #74A681 100%);
-  color: #1C3022;
 }
 .b-cover .b-cta::after { display: none; }
 .b-cover .b-cta svg { width: 16px; height: 16px; }
@@ -2505,6 +2496,53 @@
 }
 </style>
 
+<style id="interactive-motion">
+  /* hero card tilt + pointer light */
+  .hero { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .32s var(--ease-out); will-change: transform; }
+  .hero.tilting { transition: transform .07s linear; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0; pointer-events: none;
+    background: radial-gradient(220px circle at var(--mx, 30%) var(--my, 20%), rgba(255,255,255,.38), rgba(255,255,255,0) 66%);
+    opacity: 0; transition: opacity .25s ease;
+  }
+  .hero.tilting::before { opacity: 1; }
+  .hero::after { z-index: 0; }
+  html.motion-off .hero { transform: none !important; }
+
+  /* calendar month slide + today ring */
+  .calendar-grid.cal-next { animation: cal-next .34s var(--ease-out); }
+  .calendar-grid.cal-prev { animation: cal-prev .34s var(--ease-out); }
+  @keyframes cal-next { from { opacity: .2; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+  @keyframes cal-prev { from { opacity: .2; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+  .cal-day.today { animation: today-pulse 3.2s ease-in-out infinite; }
+  @keyframes today-pulse {
+    0%, 100% { box-shadow: inset 0 0 0 1.5px var(--accent-deep), 0 0 0 0 rgba(178, 84, 100, 0); }
+    50% { box-shadow: inset 0 0 0 1.5px var(--accent-deep), 0 0 0 5px rgba(178, 84, 100, .12); }
+  }
+
+  /* welcome cover medallion parallax + floating art */
+  .b-cover .b-medallion, .b-cover .b-seal { transition: transform .35s var(--ease-out); will-change: transform; }
+  .b-cover .b-medallion .b-art { animation: art-bob 5.6s ease-in-out infinite; }
+  @keyframes art-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-1.2deg); } }
+
+  /* selection / toast / hover */
+  .chip.active, .chip-filter.active { animation: chip-pop .26s var(--ease-spring); }
+  @keyframes chip-pop { 0% { transform: scale(.94); } 55% { transform: scale(1.05); } 100% { transform: none; } }
+  .toast.show { animation: toast-in .3s var(--ease-spring); }
+  @keyframes toast-in { 0% { opacity: 0; transform: translate(-50%, 14px) scale(.96); } 100% { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+  .data-choice:active { transform: scale(.992); }
+  .product-card .prod-art, .recent-chev { transition: transform .22s var(--ease-spring); }
+  .rank-fill { transition: width .45s var(--ease-out), filter .2s ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .product-card:hover { background: linear-gradient(90deg, transparent, var(--soft) 18%, var(--soft) 82%, transparent); }
+    .product-card:hover .prod-art { transform: rotate(-4deg) scale(1.06); }
+    .recent-item:hover { background: linear-gradient(90deg, transparent, var(--soft) 18%, var(--soft) 82%, transparent); }
+    .recent-item:hover .recent-chev { transform: translateX(3px); }
+    .chip-filter:hover, .head-btn:hover, .profile-edit:hover { transform: translateY(-1px); }
+    .menu-item:hover { background: var(--soft); }
+    .rank:hover .rank-fill { filter: brightness(1.06); }
+  }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3110,7 +3148,7 @@
         <div class="welcome-glow welcome-glow-a" aria-hidden="true"></div>
         <div class="welcome-glow welcome-glow-b" aria-hidden="true"></div>
         <div class="welcome-page" id="welcomePage" tabindex="-1">
-          <div class="welcome-spine" aria-hidden="true"><span>ROSE MILK · 01</span></div>
+          <div class="welcome-spine" aria-hidden="true"><span>ONE LOOK · ONE PAGE</span></div>
           <div class="welcome-edge" aria-hidden="true"></div>
           <header class="welcome-top">
             <div class="welcome-brand">
@@ -3184,7 +3222,7 @@
   const TODAY_ISO = `${TODAY_YEAR}-${pad2(TODAY_MONTH + 1)}-${pad2(TODAY_DAY)}`;
   const TODAY_MD = `${pad2(TODAY_MONTH + 1)}.${pad2(TODAY_DAY)}`;
   const TODAY_SHORT = `${TODAY_MONTH + 1}.${TODAY_DAY}`;
-  const EDITION_ID = "rose";
+  const APP_ID = "one-look-one-page";
   const ALL_DATA_KEYS = ["sishi-products", "sishi-wears", "sishi-progress", "sishi-custom-cats", "sishi-reminders", "sishi-avatar", "sishi-profile", "sishi-lang", "sishi-mode", "sishi-welcomed"];
   function loadStore(key, fallback = null) {
     try {
@@ -4289,6 +4327,10 @@
   function toast(msg) {
     const t = $('#toast');
     t.textContent = msg;
+    if (t.classList.contains('show')) {
+      t.classList.remove('show');
+      void t.offsetWidth;
+    }
     t.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
@@ -4299,13 +4341,19 @@
     try { if (MOTION && navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
   }
 
-  function popHeart(el) {
+  function popHeart(el, count = 1) {
     if (!el || !MOTION) return;
-    const heart = document.createElement('span');
-    heart.className = 'hero-cat-float';
-    heart.textContent = '♡';
-    el.appendChild(heart);
-    setTimeout(() => heart.remove(), 950);
+    for (let i = 0; i < count; i += 1) {
+      const heart = document.createElement('span');
+      heart.className = 'hero-cat-float';
+      heart.textContent = i % 2 ? '♡' : '♥';
+      const spread = count > 1 ? (i - (count - 1) / 2) * 11 : 0;
+      heart.style.left = `calc(50% + ${spread}px)`;
+      heart.style.fontSize = `${10 + (i % 2) * 3}px`;
+      heart.style.animationDelay = `${i * 65}ms`;
+      el.appendChild(heart);
+      setTimeout(() => heart.remove(), 1020 + i * 65);
+    }
   }
 
   function celebrate() {
@@ -4483,7 +4531,7 @@
       heroCat.classList.remove('wiggle');
       void heroCat.offsetWidth;
       heroCat.classList.add('wiggle');
-      popHeart(heroCat);
+      popHeart(heroCat, 3);
       haptic(8);
     });
     const hero = $('#welcomeHero');
@@ -4504,6 +4552,22 @@
         paper.style.setProperty('--rx', '0deg');
         paper.style.setProperty('--px', '0px');
         paper.style.setProperty('--py', '0px');
+      });
+    }
+    const medallion = hero?.querySelector('.b-medallion');
+    const seal = hero?.querySelector('.b-seal');
+    if (hero && medallion && MOTION) {
+      hero.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch') return;
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        medallion.style.transform = `translateX(-50%) translate(${x * 10}px, ${y * 7}px) rotate(${x * 2}deg)`;
+        if (seal) seal.style.transform = `translateX(-50%) translate(${x * -6}px, ${y * -5}px)`;
+      });
+      hero.addEventListener('pointerleave', () => {
+        medallion.style.transform = 'translateX(-50%)';
+        if (seal) seal.style.transform = 'translateX(-50%)';
       });
     }
     let wx = 0, wy = 0, wtrack = false;
@@ -5091,7 +5155,7 @@
     return new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'long' }).format(date);
   }
 
-  function renderCalendar() {
+  function renderCalendar(dir = 0) {
     const y = state.calendarYear, m = state.calendarMonth;
     $('#calendarLabel').textContent = monthLabel(new Date(y, m, 1));
 
@@ -5120,9 +5184,9 @@
     const grid = $('#calendarGrid');
     grid.innerHTML = html;
     if (MOTION) {
-      grid.classList.remove('cal-in');
+      grid.classList.remove('cal-in', 'cal-next', 'cal-prev');
       void grid.offsetWidth;
-      grid.classList.add('cal-in');
+      grid.classList.add(dir > 0 ? 'cal-next' : dir < 0 ? 'cal-prev' : 'cal-in');
     }
     const count = state.wears.filter(w => {
       const d = parseISO(w.iso);
@@ -5142,7 +5206,7 @@
     const d = new Date(state.calendarYear, state.calendarMonth + delta, 1);
     state.calendarYear = d.getFullYear();
     state.calendarMonth = d.getMonth();
-    renderCalendar();
+    renderCalendar(delta);
   }
 
   $('#calPrev').addEventListener('click', () => shiftCalendar(-1));
@@ -5310,7 +5374,7 @@
   function buildBackup() {
     return {
       app: '一妆一页 · One Look One Page',
-      edition: EDITION_ID,
+      appId: APP_ID,
       schema: 1,
       version: document.querySelector('meta[name="app-version"]')?.content || '',
       exportedAt: new Date().toISOString(),
@@ -5342,7 +5406,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `one-look-one-page-${EDITION_ID}-backup-${stamp}.json`;
+      a.download = `${APP_ID}-backup-${stamp}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -6104,6 +6168,29 @@
   });
 
   // ---------------- stats ----------------
+  function animateNumber(el, value) {
+    if (!el) return;
+    const next = Number(value);
+    const prevAttr = el.dataset.animValue;
+    el.dataset.animValue = String(next);
+    cancelAnimationFrame(el._numRaf || 0);
+    el._numRaf = 0;
+    if (!MOTION || prevAttr === undefined || !Number.isFinite(Number(prevAttr)) || Number(prevAttr) === next) {
+      el.textContent = String(value);
+      return;
+    }
+    const start = Number(prevAttr);
+    const t0 = performance.now();
+    const duration = 460;
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(start + (next - start) * eased));
+      if (p < 1) el._numRaf = requestAnimationFrame(tick);
+    };
+    el._numRaf = requestAnimationFrame(tick);
+  }
+
   function renderStats() {
     const allYears = state.statsYear === 'all';
     const year = allYears ? null : ((state.statsYear === TODAY_YEAR || STATS_YEARS[state.statsYear]) ? state.statsYear : TODAY_YEAR);
@@ -6117,8 +6204,8 @@
       : (year === TODAY_YEAR ? currentData : STATS_YEARS[year]);
     const yearCount = yearData.count;
     const values = yearData.months;
-    $('#statYear').textContent = yearCount;
-    $('#statEmptyCount').textContent = PRODUCTS.filter(p => p.status === 'empty').length;
+    animateNumber($('#statYear'), yearCount);
+    animateNumber($('#statEmptyCount'), PRODUCTS.filter(p => p.status === 'empty').length);
     $('#statEmptyUnit').textContent = t('unit.items');
     const countCard = $('.stat-count');
     if (countCard && MOTION) {
@@ -6324,9 +6411,33 @@
     toast(t('mode.toast', { mode: t('mode.' + id) }));
   }
 
+  function initInteractiveMotion() {
+    if (!MOTION) return;
+    const heroCard = $('.screen[data-screen="today"] .hero');
+    if (heroCard) {
+      heroCard.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch') return;
+        const rect = heroCard.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        heroCard.style.setProperty('--mx', `${((x + .5) * 100).toFixed(1)}%`);
+        heroCard.style.setProperty('--my', `${((y + .5) * 100).toFixed(1)}%`);
+        heroCard.style.setProperty('--ry', `${(x * 5).toFixed(2)}deg`);
+        heroCard.style.setProperty('--rx', `${(-y * 4).toFixed(2)}deg`);
+        heroCard.classList.add('tilting');
+      });
+      heroCard.addEventListener('pointerleave', () => {
+        heroCard.classList.remove('tilting');
+        heroCard.style.setProperty('--rx', '0deg');
+        heroCard.style.setProperty('--ry', '0deg');
+      });
+    }
+  }
+
   // ---------------- init ----------------
   renderStatsYearOptions();
   applyI18n();
+  initInteractiveMotion();
   document.documentElement.classList.toggle('motion-off', !MOTION);
   if (MOTION) document.documentElement.classList.add('motion-ready');
   initWelcome();

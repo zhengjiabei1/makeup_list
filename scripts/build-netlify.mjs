@@ -8,10 +8,9 @@ const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
-// Landing page + the two self-contained editions.
+// Landing page + the self-contained app.
 copyFileSync(join(root, 'index.html'), join(dist, 'index.html'));
 cpSync(join(root, 'prototype'), join(dist, 'prototype'), { recursive: true });
-cpSync(join(root, 'prototype-green'), join(dist, 'prototype-green'), { recursive: true });
 
 writeFileSync(join(dist, '_headers'), `/*
   X-Content-Type-Options: nosniff
@@ -19,15 +18,9 @@ writeFileSync(join(dist, '_headers'), `/*
 
 /prototype/index.html
   Cache-Control: no-cache
-/prototype-green/index.html
-  Cache-Control: no-cache
 /prototype/version.json
   Cache-Control: no-store, max-age=0
-/prototype-green/version.json
-  Cache-Control: no-store, max-age=0
 /prototype/sw.js
-  Cache-Control: no-cache
-/prototype-green/sw.js
   Cache-Control: no-cache
 `);
 

@@ -1,4 +1,4 @@
-import { runEditionTests } from './editions.mjs';
+import { runPageTest } from './run-page-test.mjs';
 
 const testBlock = `
 <pre id="testout" style="position:fixed;left:0;top:0;z-index:99999;background:#fff;color:#000;font:11px monospace;padding:8px;max-width:390px;white-space:pre-wrap"></pre>
@@ -183,7 +183,7 @@ setTimeout(async () => {
   URL.createObjectURL = origCreate;
   URL.revokeObjectURL = origRevoke;
   HTMLAnchorElement.prototype.click = origAnchorClick;
-  ok('export backup downloads JSON with all data', anchorClicked && downloadName.endsWith('.json') && downloadName.includes(EDITION_ID) && !!backup && backup.edition === EDITION_ID && backup.data.products.length === PRODUCTS.length && backup.data.wears.length === state.wears.length && backup.data.progress.yearCount === state.yearCount && backup.data.profile.name === state.profile.name, downloadName + ' / ' + (backup ? backup.edition : 'null'));
+  ok('export backup downloads JSON with all data', anchorClicked && downloadName.startsWith('one-look-one-page-backup-') && downloadName.endsWith('.json') && !!backup && backup.appId === 'one-look-one-page' && backup.data.products.length === PRODUCTS.length && backup.data.wears.length === state.wears.length && backup.data.progress.yearCount === state.yearCount && backup.data.profile.name === state.profile.name, downloadName + ' / ' + (backup ? backup.appId : 'null'));
   ok('export backup shows confirmation toast', document.getElementById('toast').textContent === '备份已导出', document.getElementById('toast').textContent);
 
   document.getElementById('openDataSheet').click();
@@ -268,7 +268,7 @@ setTimeout(async () => {
 }, 700);
 <\/script>`;
 
-runEditionTests({
+runPageTest({
   fileName: 'prototype-regression',
   testBlock,
   query: 'lang=zh&mode=light&tab=today&welcome=0&motion=0',

@@ -11,7 +11,7 @@ const ok = (name, condition, extra) => {
   console.log((condition ? 'PASS ' : 'FAIL ') + name + (extra ? ' :: ' + extra : ''));
 };
 
-for (const app of ['prototype', 'prototype-green']) {
+for (const app of ['prototype']) {
   const html = readFileSync(join(root, app, 'index.html'), 'utf8');
   const meta = html.match(/<meta name="app-version" content="([^"]+)">/);
   const versionFile = JSON.parse(readFileSync(join(root, app, 'version.json'), 'utf8'));

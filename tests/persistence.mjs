@@ -1,4 +1,4 @@
-import { runEditionTests } from './editions.mjs';
+import { runPageTest } from './run-page-test.mjs';
 
 const testBlock = `
 <pre id="testout" style="position:fixed;left:0;top:0;z-index:99999;background:#fff;color:#000;font:11px monospace;padding:8px;max-width:390px;white-space:pre-wrap"></pre>
@@ -72,7 +72,7 @@ const testBlock = `
 })();
 <\/script>`;
 
-runEditionTests({
+runPageTest({
   fileName: 'persistence',
   testBlock,
   query: 'lang=zh&mode=light&tab=products&welcome=0&motion=0',
