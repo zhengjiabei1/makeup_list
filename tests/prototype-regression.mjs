@@ -37,6 +37,18 @@ setTimeout(async () => {
   document.getElementById('saveLog').click();
   await wait(150);
   ok('last-used date only moves forward', byId('bm').last === beforeLast, beforeLast + ' -> ' + byId('bm').last);
+  ok('conceal to makeup updates stats counts', state.yearCount === 71 && state.monthCount === 0 && state.months[10] === 19, state.yearCount + ' / ' + state.monthCount + ' / ' + state.months[10]);
+
+  // 2b. Removing the latest use of a product recalculates its last-used date.
+  openLogForEdit(1);
+  await wait(80);
+  const faceSelect = [...document.querySelectorAll('#sheetGroups [data-log-cat]')].find(select => select.dataset.logCat === '粉底');
+  faceSelect.value = '';
+  faceSelect.dispatchEvent(new Event('change', { bubbles: true }));
+  await wait(20);
+  document.getElementById('saveLog').click();
+  await wait(150);
+  ok('removing a product recalculates last used', byId('maogp').last === '11.21' && byId('shu678').last === '11.17', byId('maogp').last + ' / ' + byId('shu678').last);
 
   // 3. Deleting a product removes its id from wear records and keeps a visible snapshot.
   openDetail('clinique');
@@ -63,7 +75,7 @@ setTimeout(async () => {
   yearSelect.value = 'all';
   yearSelect.dispatchEvent(new Event('change', { bubbles: true }));
   await wait(40);
-  ok('all-years count', document.getElementById('statYear').textContent === '255', document.getElementById('statYear').textContent);
+  ok('all-years count', document.getElementById('statYear').textContent === '256', document.getElementById('statYear').textContent);
   const legend = document.getElementById('legend').textContent;
   ok('category legend uses product counts and percentages', legend.includes('粉底 6') && legend.includes('%'), legend.replace(/\\s+/g, ' '));
   ok('category insight uses owned products', document.getElementById('insight').textContent.includes('占拥有产品'));
@@ -145,7 +157,13 @@ setTimeout(async () => {
   await wait(80);
   document.getElementById('saveLog').click();
   await wait(180);
-  ok('saving a look updates the stats page', state.yearCount === 71 && state.monthCount === 1 && document.getElementById('statYear').textContent === '256' && document.querySelector('#rankList .rank:first-child .rank-num')?.textContent === '1000', state.yearCount + ' / ' + state.monthCount + ' / ' + document.getElementById('statYear').textContent + ' / ' + document.querySelector('#rankList .rank:first-child .rank-num')?.textContent);
+  ok('saving a look updates the stats page', state.yearCount === 72 && state.monthCount === 1 && document.getElementById('statYear').textContent === '257' && document.querySelector('#rankList .rank:first-child .rank-num')?.textContent === '1000', state.yearCount + ' / ' + state.monthCount + ' / ' + document.getElementById('statYear').textContent + ' / ' + document.querySelector('#rankList .rank:first-child .rank-num')?.textContent);
+  const testNow = new Date();
+  const testPad = n => String(n).padStart(2, '0');
+  const expectedTodayISO = testNow.getFullYear() + '-' + testPad(testNow.getMonth() + 1) + '-' + testPad(testNow.getDate());
+  const expectedHeroDate = testNow.getFullYear() + '.' + testPad(testNow.getMonth() + 1) + '.' + testPad(testNow.getDate());
+  ok('new record uses today', state.wears[0].iso === expectedTodayISO, state.wears[0].iso + ' vs ' + expectedTodayISO);
+  ok('hero date uses today', document.getElementById('heroDate').textContent === expectedHeroDate, document.getElementById('heroDate').textContent);
   const emptyBefore = PRODUCTS.filter(p => p.status === 'empty').length;
   openDetail(added.id);
   await wait(60);
@@ -162,10 +180,35 @@ setTimeout(async () => {
   document.getElementById('confirmClearHistory').click();
   await wait(160);
   ok('clear history empties every record and product count', state.wears.length === 0 && PRODUCTS.every(p => p.uses === 0 && p.total === 0), 'wears=' + state.wears.length);
-  ok('clear history resets every year count', state.yearCount === 0 && state.monthCount === 0 && Object.values(STATS_YEARS).every(y => y.count === 0), state.yearCount + ' / ' + state.monthCount);
+  ok('clear history resets every year count', state.yearCount === 0 && state.monthCount === 0 && state.months.every(v => v === 0) && Object.values(STATS_YEARS).every(y => y.count === 0), state.yearCount + ' / ' + state.monthCount + ' / ' + state.months.join(','));
   const emptyWears = localStorage.getItem('sishi-sage-wears') || localStorage.getItem('sishi-wears');
   ok('clear history persists empty records', emptyWears === '[]', String(emptyWears));
   ok('clear history keeps product stats in sync', document.getElementById('statEmptyCount').textContent === String(emptyBefore + 1) && document.querySelector('#rankList .rank:first-child .rank-num')?.textContent === '0', document.getElementById('statEmptyCount').textContent + ' / ' + document.querySelector('#rankList .rank:first-child .rank-num')?.textContent);
+
+  // 6. User-controlled names render as text, not HTML.
+  const xssName = '<img src=x onerror="window.__xss=1">';
+  const xssCat = '"><img src=x onerror="window.__xss2=1">';
+  PRODUCTS.push({ id:'xss-test', name:xssName, brand:xssName, type:'粉底液', model:'', shade:'', cat:xssCat, uses:9999, total:9999, last:'', price:1, status:'active', aliases:[] });
+  state.customCats.push(xssCat);
+  renderFilters();
+  renderStats();
+  await wait(250);
+  ok('user names do not inject HTML in stats or filters', !window.__xss && !window.__xss2 && !document.querySelector('#productFilters img, #rankList img, #legend img, #insight img') && document.getElementById('rankList').textContent.includes(xssName) && document.getElementById('productFilters').textContent.includes(xssCat), String(window.__xss) + ' / ' + String(window.__xss2));
+  const productsBackup = PRODUCTS.slice(0, -1);
+  state.customCats = state.customCats.filter(cat => cat !== xssCat);
+  PRODUCTS.length = 0;
+  PRODUCTS.push(...productsBackup);
+  state.filter = '全部';
+  renderFilters();
+  renderProducts();
+  renderStats();
+
+  // 7. Deleting every product leaves an empty state instead of NaN / stale chart.
+  PRODUCTS.length = 0;
+  state.customCats = [];
+  renderStats();
+  const emptyInsight = document.getElementById('insight').textContent;
+  ok('empty products stats avoid NaN and stale charts', !emptyInsight.includes('NaN') && !!document.querySelector('#legend .empty-note') && !String(document.getElementById('donut').style.background).includes('conic-gradient'), emptyInsight.replace(/\s+/g, ' ').trim() + ' / ' + document.getElementById('donut').style.background);
 
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;

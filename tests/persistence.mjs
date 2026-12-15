@@ -36,6 +36,7 @@ const testBlock = `
   await wait(800);
   const out = JSON.parse(sessionStorage.getItem('persistence-out') || '[]');
   const ok = (name, condition, extra) => out.push((condition ? 'PASS ' : 'FAIL ') + name + (extra ? ' :: ' + extra : ''));
+  const todayISO = () => { const d = new Date(); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
   if (stage === '1') {
     const saved = JSON.parse(localStorage.getItem('sishi-products') || '[]');
     const savedWears = JSON.parse(localStorage.getItem('sishi-wears') || '[]');
@@ -65,13 +66,13 @@ const testBlock = `
   ok('cleared history survives reload', Array.isArray(clearedWears) && clearedWears.length === 0 && state.wears.length === 0, 'stored=' + (Array.isArray(clearedWears) ? clearedWears.length : 'null') + ' state=' + state.wears.length);
   ok('cleared history resets product usage', !!clearedProduct && clearedProduct.uses === 0 && clearedProduct.total === 0, clearedProduct ? clearedProduct.uses + '/' + clearedProduct.total : 'missing');
   ok('cleared history keeps the product list', clearedProducts.some(p => p.brand === 'PERSIST-TEST'), 'saved=' + clearedProducts.length);
-  ok('cleared progress is stored', clearedProgress.cleared === true && clearedProgress.monthCount === 0 && clearedProgress.yearCount === 0, JSON.stringify(clearedProgress));
+  ok('cleared progress is stored', clearedProgress.cleared === true && clearedProgress.monthCount === 0 && clearedProgress.yearCount === 0 && Array.isArray(clearedProgress.months) && clearedProgress.months.every(v => v === 0) && clearedProgress.todayISO === todayISO(), JSON.stringify(clearedProgress));
   state.statsYear = 2026;
   renderStats();
-  ok('cleared stats show zero for this year', document.getElementById('statYear').textContent === '0' && [...document.querySelectorAll('#bars .bar')].every(b => b.dataset.h === '3'), document.getElementById('statYear').textContent);
+  ok('cleared stats show zero for this year', document.getElementById('statYear').textContent === '0' && document.getElementById('statPeak').textContent.includes('还没有记录') && [...document.querySelectorAll('#bars .bar')].every(b => b.dataset.h === '3'), document.getElementById('statYear').textContent + ' / ' + document.getElementById('statPeak').textContent);
   state.statsYear = 'all';
   renderStats();
-  ok('cleared stats show zero for all time', document.getElementById('statYear').textContent === '0' && [...document.querySelectorAll('#bars .bar')].every(b => b.dataset.h === '3'), document.getElementById('statYear').textContent);
+  ok('cleared stats show zero for all time', document.getElementById('statYear').textContent === '0' && document.getElementById('statPeak').textContent.includes('还没有记录') && [...document.querySelectorAll('#bars .bar')].every(b => b.dataset.h === '3'), document.getElementById('statYear').textContent + ' / ' + document.getElementById('statPeak').textContent);
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;
   document.title = 'TESTS ' + passed + '/' + out.length;

@@ -68,12 +68,14 @@ setTimeout(async () => {
   // 7. Drag the sheet grab down to close.
   document.querySelector('#heroLog').click();
   await wait(380);
+  ok('open sheet makes the background inert', document.querySelector('.screens').inert === true && document.querySelector('#logSheet').inert === false, String(document.querySelector('.screens').inert));
   const grab = document.querySelector('#logSheet .sheet-grab');
   grab.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientY: 300, pointerId: 2 }));
   grab.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientY: 430, pointerId: 2 }));
   grab.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientY: 430, pointerId: 2 }));
   await wait(100);
   ok('drag closes sheet', !document.querySelector('#logSheet').classList.contains('open'));
+  ok('closing sheet restores the background', document.querySelector('.screens').inert === false, String(document.querySelector('.screens').inert));
 
   // 8. Tab glide and stats entrance.
   document.querySelector('[data-target="stats"]').click();

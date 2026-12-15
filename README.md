@@ -355,7 +355,7 @@ node tests/update-contract.mjs
 node tests/persistence.mjs
 ```
 
-`prototype-regression.mjs` 覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块，也检查添加产品表单的字体、字号、状态下拉箭头和日期占位态。`prototype-motion.mjs` 覆盖欢迎页、翻页关闭、欢迎入口删除、资料编辑、头像选择/上传入口、Hero 猫猫、ripple、弹层下拉关闭、Tab 滑片和统计入场。`desktop-layout.mjs` 检查桌面宽版、今日三个板块三行排列、产品双列、关闭弹层不可见和无横向溢出。`update-contract.mjs` 检查 `version.json` 与 HTML meta 一致，避免更新检测进入重载循环。`persistence.mjs` 会添加一个产品、一条记录，刷新后检查它们还在。默认使用本机 Chrome；其他路径可这样指定：
+`prototype-regression.mjs` 覆盖记录编辑、同品类多产品、最近使用日期、产品删除、分类统计和统计页四板块，也检查添加产品表单的字体、字号、状态下拉箭头和日期占位态、真实今天日期、局部妆容转正式妆容的次数变化、用户输入转义，以及删除全部产品后的空状态。`prototype-motion.mjs` 覆盖欢迎页、翻页关闭、欢迎入口删除、资料编辑、头像选择/上传入口、Hero 猫猫、ripple、弹层下拉关闭、Tab 滑片和统计入场。`desktop-layout.mjs` 检查桌面宽版、今日三个板块三行排列、产品双列、关闭弹层不可见和无横向溢出。`update-contract.mjs` 检查 `version.json` 与 HTML meta 一致，避免更新检测进入重载循环。`persistence.mjs` 会添加一个产品、一条记录，刷新后检查它们还在。默认使用本机 Chrome；其他路径可这样指定：
 
 ```bash
 CHROME="/path/to/Google Chrome" node tests/prototype-regression.mjs

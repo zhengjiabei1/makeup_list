@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-7">
+<meta name="app-version" content="2026.12.13-8">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -3119,6 +3119,15 @@
   const PRODUCTS_KEY = 'sishi-products';
   const WEARS_KEY = 'sishi-wears';
   const PROGRESS_KEY = 'sishi-progress';
+  const TODAY = new Date();
+  TODAY.setHours(0, 0, 0, 0);
+  const TODAY_YEAR = TODAY.getFullYear();
+  const TODAY_MONTH = TODAY.getMonth();
+  const TODAY_DAY = TODAY.getDate();
+  const pad2 = n => String(n).padStart(2, '0');
+  const TODAY_ISO = `${TODAY_YEAR}-${pad2(TODAY_MONTH + 1)}-${pad2(TODAY_DAY)}`;
+  const TODAY_MD = `${pad2(TODAY_MONTH + 1)}.${pad2(TODAY_DAY)}`;
+  const TODAY_SHORT = `${TODAY_MONTH + 1}.${TODAY_DAY}`;
   function loadStore(key, fallback = null) {
     try {
       const raw = localStorage.getItem(key);
@@ -3239,7 +3248,8 @@
     historyCleared: false,
     monthCount: 0,
     yearCount: 70,
-    statsYear: 2026,
+    months: [6, 5, 3, 3, 4, 6, 4, 5, 6, 10, 18, 0],
+    statsYear: TODAY_YEAR,
     editingWearIndex: null,
     selected: new Set(),
     theme: null,
@@ -3249,8 +3259,8 @@
     reminders: loadReminders(),
     catPanelOpen: false,
     searchOpen: false,
-    calendarYear: 2026,
-    calendarMonth: 11,
+    calendarYear: TODAY_YEAR,
+    calendarMonth: TODAY_MONTH,
     wearISO: null,
     detailId: null,
     editingProductId: null,
@@ -3270,17 +3280,31 @@
 
   const savedWears = loadArray(WEARS_KEY);
   if (savedWears) {
-    state.wears = savedWears.filter(w => w && typeof w === 'object' && typeof w.iso === 'string');
+    state.wears = savedWears.filter(w => w && typeof w === 'object' && typeof w.iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(w.iso) && !Number.isNaN(parseISO(w.iso).getTime()));
   }
   const savedProgress = loadStore(PROGRESS_KEY);
   if (savedProgress && typeof savedProgress === 'object') {
-    if (Number.isFinite(savedProgress.monthCount)) state.monthCount = savedProgress.monthCount;
-    if (Number.isFinite(savedProgress.yearCount)) state.yearCount = savedProgress.yearCount;
-    if (typeof savedProgress.todayLogged === 'boolean') state.todayLogged = savedProgress.todayLogged;
+    if (Number.isFinite(savedProgress.year) && savedProgress.year !== TODAY_YEAR) {
+      state.monthCount = 0;
+      state.yearCount = 0;
+      state.todayLogged = false;
+      state.months = Array(12).fill(0);
+    } else {
+      if (Number.isFinite(savedProgress.monthCount)) state.monthCount = savedProgress.monthCount;
+      if (Number.isFinite(savedProgress.yearCount)) state.yearCount = savedProgress.yearCount;
+      if (typeof savedProgress.todayLogged === 'boolean') state.todayLogged = savedProgress.todayLogged;
+    }
     if (savedProgress.cleared === true) {
       state.historyCleared = true;
+      state.months = Array(12).fill(0);
       Object.keys(STATS_YEARS).forEach(y => { STATS_YEARS[y] = { count: 0, months: Array(12).fill(0) }; });
+    } else if (Array.isArray(savedProgress.months) && savedProgress.months.length === 12 && savedProgress.months.every(Number.isFinite)) {
+      state.months = savedProgress.months.map(v => Math.max(0, v));
+    } else if (Number.isFinite(savedProgress.monthCount)) {
+      // 旧进度没有 months：把当时记录的次数放回当前月
+      state.months[TODAY_MONTH] = Math.max(0, state.monthCount);
     }
+    if (savedProgress.todayISO !== TODAY_ISO) state.todayLogged = false;
   }
 
   function persistProducts() {
@@ -3292,8 +3316,17 @@
     catch (e) { try { toast(t('storage.full')); } catch (_) {} }
   }
   function persistProgress() {
-    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ monthCount: state.monthCount, yearCount: state.yearCount, todayLogged: state.todayLogged, cleared: state.historyCleared })); }
-    catch (e) { try { toast(t('storage.full')); } catch (_) {} }
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+        monthCount: state.monthCount,
+        yearCount: state.yearCount,
+        months: state.months,
+        year: TODAY_YEAR,
+        todayLogged: state.todayLogged,
+        todayISO: TODAY_ISO,
+        cleared: state.historyCleared
+      }));
+    } catch (e) { try { toast(t('storage.full')); } catch (_) {} }
   }
 
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -3339,14 +3372,14 @@
       'stats.looksTitle': '化妆次数统计', 'stats.productsTitle': '产品使用次数统计',
       'stats.productsCard': '产品', 'stats.usage': '使用次数',
       'stats.summaryTitle': '信息小结', 'stats.infoTitle': '产品信息统计',
-      'stats.peak': '化妆次数最多月份<br><b>{month}（{count}次）</b>', 'stats.peakAll': '化妆次数最多月份<br><b>{month}（{count}次）</b>', 'stats.looks': '次',
+      'stats.peak': '化妆次数最多月份<br><b>{month}（{count}次）</b>', 'stats.peakAll': '化妆次数最多月份<br><b>{month}（{count}次）</b>', 'stats.peakEmpty': '还没有记录', 'stats.looks': '次',
       'stats.categories': '分类占比', 'stats.empty': '空瓶', 'stats.emptySince': '2023 年至今',
       'stats.insight.k.count': '次数', 'stats.insight.k.peak': '节奏', 'stats.insight.k.top': '爱用', 'stats.insight.k.cat': '类别', 'stats.insight.k.cost': '成本',
       'stats.insight.count': '今年目前 <b>{count}</b> 次',
       'stats.insight.countAll': '所有年份 <b>{count}</b> 次',
       'stats.insight.countYear': '{year}年 <b>{count}</b> 次',
       'stats.insight.peak': '{year}年在{month}最活跃，<b>{count}</b>次',
-      'stats.insight.peakAll': '所有年份在{month}最活跃，<b>{count}</b>次',
+      'stats.insight.peakAll': '所有年份在{month}最活跃，<b>{count}</b>次', 'stats.insight.peakEmpty': '还没有记录',
       'stats.insight.top': '最常拿起 <b>{name}</b>，<b>{count}</b> 次',
       'stats.insight.cat': '<b>{cat}</b> 占拥有产品 <b>{pct}%</b>',
       'stats.insight.costHigh': '单次最高 <b>{name}</b> ¥{cost}',
@@ -3443,14 +3476,14 @@
       'stats.looksTitle': 'Makeup count', 'stats.productsTitle': 'Product usage',
       'stats.productsCard': 'Products', 'stats.usage': 'Uses',
       'stats.summaryTitle': 'Summary', 'stats.infoTitle': 'Product info',
-      'stats.peak': 'Busiest month<br><b>{month} ({count} looks)</b>', 'stats.peakAll': 'Busiest month<br><b>{month} ({count} looks)</b>', 'stats.looks': 'looks',
+      'stats.peak': 'Busiest month<br><b>{month} ({count} looks)</b>', 'stats.peakAll': 'Busiest month<br><b>{month} ({count} looks)</b>', 'stats.peakEmpty': 'No records yet', 'stats.looks': 'looks',
       'stats.categories': 'Category mix', 'stats.empty': 'Empties', 'stats.emptySince': 'Since 2023',
       'stats.insight.k.count': 'Logged', 'stats.insight.k.peak': 'Rhythm', 'stats.insight.k.top': 'Favorite', 'stats.insight.k.cat': 'Mix', 'stats.insight.k.cost': 'Cost',
       'stats.insight.count': '<b>{count}</b> looks so far this year',
       'stats.insight.countAll': 'All years · <b>{count}</b> looks',
       'stats.insight.countYear': '{year} · <b>{count}</b> looks',
       'stats.insight.peak': '{year} was busiest in {month}, with <b>{count}</b> looks',
-      'stats.insight.peakAll': 'All years were busiest in {month}, with <b>{count}</b> looks',
+      'stats.insight.peakAll': 'All years were busiest in {month}, with <b>{count}</b> looks', 'stats.insight.peakEmpty': 'No records yet',
       'stats.insight.top': 'Most reached for: <b>{name}</b>, <b>{count}</b> times',
       'stats.insight.cat': '<b>{cat}</b> is <b>{pct}%</b> of owned products',
       'stats.insight.costHigh': 'Highest <b>{name}</b> ¥{cost}',
@@ -3547,14 +3580,14 @@
       'stats.looksTitle': 'メイク回数', 'stats.productsTitle': 'アイテム使用回数',
       'stats.productsCard': 'アイテム', 'stats.usage': '使用回数',
       'stats.summaryTitle': 'まとめ', 'stats.infoTitle': 'アイテム情報',
-      'stats.peak': '最多の月<br><b>{month}（{count}回）</b>', 'stats.peakAll': '最多の月<br><b>{month}（{count}回）</b>', 'stats.looks': '回',
+      'stats.peak': '最多の月<br><b>{month}（{count}回）</b>', 'stats.peakAll': '最多の月<br><b>{month}（{count}回）</b>', 'stats.peakEmpty': 'まだ記録がありません', 'stats.looks': '回',
       'stats.categories': 'カテゴリ比率', 'stats.empty': '完使い', 'stats.emptySince': '2023年から',
       'stats.insight.k.count': '回数', 'stats.insight.k.peak': 'ペース', 'stats.insight.k.top': '愛用', 'stats.insight.k.cat': '分類', 'stats.insight.k.cost': 'コスト',
       'stats.insight.count': '今年これまで <b>{count}</b>回',
       'stats.insight.countAll': '全期間 <b>{count}</b>回',
       'stats.insight.countYear': '{year}年 <b>{count}</b>回',
       'stats.insight.peak': '{year}年は{month}が最多、<b>{count}</b>回',
-      'stats.insight.peakAll': '全期間は{month}が最多、<b>{count}</b>回',
+      'stats.insight.peakAll': '全期間は{month}が最多、<b>{count}</b>回', 'stats.insight.peakEmpty': 'まだ記録がありません',
       'stats.insight.top': '一番使ったのは <b>{name}</b>、<b>{count}</b>回',
       'stats.insight.cat': '<b>{cat}</b> が所有アイテムの <b>{pct}%</b>',
       'stats.insight.costHigh': '最高 <b>{name}</b> ¥{cost}',
@@ -3651,14 +3684,14 @@
       'stats.looksTitle': '메이크업 횟수', 'stats.productsTitle': '제품 사용 횟수',
       'stats.productsCard': '제품', 'stats.usage': '사용 횟수',
       'stats.summaryTitle': '요약', 'stats.infoTitle': '제품 정보',
-      'stats.peak': '가장 많은 달<br><b>{month} ({count}회)</b>', 'stats.peakAll': '가장 많은 달<br><b>{month} ({count}회)</b>', 'stats.looks': '회',
+      'stats.peak': '가장 많은 달<br><b>{month} ({count}회)</b>', 'stats.peakAll': '가장 많은 달<br><b>{month} ({count}회)</b>', 'stats.peakEmpty': '아직 기록이 없어요', 'stats.looks': '회',
       'stats.categories': '카테고리 비중', 'stats.empty': '공병', 'stats.emptySince': '2023년부터',
       'stats.insight.k.count': '횟수', 'stats.insight.k.peak': '리듬', 'stats.insight.k.top': '애용', 'stats.insight.k.cat': '분류', 'stats.insight.k.cost': '비용',
       'stats.insight.count': '올해 지금까지 <b>{count}</b>회',
       'stats.insight.countAll': '전체 기간 <b>{count}</b>회',
       'stats.insight.countYear': '{year}년 <b>{count}</b>회',
       'stats.insight.peak': '{year}년은 {month}에 가장 많았어요, <b>{count}</b>회',
-      'stats.insight.peakAll': '전체 기간은 {month}에 가장 많았어요, <b>{count}</b>회',
+      'stats.insight.peakAll': '전체 기간은 {month}에 가장 많았어요, <b>{count}</b>회', 'stats.insight.peakEmpty': '아직 기록이 없어요',
       'stats.insight.top': '가장 많이 쓴 제품은 <b>{name}</b>, <b>{count}</b>회',
       'stats.insight.cat': '<b>{cat}</b>이(가) 보유 제품의 <b>{pct}%</b>',
       'stats.insight.costHigh': '최고 <b>{name}</b> ¥{cost}',
@@ -4252,8 +4285,8 @@
   function setAppInert(on) {
     const targets = [$('.appbar'), $('.screens'), $('.tabbar'), ...$$('.sheet')].filter(Boolean);
     targets.forEach(el => {
-      const keepSheetInert = el.classList.contains('sheet') && !el.classList.contains('open');
-      const inert = on || keepSheetInert;
+      const isSheet = el.classList.contains('sheet');
+      const inert = isSheet ? !el.classList.contains('open') : on;
       if ('inert' in el) el.inert = inert;
       else {
         if (inert) el.setAttribute('aria-hidden', 'true');
@@ -4261,6 +4294,11 @@
         el.style.pointerEvents = inert ? 'none' : '';
       }
     });
+  }
+  function syncModalInert() {
+    const welcomeOpen = !!($('#welcome') && !$('#welcome').hidden);
+    const sheetOpen = !!$('.sheet.open');
+    setAppInert(welcomeOpen || sheetOpen);
   }
   function showWelcome(force = false, instant = false) {
     const welcome = $('#welcome');
@@ -4281,7 +4319,7 @@
       void welcome.offsetWidth;
       welcome.classList.add('show');
     }
-    setAppInert(true);
+    syncModalInert();
     setTimeout(() => $('#welcomePage')?.focus({ preventScroll: true }), 380);
     haptic(8);
   }
@@ -4294,7 +4332,7 @@
       welcome.hidden = true;
       welcome.classList.remove('show', 'leaving', 'revealing');
       $('#welcomePage')?.classList.remove('turning');
-      setAppInert(false);
+      syncModalInert();
       applyPendingUpdateSoon();
       return;
     }
@@ -4303,7 +4341,7 @@
       welcome.hidden = true;
       welcome.classList.remove('show', 'leaving', 'revealing');
       $('#welcomePage')?.classList.remove('turning');
-      setAppInert(false);
+      syncModalInert();
       applyPendingUpdateSoon();
       ($('.tab.active') || $('#heroLog'))?.focus?.({ preventScroll: true });
     }, 420);
@@ -4623,10 +4661,14 @@
   let appUpdatePending = false;
   let appUpdateReloading = false;
   let swRegistration = null;
+  let userInteracted = false;
+  ['pointerdown', 'keydown', 'touchstart', 'input'].forEach(type => {
+    window.addEventListener(type, () => { userInteracted = true; }, { capture: true, passive: true, once: true });
+  });
   function canReloadForUpdate() {
     const welcome = $('#welcome');
     const welcomeOpen = welcome && !welcome.hidden && welcome.classList.contains('show');
-    const interacted = navigator.userActivation && navigator.userActivation.hasBeenActive;
+    const interacted = userInteracted || (navigator.userActivation && navigator.userActivation.hasBeenActive);
     // 只有还没操作过、也没有弹层时才静默更新；一旦用户点过任何东西就走更新条，避免覆盖输入。
     return !document.querySelector('.sheet.open') && !welcomeOpen && !interacted;
   }
@@ -4661,6 +4703,7 @@
     sheet.setAttribute('aria-hidden', 'false');
     sheet.removeAttribute('inert');
     $('#scrim').classList.add('open');
+    syncModalInert();
     if (id === '#logSheet') {
       renderThemeChips();
       renderSheetGroups();
@@ -4681,6 +4724,7 @@
       s.setAttribute('inert', '');
     });
     $('#scrim').classList.remove('open');
+    syncModalInert();
     if (restoreFocus) {
       if (wasOpen && sheetReturnFocus && document.contains(sheetReturnFocus)) {
         sheetReturnFocus.focus({ preventScroll: true });
@@ -4803,6 +4847,13 @@
   function productText(p) {
     return [p.name, p.brand, p.type, p.model, p.shade, p.cat, catLabel(p.cat), ...(p.aliases || [])].join(' ').toLowerCase();
   }
+  function recomputeProductLast(p) {
+    const dates = state.wears
+      .filter(w => Array.isArray(w.ids) && w.ids.includes(p.id) && typeof w.date === 'string' && w.date)
+      .map(w => w.date)
+      .sort((a, b) => monthDayKey(b) - monthDayKey(a));
+    p.last = dates[0] || '';
+  }
   function saveLog() {
     const editingIndex = state.editingWearIndex;
     const editingWear = editingIndex != null ? state.wears[editingIndex] : null;
@@ -4816,12 +4867,15 @@
     if (editingWear) {
       const oldIds = new Set(editingWear.ids || []);
       const newIds = new Set(ids);
+      const wasCounted = editingWear.type !== 'conceal';
+      const removedIds = [];
       oldIds.forEach(id => {
         if (newIds.has(id)) return;
         const p = byId(id);
         if (!p) return;
         p.uses = Math.max(0, p.uses - 1);
         p.total = Math.max(0, p.total - 1);
+        removedIds.push(id);
       });
       newIds.forEach(id => {
         if (oldIds.has(id)) return;
@@ -4834,11 +4888,31 @@
         }
       });
       editingWear.ids = ids;
+      removedIds.forEach(id => {
+        const p = byId(id);
+        if (p && editingWear.date && p.last === editingWear.date) recomputeProductLast(p);
+      });
       const deletedNames = (editingWear.deletedProducts || []).map(d => d.name);
       editingWear.title = [...names, ...deletedNames].join(' · ') || t('recent.conceal');
       editingWear.theme = selectedTheme;
       editingWear.note = note || null;
-      editingWear.type = ids.length ? 'makeup' : 'conceal';
+      const nextType = ids.length ? 'makeup' : 'conceal';
+      const nowCounted = nextType !== 'conceal';
+      editingWear.type = nextType;
+      if (wasCounted !== nowCounted) {
+        const delta = nowCounted ? 1 : -1;
+        const d = parseISO(editingWear.iso);
+        if (d.getFullYear() === TODAY_YEAR) {
+          state.yearCount = Math.max(0, state.yearCount + delta);
+          state.months[d.getMonth()] = Math.max(0, (state.months[d.getMonth()] || 0) + delta);
+          if (d.getMonth() === TODAY_MONTH) state.monthCount = Math.max(0, state.monthCount + delta);
+        } else if (STATS_YEARS[d.getFullYear()]) {
+          const y = STATS_YEARS[d.getFullYear()];
+          y.count = Math.max(0, y.count + delta);
+          y.months[d.getMonth()] = Math.max(0, y.months[d.getMonth()] + delta);
+        }
+        state.todayLogged = state.wears.some(w => w.iso === TODAY_ISO && w.type !== 'conceal');
+      }
       state.editingWearIndex = null;
       $('#saveLog').textContent = t('log.save');
       closeSheets();
@@ -4855,7 +4929,7 @@
       return;
     }
     state.wears.unshift({
-      iso: '2026-12-02', date: '12.02', weekday: '周三',
+      iso: TODAY_ISO, date: TODAY_MD, weekday: weekdayText(TODAY),
       title: names.join(' · '),
       ids,
       type: 'makeup',
@@ -4867,13 +4941,14 @@
       const p = byId(id);
       p.uses += 1;
       p.total += 1;
-      p.last = '12.02';
+      p.last = TODAY_MD;
     });
     state.monthCount += 1;
     state.yearCount += 1;
+    state.months[TODAY_MONTH] = (state.months[TODAY_MONTH] || 0) + 1;
     state.todayLogged = true;
-    state.calendarYear = 2026;
-    state.calendarMonth = 11;
+    state.calendarYear = TODAY_YEAR;
+    state.calendarMonth = TODAY_MONTH;
     closeSheets();
     renderToday();
     renderCalendar();
@@ -4891,7 +4966,7 @@
 
   // hero
   function renderToday() {
-    const day = new Date(2026, 11, 2);
+    const day = TODAY;
     $('#heroDate').textContent = dateStampText(day);
     $('#heroWeekday').textContent = weekdayText(day);
     $('#heroBtnText').textContent = state.todayLogged ? t('today.btnAgain') : t('today.btnLog');
@@ -4931,7 +5006,7 @@
       const date = new Date(y, m, d);
       const iso = isoOf(date);
       const has = logged.has(iso);
-      const isToday = iso === '2026-12-02';
+      const isToday = iso === TODAY_ISO;
       const label = dateHeaderText(date);
       html += `<button class="cal-day${has ? ' has-log' : ''}${isToday ? ' today' : ''}" data-cal-iso="${iso}"${has ? '' : ' disabled'} aria-label="${escapeHtml(label)}"${has ? '' : ' tabindex="-1"'}>${d}</button>`;
     }
@@ -4968,8 +5043,8 @@
   $('#calPrev').addEventListener('click', () => shiftCalendar(-1));
   $('#calNext').addEventListener('click', () => shiftCalendar(1));
   $('#calToday').addEventListener('click', () => {
-    state.calendarYear = 2026;
-    state.calendarMonth = 11;
+    state.calendarYear = TODAY_YEAR;
+    state.calendarMonth = TODAY_MONTH;
     renderCalendar();
   });
   $('#calendarGrid').addEventListener('click', e => {
@@ -5009,7 +5084,7 @@
       const theme = themeLabel(w.theme) || (w.type === 'conceal' ? t('recent.conceal') : t('recent.noTheme'));
       const countValue = wearProductCount(w);
       const count = countValue ? t('today.productsCount', { count: countValue }) : t('recent.noProducts');
-      return `<button class="recent-item" data-wear-iso="${w.iso}">
+      return `<button class="recent-item" data-wear-iso="${escapeHtml(w.iso)}">
         <span class="recent-date"><b>${escapeHtml(dateText(d))}</b><small>${escapeHtml(weekdayText(d))}</small></span>
         <span class="recent-main">
           <span class="recent-top"><b>${escapeHtml(theme)}</b><small>${escapeHtml(count)}</small></span>
@@ -5030,7 +5105,7 @@
     const theme = themeLabel(w.theme) || (w.type === 'conceal' ? t('recent.conceal') : t('recent.noTheme'));
     const countValue = wearProductCount(w);
     const count = countValue ? t('today.productsCount', { count: countValue }) : t('recent.noProducts');
-    return `<button class="recent-item history-item" data-history-iso="${w.iso}" type="button">
+    return `<button class="recent-item history-item" data-history-iso="${escapeHtml(w.iso)}" type="button">
       <span class="recent-date"><b>${escapeHtml(dateText(d))}</b><small>${escapeHtml(weekdayText(d))}</small></span>
       <span class="recent-main">
         <span class="recent-top"><b>${escapeHtml(theme)}</b><small>${escapeHtml(count)}</small></span>
@@ -5044,6 +5119,7 @@
     state.wears = [];
     state.monthCount = 0;
     state.yearCount = 0;
+    state.months = Array(12).fill(0);
     state.todayLogged = false;
     state.historyCleared = true;
     state.editingWearIndex = null;
@@ -5166,8 +5242,9 @@
   function isIdle(p) {
     if (p.status !== 'active' || !p.last) return false;
     const [m, d] = p.last.split('.').map(Number);
-    const last = new Date(2026, m - 1, d);
-    const days = (new Date(2026, 11, 2) - last) / 86400000;
+    let last = new Date(TODAY_YEAR, m - 1, d);
+    if (last > TODAY) last = new Date(TODAY_YEAR - 1, m - 1, d);
+    const days = (TODAY - last) / 86400000;
     return days >= 90;
   }
 
@@ -5180,7 +5257,7 @@
       { value: '吃灰', label: t('filter.idle'), count: PRODUCTS.filter(isIdle).length }
     ];
     $('#productFilters').innerHTML = cats.map(c =>
-      `<button class="chip-filter ${state.filter === c.value ? 'active' : ''}" data-filter="${c.value}">${c.label}<span class="chip-count">${comma[0]}${c.count}${comma[1]}</span></button>`
+      `<button class="chip-filter ${state.filter === c.value ? 'active' : ''}" data-filter="${escapeHtml(c.value)}">${escapeHtml(c.label)}<span class="chip-count">${comma[0]}${c.count}${comma[1]}</span></button>`
     ).join('');
     $$('#productFilters [data-filter]').forEach(b => b.addEventListener('click', () => {
       state.filter = b.dataset.filter;
@@ -5316,7 +5393,7 @@
       return;
     }
     box.innerHTML = items.map((p, i) => `
-      <button class="search-result" style="--i:${i}" data-search-id="${p.id}">
+      <button class="search-result" style="--i:${i}" data-search-id="${escapeHtml(p.id)}">
         ${productArt(p)}
         <span class="search-result-main">
           <b>${escapeHtml(productDisplayName(p))}</b>
@@ -5358,7 +5435,7 @@
       const dates = [];
       if (p.opened) dates.push(`${t('product.opened')} ${displayProductDate(p.opened)}`);
       if (expiry) dates.push(`${t('product.expires')} ${displayProductDate(expiry)}`);
-      return `<button class="product-card" style="--i:${i}" data-id="${p.id}">
+      return `<button class="product-card" style="--i:${i}" data-id="${escapeHtml(p.id)}">
         ${productArt(p)}
         <span class="p-main">
           <span class="p-name">${escapeHtml(productDisplayName(p))}${badge}</span>
@@ -5605,7 +5682,7 @@
       const wasEmpty = editing.status === 'empty';
       Object.assign(editing, {
         name, brand, type, model, shade, cat, price, status,
-        emptyAt: status === 'empty' ? (wasEmpty ? editing.emptyAt : '12.2') : null,
+        emptyAt: status === 'empty' ? (wasEmpty ? editing.emptyAt : TODAY_SHORT) : null,
         uses: usesValue, total: totalValue,
         opened: fromDateInput(openedInput),
         expires: fromDateInput(expiresInput),
@@ -5642,7 +5719,7 @@
       cat,
       price,
       status,
-      emptyAt: status === 'empty' ? '12.2' : null,
+      emptyAt: status === 'empty' ? TODAY_SHORT : null,
       uses: usesValue,
       total: totalValue,
       opened: fromDateInput(openedInput),
@@ -5711,21 +5788,21 @@
         <div>
           <div class="detail-name">${escapeHtml(productDisplayName(p))}</div>
           <div class="detail-meta">${escapeHtml([p.brand, catLabel(p.cat)].filter(Boolean).join(' · ') || t('detail.noBrand'))}</div>
-          <div class="detail-meta" style="margin-top:3px">${p.status === 'empty' ? t('detail.empty') : t('detail.active')}${p.opened ? ' · ' + t('detail.opened', { date: displayProductDate(p.opened) }) : ''}${expiry ? ' · ' + t('detail.expires', { date: displayProductDate(expiry) }) : ''}</div>
+          <div class="detail-meta" style="margin-top:3px">${p.status === 'empty' ? t('detail.empty') : t('detail.active')}${p.opened ? ' · ' + t('detail.opened', { date: escapeHtml(displayProductDate(p.opened)) }) : ''}${expiry ? ' · ' + t('detail.expires', { date: escapeHtml(displayProductDate(expiry)) }) : ''}</div>
         </div>
       </div>
       <div class="detail-stats">
-        <div class="dstat"><b>${p.uses}</b><span>${t('detail.thisYear')}</span></div>
-        <div class="dstat"><b>${p.total}</b><span>${t('detail.total')}</span></div>
-        <div class="dstat"><b>¥${perUse}</b><span>${t('detail.cost')}</span></div>
+        <div class="dstat"><b>${escapeHtml(p.uses)}</b><span>${t('detail.thisYear')}</span></div>
+        <div class="dstat"><b>${escapeHtml(p.total)}</b><span>${t('detail.total')}</span></div>
+        <div class="dstat"><b>¥${escapeHtml(perUse)}</b><span>${t('detail.cost')}</span></div>
       </div>
       <div style="margin-top:18px">
         <div class="detail-row"><span>${t('detail.fields')}</span><b>${escapeHtml([p.type, p.model, p.shade].filter(Boolean).join(' · ') || '—')}</b></div>
-        <div class="detail-row"><span>${t('detail.last')}</span><b>${p.last || '—'}</b></div>
-        <div class="detail-row"><span>${t('detail.together')}</span><b>${together.length ? together.join(' · ') : t('detail.none')}</b></div>
-        <div class="detail-row"><span>${p.replacement ? t('detail.replacement') : t('detail.life')}</span><b>${life}</b></div>
+        <div class="detail-row"><span>${t('detail.last')}</span><b>${escapeHtml(p.last || '—')}</b></div>
+        <div class="detail-row"><span>${t('detail.together')}</span><b>${together.length ? together.map(escapeHtml).join(' · ') : t('detail.none')}</b></div>
+        <div class="detail-row"><span>${p.replacement ? t('detail.replacement') : t('detail.life')}</span><b>${escapeHtml(life)}</b></div>
         <div class="detail-row"><span>${t('detail.status')}</span><b>${p.status === 'empty' ? t('detail.empty') : t('detail.active')}</b></div>
-        <div class="detail-row"><span>${t('detail.price')}</span><b>${p.price ? '¥' + p.price : t('detail.unset')}</b></div>
+        <div class="detail-row"><span>${t('detail.price')}</span><b>${p.price ? '¥' + escapeHtml(p.price) : t('detail.unset')}</b></div>
         ${p.catalogSource === 'openbeautyfacts' ? `<div class="detail-row"><span>${t('detail.source')}</span><b>Open Beauty Facts · ODbL / CC-BY-SA</b></div>` : ''}
       </div>`;
     const emptyBtn = $('#detailEmpty');
@@ -5793,7 +5870,7 @@
     const p = byId(state.detailId);
     if (!p || p.status === 'empty') return;
     p.status = 'empty';
-    p.emptyAt = '12.2';
+    p.emptyAt = TODAY_SHORT;
     persistProducts();
     closeSheets();
     renderProducts();
@@ -5805,16 +5882,15 @@
   // ---------------- stats ----------------
   function renderStats() {
     const allYears = state.statsYear === 'all';
-    const year = allYears ? null : (STATS_YEARS[state.statsYear] ? state.statsYear : 2026);
-    const currentMonths = state.historyCleared ? Array.from({ length: 12 }, (_, i) => i === 11 ? state.monthCount : 0) : [6, 5, 3, 3, 4, 6, 4, 5, 6, 10, 18, state.monthCount];
-    const currentData = { count: state.yearCount, months: currentMonths };
-    const allData = [currentData, STATS_YEARS[2025], STATS_YEARS[2024], STATS_YEARS[2023]];
+    const year = allYears ? null : ((state.statsYear === TODAY_YEAR || STATS_YEARS[state.statsYear]) ? state.statsYear : TODAY_YEAR);
+    const currentData = { count: state.yearCount, months: state.months.slice() };
+    const allData = [currentData, ...Object.keys(STATS_YEARS).map(Number).filter(y => y !== TODAY_YEAR).map(y => STATS_YEARS[y])];
     const yearData = allYears
       ? {
           count: allData.reduce((sum, item) => sum + item.count, 0),
           months: Array.from({ length: 12 }, (_, i) => allData.reduce((sum, item) => sum + item.months[i], 0))
         }
-      : (year === 2026 ? currentData : STATS_YEARS[year]);
+      : (year === TODAY_YEAR ? currentData : STATS_YEARS[year]);
     const yearCount = yearData.count;
     const values = yearData.months;
     $('#statYear').textContent = yearCount;
@@ -5826,20 +5902,20 @@
       void countCard.offsetWidth;
       countCard.classList.add('pop');
     }
-    const peakValue = Math.max(...values, 1);
-    const peakIndex = values.indexOf(peakValue);
+    const peakValue = Math.max(...values, 0);
+    const peakIndex = peakValue ? values.indexOf(peakValue) : 0;
     const peakMonth = LANG === 'en'
-      ? new Intl.DateTimeFormat(locale(), { month: 'short' }).format(new Date(year, peakIndex, 1))
+      ? new Intl.DateTimeFormat(locale(), { month: 'short' }).format(new Date(year ?? TODAY_YEAR, peakIndex, 1))
       : LANG === 'ko'
         ? `${peakIndex + 1}월`
         : `${peakIndex + 1}月`;
-    $('#statPeak').innerHTML = t(allYears ? 'stats.peakAll' : 'stats.peak', { month: peakMonth, count: peakValue });
+    $('#statPeak').innerHTML = peakValue ? t(allYears ? 'stats.peakAll' : 'stats.peak', { month: peakMonth, count: peakValue }) : escapeHtml(t('stats.peakEmpty'));
     const max = Math.max(...values, 1);
     $('#bars').innerHTML = values.map((v, i) => {
       const h = v ? Math.max(6, v / max * 84) : 3;
       return `
       <div class="bar-wrap">
-        <div class="bar ${!allYears && year === 2026 && i === 11 ? 'current' : ''}" data-h="${h}" style="height:${MOTION ? 0 : h}px"></div>
+        <div class="bar ${!allYears && year === TODAY_YEAR && i === TODAY_MONTH ? 'current' : ''}" data-h="${h}" style="height:${MOTION ? 0 : h}px"></div>
         <span class="bar-label">${i + 1}</span>
       </div>`;
     }).join('');
@@ -5856,17 +5932,17 @@
     const top = sorted.slice(0, 6);
     const topProduct = sorted[0];
     const topMax = top[0]?.uses || 1;
-    $('#rankList').innerHTML = top.map((p, i) => {
+    $('#rankList').innerHTML = top.length ? top.map((p, i) => {
       const w = p.uses / topMax * 100;
       return `
       <div class="rank" style="--i:${i}">
         ${productArt(p, 'rank-art')}
-        <span class="rank-name">${p.name}</span>
+        <span class="rank-name">${escapeHtml(p.name)}</span>
         <span class="rank-track"><span class="rank-fill" data-w="${w}" style="width:${MOTION ? 0 : w}%"></span></span>
         <span class="rank-num">${p.uses}</span>
       </div>`;
-    }).join('');
-    if (MOTION) {
+    }).join('') : `<div class="empty-note">${escapeHtml(t('products.none'))}</div>`;
+    if (MOTION && top.length) {
       setTimeout(() => {
         $$('#rankList .rank-fill').forEach((fill, i) => {
           fill.style.transitionDelay = `${i * 26}ms`;
@@ -5877,32 +5953,39 @@
 
     const cats = allCats().filter(cat => PRODUCTS.some(p => p.cat === cat));
     const counts = cats.map(c => PRODUCTS.filter(p => p.cat === c).length);
+    const hasCats = cats.length > 0;
     const total = counts.reduce((a, b) => a + b, 0) || 1;
-    const topCatIndex = counts.indexOf(Math.max(...counts));
-    const topCat = cats[topCatIndex];
-    const topCatPct = Math.round(counts[topCatIndex] / total * 100);
+    const topCatIndex = hasCats ? counts.indexOf(Math.max(...counts)) : -1;
+    const topCat = hasCats ? cats[topCatIndex] : null;
+    const topCatPct = hasCats ? Math.round(counts[topCatIndex] / total * 100) : 0;
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     const m = accent.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
     const rgb = m ? `${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}` : '184, 94, 122';
     const alphas = [1, .78, .58, .42, .3, .22, .14];
-    let acc = 0;
-    const segs = cats.map((c, i) => {
-      const start = acc / total * 100;
-      acc += counts[i];
-      const end = acc / total * 100;
-      return `rgba(${rgb}, ${alphas[i % alphas.length]}) ${start}% ${end}%`;
-    });
-    $('#donut').style.background = `conic-gradient(${segs.join(',')})`;
-    if (MOTION) {
-      const donut = $('#donut');
+    const donut = $('#donut');
+    const legend = $('#legend');
+    if (!hasCats) {
+      donut.style.background = 'var(--soft)';
+      legend.innerHTML = `<div class="empty-note">${escapeHtml(t('products.none'))}</div>`;
+    } else {
+      let acc = 0;
+      const segs = cats.map((c, i) => {
+        const start = acc / total * 100;
+        acc += counts[i];
+        const end = acc / total * 100;
+        return `rgba(${rgb}, ${alphas[i % alphas.length]}) ${start}% ${end}%`;
+      });
+      donut.style.background = `conic-gradient(${segs.join(',')})`;
+      legend.innerHTML = cats.map((c, i) => {
+        const pct = Math.round(counts[i] / total * 100);
+        return `<div class="legend-item"><i style="background:rgba(${rgb}, ${alphas[i % alphas.length]})"></i>${escapeHtml(catLabel(c))} ${counts[i]} · ${pct}%</div>`;
+      }).join('');
+    }
+    if (MOTION && hasCats) {
       donut.classList.remove('pop');
       void donut.offsetWidth;
       donut.classList.add('pop');
     }
-    $('#legend').innerHTML = cats.map((c, i) => {
-      const pct = Math.round(counts[i] / total * 100);
-      return `<div class="legend-item"><i style="background:rgba(${rgb}, ${alphas[i % alphas.length]})"></i>${catLabel(c)} ${counts[i]} · ${pct}%</div>`;
-    }).join('');
 
     const costPool = PRODUCTS.filter(p => p.uses >= 5 && Number(p.price) > 0);
     const perUse = p => p.price / p.uses;
@@ -5915,17 +5998,17 @@
           ? t('stats.insight.countAll', { count: yearCount })
           : t('stats.insight.countYear', { year, count: yearCount })
       },
-      { k: t('stats.insight.k.peak'), v: t(allYears ? 'stats.insight.peakAll' : 'stats.insight.peak', { year, month: peakMonth, count: peakValue }) },
-      { k: t('stats.insight.k.top'), v: t('stats.insight.top', { name: topProduct ? topProduct.name : '—', count: topProduct ? topProduct.uses : 0 }) },
-      { k: t('stats.insight.k.cat'), v: t('stats.insight.cat', { cat: catLabel(topCat), pct: topCatPct }) }
+      { k: t('stats.insight.k.peak'), v: peakValue ? t(allYears ? 'stats.insight.peakAll' : 'stats.insight.peak', { year, month: peakMonth, count: peakValue }) : escapeHtml(t('stats.insight.peakEmpty')) },
+      { k: t('stats.insight.k.top'), v: t('stats.insight.top', { name: topProduct ? escapeHtml(topProduct.name) : '—', count: topProduct ? topProduct.uses : 0 }) },
+      { k: t('stats.insight.k.cat'), v: topCat ? t('stats.insight.cat', { cat: escapeHtml(catLabel(topCat)), pct: topCatPct }) : '—' }
     ];
     if (costHigh && costLow) {
       const high = {
-        name: productShortName(costHigh),
+        name: escapeHtml(productShortName(costHigh)),
         cost: perUse(costHigh).toFixed(1)
       };
       const low = {
-        name: productShortName(costLow),
+        name: escapeHtml(productShortName(costLow)),
         cost: perUse(costLow).toFixed(1)
       };
       items.push({
@@ -5934,6 +6017,13 @@
       });
     }
     $('#insight').innerHTML = `<ul class="insight-list">${items.map(item => `<li><span class="insight-k">${item.k}</span><span>${item.v}</span></li>`).join('')}</ul>`;
+  }
+  function renderStatsYearOptions() {
+    const select = document.getElementById('statsYear');
+    if (!select) return;
+    const years = [...new Set([TODAY_YEAR, 2025, 2024, 2023])].sort((a, b) => b - a);
+    select.innerHTML = years.map(y => `<option value="${y}" data-year${y === state.statsYear ? ' selected' : ''}>${y}</option>`).join('')
+      + `<option value="all"${state.statsYear === 'all' ? ' selected' : ''}>${escapeHtml(t('stats.allYears'))}</option>`;
   }
   function syncStatsYearDisplay() {
     const select = document.getElementById('statsYear');
@@ -5945,7 +6035,7 @@
   $('#statsYear').addEventListener('change', e => {
     const raw = e.target.value;
     state.statsYear = raw === 'all' ? 'all' : Number(raw);
-    if (state.statsYear !== 'all' && state.statsYear !== 2026 && !STATS_YEARS[state.statsYear]) return;
+    if (state.statsYear !== 'all' && state.statsYear !== TODAY_YEAR && !STATS_YEARS[state.statsYear]) return;
     syncStatsYearDisplay();
     renderStats();
   });
@@ -6011,6 +6101,7 @@
   }
 
   // ---------------- init ----------------
+  renderStatsYearOptions();
   applyI18n();
   document.documentElement.classList.toggle('motion-off', !MOTION);
   if (MOTION) document.documentElement.classList.add('motion-ready');
