@@ -13,11 +13,6 @@ copyFileSync(join(root, 'index.html'), join(dist, 'index.html'));
 cpSync(join(root, 'prototype'), join(dist, 'prototype'), { recursive: true });
 cpSync(join(root, 'prototype-green'), join(dist, 'prototype-green'), { recursive: true });
 
-// The landing page uses these two cover images only.
-mkdirSync(join(dist, 'preview'), { recursive: true });
-copyFileSync(join(root, 'preview/welcome.png'), join(dist, 'preview/welcome.png'));
-copyFileSync(join(root, 'preview/green-welcome.png'), join(dist, 'preview/green-welcome.png'));
-
 writeFileSync(join(dist, '_headers'), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
