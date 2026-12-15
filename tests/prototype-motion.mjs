@@ -1,12 +1,4 @@
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const source = readFileSync(join(root, 'prototype/index.html'), 'utf8');
-const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+import { runEditionTests } from './editions.mjs';
 
 const testBlock = `
 <pre id="testout" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#000;font:10px monospace;padding:8px;margin:0;white-space:pre-wrap"></pre>
@@ -92,31 +84,9 @@ setTimeout(async () => {
 }, 700);
 <\/script>`;
 
-const dir = mkdtempSync(join(tmpdir(), 'one-look-motion-'));
-const file = join(dir, 'prototype-motion.html');
-writeFileSync(file, source.replace('</body>', testBlock + '</body>'));
-
-const result = spawnSync(chrome, [
-  '--headless=new',
-  '--disable-gpu',
-  '--allow-file-access-from-files',
-  '--virtual-time-budget=12000',
-  '--dump-dom',
-  pathToFileURL(file).href + '?lang=zh&mode=light&welcome=1&motion=1'
-], { encoding: 'utf8' });
-
-const dom = result.stdout || '';
-const title = dom.match(/<title>(TESTS \d+\/\d+)<\/title>/);
-const output = dom.match(/<pre id="testout"[^>]*>([\s\S]*?)<\/pre>/);
-
-if (!title || !output) {
-  console.error('Motion test did not produce a result. Is Chrome installed?');
-  if (result.stderr) console.error(result.stderr.trim());
-  process.exit(1);
-}
-
-console.log(output[1]);
-console.log(title[1]);
-
-const [, passed, total] = title[1].match(/TESTS (\d+)\/(\d+)/);
-if (passed !== total) process.exit(1);
+runEditionTests({
+  fileName: 'prototype-motion',
+  testBlock,
+  query: 'lang=zh&mode=light&welcome=1&motion=1',
+  budget: 12000
+});

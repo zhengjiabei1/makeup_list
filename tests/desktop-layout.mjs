@@ -1,12 +1,4 @@
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const source = readFileSync(join(root, 'prototype/index.html'), 'utf8');
-const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+import { runEditionTests } from './editions.mjs';
 
 const testBlock = `
 <pre id="testout" style="position:fixed;left:0;top:0;z-index:99999;background:#fff;color:#000;font:11px monospace;padding:8px;max-width:390px;white-space:pre-wrap"></pre>
@@ -42,34 +34,10 @@ setTimeout(async () => {
 }, 800);
 <\/script>`;
 
-const dir = mkdtempSync(join(tmpdir(), 'one-look-desktop-'));
-const file = join(dir, 'desktop-layout.html');
-writeFileSync(file, source.replace('</body>', testBlock + '</body>'));
-
-const profile = mkdtempSync(join(tmpdir(), 'chrome-desktop-'));
-const result = spawnSync(chrome, [
-  '--headless=new',
-  '--user-data-dir=' + profile,
-  '--disable-gpu',
-  '--allow-file-access-from-files',
-  '--window-size=1440,1000',
-  '--virtual-time-budget=5000',
-  '--dump-dom',
-  pathToFileURL(file).href + '?lang=zh&mode=light&tab=today&welcome=0&motion=0'
-], { encoding: 'utf8' });
-
-const dom = result.stdout || '';
-const title = dom.match(/<title>(TESTS \d+\/\d+)<\/title>/);
-const output = dom.match(/<pre id="testout"[^>]*>([\s\S]*?)<\/pre>/);
-
-if (!title || !output) {
-  console.error('Desktop test did not produce a result. Is Chrome installed?');
-  if (result.stderr) console.error(result.stderr.trim());
-  process.exit(1);
-}
-
-console.log(output[1]);
-console.log(title[1]);
-
-const [, passed, total] = title[1].match(/TESTS (\d+)\/(\d+)/);
-if (passed !== total) process.exit(1);
+runEditionTests({
+  fileName: 'desktop-layout',
+  testBlock,
+  query: 'lang=zh&mode=light&tab=today&welcome=0&motion=0',
+  windowSize: '1440,1000',
+  budget: 5000
+});

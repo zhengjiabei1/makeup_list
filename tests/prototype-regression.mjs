@@ -1,12 +1,4 @@
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const source = readFileSync(join(root, 'prototype/index.html'), 'utf8');
-const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+import { runEditionTests } from './editions.mjs';
 
 const testBlock = `
 <pre id="testout" style="position:fixed;left:0;top:0;z-index:99999;background:#fff;color:#000;font:11px monospace;padding:8px;max-width:390px;white-space:pre-wrap"></pre>
@@ -172,18 +164,57 @@ setTimeout(async () => {
   await wait(140);
   ok('marking a product empty updates the stats page', byId(added.id).status === 'empty' && document.getElementById('statEmptyCount').textContent === String(emptyBefore + 1), document.getElementById('statEmptyCount').textContent + ' vs ' + (emptyBefore + 1));
 
-  document.getElementById('recentAll').click();
+  // 5b. Data lives under Me: export backup, clear products, then clear records.
+  document.querySelector('[data-target="me"]').click();
+  await wait(140);
+  ok('history sheet no longer has clear controls', !document.getElementById('clearHistory') && !document.getElementById('clearHistorySheet'));
+  ok('me has export backup and clear data entries', !!document.getElementById('exportBackupBtn') && !!document.getElementById('openDataSheet'));
+  const origCreate = URL.createObjectURL;
+  const origRevoke = URL.revokeObjectURL;
+  const origAnchorClick = HTMLAnchorElement.prototype.click;
+  let backupBlob = null, downloadName = '', anchorClicked = false;
+  URL.createObjectURL = blob => { backupBlob = blob; return origCreate.call(URL, blob); };
+  URL.revokeObjectURL = () => {};
+  HTMLAnchorElement.prototype.click = function () { anchorClicked = true; downloadName = this.download; };
+  document.getElementById('exportBackupBtn').click();
   await wait(80);
-  document.getElementById('clearHistory').click();
+  let backup = null;
+  try { backup = JSON.parse(await backupBlob.text()); } catch (e) {}
+  URL.createObjectURL = origCreate;
+  URL.revokeObjectURL = origRevoke;
+  HTMLAnchorElement.prototype.click = origAnchorClick;
+  ok('export backup downloads JSON with all data', anchorClicked && downloadName.endsWith('.json') && downloadName.includes(EDITION_ID) && !!backup && backup.edition === EDITION_ID && backup.data.products.length === PRODUCTS.length && backup.data.wears.length === state.wears.length && backup.data.progress.yearCount === state.yearCount && backup.data.profile.name === state.profile.name, downloadName + ' / ' + (backup ? backup.edition : 'null'));
+  ok('export backup shows confirmation toast', document.getElementById('toast').textContent === '备份已导出', document.getElementById('toast').textContent);
+
+  document.getElementById('openDataSheet').click();
   await wait(80);
-  ok('clear history asks for confirmation', document.querySelector('#clearHistorySheet').classList.contains('open'));
-  document.getElementById('confirmClearHistory').click();
-  await wait(160);
-  ok('clear history empties every record and product count', state.wears.length === 0 && PRODUCTS.every(p => p.uses === 0 && p.total === 0), 'wears=' + state.wears.length);
-  ok('clear history resets every year count', state.yearCount === 0 && state.monthCount === 0 && state.months.every(v => v === 0) && Object.values(STATS_YEARS).every(y => y.count === 0), state.yearCount + ' / ' + state.monthCount + ' / ' + state.months.join(','));
-  const emptyWears = localStorage.getItem('sishi-sage-wears') || localStorage.getItem('sishi-wears');
-  ok('clear history persists empty records', emptyWears === '[]', String(emptyWears));
-  ok('clear history keeps product stats in sync', document.getElementById('statEmptyCount').textContent === String(emptyBefore + 1) && document.querySelector('#rankList .rank:first-child .rank-num')?.textContent === '0', document.getElementById('statEmptyCount').textContent + ' / ' + document.querySelector('#rankList .rank:first-child .rank-num')?.textContent);
+  const scopes = [...document.querySelectorAll('#dataSheet input[name="dataScope"]')].map(input => input.value).join(',');
+  ok('data sheet offers records, products and all scopes', scopes === 'wears,products,all' && document.getElementById('dataSheet').classList.contains('open'), scopes);
+  const savedProductsBeforeClear = PRODUCTS.slice();
+  const wearsBeforeClear = state.wears.length;
+  document.querySelector('#dataSheet input[name="dataScope"][value="products"]').checked = true;
+  document.getElementById('confirmClearData').click();
+  await wait(180);
+  ok('clear products empties the product library but keeps wears', PRODUCTS.length === 0 && state.wears.length === wearsBeforeClear && localStorage.getItem(PRODUCTS_KEY) === '[]', 'products=' + PRODUCTS.length + ' wears=' + state.wears.length);
+  ok('clear products keeps product names in past looks', state.wears.some(w => (w.deletedProducts || []).some(d => d.name.includes('TEST'))) && state.wears.every(w => (w.ids || []).length === 0), String(state.wears[0]?.deletedProducts?.length));
+  PRODUCTS.push(...savedProductsBeforeClear);
+  persistProducts();
+  renderFilters();
+  renderProducts();
+  renderStats();
+
+  document.querySelector('[data-target="me"]').click();
+  await wait(140);
+  document.getElementById('openDataSheet').click();
+  await wait(80);
+  ok('clear sheet keeps records selected by default', document.querySelector('#dataSheet input[name="dataScope"][value="wears"]').checked);
+  document.getElementById('confirmClearData').click();
+  await wait(180);
+  ok('clear records empties every record and product count', state.wears.length === 0 && PRODUCTS.every(p => p.uses === 0 && p.total === 0), 'wears=' + state.wears.length);
+  ok('clear records resets every year count', state.yearCount === 0 && state.monthCount === 0 && state.months.every(v => v === 0) && Object.values(STATS_YEARS).every(y => y.count === 0), state.yearCount + ' / ' + state.monthCount + ' / ' + state.months.join(','));
+  const emptyWears = localStorage.getItem(WEARS_KEY);
+  ok('clear records persists empty records', emptyWears === '[]', String(emptyWears));
+  ok('clear records keeps product stats in sync', document.getElementById('statEmptyCount').textContent === String(emptyBefore + 1) && document.querySelector('#rankList .rank:first-child .rank-num')?.textContent === '0', document.getElementById('statEmptyCount').textContent + ' / ' + document.querySelector('#rankList .rank:first-child .rank-num')?.textContent);
 
   // 6. User-controlled names render as text, not HTML.
   const xssName = '<img src=x onerror="window.__xss=1">';
@@ -210,37 +241,36 @@ setTimeout(async () => {
   const emptyInsight = document.getElementById('insight').textContent;
   ok('empty products stats avoid NaN and stale charts', !emptyInsight.includes('NaN') && !!document.querySelector('#legend .empty-note') && !String(document.getElementById('donut').style.background).includes('conic-gradient'), emptyInsight.replace(/\s+/g, ' ').trim() + ' / ' + document.getElementById('donut').style.background);
 
+  // 8. Clear all data resets content, profile, categories, reminders and keys.
+  PRODUCTS.push({ id:'tmp-all', name:'TMP ALL', brand:'TMP', type:'粉底液', model:'', shade:'', cat:'其他', uses:1, total:1, last:'', price:null, status:'active', aliases:[] });
+  state.customCats.push('TMPCAT');
+  persistCustomCats();
+  state.profile.name = 'TMP';
+  persistProfile();
+  renderProfile();
+  state.reminders = { contacts: false, puffs: false, expiry: false };
+  localStorage.setItem(REMINDERS_KEY, JSON.stringify(state.reminders));
+  document.querySelector('[data-target="me"]').click();
+  await wait(140);
+  document.getElementById('openDataSheet').click();
+  await wait(80);
+  document.querySelector('#dataSheet input[name="dataScope"][value="all"]').checked = true;
+  document.getElementById('confirmClearData').click();
+  await wait(180);
+  ok('clear all data empties records, products and progress', state.wears.length === 0 && PRODUCTS.length === 0 && state.yearCount === 0 && state.monthCount === 0 && state.months.every(v => v === 0) && localStorage.getItem(PRODUCTS_KEY) === '[]' && localStorage.getItem(WEARS_KEY) === '[]', 'products=' + PRODUCTS.length + ' wears=' + state.wears.length);
+  ok('clear all data restores profile, categories and reminders', state.customCats.length === 0 && state.profile.name === '小页' && state.reminders.contacts === true && localStorage.getItem(PROFILE_KEY) === null && localStorage.getItem(REMINDERS_KEY) === null && !localStorage.getItem(CUSTOM_CATS_KEY), state.profile.name + ' / ' + state.customCats.length);
+  const leftoverKeys = ALL_DATA_KEYS.filter(k => ![PRODUCTS_KEY, WEARS_KEY, PROGRESS_KEY].includes(k) && localStorage.getItem(k) !== null);
+  ok('clear all data removes settings and welcome keys', leftoverKeys.length === 0 && document.getElementById('statYear').textContent === '0' && !document.getElementById('insight').textContent.includes('NaN'), leftoverKeys.join(',') + ' / ' + document.getElementById('statYear').textContent);
+
   document.getElementById('testout').textContent = out.join('\\n');
   const passed = out.filter(item => item.startsWith('PASS')).length;
   document.title = 'TESTS ' + passed + '/' + out.length;
 }, 700);
 <\/script>`;
 
-const dir = mkdtempSync(join(tmpdir(), 'carnet-regression-'));
-const file = join(dir, 'prototype-regression.html');
-writeFileSync(file, source.replace('</body>', testBlock + '</body>'));
-
-const result = spawnSync(chrome, [
-  '--headless=new',
-  '--disable-gpu',
-  '--allow-file-access-from-files',
-  '--virtual-time-budget=6000',
-  '--dump-dom',
-  pathToFileURL(file).href + '?lang=zh&mode=light&tab=today&welcome=0&motion=0'
-], { encoding: 'utf8' });
-
-const dom = result.stdout || '';
-const title = dom.match(/<title>(TESTS \d+\/\d+)<\/title>/);
-const output = dom.match(/<pre id="testout"[^>]*>([\s\S]*?)<\/pre>/);
-
-if (!title || !output) {
-  console.error('Regression test did not produce a result. Is Chrome installed?');
-  if (result.stderr) console.error(result.stderr.trim());
-  process.exit(1);
-}
-
-console.log(output[1]);
-console.log(title[1]);
-
-const [, passed, total] = title[1].match(/TESTS (\d+)\/(\d+)/);
-if (passed !== total) process.exit(1);
+runEditionTests({
+  fileName: 'prototype-regression',
+  testBlock,
+  query: 'lang=zh&mode=light&tab=today&welcome=0&motion=0',
+  budget: 7000
+});

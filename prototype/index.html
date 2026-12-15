@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-8">
+<meta name="app-version" content="2026.12.13-9">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -976,7 +976,28 @@
     flex: none;
   }
   .sheet-foot > .primary { width: 100%; }
-  #clearHistory[hidden] { display: none; }
+  .data-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .data-choice {
+    position: relative; display: flex; align-items: flex-start; gap: 11px;
+    padding: 13px 14px; border: 1px solid var(--line); border-radius: 16px;
+    background: var(--card); cursor: pointer; transition: border-color .18s ease, background .18s ease;
+  }
+  .data-choice:has(input:checked) { border-color: var(--accent-border); background: var(--accent-soft); }
+  .data-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .data-choice-copy { flex: 1; min-width: 0; }
+  .data-choice-copy b { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .data-choice-copy small { display: block; margin-top: 4px; font-size: 11px; line-height: 1.55; color: var(--muted); }
+  .data-radio {
+    width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--accent-border);
+    margin-left: auto; margin-top: 2px; flex: none; display: grid; place-items: center;
+    background: var(--card); transition: border-color .18s ease;
+  }
+  .data-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-deep); transform: scale(0); transition: transform .15s ease; }
+  .data-choice input:checked ~ .data-radio { border-color: var(--accent-deep); }
+  .data-choice input:checked ~ .data-radio::after { transform: scale(1); }
+  .data-choice input:focus-visible ~ .data-radio { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  .data-export-inline { margin-top: 14px; width: 100%; }
+
   .sheet-search { display: flex; align-items: center; gap: 9px; height: 46px; background: var(--soft); border: 1px solid transparent; border-radius: 16px; padding: 0 14px; color: var(--muted); margin: 2px 0 4px; }
   .sheet-search svg { width: 16px; height: 16px; flex: none; }
   .sheet-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; color: var(--ink); }
@@ -2685,6 +2706,26 @@
             </div>
           </div>
 
+          <div class="me-section">
+            <h3 class="me-section-title" id="meDataLabel">数据</h3>
+            <div class="menu card">
+              <button class="menu-item" id="exportBackupBtn" type="button">
+                <span class="menu-ic">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19h16"/></svg>
+                </span>
+                <span class="menu-body"><b id="exportBackupTitle">导出备份</b><span id="exportBackupSub">把记录、产品和设置保存为 JSON 文件</span></span>
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+              <button class="menu-item danger" id="openDataSheet" type="button">
+                <span class="menu-ic">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"/></svg>
+                </span>
+                <span class="menu-body"><b id="clearDataTitle">清除数据</b><span id="clearDataSub">清除全部记录、全部产品或所有数据</span></span>
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
           <div class="page-sign">一妆一页 · ONE LOOK ONE PAGE</div>
         </section>
       </main>
@@ -2798,30 +2839,45 @@
           </button>
         </div>
         <div class="sheet-body history-body" id="historyBody"></div>
-        <div class="sheet-foot">
-          <button class="secondary danger" id="clearHistory" type="button">清除全部记录</button>
-        </div>
       </div>
 
-      <!-- ============ CLEAR HISTORY ============ -->
-      <div class="sheet" aria-hidden="true" inert id="clearHistorySheet" role="dialog" aria-modal="true" aria-labelledby="clearHistoryTitle">
+      <!-- ============ CLEAR DATA ============ -->
+      <div class="sheet" aria-hidden="true" inert id="dataSheet" role="dialog" aria-modal="true" aria-labelledby="dataSheetTitle">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
           <div>
-            <div class="eyebrow" id="clearHistoryEyebrow">清除记录</div>
-            <h2 id="clearHistoryTitle">清除全部记录？</h2>
+            <div class="eyebrow" id="dataSheetEyebrow">数据管理</div>
+            <h2 id="dataSheetTitle">清除数据</h2>
           </div>
           <button class="close" data-close aria-label="关闭">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
         <div class="sheet-body">
-          <p class="sheet-hint" id="clearHistoryBody">所有时间的记录会清空，产品的使用次数和统计也会归零；产品列表保留。此操作无法撤销。</p>
+          <p class="sheet-hint" id="dataSheetHint">选择要清除的内容。清除后无法撤销，建议先导出备份。</p>
+          <div class="data-choices" role="radiogroup" aria-labelledby="dataSheetTitle">
+            <label class="data-choice">
+              <input type="radio" name="dataScope" value="wears" checked>
+              <span class="data-choice-copy"><b id="dataScopeWears">清除全部记录</b><small id="dataScopeWearsSub">清空所有妆容记录、产品使用次数和统计；产品列表保留。</small></span>
+              <span class="data-radio" aria-hidden="true"></span>
+            </label>
+            <label class="data-choice">
+              <input type="radio" name="dataScope" value="products">
+              <span class="data-choice-copy"><b id="dataScopeProducts">清除全部产品</b><small id="dataScopeProductsSub">清空产品库；历史记录里的产品名仍保留。</small></span>
+              <span class="data-radio" aria-hidden="true"></span>
+            </label>
+            <label class="data-choice">
+              <input type="radio" name="dataScope" value="all">
+              <span class="data-choice-copy"><b id="dataScopeAll">清除所有数据</b><small id="dataScopeAllSub">清空记录、产品、统计、个人资料、自定义分类和提醒，恢复初始状态。</small></span>
+              <span class="data-radio" aria-hidden="true"></span>
+            </label>
+          </div>
+          <button class="secondary data-export-inline" id="dataExportInline" type="button">先导出备份</button>
         </div>
         <div class="sheet-foot">
           <div class="detail-actions">
-            <button class="secondary" data-close id="clearHistoryCancel">取消</button>
-            <button class="primary" id="confirmClearHistory">清除</button>
+            <button class="secondary" data-close id="dataClearCancel">取消</button>
+            <button class="primary" id="confirmClearData">清除</button>
           </div>
         </div>
       </div>
@@ -3128,6 +3184,8 @@
   const TODAY_ISO = `${TODAY_YEAR}-${pad2(TODAY_MONTH + 1)}-${pad2(TODAY_DAY)}`;
   const TODAY_MD = `${pad2(TODAY_MONTH + 1)}.${pad2(TODAY_DAY)}`;
   const TODAY_SHORT = `${TODAY_MONTH + 1}.${TODAY_DAY}`;
+  const EDITION_ID = "rose";
+  const ALL_DATA_KEYS = ["sishi-products", "sishi-wears", "sishi-progress", "sishi-custom-cats", "sishi-reminders", "sishi-avatar", "sishi-profile", "sishi-lang", "sishi-mode", "sishi-welcomed"];
   function loadStore(key, fallback = null) {
     try {
       const raw = localStorage.getItem(key);
@@ -3355,7 +3413,6 @@
       'today.concealMeta': '局部妆容 · 不计入次数',
       'calendar.title': '日历', 'calendar.hint': '点有记录的日子查看', 'calendar.count': '本月记录 {count} 天', 'recent.title': '最近', 'recent.all': '全部记录', 'recent.empty': '还没有记录',
       'history.eyebrow': '所有时间', 'history.title': '全部记录', 'history.count': '{count} 条记录', 'history.empty': '还没有任何记录', 'history.monthCount': '{count} 条',
-      'history.clear': '清除全部记录', 'history.clearEyebrow': '清除记录', 'history.clearTitle': '清除全部记录？', 'history.clearBody': '所有时间的记录会清空，产品的使用次数和统计也会归零；产品列表保留。此操作无法撤销。', 'history.clearCancel': '取消', 'history.clearConfirm': '清除', 'history.cleared': '已清除全部记录',
       'wear.eyebrow': '妆容记录', 'wear.noProducts': '没有产品明细', 'wear.again': '用这次的产品再记', 'wear.edit': '编辑记录', 'wear.deleted': '已删除',
       'products.eyebrow': '我的收藏', 'products.title': '产品', 'products.add': '添加产品',
       'products.search': '搜索品牌、类型、型号、色号或别名', 'products.searchAria': '搜索产品', 'products.searchBtn': '搜索',
@@ -3387,6 +3444,16 @@
       'stats.insight.note': '（仅统计用过 5 次以上的产品）',
       'me.eyebrow': '设置', 'me.title': '我的', 'me.section.settings': '设置',
       'me.appearance': '外观', 'me.language': '语言',
+      'me.dataLabel': '数据',
+      'menu.export': '导出备份', 'menu.exportSub': '把记录、产品和设置保存为 JSON 文件',
+      'menu.clearData': '清除数据', 'menu.clearDataSub': '清除全部记录、全部产品或所有数据',
+      'data.eyebrow': '数据管理', 'data.clearTitle': '清除数据',
+      'data.clearHint': '选择要清除的内容。清除后无法撤销，建议先导出备份。',
+      'data.scopeWears': '清除全部记录', 'data.scopeWearsSub': '清空所有妆容记录、产品使用次数和统计；产品列表保留。',
+      'data.scopeProducts': '清除全部产品', 'data.scopeProductsSub': '清空产品库；历史记录里的产品名仍保留。',
+      'data.scopeAll': '清除所有数据', 'data.scopeAllSub': '清空记录、产品、统计、个人资料、自定义分类和提醒，恢复初始状态。',
+      'data.exportInline': '先导出备份', 'data.cancel': '取消', 'data.clear': '清除',
+      'data.exported': '备份已导出', 'data.exportError': '导出失败', 'data.clearedWears': '已清除全部记录', 'data.clearedProducts': '已清除全部产品', 'data.clearedAll': '已清除所有数据',
       'menu.remind': '提醒', 'menu.remindSub': '美瞳到期 · 粉扑更换 · 保质期',
       'menu.install': '安装到主屏幕', 'menu.installSub': 'iOS / Android · 添加到主屏幕',
       'me.profileSub': '记录真正用到的每一件。',
@@ -3459,7 +3526,6 @@
       'today.concealMeta': 'Spot makeup · not counted',
       'calendar.title': 'Calendar', 'calendar.hint': 'Tap a marked day', 'calendar.count': '{count} days logged', 'calendar.countOne': '1 day logged', 'recent.title': 'Recent', 'recent.all': 'All records', 'recent.empty': 'No looks yet',
       'history.eyebrow': 'All time', 'history.title': 'All records', 'history.count': '{count} records', 'history.empty': 'No records yet', 'history.monthCount': '{count}',
-      'history.clear': 'Clear all records', 'history.clearEyebrow': 'Clear history', 'history.clearTitle': 'Clear all records?', 'history.clearBody': 'Every record across all time will be removed, and product usage counts and stats will reset to zero. Products stay. This cannot be undone.', 'history.clearCancel': 'Cancel', 'history.clearConfirm': 'Clear', 'history.cleared': 'All records cleared',
       'wear.eyebrow': 'Look record', 'wear.noProducts': 'No product details', 'wear.again': 'Log this look again', 'wear.edit': 'Edit record', 'wear.deleted': 'Deleted',
       'products.eyebrow': 'My collection', 'products.title': 'Products', 'products.add': 'Add product',
       'products.search': 'Search brand, type, model, shade or alias', 'products.searchAria': 'Search products', 'products.searchBtn': 'Search',
@@ -3491,6 +3557,16 @@
       'stats.insight.note': '(Only products used 5+ times)',
       'me.eyebrow': 'Settings', 'me.title': 'Me', 'me.section.settings': 'Settings',
       'me.appearance': 'Appearance', 'me.language': 'Language',
+      'me.dataLabel': 'Data',
+      'menu.export': 'Export backup', 'menu.exportSub': 'Save records, products and settings as a JSON file',
+      'menu.clearData': 'Clear data', 'menu.clearDataSub': 'Clear all records, all products, or all data',
+      'data.eyebrow': 'Data', 'data.clearTitle': 'Clear data',
+      'data.clearHint': 'Choose what to clear. This cannot be undone, so export a backup first.',
+      'data.scopeWears': 'Clear all records', 'data.scopeWearsSub': 'Clear all looks, product use counts and stats. Products stay.',
+      'data.scopeProducts': 'Clear all products', 'data.scopeProductsSub': 'Clear the product library. Product names in past looks stay.',
+      'data.scopeAll': 'Clear all data', 'data.scopeAllSub': 'Clear records, products, stats, profile, custom categories and reminders back to a fresh start.',
+      'data.exportInline': 'Export backup first', 'data.cancel': 'Cancel', 'data.clear': 'Clear',
+      'data.exported': 'Backup exported', 'data.exportError': 'Export failed', 'data.clearedWears': 'All records cleared', 'data.clearedProducts': 'All products cleared', 'data.clearedAll': 'All data cleared',
       'menu.remind': 'Reminders', 'menu.remindSub': 'Lens expiry · puff replacement · PAO',
       'menu.install': 'Add to Home Screen', 'menu.installSub': 'iOS / Android · Add to Home Screen',
       'me.profileSub': 'A quiet log of what I actually wear.',
@@ -3563,7 +3639,6 @@
       'today.concealMeta': '部分メイク · 回数対象外',
       'calendar.title': 'カレンダー', 'calendar.hint': '記録のある日をタップ', 'calendar.count': '今月{count}日記録', 'recent.title': '最近', 'recent.all': 'すべての記録', 'recent.empty': 'まだ記録がありません',
       'history.eyebrow': '全期間', 'history.title': 'すべての記録', 'history.count': '{count}件', 'history.empty': 'まだ記録がありません', 'history.monthCount': '{count}件',
-      'history.clear': 'すべての記録を削除', 'history.clearEyebrow': '記録を削除', 'history.clearTitle': 'すべての記録を削除しますか？', 'history.clearBody': '全期間の記録を削除し、製品の使用回数と統計もゼロに戻します。製品一覧は残ります。元に戻せません。', 'history.clearCancel': 'キャンセル', 'history.clearConfirm': '削除', 'history.cleared': 'すべての記録を削除しました',
       'wear.eyebrow': 'メイク記録', 'wear.noProducts': 'アイテム情報なし', 'wear.again': 'このメイクをもう一度', 'wear.edit': '記録を編集', 'wear.deleted': '削除済み',
       'products.eyebrow': 'マイコレクション', 'products.title': 'アイテム', 'products.add': 'アイテム追加',
       'products.search': 'ブランド・タイプ・色番・略称を検索', 'products.searchAria': '製品を検索', 'products.searchBtn': '検索',
@@ -3595,6 +3670,16 @@
       'stats.insight.note': '（5回以上使ったアイテムのみ）',
       'me.eyebrow': '設定', 'me.title': 'マイ', 'me.section.settings': '設定',
       'me.appearance': '外観', 'me.language': '言語',
+      'me.dataLabel': 'データ',
+      'menu.export': 'バックアップを書き出す', 'menu.exportSub': '記録・製品・設定を JSON ファイルに保存',
+      'menu.clearData': 'データを削除', 'menu.clearDataSub': '全記録・全製品・全データを削除',
+      'data.eyebrow': 'データ管理', 'data.clearTitle': 'データを削除',
+      'data.clearHint': '削除する内容を選んでください。元に戻せないため、先にバックアップを書き出すのがおすすめです。',
+      'data.scopeWears': '全記録を削除', 'data.scopeWearsSub': '全メイク記録・使用回数・統計を削除します。製品一覧は残ります。',
+      'data.scopeProducts': '全製品を削除', 'data.scopeProductsSub': '製品一覧を削除します。過去の記録にある製品名は残ります。',
+      'data.scopeAll': '全データを削除', 'data.scopeAllSub': '記録・製品・統計・プロフィール・カスタム分類・リマインダーを削除し、初期状態に戻します。',
+      'data.exportInline': '先にバックアップを書き出す', 'data.cancel': 'キャンセル', 'data.clear': '削除',
+      'data.exported': 'バックアップを書き出しました', 'data.exportError': '書き出しに失敗しました', 'data.clearedWears': '全記録を削除しました', 'data.clearedProducts': '全製品を削除しました', 'data.clearedAll': '全データを削除しました',
       'menu.remind': 'リマインダー', 'menu.remindSub': 'カラコン期限 · パフ交換 · 使用期限',
       'menu.install': 'ホーム画面に追加', 'menu.installSub': 'iOS / Android · ホーム画面に追加',
       'me.profileSub': '実際に使ったものを、静かに記録。',
@@ -3667,7 +3752,6 @@
       'today.concealMeta': '부분 메이크업 · 횟수 제외',
       'calendar.title': '캘린더', 'calendar.hint': '기록된 날을 탭하세요', 'calendar.count': '이번 달 {count}일 기록', 'recent.title': '최근', 'recent.all': '전체 기록', 'recent.empty': '아직 기록이 없어요',
       'history.eyebrow': '전체 기간', 'history.title': '전체 기록', 'history.count': '{count}개', 'history.empty': '아직 기록이 없어요', 'history.monthCount': '{count}개',
-      'history.clear': '전체 기록 삭제', 'history.clearEyebrow': '기록 삭제', 'history.clearTitle': '전체 기록을 삭제할까요?', 'history.clearBody': '모든 기간의 기록을 지우고 제품 사용 횟수와 통계도 0으로 돌립니다. 제품 목록은 남습니다. 되돌릴 수 없어요.', 'history.clearCancel': '취소', 'history.clearConfirm': '삭제', 'history.cleared': '전체 기록을 삭제했어요',
       'wear.eyebrow': '메이크업 기록', 'wear.noProducts': '제품 정보 없음', 'wear.again': '이 메이크업 다시 기록', 'wear.edit': '기록 수정', 'wear.deleted': '삭제됨',
       'products.eyebrow': '내 컬렉션', 'products.title': '제품', 'products.add': '제품 추가',
       'products.search': '브랜드, 유형, 모델, 색상, 별칭 검색', 'products.searchAria': '제품 검색', 'products.searchBtn': '검색',
@@ -3699,6 +3783,16 @@
       'stats.insight.note': '(5회 이상 사용한 제품만)',
       'me.eyebrow': '설정', 'me.title': '내 정보', 'me.section.settings': '설정',
       'me.appearance': '화면', 'me.language': '언어',
+      'me.dataLabel': '데이터',
+      'menu.export': '백업 내보내기', 'menu.exportSub': '기록·제품·설정을 JSON 파일로 저장',
+      'menu.clearData': '데이터 삭제', 'menu.clearDataSub': '전체 기록·전체 제품·모든 데이터 삭제',
+      'data.eyebrow': '데이터 관리', 'data.clearTitle': '데이터 삭제',
+      'data.clearHint': '삭제할 내용을 선택하세요. 되돌릴 수 없으니 먼저 백업을 내보내는 것을 추천해요.',
+      'data.scopeWears': '전체 기록 삭제', 'data.scopeWearsSub': '모든 메이크업 기록, 제품 사용 횟수, 통계를 지웁니다. 제품 목록은 남습니다.',
+      'data.scopeProducts': '전체 제품 삭제', 'data.scopeProductsSub': '제품 목록을 지웁니다. 지난 기록의 제품 이름은 남습니다.',
+      'data.scopeAll': '모든 데이터 삭제', 'data.scopeAllSub': '기록, 제품, 통계, 프로필, 사용자 지정 분류, 알림을 모두 지우고 초기 상태로 되돌립니다.',
+      'data.exportInline': '먼저 백업 내보내기', 'data.cancel': '취소', 'data.clear': '삭제',
+      'data.exported': '백업을 내보냈어요', 'data.exportError': '내보내기에 실패했어요', 'data.clearedWears': '전체 기록을 삭제했어요', 'data.clearedProducts': '전체 제품을 삭제했어요', 'data.clearedAll': '모든 데이터를 삭제했어요',
       'menu.remind': '알림', 'menu.remindSub': '렌즈 만료 · 퍼프 교체 · 유통기한',
       'menu.install': '홈 화면에 추가', 'menu.installSub': 'iOS / Android · 홈 화면에 추가',
       'me.profileSub': '실제로 사용한 것들을 조용히 기록해요.',
@@ -4013,6 +4107,23 @@
       <ol><li>${escapeHtml(t('me.install.macSafari'))}</li><li>${escapeHtml(t('me.install.macChrome'))}</li></ol>
       <b>${escapeHtml(t('me.install.android'))}</b>
       <ol><li>${escapeHtml(t('me.install.androidSteps'))}</li></ol>`;
+    $('#meDataLabel').textContent = t('me.dataLabel');
+    $('#exportBackupTitle').textContent = t('menu.export');
+    $('#exportBackupSub').textContent = t('menu.exportSub');
+    $('#clearDataTitle').textContent = t('menu.clearData');
+    $('#clearDataSub').textContent = t('menu.clearDataSub');
+    $('#dataSheetEyebrow').textContent = t('data.eyebrow');
+    $('#dataSheetTitle').textContent = t('data.clearTitle');
+    $('#dataSheetHint').textContent = t('data.clearHint');
+    $('#dataScopeWears').textContent = t('data.scopeWears');
+    $('#dataScopeWearsSub').textContent = t('data.scopeWearsSub');
+    $('#dataScopeProducts').textContent = t('data.scopeProducts');
+    $('#dataScopeProductsSub').textContent = t('data.scopeProductsSub');
+    $('#dataScopeAll').textContent = t('data.scopeAll');
+    $('#dataScopeAllSub').textContent = t('data.scopeAllSub');
+    $('#dataExportInline').textContent = t('data.exportInline');
+    $('#dataClearCancel').textContent = t('data.cancel');
+    $('#confirmClearData').textContent = t('data.clear');
   }
 
   function renderWelcome() {
@@ -4119,12 +4230,6 @@
     $('#historyEyebrow').textContent = t('history.eyebrow');
     $('#historyTitle').textContent = t('history.title');
     $('#historySheet').setAttribute('aria-label', t('history.title'));
-    $('#clearHistory').textContent = t('history.clear');
-    $('#clearHistoryEyebrow').textContent = t('history.clearEyebrow');
-    $('#clearHistoryTitle').textContent = t('history.clearTitle');
-    $('#clearHistoryBody').textContent = t('history.clearBody');
-    $('#clearHistoryCancel').textContent = t('history.clearCancel');
-    $('#confirmClearHistory').textContent = t('history.clearConfirm');
     $('#pPriceLabel').textContent = t('add.priceLabel');
     $('#pUsesLabel').textContent = t('add.usesLabel');
     $('#pTotalLabel').textContent = t('add.totalLabel');
@@ -5115,7 +5220,20 @@
     </button>`;
   }
 
-  function clearAllHistory() {
+  function refreshAfterDataChange() {
+    closeSheets();
+    renderToday();
+    renderCalendar();
+    renderRecent();
+    renderFilters();
+    renderCategoryPanel();
+    renderProducts();
+    renderStats();
+    renderProfile();
+    renderMe();
+  }
+
+  function clearAllRecords() {
     state.wears = [];
     state.monthCount = 0;
     state.yearCount = 0;
@@ -5130,25 +5248,131 @@
     persistWears();
     persistProducts();
     persistProgress();
-    closeSheets();
-    renderToday();
-    renderCalendar();
-    renderRecent();
-    renderProducts();
-    renderStats();
-    toast(t('history.cleared'));
+    refreshAfterDataChange();
+    toast(t('data.clearedWears'));
   }
-  $('#clearHistory')?.addEventListener('click', () => {
-    if (!state.wears.length) return;
-    openSheet('#clearHistorySheet');
+
+  function clearAllProducts() {
+    const snapshots = new Map(PRODUCTS.map(p => [p.id, {
+      id: p.id, name: productDisplayName(p), brand: p.brand, type: p.type, model: p.model, shade: p.shade, cat: p.cat
+    }]));
+    state.wears.forEach(w => {
+      w.deletedProducts = w.deletedProducts || [];
+      (w.ids || []).forEach(id => {
+        const snap = snapshots.get(id);
+        if (snap && !w.deletedProducts.some(d => d.id === id)) w.deletedProducts.push(snap);
+      });
+      w.ids = [];
+      if (!w.title) w.title = w.deletedProducts.map(d => d.name).join(' · ') || t('recent.conceal');
+    });
+    PRODUCTS.length = 0;
+    state.selected = new Set();
+    state.detailId = null;
+    state.editingProductId = null;
+    state.filter = '全部';
+    persistProducts();
+    persistWears();
+    refreshAfterDataChange();
+    toast(t('data.clearedProducts'));
+  }
+
+  function clearAllData() {
+    PRODUCTS.length = 0;
+    state.wears = [];
+    state.monthCount = 0;
+    state.yearCount = 0;
+    state.months = Array(12).fill(0);
+    state.todayLogged = false;
+    state.historyCleared = true;
+    state.editingWearIndex = null;
+    state.wearISO = null;
+    state.selected = new Set();
+    state.detailId = null;
+    state.editingProductId = null;
+    state.filter = '全部';
+    state.query = '';
+    state.customCats = [];
+    state.profile = { ...DEFAULT_PROFILE };
+    state.reminders = { contacts: true, puffs: true, expiry: true };
+    state.pendingPhoto = null;
+    state.pendingPhotoSource = null;
+    state.pendingCategory = '其他';
+    state.theme = null;
+    Object.keys(STATS_YEARS).forEach(y => { STATS_YEARS[y] = { count: 0, months: Array(12).fill(0) }; });
+    ALL_DATA_KEYS.forEach(key => { try { localStorage.removeItem(key); } catch (e) {} });
+    persistProducts();
+    persistWears();
+    persistProgress();
+    refreshAfterDataChange();
+    toast(t('data.clearedAll'));
+  }
+
+  function buildBackup() {
+    return {
+      app: '一妆一页 · One Look One Page',
+      edition: EDITION_ID,
+      schema: 1,
+      version: document.querySelector('meta[name="app-version"]')?.content || '',
+      exportedAt: new Date().toISOString(),
+      data: {
+        products: PRODUCTS,
+        wears: state.wears,
+        progress: {
+          monthCount: state.monthCount,
+          yearCount: state.yearCount,
+          months: state.months,
+          todayLogged: state.todayLogged,
+          todayISO: TODAY_ISO,
+          year: TODAY_YEAR,
+          cleared: state.historyCleared
+        },
+        customCategories: state.customCats,
+        profile: state.profile,
+        reminders: state.reminders,
+        settings: { lang: LANG, mode: currentMode() }
+      }
+    };
+  }
+
+  function exportBackup() {
+    try {
+      const now = new Date();
+      const stamp = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}-${pad2(now.getHours())}${pad2(now.getMinutes())}`;
+      const blob = new Blob([JSON.stringify(buildBackup(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `one-look-one-page-${EDITION_ID}-backup-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      toast(t('data.exported'));
+    } catch (e) {
+      toast(t('data.exportError'));
+    }
+  }
+
+  function selectedDataScope() {
+    return document.querySelector('#dataSheet input[name="dataScope"]:checked')?.value || 'wears';
+  }
+  $('#openDataSheet')?.addEventListener('click', () => {
+    const first = document.querySelector('#dataSheet input[name="dataScope"][value="wears"]');
+    if (first) first.checked = true;
+    openSheet('#dataSheet');
   });
-  $('#confirmClearHistory')?.addEventListener('click', clearAllHistory);
+  $('#exportBackupBtn')?.addEventListener('click', exportBackup);
+  $('#dataExportInline')?.addEventListener('click', exportBackup);
+  $('#confirmClearData')?.addEventListener('click', () => {
+    const scope = selectedDataScope();
+    if (scope === 'products') clearAllProducts();
+    else if (scope === 'all') clearAllData();
+    else clearAllRecords();
+  });
 
   function renderHistory() {
     const body = $('#historyBody');
     if (!body) return;
-    const clearBtn = $('#clearHistory');
-    if (clearBtn) clearBtn.hidden = !state.wears.length;
     const list = state.wears.slice().sort((a, b) => b.iso.localeCompare(a.iso));
     if (!list.length) {
       body.innerHTML = `<div class="empty-state empty-state-compact">
