@@ -1,4 +1,5 @@
 import { runPageTest } from './run-page-test.mjs';
+import { DEMO_PRODUCTS, DEMO_WEARS, DEMO_MONTHS, DEMO_STATS_YEARS } from './fixture-data.mjs';
 
 const testBlock = `
 <pre id="testout" style="position:fixed;left:0;top:0;z-index:99999;background:#fff;color:#000;font:11px monospace;padding:8px;max-width:390px;white-space:pre-wrap"></pre>
@@ -7,6 +8,23 @@ setTimeout(async () => {
   const out = [];
   const ok = (name, condition, extra) => out.push((condition ? 'PASS ' : 'FAIL ') + name + (extra ? ' :: ' + extra : ''));
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // 0. Fresh app starts in the cleared-data state.
+  ok('fresh app starts empty', PRODUCTS.length === 0 && state.wears.length === 0 && state.yearCount === 0 && state.monthCount === 0 && state.months.every(v => v === 0) && Object.values(STATS_YEARS).every(y => y.count === 0 && y.months.every(v => v === 0)), 'products=' + PRODUCTS.length + ' wears=' + state.wears.length + ' year=' + state.yearCount);
+  ok('fresh empty pages render empty states', document.getElementById('recentList').textContent.includes('还没有记录') && document.getElementById('productList').textContent.includes('没有找到产品') && document.getElementById('statYear').textContent === '0' && !!document.querySelector('#rankList .empty-note') && !!document.querySelector('#legend .empty-note'), 'ok');
+  PRODUCTS.push(...${JSON.stringify(DEMO_PRODUCTS)});
+  state.wears.push(...${JSON.stringify(DEMO_WEARS)});
+  state.yearCount = 70;
+  state.historyCleared = false;
+  state.months = ${JSON.stringify(DEMO_MONTHS)}.slice();
+  Object.entries(${JSON.stringify(DEMO_STATS_YEARS)}).forEach(([y, data]) => { STATS_YEARS[y] = { count: data.count, months: data.months.slice() }; });
+  renderToday();
+  renderCalendar();
+  renderRecent();
+  renderFilters();
+  renderCategoryPanel();
+  renderProducts();
+  renderStats();
+
 
   // 1. All selected products are visible, including two products in the same category.
   openLogForEdit(0);

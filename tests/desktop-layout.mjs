@@ -1,4 +1,5 @@
 import { runPageTest } from './run-page-test.mjs';
+import { DEMO_WEARS } from './fixture-data.mjs';
 
 const testBlock = `
 <pre id="testout" style="position:fixed;left:0;top:0;z-index:99999;background:#fff;color:#000;font:11px monospace;padding:8px;max-width:390px;white-space:pre-wrap"></pre>
@@ -7,6 +8,8 @@ setTimeout(async () => {
   const out = [];
   const ok = (name, condition, extra) => out.push((condition ? 'PASS ' : 'FAIL ') + name + (extra ? ' :: ' + extra : ''));
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  state.wears.push(...${JSON.stringify(DEMO_WEARS.slice(0, 3))});
+  renderRecent();
   const rect = el => el.getBoundingClientRect();
   const phone = document.querySelector('.phone');
   const tabbar = document.querySelector('.tabbar');

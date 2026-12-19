@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="一妆一页">
-<meta name="app-version" content="2026.12.13-11">
+<meta name="app-version" content="2026.12.13-12">
 <meta name="description" content="一妆一页 · One Look One Page。记录每一次妆容，也记录每一件产品用了多少次。">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -260,7 +260,7 @@
   html.preview-ios .tabbar { height: calc(72px + 12px); padding-bottom: 12px; }
 
   /* screens */
-  .screens { flex: 1; position: relative; overflow: hidden; perspective: 1400px; }
+  .screens { flex: 1; position: relative; overflow: hidden; }
   .screen {
     position: absolute;
     inset: 0;
@@ -270,49 +270,47 @@
     background: var(--bg);
     opacity: 0;
     pointer-events: none;
-    transform: translateY(10px);
-    transform-origin: left center;
-    backface-visibility: hidden;
-    transition: opacity .26s ease, transform .26s ease;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity .2s ease, transform .2s ease;
     scrollbar-width: none;
   }
   .screen::-webkit-scrollbar { display: none; }
-  .screen.active { opacity: 1; pointer-events: auto; transform: none; }
+  .screen.active { opacity: 1; pointer-events: auto; transform: translate3d(0, 0, 0); }
   .screen.page-out-left {
     z-index: 6; pointer-events: none;
-    animation: page-out-left .55s var(--ease-out) forwards;
-    box-shadow: 20px 0 30px -22px rgba(60,30,35,.42);
+    animation: page-out-left .4s cubic-bezier(.22,.8,.25,1) forwards;
+    will-change: transform, opacity;
   }
   .screen.page-in-right {
     z-index: 5;
-    animation: page-in-right .55s var(--ease-out) both;
+    animation: page-in-right .4s cubic-bezier(.22,.8,.25,1) both;
+    will-change: transform, opacity;
   }
   .screen.page-out-right {
     z-index: 5; pointer-events: none;
-    transform-origin: right center;
-    animation: page-out-right .55s var(--ease-out) forwards;
-    box-shadow: -20px 0 30px -22px rgba(60,30,35,.42);
+    animation: page-out-right .4s cubic-bezier(.22,.8,.25,1) forwards;
+    will-change: transform, opacity;
   }
   .screen.page-in-left {
     z-index: 6;
-    transform-origin: right center;
-    animation: page-in-left .55s var(--ease-out) both;
+    animation: page-in-left .4s cubic-bezier(.22,.8,.25,1) both;
+    will-change: transform, opacity;
   }
   @keyframes page-out-left {
-    0% { opacity: 1; transform: translateY(0) rotateY(0deg); }
-    100% { opacity: 0; transform: translateY(-2px) rotateY(-58deg) translateX(-8%); }
+    0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(-34%, 0, 0) scale(.985); }
   }
   @keyframes page-in-right {
-    0% { opacity: 0; transform: translateY(4px) rotateY(20deg) translateX(18px); }
-    100% { opacity: 1; transform: none; }
+    0% { opacity: 0; transform: translate3d(26%, 0, 0) scale(.985); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
   @keyframes page-out-right {
-    0% { opacity: 1; transform: translateY(0) rotateY(0deg); }
-    100% { opacity: 0; transform: translateY(-2px) rotateY(58deg) translateX(8%); }
+    0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(34%, 0, 0) scale(.985); }
   }
   @keyframes page-in-left {
-    0% { opacity: 0; transform: translateY(4px) rotateY(-20deg) translateX(-18px); }
-    100% { opacity: 1; transform: none; }
+    0% { opacity: 0; transform: translate3d(-26%, 0, 0) scale(.985); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
 
   .top {
@@ -1486,9 +1484,7 @@
     background:
       radial-gradient(120% 80% at 100% 10%, rgba(242,167,176,.3), rgba(242,167,176,0) 58%),
       var(--bg);
-    transform-origin: left center;
-    backface-visibility: hidden;
-    transition: transform .62s var(--ease-out), opacity .46s ease;
+    transition: transform .38s cubic-bezier(.22,.8,.25,1), opacity .28s ease;
   }
   [data-mode="dark"] .welcome-page {
     background:
@@ -1498,8 +1494,9 @@
   .welcome-page::-webkit-scrollbar { display: none; }
   .welcome-page:focus { outline: none; }
   .welcome-page.turning {
-    transform: perspective(1400px) rotateY(-104deg) translateX(-6%);
-    opacity: 1;
+    transform: translate3d(-16%, 0, 0) scale(.975) rotate(-1deg);
+    opacity: 0;
+    will-change: transform, opacity;
   }
   .welcome-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 0 10px; }
   .welcome-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -2498,8 +2495,8 @@
 
 <style id="interactive-motion">
   /* hero card tilt + pointer light */
-  .hero { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .32s var(--ease-out); will-change: transform; }
-  .hero.tilting { transition: transform .07s linear; }
+  .hero { transition: transform .32s var(--ease-out); }
+  .hero.tilting { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .07s linear; will-change: transform; }
   .hero::before {
     content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0; pointer-events: none;
     background: radial-gradient(220px circle at var(--mx, 30%) var(--my, 20%), rgba(255,255,255,.38), rgba(255,255,255,0) 66%);
@@ -2521,7 +2518,7 @@
   }
 
   /* welcome cover medallion parallax + floating art */
-  .b-cover .b-medallion, .b-cover .b-seal { transition: transform .35s var(--ease-out); will-change: transform; }
+  .b-cover .b-medallion, .b-cover .b-seal { transition: transform .35s var(--ease-out); }
   .b-cover .b-medallion .b-art { animation: art-bob 5.6s ease-in-out infinite; }
   @keyframes art-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-1.2deg); } }
 
@@ -3235,25 +3232,7 @@
     const data = loadStore(key);
     return Array.isArray(data) ? data : null;
   }
-  const PRODUCTS = [
-    { id:'caitang', name:'彩棠 粉底液 小圆管持妆 100', brand:'彩棠', type:'粉底液', model:'小圆管持妆', shade:'100', cat:'粉底', color:'#D9B99B', uses:14, total:14, last:'11.29', price:189, opened:'2026.09.01', pao:12, status:'active', aliases:['ct','彩棠','小圆管','100'] },
-    { id:'pl', name:'Passional Lover 粉底液 看不见 01', brand:'Passional Lover', type:'粉底液', model:'看不见', shade:'01', cat:'粉底', color:'#E3C6B0', uses:5, total:112, last:'10.01', price:169, opened:'2025.02.01', status:'active', aliases:['pl','passional lover','看不见','01'] },
-    { id:'maybelline', name:'美宝莲 粉底液 Fit Me 110', brand:'美宝莲', type:'粉底液', model:'Fit Me', shade:'110', cat:'粉底', color:'#D8B79B', uses:1, total:9, last:'07.17', price:99, status:'active', aliases:['mbl','美宝莲','fit me','110'] },
-    { id:'maogp', name:'毛戈平 粉底液 水奶油 801', brand:'毛戈平', type:'粉底液', model:'水奶油', shade:'801', cat:'粉底', color:'#E8CDB8', uses:3, total:3, last:'11.29', price:390, status:'active', aliases:['mgp','毛戈平','水奶油','801'] },
-    { id:'clinique', name:'倩碧 腮红 小雏菊 05', brand:'倩碧', type:'腮红', model:'小雏菊', shade:'05', cat:'腮红', color:'#D89A86', uses:6, total:6, last:'11.21', price:215, status:'active', aliases:['clinique','倩碧','小雏菊','05'] },
-    { id:'m02', name:'诗佩妮 唇蜜 M02', brand:'诗佩妮', type:'唇蜜', model:'', shade:'M02', cat:'唇彩', color:'#C98F96', uses:9, total:9, last:'11.29', price:39, status:'active', aliases:['m02','诗佩妮','唇蜜'] },
-    { id:'qianyan', name:'千妍 腮红 S07', brand:'千妍', type:'腮红', model:'', shade:'S07', cat:'腮红', color:'#E0A98F', uses:5, total:5, last:'08.04', price:59, status:'active', aliases:['qy','千妍','s07'] },
-    { id:'w04', name:'INTOYOU 唇釉 空气唇泥 W04', brand:'INTOYOU', type:'唇釉', model:'空气唇泥', shade:'W04', cat:'唇彩', color:'#A9786F', uses:6, total:46, last:'11.26', price:69, opened:'2026.03.01', pao:24, status:'active', aliases:['w04','intoyou','空气唇泥'] },
-    { id:'nyx', name:'NYX 眼影 牛仔盘 16色', brand:'NYX', type:'眼影', model:'牛仔盘', shade:'16色', cat:'眼影', color:'#6E7A8A', uses:4, total:8, last:'11.26', price:129, status:'active', aliases:['nyx','牛仔盘','16色','牛仔'] },
-    { id:'judydoll15', name:'橘朵 眼影 星光盘 15', brand:'橘朵', type:'眼影', model:'星光盘', shade:'15', cat:'眼影', color:'#C98A62', uses:4, total:10, last:'11.09', price:49, status:'active', aliases:['jd15','橘朵15','橘朵','星光盘'] },
-    { id:'s03', name:'花知晓 唇釉 S03', brand:'花知晓', type:'唇釉', model:'', shade:'S03', cat:'唇彩', color:'#B85C62', uses:11, total:11, last:'11.13', price:89, opened:'2026.05.01', pao:12, status:'active', aliases:['s03','花知晓s03','花知晓'] },
-    { id:'mac508', name:'MAC 口红 水漾 508', brand:'MAC', type:'口红', model:'水漾', shade:'508', cat:'唇彩', color:'#8E3B3F', uses:7, total:7, last:'11.21', price:190, opened:'2026.10.01', pao:12, status:'active', aliases:['mac508','mac','508','水漾'] },
-    { id:'shu678', name:'植村秀 粉底液 小方瓶 678', brand:'植村秀', type:'粉底液', model:'小方瓶', shade:'678', cat:'粉底', color:'#D3B49A', uses:4, total:4, last:'11.29', price:260, status:'active', aliases:['678','植村秀678','植村秀','小方瓶'] },
-    { id:'bm', name:'BlankMe 粉底液 小源泉 N1.5', brand:'BlankMe', type:'粉底液', model:'小源泉', shade:'N1.5', cat:'粉底', color:'#C07A72', uses:15, total:15, last:'11.26', price:79, status:'active', aliases:['bm','blankme','blank me','小源泉','n1.5'] },
-    { id:'r02', name:'花知晓 腮红 半熟蜜桃', brand:'花知晓', type:'腮红', model:'', shade:'半熟蜜桃', cat:'腮红', color:'#D98C83', uses:5, total:5, last:'11.29', price:79, status:'active', aliases:['r02','半熟蜜桃','花知晓'] },
-    { id:'haichang', name:'海昌 美瞳 斜阳棕', brand:'海昌', type:'美瞳', model:'', shade:'斜阳棕', cat:'美瞳', color:'#C9A46A', uses:12, total:12, last:'11.26', price:69, status:'active', aliases:['海昌','斜阳棕','美瞳'] },
-    { id:'yunluo', name:'晶硕 美瞳 云罗蓝', brand:'晶硕', type:'美瞳', model:'', shade:'云罗蓝', cat:'美瞳', color:'#7E93B8', uses:6, total:6, last:'05.20', price:99, status:'active', aliases:['云罗蓝','云罗','晶硕'] }
-  ];
+  const PRODUCTS = [];
 
   const savedProducts = loadArray(PRODUCTS_KEY);
   if (savedProducts) {
@@ -3263,9 +3242,9 @@
   const THEMES = ['通勤','日常','约会','派对','度假','拍摄','运动','看展','面试','居家','夜出'];
   const THEME_ALIASES = { '聚会':'派对', '出游':'度假', '运动妆':'运动', '看展览':'看展' };
   const STATS_YEARS = {
-    2025: { count: 62, months: [4,5,6,5,4,3,4,5,6,7,8,5] },
-    2024: { count: 55, months: [3,4,5,4,5,3,3,4,5,6,7,6] },
-    2023: { count: 68, months: [6,5,4,5,6,5,4,5,7,8,7,6] }
+    2025: { count: 0, months: Array(12).fill(0) },
+    2024: { count: 0, months: Array(12).fill(0) },
+    2023: { count: 0, months: Array(12).fill(0) }
   };
   const THEME_KEYS = {
     '通勤':'commute', '日常':'daily', '约会':'date', '派对':'party', '聚会':'party',
@@ -3341,10 +3320,10 @@
     tab: 'today',
     profile: loadProfile(),
     todayLogged: false,
-    historyCleared: false,
+    historyCleared: true,
     monthCount: 0,
-    yearCount: 70,
-    months: [6, 5, 3, 3, 4, 6, 4, 5, 6, 10, 18, 0],
+    yearCount: 0,
+    months: Array(12).fill(0),
     statsYear: TODAY_YEAR,
     editingWearIndex: null,
     selected: new Set(),
@@ -3363,15 +3342,7 @@
     pendingPhoto: null,
     pendingPhotoSource: null,
     pendingCategory: '其他',
-    wears: [
-      { iso:'2026-12-01', date:'12.01', weekday:'周二', title:'彩棠 粉底液 小圆管持妆 100 · 倩碧 腮红 小雏菊 05 · BlankMe 粉底液 小源泉 N1.5', ids:['caitang','clinique','bm'], type:'makeup', theme:'通勤', note:'底妆薄一点，腮红只扫了颧骨。' },
-      { iso:'2026-11-29', date:'11.29', weekday:'周日', title:'植村秀 粉底液 小方瓶 678 · 毛戈平 粉底液 水奶油 801 · 花知晓 腮红 半熟蜜桃', ids:['shu678','maogp','r02'], type:'makeup', theme:'半熟蜜桃', note:'想试试 678 和 R02 搭在一起。' },
-      { iso:'2026-11-26', date:'11.26', weekday:'周四', title:'BlankMe 粉底液 小源泉 N1.5 · NYX 眼影 牛仔盘 16色 · 花知晓 腮红 半熟蜜桃', ids:['bm','nyx','r02'], type:'makeup', theme:'日常' },
-      { iso:'2026-11-24', date:'11.24', weekday:'周二', title:'遮瑕', ids:[], type:'conceal', note:'只遮了痘印和黑眼圈。' },
-      { iso:'2026-11-21', date:'11.21', weekday:'周六', title:'毛戈平 粉底液 水奶油 801 · MAC 口红 水漾 508 · 海昌 美瞳 斜阳棕', ids:['maogp','mac508','haichang'], type:'makeup', theme:'银蓝' },
-      { iso:'2026-11-19', date:'11.19', weekday:'周四', title:'毛戈平 粉底液 水奶油 801', ids:['maogp'], type:'makeup' },
-      { iso:'2026-11-17', date:'11.17', weekday:'周二', title:'植村秀 粉底液 小方瓶 678', ids:['shu678'], type:'makeup' }
-    ]
+    wears: []
   };
 
   const savedWears = loadArray(WEARS_KEY);
@@ -3380,7 +3351,8 @@
   }
   const savedProgress = loadStore(PROGRESS_KEY);
   if (savedProgress && typeof savedProgress === 'object') {
-    if (Number.isFinite(savedProgress.year) && savedProgress.year !== TODAY_YEAR) {
+    const yearChanged = Number.isFinite(savedProgress.year) && savedProgress.year !== TODAY_YEAR;
+    if (yearChanged) {
       state.monthCount = 0;
       state.yearCount = 0;
       state.todayLogged = false;
@@ -3392,11 +3364,14 @@
     }
     if (savedProgress.cleared === true) {
       state.historyCleared = true;
-      state.months = Array(12).fill(0);
       Object.keys(STATS_YEARS).forEach(y => { STATS_YEARS[y] = { count: 0, months: Array(12).fill(0) }; });
-    } else if (Array.isArray(savedProgress.months) && savedProgress.months.length === 12 && savedProgress.months.every(Number.isFinite)) {
+    }
+    const storedMonths = Array.isArray(savedProgress.months) && savedProgress.months.length === 12 && savedProgress.months.every(Number.isFinite);
+    if (!yearChanged && storedMonths) {
       state.months = savedProgress.months.map(v => Math.max(0, v));
-    } else if (Number.isFinite(savedProgress.monthCount)) {
+    } else if (savedProgress.cleared === true || yearChanged) {
+      state.months = Array(12).fill(0);
+    } else if (!yearChanged && Number.isFinite(savedProgress.monthCount)) {
       // 旧进度没有 months：把当时记录的次数放回当前月
       state.months[TODAY_MONTH] = Math.max(0, state.monthCount);
     }
@@ -4387,7 +4362,7 @@
   }
 
   const revealScreens = new WeakSet();
-  function setupReveal(screen) {
+  function setupReveal(screen, delay = 0) {
     if (!MOTION || !screen || revealScreens.has(screen)) return;
     revealScreens.add(screen);
     const nodes = [...screen.children].filter(el =>
@@ -4399,6 +4374,7 @@
     nodes.forEach((el, i) => {
       el.setAttribute('data-reveal', '');
       el.style.setProperty('--i', i);
+      if (delay) el.style.transitionDelay = `${delay + i * 34}ms`;
     });
     // Reveal everything on screen entry. This keeps the stagger without
     // leaving content invisible if IntersectionObserver is throttled.
@@ -4489,7 +4465,7 @@
       syncModalInert();
       applyPendingUpdateSoon();
       ($('.tab.active') || $('#heroLog'))?.focus?.({ preventScroll: true });
-    }, 420);
+    }, 220);
   }
 
   function initWelcome() {
@@ -4507,7 +4483,7 @@
       $('#welcomePage')?.classList.add('turning');
       $('#welcome')?.classList.add('revealing');
       haptic(10);
-      setTimeout(() => hideWelcome(false), 460);
+      setTimeout(() => hideWelcome(false), 350);
     });
     const cat = $('#welcomeCat');
     cat?.addEventListener('click', event => {
@@ -4793,7 +4769,8 @@
     clearTimeout(pageTurnTimer);
     $$('.screen').forEach(s => s.classList.remove('page-in-left', 'page-in-right', 'page-out-left', 'page-out-right'));
     if (prevScreen) prevScreen.classList.remove('active');
-    if (instant || !MOTION || !prevScreen || !nextScreen) {
+    const pageTurn = !(instant || !MOTION || !prevScreen || !nextScreen);
+    if (!pageTurn) {
       if (nextScreen) nextScreen.classList.add('active');
     } else {
       prevScreen.classList.add(forward ? 'page-out-left' : 'page-out-right');
@@ -4803,13 +4780,13 @@
       pageTurnTimer = setTimeout(() => {
         prevScreen.classList.remove('page-out-left', 'page-out-right');
         nextScreen.classList.remove('page-in-left', 'page-in-right');
-      }, 620);
+      }, 420);
     }
     state.tab = name;
     $$('.tab[data-target]').forEach(t => t.classList.toggle('active', t.dataset.target === name));
     if (nextScreen) nextScreen.scrollTop = 0;
     updateTabGlide();
-    if (nextScreen) setupReveal(nextScreen);
+    if (nextScreen) setupReveal(nextScreen, pageTurn ? 120 : 0);
   }
   $$('.tab[data-target]').forEach(btn => btn.addEventListener('click', () => {
     switchTab(btn.dataset.target);

@@ -38,6 +38,8 @@ const testBlock = `
     ok('product list renders the saved item', document.getElementById('productList').textContent.includes('PERSIST-TEST'));
     ok('added look survives reload', state.wears.some(w => w.note === 'PERSIST-WEAR'), 'wears=' + state.wears.length);
     ok('saved looks include the new note', savedWears.some(w => w.note === 'PERSIST-WEAR'), 'savedWears=' + savedWears.length);
+    const savedProgress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+    ok('saved progress keeps first logged look', state.yearCount === 1 && state.monthCount === 1 && state.months[new Date().getMonth()] === 1 && savedProgress.cleared === true, 'year=' + state.yearCount + ' month=' + state.monthCount + ' months=' + state.months.join(','));
     ok('mobile layout has no horizontal overflow', document.documentElement.scrollWidth <= window.innerWidth + 1, document.documentElement.scrollWidth + ' / ' + window.innerWidth);
     ok('reload leaves the page at the origin', window.scrollX === 0 && window.scrollY === 0, window.scrollX + ' / ' + window.scrollY);
     sessionStorage.setItem('persistence-out', JSON.stringify(out));
